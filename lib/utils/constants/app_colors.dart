@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+
+class AppColors {
+  // -- Primary Colors
+  static const primary = Color(0xFF0B022C);
+  static const yellow = Color(0xFFFEC92D);
+  static const darkYellow = Color(0xFFE6A00D);
+  static const lightYellow = Color(0xFFFFF1CB);
+  static const golden = Color(0xFFFF8C00);
+
+  static const white = Color(0xFFFFFFFF);
+  static const transparent = Colors.transparent;
+  static const black = Colors.black;
+  static const grey = Color(0xFFB3B3B3);
+
+  // -- Primary Colors
+
+  static const greyColor = Color(0xFFA3A3A3);
+  static const lightBlue = Color(0xFFF2F5F9);
+  static const lightBlueBg = Color(0xFFF7F9FC);
+  static const lightPink = Color(0xFFFBECEE);
+  static const darkBlue = Color(0xFF0F3167);
+  static const background = Color(0xFF0B090A);
+  static const red = Color(0xFFFF4747);
+  static const redColor = Color(0xFFC90921);
+  static const green = Color(0xFF34C759);
+
+  // Border color
+  static const containerGreyBg = Color(0xFFF8F8F8);
+  static const textFieldBg = Color(0xFF131313);
+  static const containerLightGreyBorder = Color(0xFFEBEBEB);
+
+  // State colors
+  static const Color warningColor = Color(0xFFFFD700); // Yellow
+  static const Color errorColor = Color(0xFFB00020); // Red
+  static const Color successColor = Color(0xFF008000); // Green
+}

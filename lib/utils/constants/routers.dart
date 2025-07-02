@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class AppGoRouter {
+  static GoRouter router = GoRouter(
+    routes: [
+      // _createRoute("/", const SplashScreen()),
+      // _createRoute(AppRouter.onBoarding, const OnboardingScreen()),
+      // _createRoute(AppRouter.signIn, const SignInScreen()),
+      // _createRoute(AppRouter.signUp, const SignUpScreen()),
+      // _createRoute(AppRouter.forgetPassword, const ForgetPasswordScreen()),
+      // _createRoute(AppRouter.emailVerified, const EmailVerifiedScreen()),
+      // _createRoute(AppRouter.home, const HomeScreen()),
+
+      // _createRoute(AppRouter.notification, const NotificationScreen()),
+      // _createRoute(AppRouter.appSetting, const AppSettings()),
+      // _createRoute(AppRouter.accountSetting, AccountSettingsScreen()),
+      // _createRoute(AppRouter.privacyPolicy, const PrivacyPolicyScreen()),
+      // _createRoute(AppRouter.termsNConditon, const TermsAndConditionsScreen()),
+      // _createRoute(AppRouter.changePassword, const ChangePasswordScreen()),
+
+      // GoRoute(
+      //   path: AppRouter.verifyEmail,
+      //   pageBuilder: (context, state) {
+      //     final email = state.uri.queryParameters['email'];
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       VerifyEmailScreen(email: email),
+      //     );
+      //   },
+      // ),
+      // GoRoute(
+      //   path: AppRouter.newResetPassword,
+      //   pageBuilder: (context, state) {
+      //     final email = state.uri.queryParameters['email'];
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       NewResetPasswordScreen(email: email!),
+      //     );
+      //   },
+      // ),
+    ],
+  );
+
+  static GoRoute _createRoute(String path, Widget child) {
+    return GoRoute(
+      path: path,
+      pageBuilder: (context, state) =>
+          _buildTransitionPage(context, state, child),
+    );
+  }
+
+  static Page _buildTransitionPage(
+      BuildContext context, GoRouterState state, Widget child) {
+    return CustomTransitionPage(
+      key: state.pageKey,
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: animation,
+          child: child,
+        );
+      },
+    );
+  }
+}
+
+abstract class AppRouter {
+  AppRouter._();
+  // -- Auth
+  static const splash = '/';
+  static const onBoarding = '/on-boarding';
+  static const auth = '/auth';
+  static const signUp = '/signup';
+  static const signIn = '/signin';
+  static const forgetPassword = '/forget-password';
+  static const verifyOtp = '/verify-otp';
+  static const verifyEmail = '/verify-email';
+  static const emailVerified = "/email-verified";
+  static const resetPassword = '/reset-password';
+  static const newResetPassword = '/new-reset-password';
+
+  // -- Comman
+  static const home = '/home';
+  static const myRides = '/my-rides';
+  static const nearByDrivers = '/near-by-drivers';
+  static const appSetting = '/app-setting';
+  static const accountSetting = '/account-setting';
+  static const privacyPolicy = '/privacy-policy';
+  static const termsNConditon = '/terms-n-condition';
+  static const changePassword = '/change-password';
+  static const myProfile = '/profile';
+  static const aboutUs = '/about-us';
+  static const notification = '/notification';
+  static const faq = '/faq';
+}

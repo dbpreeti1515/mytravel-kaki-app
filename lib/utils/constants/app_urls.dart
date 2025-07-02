@@ -1,0 +1,88 @@
+class AppUrls {
+  static final String _baseUrl = "";
+  static final String deepLinkVideo = "";
+
+  static Uri setUrls(String uri) {
+    return Uri.parse("$_baseUrl$uri");
+  }
+
+  static const String dummyProfilePic =
+      "https://w7.pngwing.com/pngs/722/101/png-transparent-computer-icons-user-profile-circle-abstract-miscellaneous-rim-account.png";
+
+  // static const String googleAddresUrl =
+  //     'https://maps.googleapis.com/maps/api/place/autocomplete/json';
+  // static const String kPLACES_API_KEY =
+  //     'AIzaSyCx-cGRGxdiU0cYI0q5TdWvATXEsIXUYFY';
+
+  final googleAPIUrl = "https://maps.googleapis.com/maps/api";
+  static const String googleAddresUrl =
+      'https://maps.googleapis.com/maps/api/place/autocomplete/json';
+
+  static const String distanceMatrixUrl =
+      "https://maps.googleapis.com/maps/api/distancematrix/json";
+
+  // "https://maps.googleapis.com/maps/api/distancematrix/json?destinations=40.659569,-73.933783&origins=40.6655101,-73.89188969999998&key=YOUR_API_KEY_HERE";
+  static const String kPLACES_API_KEY =
+      'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
+  //  'AIzaSyCx-cGRGxdiU0cYI0q5TdWvATXEsIXUYFY';
+
+  static const String distanceMatrixKey =
+      'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
+
+  // -- Auth
+  static Uri auth = setUrls("/api/auth/verify-user");
+  static Uri login = setUrls("/api/auth/login");
+  static Uri register = setUrls("/api/auth/register");
+  static Uri forgotPassword = setUrls("/api/auth/forgot-password");
+  static Uri verifyOtp = setUrls("/api/auth/verify-otp");
+  static Uri resetPassword = setUrls("/api/auth/reset-password");
+  static Uri logout = setUrls("/api/auth/logout");
+
+  // -- Home
+  static Uri getBanners = setUrls("/api/get-banners");
+  static Uri getDashboardData = setUrls("/api/get-dashboard-data");
+
+  // -- Search
+  static Uri getSearchFilters = setUrls("/api/search-by-filter");
+  static Uri getCategories = setUrls("/api/get-categories");
+  static Uri getGenres = setUrls("/api/get-genres");
+  static Uri getYears = setUrls("/api/get-years");
+
+  // -- Wishlist
+  static Uri getFavorites = setUrls("/api/user-favorite-data");
+
+  // -- Video
+  static Uri getVideo = setUrls("/api/get-video-player");
+  static Uri getVideoDetails = setUrls("/api/get-video-details");
+  static Uri getMoreLikeThis = setUrls("/api/get-more-like-this");
+  static Uri getAvailableAudios = setUrls("/api/get-available-audios");
+  static Uri getEpisodes = setUrls("/api/get-episodes");
+  static Uri getTrailersAndMore = setUrls("/api/get-trailers-and-more");
+
+  // -- Continue Watching
+  static Uri getContinueWatching = setUrls("/api/get-continue-watching");
+  static Uri addContinueWatching = setUrls("/api/add-continue-watching");
+
+  // -- Faq
+  static Uri getFaq = setUrls("/api/get-faqs");
+
+  // -- Support
+  static Uri postQuery = setUrls("/api/support");
+
+  // -- Settings
+  static Uri toggleNotification = setUrls("/api/notification-on-off");
+  static Uri getWatchedList = setUrls("/api/get-watched-video");
+
+  static Uri getPages = setUrls("/api/get-pages");
+  static Uri updateProfile = setUrls("/api/update-profile");
+
+  // -- Payment
+  static Uri createIntent = setUrls("/api/createIntent");
+
+  // -- Subscription
+  static Uri getSubscriptions = setUrls("/api/get-plans");
+  static Uri addSubscription = setUrls("/api/add-subscription");
+
+  // -- Reward
+  static Uri getRefferals = setUrls("/api/get-referrals");
+}
