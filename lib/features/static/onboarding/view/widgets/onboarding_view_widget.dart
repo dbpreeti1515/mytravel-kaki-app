@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../../../../utils/components/text/app_text.dart';
+import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import '../../../../../utils/constants/app_colors.dart';
-import '../../../../../utils/constants/app_images.dart';
 import '../../../../../utils/constants/app_sizes.dart';
 
-class OnboradingView extends StatelessWidget {
+class OnboardingViewWidget extends StatelessWidget {
   final String image;
   final String title;
   final String subtitle;
-  const OnboradingView({
+  const OnboardingViewWidget({
     super.key,
     required this.image,
     required this.title,
@@ -42,7 +41,7 @@ class OnboradingView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    AppTextMerriweather(
+                    AppTextPoppins(
                       text: title,
                       fontSize: AppSizer.fontSize28,
                       color: Colors.black,
@@ -51,7 +50,7 @@ class OnboradingView extends StatelessWidget {
                     SizedBox(height: height * 0.01),
                     SizedBox(
                       width: width * 0.8,
-                      child: AppTextLato(
+                      child: AppTextPoppins(
                         text: subtitle,
                         fontSize: AppSizer.fontSize15,
                         color: Colors.black.withOpacity(0.6),

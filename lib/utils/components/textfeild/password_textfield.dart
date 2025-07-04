@@ -87,7 +87,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
           ),
           errorBorder: UnderlineInputBorder(
             borderSide: BorderSide(
-              color: AppColors.red,
+              color: AppColors.redColor,
               width: width * 0.004,
             ),
           ),

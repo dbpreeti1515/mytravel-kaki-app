@@ -68,80 +68,6 @@ class AppButton extends StatelessWidget {
   }
 }
 
-class AppWheelButton extends StatelessWidget {
-  final double? vspacing, hspacing, width;
-  final double? fontSize, borderRadiuss;
-  final Color? buttonColor, fontColor;
-  final String text;
-  final VoidCallback onTap;
-  final FontWeight? fontWeight;
-  final bool? isLoading; // Add a loading state
-  const AppWheelButton({
-    super.key,
-    this.vspacing,
-    this.hspacing,
-    this.width,
-    required this.text,
-    this.fontSize,
-    this.buttonColor,
-    this.fontColor,
-    required this.onTap,
-    this.borderRadiuss,
-    this.fontWeight,
-    this.isLoading = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
-    return GestureDetector(
-      onTap: isLoading! ? null : onTap,
-      child: Container(
-        width: this.width ?? double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadiuss ?? 100),
-          color: !isLoading!
-              ? buttonColor ?? AppColors.yellow
-              : AppColors.yellow.withOpacity(0.5),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                isLoading!
-                    ? SizedBox(width: width * 0.01)
-                    : SizedBox(width: width * 0.07),
-                isLoading!
-                    ? SizedBox(
-                        height: width * 0.077,
-                        width: width * 0.077,
-                        child: const CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            Colors.black,
-                          ),
-                        ),
-                      )
-                    : AppTextLato(
-                        text: text,
-                        fontSize: fontSize ?? AppSizer.fontSize16,
-                        fontWeight: fontWeight ?? FontWeight.bold,
-                        color: fontColor ?? Colors.black,
-                      ),
-              ],
-            ),
-            Image.asset(
-              AppImages.wheel,
-              height: height * 0.048,
-              fit: BoxFit.cover,
-            )
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class CustomBorderButton extends StatelessWidget {
   final double? vspacing;
@@ -184,7 +110,7 @@ class CustomBorderButton extends StatelessWidget {
           ),
         ),
         child: Center(
-          child: AppTextLato(
+          child: AppTextPoppins(
             text: text,
             fontSize: fontSize ?? width * 0.036,
             fontWeight: fontWeight ?? FontWeight.w600,

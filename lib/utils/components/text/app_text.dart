@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../constants/app_sizes.dart';
 
-class AppTextLato extends StatelessWidget {
+class AppTextInter extends StatelessWidget {
   final String text;
   final double? fontSize;
   final Color? color;
@@ -11,7 +11,7 @@ class AppTextLato extends StatelessWidget {
   final int? maxLines;
   final TextAlign? textAlign;
   final TextDecoration? textDecoration;
-  const AppTextLato({
+  const AppTextInter({
     super.key,
     required this.text,
     this.fontSize,
@@ -27,7 +27,7 @@ class AppTextLato extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: GoogleFonts.lato(
+      style: GoogleFonts.inter(
         fontSize: fontSize ?? AppSizer.fontSize14,
         fontWeight: fontWeight ?? FontWeight.normal,
         fontStyle: FontStyle.normal,
@@ -68,86 +68,6 @@ class AppTextPoppins extends StatelessWidget {
     return Text(
       text,
       style: GoogleFonts.poppins(
-        fontSize: fontSize ?? AppSizer.fontSize14,
-        fontWeight: fontWeight ?? FontWeight.normal,
-        fontStyle: FontStyle.normal,
-        color: color ?? Colors.black,
-        height: height ?? 1.6,
-        decoration: textDecoration ?? TextDecoration.none,
-      ),
-      textAlign: textAlign,
-      maxLines: maxLines ?? 2,
-      overflow: TextOverflow.ellipsis,
-    );
-  }
-}
-
-class AppTextMerriweather extends StatelessWidget {
-  final String text;
-  final double? fontSize;
-  final Color? color;
-  final FontWeight? fontWeight;
-  final double? height;
-  final int? maxLines;
-  final TextAlign? textAlign;
-  final TextDecoration? textDecoration;
-  const AppTextMerriweather({
-    super.key,
-    required this.text,
-    this.fontSize,
-    this.color,
-    this.fontWeight,
-    this.height,
-    this.maxLines,
-    this.textAlign,
-    this.textDecoration,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: GoogleFonts.merriweather(
-        fontSize: fontSize ?? AppSizer.fontSize14,
-        fontWeight: fontWeight ?? FontWeight.normal,
-        fontStyle: FontStyle.normal,
-        color: color ?? Colors.black,
-        height: height ?? 1.6,
-        decoration: textDecoration ?? TextDecoration.none,
-      ),
-      textAlign: textAlign,
-      maxLines: maxLines ?? 2,
-      overflow: TextOverflow.ellipsis,
-    );
-  }
-}
-
-class AppTextOutfit extends StatelessWidget {
-  final String text;
-  final double? fontSize;
-  final Color? color;
-  final FontWeight? fontWeight;
-  final double? height;
-  final int? maxLines;
-  final TextAlign? textAlign;
-  final TextDecoration? textDecoration;
-  const AppTextOutfit({
-    super.key,
-    required this.text,
-    this.fontSize,
-    this.color,
-    this.fontWeight,
-    this.height,
-    this.maxLines,
-    this.textAlign,
-    this.textDecoration,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: GoogleFonts.outfit(
         fontSize: fontSize ?? AppSizer.fontSize14,
         fontWeight: fontWeight ?? FontWeight.normal,
         fontStyle: FontStyle.normal,

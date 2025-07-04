@@ -3,7 +3,6 @@ import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 
@@ -42,7 +41,7 @@ class MyApp extends StatelessWidget {
           routeInformationProvider: AppGoRouter.router.routeInformationProvider,
           title: 'MyTravelKaki', // Set the app title
           theme: ThemeData(
-              scaffoldBackgroundColor: Color(0xFF0B022C),
+              scaffoldBackgroundColor: AppColors.appScaffold,
               colorScheme: const ColorScheme.light(
                 primary: AppColors.primary,
                 onPrimary: Colors.white,

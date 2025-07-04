@@ -23,7 +23,7 @@ class AppSnackBar {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
-                child: AppTextLato(
+                child: AppTextPoppins(
               text: message,
               color: AppColors.white,
               fontWeight: FontWeight.w700,
@@ -126,7 +126,7 @@ class AppSnackBar {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     // Title
-                    AppTextLato(
+                    AppTextPoppins(
                       text: title,
                       fontSize: AppSizer.fontSize14,
                       fontWeight: FontWeight.w800,
@@ -134,7 +134,7 @@ class AppSnackBar {
                     // Message (conditionally rendered)
                     if (message.isNotEmpty) ...[
                       const SizedBox(height: 4), // Small gap
-                      AppTextLato(
+                      AppTextPoppins(
                         text: message,
                         fontSize: AppSizer.fontSize12,
                         fontWeight: FontWeight.w600,

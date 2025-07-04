@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/discover/view/screen/discover_screen.dart';
+
+import '../../features/navigation/view/screen/dashboard_view.dart';
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
@@ -10,7 +13,7 @@ class AppGoRouter {
       // _createRoute(AppRouter.signUp, const SignUpScreen()),
       // _createRoute(AppRouter.forgetPassword, const ForgetPasswordScreen()),
       // _createRoute(AppRouter.emailVerified, const EmailVerifiedScreen()),
-      // _createRoute(AppRouter.home, const HomeScreen()),
+
 
       // _createRoute(AppRouter.notification, const NotificationScreen()),
       // _createRoute(AppRouter.appSetting, const AppSettings()),
@@ -41,6 +44,12 @@ class AppGoRouter {
       //     );
       //   },
       // ),
+
+
+      // -- Tushar
+      _createRoute("/", const DashboardView()),
+      // _createRoute(AppRouter.dashboardView, const DashboardView()),
+
     ],
   );
 
@@ -83,16 +92,19 @@ abstract class AppRouter {
   static const newResetPassword = '/new-reset-password';
   static const navigation = '/navigation';
 
-  // -- Comman
+  // -- bottom navigation
+  static const dashboardView = '/dashboard-view';
+
   static const home = '/home';
-  static const myRides = '/my-rides';
-  static const nearByDrivers = '/near-by-drivers';
+  static const discover = '/discover';
+  static const bookingHistory = '/bookingHistory';
+  static const profile = '/profile';
+
   static const appSetting = '/app-setting';
   static const accountSetting = '/account-setting';
   static const privacyPolicy = '/privacy-policy';
   static const termsNConditon = '/terms-n-condition';
   static const changePassword = '/change-password';
-  static const myProfile = '/profile';
   static const aboutUs = '/about-us';
   static const notification = '/notification';
   static const faq = '/faq';

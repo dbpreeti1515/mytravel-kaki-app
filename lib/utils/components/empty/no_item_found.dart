@@ -27,19 +27,19 @@ class NoItemsFound extends StatelessWidget {
       children: [
         SizedBox(height: spacing ?? height * 0.16),
         Image.asset(
-          image ?? AppImages.spotlight,
+          image ?? '',
           height: imgSize ?? height * 0.16,
           width: width,
         ),
         SizedBox(height: spacingBWItems ?? height * 0.01),
-        AppTextLato(
+        AppTextPoppins(
           text: title ?? "No Videos Found!",
           fontSize: width * 0.032,
           fontWeight: FontWeight.w600,
           color: AppColors.white,
         ),
         SizedBox(height: height * 0.005),
-        AppTextLato(
+        AppTextPoppins(
           text: subTitle ??
               "We couldn't find any videos matching your search criteria.",
           fontSize: width * 0.028,

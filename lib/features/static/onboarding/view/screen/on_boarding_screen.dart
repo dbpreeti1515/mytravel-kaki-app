@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../utils/components/text/app_text.dart';
+import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import '../../../../../utils/constants/app_images.dart';
 import '../../../../../utils/constants/app_sizes.dart';
 import '../../../../../utils/constants/app_strings.dart';
@@ -30,17 +30,17 @@ class OnboardingScreen extends StatelessWidget {
             controller: controller.pageController,
             onPageChanged: controller.onPageUpdateIndicator,
             children: const [
-              OnboradingView(
+              OnboardingViewWidget(
                 image: AppImages.onboarding1,
                 title: AppStrings.onboardingTitle1,
                 subtitle: AppStrings.onboardingSubtitle1,
               ),
-              OnboradingView(
+              OnboardingViewWidget(
                 image: AppImages.onboarding2,
                 title: AppStrings.onboardingTitle2,
                 subtitle: AppStrings.onboardingSubtitle2,
               ),
-              OnboradingView(
+              OnboardingViewWidget(
                 image: AppImages.onboarding3,
                 title: AppStrings.onboardingTitle3,
                 subtitle: AppStrings.onboardingSubtitle3,
@@ -65,7 +65,7 @@ class OnboardingScreen extends StatelessWidget {
                 hint: "tap",
                 child: InkWell(
                   onTap: () => controller.skipPage(context),
-                  child: AppTextLato(
+                  child: AppTextInter(
                     text: controller.currentIndex.value != 2 ? "Skip" : "Next",
                     color: Colors.black,
                     fontSize: AppSizer.fontSize16,

@@ -60,7 +60,7 @@ class AppDropdownWidget extends StatelessWidget {
         items: items!.map((item) {
           return DropdownMenuItem<String>(
             value: item.value,
-            child: AppTextLato(
+            child: AppTextPoppins(
               text: item.value.toString(),
               fontSize: AppSizer.fontSize13,
               fontWeight: FontWeight.w600,

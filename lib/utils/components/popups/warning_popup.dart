@@ -23,7 +23,7 @@ class WarningPopup extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     return AlertDialog(
-      title: AppTextLato(
+      title: AppTextPoppins(
         text: title,
         fontSize: AppSizer.fontSize15,
         fontWeight: FontWeight.w600,
@@ -32,7 +32,7 @@ class WarningPopup extends StatelessWidget {
       content: SingleChildScrollView(
         child: ListBody(
           children: <Widget>[
-            AppTextLato(
+            AppTextPoppins(
               text: message,
               fontSize: AppSizer.fontSize12,
               fontWeight: FontWeight.w500,
@@ -44,7 +44,7 @@ class WarningPopup extends StatelessWidget {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: AppTextLato(
+          child: AppTextPoppins(
             text: cancelText ?? "Cancel",
             fontSize: AppSizer.fontSize13,
             fontWeight: FontWeight.w500,
@@ -56,7 +56,7 @@ class WarningPopup extends StatelessWidget {
             onConfirm();
             Navigator.of(context).pop();
           },
-          child: AppTextLato(
+          child: AppTextPoppins(
             text: confirmText ?? "OK",
             fontSize: AppSizer.fontSize13,
             fontWeight: FontWeight.w500,

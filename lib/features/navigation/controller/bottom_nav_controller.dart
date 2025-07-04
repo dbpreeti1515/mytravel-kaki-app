@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:my_travel_kaki_app/features/booking_history/view/screen/booking_history.dart';
+import 'package:my_travel_kaki_app/features/discover/view/screen/discover_screen.dart';
 import '../../../utils/constants/app_svgs.dart';
+import '../../home/view/screen/home_screen.dart';
+import '../../profile/view/screen/profile_screen.dart';
 
 class NavigationMenuController extends GetxController {
   static NavigationMenuController get instance => Get.find();
@@ -14,21 +18,16 @@ class NavigationMenuController extends GetxController {
   List<BottomBarItemModel> bottomBarItems = [
     BottomBarItemModel(
       title: "Home",
-      selectedIcon: AppSvgs.homeUnselected,
+      selectedIcon: AppSvgs.homeSelected,
       unselectedIcon: AppSvgs.homeUnselected,
     ),
     BottomBarItemModel(
-      title: "Liked By",
-      selectedIcon: AppSvgs.calendarSelected,
-      unselectedIcon: AppSvgs.calendarUnselected,
+      title: "Discover",
+      selectedIcon: AppSvgs.discoverSelected,
+      unselectedIcon: AppSvgs.discoverUnselected,
     ),
     BottomBarItemModel(
-      title: "Horoscope",
-      selectedIcon: AppSvgs.calendarSelected,
-      unselectedIcon: AppSvgs.calendarUnselected,
-    ),
-    BottomBarItemModel(
-      title: "Chats",
+      title: "Booking History",
       selectedIcon: AppSvgs.calendarSelected,
       unselectedIcon: AppSvgs.calendarUnselected,
     ),
@@ -47,11 +46,10 @@ class NavigationMenuController extends GetxController {
   }
 
   List<Widget> pages = [
-    // HomeScreen(),
-    // LikedByScreen(),
-    // HoroscopeScreen(),
-    // ChatScreen(),
-    // ProfileScreen(),
+    HomeScreen(),
+    DiscoverScreen(),
+    BookingHistoryScreen(),
+    ProfileScreen(),
   ];
 
   @override
