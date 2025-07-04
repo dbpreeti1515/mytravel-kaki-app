@@ -55,12 +55,11 @@ class AppSvgs {
   // static const String waiting = 'assets/svgs/passenger/waiting.svg';
   // static const String cancelled = 'assets/svgs/passenger/cancelled.svg';
 
-  // -- Static Passenger Icons [available, booked, confirmed, waiting, cancelled]
-  static const String available = 'assets/svgs/passenger/available.svg';
-  static const String pickedUp = 'assets/svgs/passenger/booked.svg'; // pickedup
-  static const String completed =
-      'assets/svgs/passenger/confirmed.svg'; // completed
-  static const String booked = 'assets/svgs/passenger/waiting.svg'; // booked
-  static const String cancelled =
-      'assets/svgs/passenger/cancelled.svg'; // missed
+  // -- Bottom Nav
+  static const String homeSelected = 'assets/svgs/home_selected_icon.svg';
+  static const String homeUnselected = 'assets/svgs/home_unselected_icon.svg';
+  static const String calendarSelected = 'assets/svgs/calendar_selected_icon.svg';
+  static const String calendarUnselected = 'assets/svgs/calendar_unselected_icon.svg';
+  static const String profileSelected = 'assets/svgs/profile_selected_icon.svg';
+  static const String profileUnselected = 'assets/svgs/profile_unselected_icon.svg';
 }

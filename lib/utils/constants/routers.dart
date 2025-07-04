@@ -81,6 +81,7 @@ abstract class AppRouter {
   static const emailVerified = "/email-verified";
   static const resetPassword = '/reset-password';
   static const newResetPassword = '/new-reset-password';
+  static const navigation = '/navigation';
 
   // -- Comman
   static const home = '/home';
