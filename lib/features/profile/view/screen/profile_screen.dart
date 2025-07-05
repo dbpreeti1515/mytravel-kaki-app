@@ -9,7 +9,7 @@ class ProfileScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       body: Center(
-        child: Text('Profile'),
+        child: Text('Profile hellooo'),
       ),
     );
   }
