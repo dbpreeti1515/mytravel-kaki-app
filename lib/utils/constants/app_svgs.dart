@@ -1,16 +1,22 @@
 class AppSvgs {
   // -- App Logo
   static const String appLogo = 'assets/svgs/app_logo.svg';
+  static const String editIcon = 'assets/svgs/edit_icon.svg';
 
   // -- Bottom Nav T
   static const String homeSelected = 'assets/svgs/home_selected_icon.svg';
   static const String homeUnselected = 'assets/svgs/home_unselected_icon.svg';
-  static const String discoverSelected = 'assets/svgs/discover_selected_icon.svg';
-  static const String discoverUnselected = 'assets/svgs/discover_unselected_icon.svg';
-  static const String calendarSelected = 'assets/svgs/calendar_selected_icon.svg';
-  static const String calendarUnselected = 'assets/svgs/calendar_unselected_icon.svg';
+  static const String discoverSelected =
+      'assets/svgs/discover_selected_icon.svg';
+  static const String discoverUnselected =
+      'assets/svgs/discover_unselected_icon.svg';
+  static const String calendarSelected =
+      'assets/svgs/calendar_selected_icon.svg';
+  static const String calendarUnselected =
+      'assets/svgs/calendar_unselected_icon.svg';
   static const String profileSelected = 'assets/svgs/profile_selected_icon.svg';
-  static const String profileUnselected = 'assets/svgs/profile_unselected_icon.svg';
+  static const String profileUnselected =
+      'assets/svgs/profile_unselected_icon.svg';
 
   // -- Home Screen
   static const String searchIcon = 'assets/svgs/search_icon.svg';
@@ -24,4 +30,10 @@ class AppSvgs {
   static const String religiousIcon = 'assets/svgs/religious_icon.svg';
 
   static const String ratingStarIcon = 'assets/svgs/rating_star.svg';
+
+  //---ashu---booking history----
+  static const String greyClockIcon = 'assets/svgs/grey_clock.svg';
+  static const String rateIcon = 'assets/svgs/Rate.svg';
+  //---empty booking history
+  static const String emptyBooking = 'assets/svgs/Empty_booking.svg';
 }

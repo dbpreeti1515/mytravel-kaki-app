@@ -96,7 +96,8 @@ class HomeScreen extends StatelessWidget {
                   return Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
-                      color: isSelected ? const Color(0xFFFF9900) : Colors.white,
+                      color:
+                          isSelected ? const Color(0xFFFF9900) : Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: Colors.grey.shade300),
                     ),
@@ -130,5 +131,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
-

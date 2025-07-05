@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/booking_history/view/screen/booking_details_screen.dart';
 import 'package:my_travel_kaki_app/features/discover/view/screen/discover_screen.dart';
 
 import '../../features/navigation/view/screen/dashboard_view.dart';
@@ -13,7 +14,6 @@ class AppGoRouter {
       // _createRoute(AppRouter.signUp, const SignUpScreen()),
       // _createRoute(AppRouter.forgetPassword, const ForgetPasswordScreen()),
       // _createRoute(AppRouter.emailVerified, const EmailVerifiedScreen()),
-
 
       // _createRoute(AppRouter.notification, const NotificationScreen()),
       // _createRoute(AppRouter.appSetting, const AppSettings()),
@@ -45,11 +45,10 @@ class AppGoRouter {
       //   },
       // ),
 
-
       // -- Tushar
       _createRoute("/", const DashboardView()),
+      _createRoute(AppRouter.bookingDetails, BookingDetailsScreen()),
       // _createRoute(AppRouter.dashboardView, const DashboardView()),
-
     ],
   );
 
@@ -78,6 +77,7 @@ class AppGoRouter {
 
 abstract class AppRouter {
   AppRouter._();
+
   // -- Auth
   static const splash = '/';
   static const onBoarding = '/on-boarding';
@@ -108,4 +108,6 @@ abstract class AppRouter {
   static const aboutUs = '/about-us';
   static const notification = '/notification';
   static const faq = '/faq';
+  //--ashu
+  static const bookingDetails = '/booking_details_screen';
 }
