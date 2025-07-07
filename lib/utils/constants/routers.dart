@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/discover/view/screen/discover_screen.dart';
+
+import 'package:my_travel_kaki_app/features/profile/view/screen/term_condition_screen.dart';
+import 'package:my_travel_kaki_app/features/profile/view/screen/privacy_policy_screen.dart';
+import '../../features/navigation/view/screen/dashboard_view.dart';
+import '../../features/profile/view/screen/edit_profile_screen.dart';
+import '../../features/profile/view/screen/help_support_screen.dart';
+
 import 'package:my_travel_kaki_app/features/notification/view/screens/notification_screen.dart';
 
 import '../../features/navigation/view/screen/bottom_nav_bar.dart';
+
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
@@ -46,12 +54,17 @@ class AppGoRouter {
       //   },
       // ),
 
-
       // -- Tushar
       _createRoute("/", const BottomNavBar()),
       // _createRoute(AppRouter.navigationMenu, const DashboardView()),
       _createRoute(AppRouter.notification, const NotificationScreen()),
-
+      
+//       _createRoute("/", const DashboardView()),
+      //-- Preeti
+      _createRoute(AppRouter.editProfile,  EditProfileScreen()),
+      _createRoute(AppRouter.helpSupport,  HelpSupportScreen()),
+      _createRoute(AppRouter.termsNConditon,  TermsAndConditionsScreen()),
+      _createRoute(AppRouter.privacyPolicy,  PrivacyPolicyScreen()),
     ],
   );
 
@@ -101,14 +114,16 @@ abstract class AppRouter {
   static const discover = '/discover';
   static const bookingHistory = '/bookingHistory';
   static const profile = '/profile';
+  static const editProfile = '/edit_profile_screen';
 
   static const notification = '/notification';
 
 
   static const appSetting = '/app-setting';
   static const accountSetting = '/account-setting';
-  static const privacyPolicy = '/privacy-policy';
-  static const termsNConditon = '/terms-n-condition';
+  static const privacyPolicy = '/privacy_policy_screen';
+  static const helpSupport = '/help_support_screen';
+  static const termsNConditon = '/term_condition_screen';
   static const changePassword = '/change-password';
   static const aboutUs = '/about-us';
   static const faq = '/faq';

@@ -23,7 +23,7 @@ class AppAppBar extends StatelessWidget {
       leading: isBackIcon == false ? null : InkWell(
         onTap: onBack ?? () => Navigator.pop(context),
         child: Icon(
-          Icons.arrow_back_ios_new,
+          Icons.arrow_back,
           color: AppColors.black,
           size: width * 0.04,
         ),

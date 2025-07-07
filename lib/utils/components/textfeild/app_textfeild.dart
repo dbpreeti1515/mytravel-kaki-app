@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_sizes.dart';
 
@@ -63,7 +64,8 @@ class AppTextField extends StatelessWidget {
     final outlineBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
       borderSide: BorderSide(
-        color: borderColor ?? AppColors.black.withOpacity(0.6),
+        width: width * 0.0035,
+        color: borderColor ?? AppColors.black.withOpacity(0.5),
       ),
     );
 
@@ -118,11 +120,16 @@ class AppTextField extends StatelessWidget {
                 ? TextInputType.number
                 : keyboardType ?? TextInputType.text,
             textAlign: TextAlign.start,
-            style: TextStyle(
-              color: Colors.black,
-              fontSize: textSize ?? width * 0.035,
-              fontWeight: FontWeight.w500,
+            style: GoogleFonts.inter(
+              fontSize:  AppSizer.fontSize14,
+              fontWeight:  FontWeight.normal,
+              fontStyle: FontStyle.normal,
+              color:  Colors.black,
+
+
             ),
+
+
             textAlignVertical: TextAlignVertical.center,
             decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(
@@ -134,10 +141,11 @@ class AppTextField extends StatelessWidget {
               alignLabelWithHint: true,
               focusColor: Colors.black,
               hintText: hintText ?? "",
-              hintStyle: TextStyle(
+              hintStyle: GoogleFonts.inter(
                 fontSize: AppSizer.fontSize13,
                 color: AppColors.black.withOpacity(0.6),
                 fontWeight: FontWeight.w500,
+                fontStyle: FontStyle.normal,
               ),
               fillColor: fillColor ?? AppColors.white,
               filled: isFilled ?? true,

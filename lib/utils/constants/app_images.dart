@@ -1,4 +1,7 @@
 class AppImages {
+  static const baseUrl = 'assets/images';
+
+
   // -- Onboarding
   static const onboarding1 = 'assets/illustrations/onb_01.png';
   static const onboarding2 = 'assets/illustrations/onb_02.png';
@@ -12,4 +15,6 @@ class AppImages {
   static const dummyPlaceFour = 'assets/images/dummy_place_four.png';
   static const dummyRafting = 'assets/images/dummy_rafting.png';
 
+// -- Profile Screen
+  static const dummyProfile = '$baseUrl/dummy_profile_image.jpg';
 }
