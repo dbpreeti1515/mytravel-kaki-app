@@ -3,10 +3,10 @@ class AppImages {
 
 
   // -- Onboarding
-  static const onboarding1 = 'assets/illustrations/onb_01.png';
-  static const onboarding2 = 'assets/illustrations/onb_02.png';
-  static const onboarding3 = 'assets/illustrations/onb_03.png';
-  static const onboardingBg = 'assets/illustrations/onb_bg.png';
+  static const onboarding1 = 'assets/images/onboarding1.png';
+  static const onboarding2 = 'assets/images/onboarding2.png';
+  static const onboarding3 = 'assets/images/onboarding3.png';
+  static const auth_bg = 'assets/images/auth_bg.png';
 
   // -- Home Screen Dummy
   static const dummyPlaceOne = 'assets/images/dummy_place_one.png';

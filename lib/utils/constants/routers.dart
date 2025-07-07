@@ -18,11 +18,15 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     routes: [
       // _createRoute("/", const SplashScreen()),
-      // _createRoute(AppRouter.onBoarding, const OnboardingScreen()),
-      // _createRoute(AppRouter.signIn, const SignInScreen()),
-      // _createRoute(AppRouter.signUp, const SignUpScreen()),
-      // _createRoute(AppRouter.forgetPassword, const ForgetPasswordScreen()),
-      // _createRoute(AppRouter.emailVerified, const EmailVerifiedScreen()),
+      _createRoute(AppRouter.onBoarding,  OnboardingScreenView()),
+      _createRoute(AppRouter.signIn,  SigninScreen()),
+      _createRoute(AppRouter.signUp,  SignUpScreen()),
+      _createRoute(AppRouter.basic_info_screen,  BasicInfoScreen()),
+      _createRoute(AppRouter.custom_travel_detail_screen,  CustomTravelDetailScreen()),
+      _createRoute(AppRouter.sign_in_otp_screen,  SigninScreen()),
+      _createRoute(AppRouter.email_verification_screen,  EmailVerificationScreen()),
+      _createRoute(AppRouter.signin_screen,  SigninScreen()),
+      _createRoute(AppRouter.signup_screen,  SignUpScreen()),
 
       // _createRoute(AppRouter.notification, const NotificationScreen()),
       // _createRoute(AppRouter.appSetting, const AppSettings()),
@@ -70,6 +74,9 @@ class AppGoRouter {
       _createRoute(AppRouter.helpSupport,  HelpSupportScreen()),
       _createRoute(AppRouter.termsNConditon,  TermsAndConditionsScreen()),
       _createRoute(AppRouter.privacyPolicy,  PrivacyPolicyScreen()),
+
+      // -- Rohit
+      _createRoute("/",  OnboardingScreenView()),
  
     ],
   );
@@ -104,14 +111,16 @@ abstract class AppRouter {
   static const splash = '/';
   static const onBoarding = '/on-boarding';
   static const auth = '/auth';
-  static const signUp = '/signup';
+  static const signUp = '/signup_screen';
   static const signIn = '/signin';
-  static const forgetPassword = '/forget-password';
-  static const verifyOtp = '/verify-otp';
-  static const verifyEmail = '/verify-email';
-  static const emailVerified = "/email-verified";
-  static const resetPassword = '/reset-password';
-  static const newResetPassword = '/new-reset-password';
+
+  static const basic_info_screen = '/basic_info_screen';
+  static const custom_travel_detail_screen = '/custom_travel_detail_screen';
+  static const sign_in_otp_screen = '/sign_in_otp_screen';
+  static const email_verification_screen = '/email_verification_screen';
+  static const signin_screen = '/signin_screen';
+  static const signup_screen = '/signup_screen';
+
   static const navigation = '/navigation';
 
   // -- bottom navigation

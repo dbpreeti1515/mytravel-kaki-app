@@ -1,42 +1,58 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:flutter/animation.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../data/datasources/local/user_prefrence.dart';
-import '../../../../utils/constants/routers.dart';
+import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 
-class OnboardingController extends GetxController {
-  static OnboardingController get instance => Get.find();
-  // Varibales
+import '../../../../data/datasources/local/user_prefrence.dart';
+
+class OnboardingScreenController extends GetxController {
+  // Variables
   final PageController pageController = PageController();
   Rx<int> currentIndex = 0.obs;
 
-  // Update Current Page When page Scroll
-  void onPageUpdateIndicator(index) {
+  // Update current page when page is scrolled
+  void onPageUpdateIndicator(int index) {
     currentIndex.value = index;
-    SemanticsService.announce(
-      'Page ${index + 1}',
-      TextDirection.ltr,
-    );
   }
 
-  // Jump to specific dot selected Page
-  void dotNavigationClick(index) {
-    currentIndex.value = index;
-    pageController.jumpToPage(index);
-    SemanticsService.announce(
-      'Navigated to page ${index + 1}',
-      TextDirection.ltr,
-    );
+  // Go to the next page when "Next" button is pressed or swipe left
+  void nextPage(BuildContext context) {
+    if (currentIndex.value == 2) {
+      // If it's the last page, navigate to the login screen
+      final prefs = UserPreferences();
+      prefs.setIsFirstTime(false);
+      context.go(AppRouter.signIn);
+    } else {
+      currentIndex.value = currentIndex.value + 1;
+      pageController.nextPage(
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.ease,
+      );
+    }
   }
 
-  // Update current index and jump to last Page
-  void skipPage(BuildContext context) async {
+  // Skip to the end if 'Skip' button is clicked
+  void skipToEnd(BuildContext context) {
     final prefs = UserPreferences();
     prefs.setIsFirstTime(false);
-    currentIndex.value = 2;
-    pageController.jumpToPage(2);
-    context.pushReplacement(AppRouter.signIn);
+    context.go(AppRouter.signIn);
+  }
+
+  // Go to the previous page when swipe right
+  void previousPage() {
+    if (currentIndex.value > 0) {
+      currentIndex.value = currentIndex.value - 1;
+      pageController.previousPage(
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.ease,
+      );
+    }
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
   }
 }
