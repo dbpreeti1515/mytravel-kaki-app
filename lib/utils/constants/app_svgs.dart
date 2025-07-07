@@ -1,5 +1,6 @@
 class AppSvgs {
   // -- App Logo
+  static const String baseUrl = 'assets/svgs';
   static const String appLogo = 'assets/svgs/app_logo.svg';
   static const String editIcon = 'assets/svgs/edit_icon.svg';
 
@@ -31,9 +32,22 @@ class AppSvgs {
 
   static const String ratingStarIcon = 'assets/svgs/rating_star.svg';
 
+
   //---ashu---booking history----
   static const String greyClockIcon = 'assets/svgs/grey_clock.svg';
   static const String rateIcon = 'assets/svgs/Rate.svg';
   //---empty booking history
   static const String emptyBooking = 'assets/svgs/Empty_booking.svg';
+
+  // -- Profile Screen
+  static const String editIcon = '$baseUrl/edit_icon.svg';
+  static const String filterIcon ='$baseUrl/filter.svg';
+  static const String cardIcon = '$baseUrl/card.svg';
+  static const String notificationOutlineIcon = '$baseUrl/notification-bing.svg';
+  static const String likeIcon = '$baseUrl/like.svg';
+  static const String bookIcon = '$baseUrl/book.svg';
+  static const String lockIcon = '$baseUrl/lock.svg';
+  static const String helpSupport = '$baseUrl/help_support.svg';
+
+
 }

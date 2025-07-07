@@ -22,6 +22,7 @@ class AppColors {
   static const transparent = Colors.transparent;
   static const black = Colors.black;
   static const grey = Color(0xFFB3B3B3);
+  static const darkGreen = Color(0xFF375E18);
 
   // -- Primary Colors
 

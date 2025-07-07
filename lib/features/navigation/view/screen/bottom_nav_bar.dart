@@ -3,10 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../controller/bottom_nav_controller.dart';
 
-class DashboardView extends StatelessWidget {
-  const DashboardView({
-    super.key,
-  });
+class BottomNavBar extends StatelessWidget {
+  const BottomNavBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,23 +14,38 @@ class DashboardView extends StatelessWidget {
 
     return SafeArea(
       child: Scaffold(
-        // body: child,
-        body :PageView(
+        body: PageView(
           physics: const NeverScrollableScrollPhysics(),
           controller: controller.pageController,
           onPageChanged: controller.onPageChanged,
           children: controller.pages,
         ),
-        bottomNavigationBar: PhysicalModel(
-          color: Colors.white,
-          elevation: 8,
-          shadowColor: Colors.black.withOpacity(0.15),
+
+        bottomNavigationBar: Container(
+          height: height * 0.09,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(30),
+              topRight: Radius.circular(30),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 20,
+                offset: const Offset(0, -2),
+              ),
+            ],
+          ),
           child: BottomAppBar(
-            padding: EdgeInsets.only(top: 6),
-            height: height * 0.09,
+            color: Colors.transparent,
+            elevation: 1,
+            shape: const CircularNotchedRectangle(),
+            notchMargin: 4,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
+              children: const [
                 BottomNavBarItem(index: 0),
                 BottomNavBarItem(index: 1),
                 BottomNavBarItem(index: 2),
@@ -41,11 +54,11 @@ class DashboardView extends StatelessWidget {
             ),
           ),
         ),
-
       ),
     );
   }
 }
+
 
 class BottomNavBarItem extends StatelessWidget {
   final int index;

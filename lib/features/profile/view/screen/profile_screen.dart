@@ -1,16 +1,195 @@
+// import 'dart:io';
+//
+// import 'package:cached_network_image/cached_network_image.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_svg/flutter_svg.dart';
+// import 'package:get/get.dart';
+// import 'package:go_router/go_router.dart';
+// import 'package:shimmer/shimmer.dart';
+//
+ import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../utils/components/text/app_text.dart';
+import '../../../../utils/constants/app_colors.dart';
+import '../../../../utils/constants/app_images.dart';
+
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+
+import '../../../../utils/constants/app_svgs.dart';
+import '../../../../utils/constants/routers.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
+    final double height = MediaQuery.of(context).size.height;
+    final double width = MediaQuery.of(context).size.width;
+    final List<ProfileItemModel> items = [
+      ProfileItemModel(icon: AppSvgs.profileUnselected, label: "Personal Info",onTap:  () {
+        context.push(AppRouter.editProfile);}),
+      ProfileItemModel(icon: AppSvgs.filterIcon, label: "Travel Preferences",onTap: ()  {}),
+      ProfileItemModel(icon: AppSvgs.cardIcon, label: "Saved Cards", onTap: ()  {}),
+      ProfileItemModel(icon: AppSvgs.notificationOutlineIcon, label: "Notifications", onTap: () {}),
+      ProfileItemModel(icon: AppSvgs.likeIcon, label: "Help & Support",onTap: ()  {
+      context.push(AppRouter.helpSupport);
+      }),
+      ProfileItemModel(icon: AppSvgs.bookIcon, label: "Terms and Conditions", onTap: ()  {
+        context.push(AppRouter.termsNConditon);
+      }),
+      ProfileItemModel(icon: AppSvgs.lockIcon, label: "Privacy Policy", onTap: ()  {
+        context.push(AppRouter.privacyPolicy);
+      }),
+    ];
+
     return Scaffold(
-      body: Center(
-        child: Text('Profile hellooo'),
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+             SizedBox(height: height * 0.02),
+            ProfileHeader(),
+            const SizedBox(height: 20),
+            Expanded(
+              child: ListView.separated(
+                padding:  EdgeInsets.symmetric(horizontal: width*0.05),
+                itemCount: items.length,
+                separatorBuilder: (_, __) =>  SizedBox(height: height*0.015),
+                itemBuilder: (_, index) {
+                  final item = items[index];
+                  return MenuTile(item: item);
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+
+    );
+  }
+
+
+
+
+
+}
+class MenuTile extends StatelessWidget {
+ final ProfileItemModel item;
+ MenuTile({super.key, required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    final double height = MediaQuery.of(context).size.height;
+    final double width = MediaQuery.of(context).size.width;
+    return InkWell(
+      onTap: item.onTap,
+      child: Material(
+        borderRadius: BorderRadius.circular(16),
+        elevation: 0.9,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: ListTile(
+
+
+
+            leading: SvgPicture.asset(item.icon, color: Colors.black),
+            title: AppTextPoppins(text: item.label,
+              fontSize: width * 0.036,
+            fontWeight: FontWeight.w500,),
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
+            onTap: item.onTap,
+          ),
+        ),
       ),
     );
   }
 }
+
+
+class ProfileItemModel {
+  final String icon;
+  final String label;
+  final GestureTapCallback? onTap;
+
+  ProfileItemModel( {required this.icon,required this.onTap, required this.label});
+}
+class ProfileHeader extends StatelessWidget {
+  const ProfileHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+      final double height = MediaQuery.of(context).size.height;
+      final double width = MediaQuery.of(context).size.width;
+    return Column(
+      children: [
+        SizedBox(height: height * 0.02),
+
+        Stack(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(2.5),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  colors: [
+                    AppColors.primary, AppColors.darkGreen],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
+              child: CircleAvatar(
+                radius: 50,
+                backgroundColor: Colors.white,
+                child: CircleAvatar(
+                  radius: 45,
+                  backgroundImage: AssetImage(AppImages.dummyProfile),
+                ),
+              ),
+            ),
+            Positioned(
+              bottom: 0,
+              right: 4,
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                  border: Border.all(color: Colors.white, width: 2),
+                ),
+                child: SvgPicture.asset(
+                  AppSvgs.editIcon,
+                  width: width* 0.06,
+                  height: height * 0.03,
+                  placeholderBuilder: (context) => const Icon(Icons.edit_outlined, size: 16),
+                )
+                ,
+              ),
+            )
+          ],
+        ),
+         SizedBox(height: height * 0.01),
+         AppTextInter(
+          text:
+          'Kevin Khoo',
+        color: Colors.black,
+        fontSize: width * 0.041,
+        fontWeight: FontWeight.w600,),
+
+
+         AppTextInter(text:
+          'kevin_khoo@gmail.com',
+          color: Colors.black.withOpacity(0.6),
+           fontSize: width * 0.036,
+
+        ),
+      ],
+    );
+  }
+}
+
