@@ -249,6 +249,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
-
-

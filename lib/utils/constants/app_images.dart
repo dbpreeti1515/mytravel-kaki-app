@@ -15,6 +15,11 @@ class AppImages {
   static const dummyPlaceFour = 'assets/images/dummy_place_four.png';
   static const dummyRafting = 'assets/images/dummy_rafting.png';
 
+
+  //-----dummy booking history
+  static const dummyBookingHistory = 'assets/images/dummy_booking_history.png';
+
 // -- Profile Screen
   static const dummyProfile = '$baseUrl/dummy_profile_image.jpg';
+
 }

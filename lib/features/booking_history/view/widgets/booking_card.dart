@@ -1,0 +1,307 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+
+class BookingCard extends StatelessWidget {
+  final Map<String, String> booking;
+  final int selectedTab;
+
+  const BookingCard(
+      {Key? key, required this.booking, required this.selectedTab})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final w = MediaQuery.of(context).size.width;
+
+    return Container(
+      margin: EdgeInsets.only(bottom: h * 0.02),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.textGrey1.withOpacity(0.2),
+            blurRadius: 8,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.all(w * 0.04),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    booking['imageUrl'] ?? '',
+                    width: w * 0.25,
+                    height: h * 0.11,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                SizedBox(width: w * 0.04),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          AppTextInter(
+                            text: booking['category'] ?? '',
+                            fontSize: w * 0.03,
+                            color: AppColors.textGrey,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          Row(
+                            children: [
+                              Icon(Icons.star,
+                                  size: w * 0.035, color: Colors.amber),
+                              SizedBox(width: w * 0.01),
+                              AppTextPoppins(
+                                text: booking['rating'] ?? '',
+                                fontSize: w * 0.035,
+                                color: AppColors.textGrey,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: h * 0.005),
+                      AppTextPoppins(
+                        text: booking['title'] ?? '',
+                        fontSize: w * 0.035,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: h * 0.005),
+                      AppTextInter(
+                        text: booking['location'] ?? '',
+                        fontSize: w * 0.035,
+                        color: AppColors.textGrey1,
+                      ),
+                      SizedBox(height: h * 0.005),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: h * 0.01),
+          if (selectedTab == 2)
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(
+                horizontal: w * 0.04,
+                vertical: h * 0.014,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.containerLightOrange,
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  AppTextPoppins(
+                    text: "Cancelled On",
+                    fontSize: w * 0.035,
+                    color: AppColors.cancledColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  AppTextPoppins(
+                    text: booking['canceledOn'] ?? '',
+                    fontSize: w * 0.035,
+                    color: AppColors.black,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+            )
+          else if (selectedTab == 1)
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(
+                horizontal: w * 0.04,
+                vertical: h * 0.012,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Divider(color: AppColors.containerLightOrange),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.star,
+                              size: w * 0.045, color: AppColors.ornageColor),
+                          AppTextPoppins(
+                            text: "Rate Us",
+                            fontSize: w * 0.035,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.ornageColor,
+                          ),
+                        ],
+                      ),
+                      SizedBox(width: w * 0.02),
+
+                      Row(
+                        children: [
+                          Icon(Icons.star,
+                              size: w * 0.045, color: AppColors.ornageColor),
+                          Icon(Icons.star,
+                              size: w * 0.045, color: AppColors.ornageColor),
+                          Icon(Icons.star,
+                              size: w * 0.045, color: AppColors.ornageColor),
+                          Icon(Icons.star,
+                              size: w * 0.045, color: AppColors.ornageColor),
+                          Icon(Icons.star,
+                              size: w * 0.045, color: AppColors.ornageColor),
+                        ],
+                      ),
+                      // Add Rating widget here if required
+                    ],
+                  ),
+                ],
+              ),
+            )
+          else
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(
+                horizontal: w * 0.04,
+                // vertical: h * 0.012,
+              ),
+              decoration: BoxDecoration(
+                // color: AppColors.textGrey.withOpacity(0.05),
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Divider(color: AppColors.containerLightOrange),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppTextPoppins(
+                        text: "Date",
+                        fontSize: w * 0.035,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.textGrey,
+                      ),
+                      AppTextPoppins(
+                        text: booking['date'] ?? '',
+                        fontSize: w * 0.035,
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: h * 0.01),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppTextPoppins(
+                        text: "Guests",
+                        fontSize: w * 0.035,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.textGrey,
+                      ),
+                      Row(
+                        children: [
+                          AppTextPoppins(
+                            text: booking['guests'] ?? '',
+                            fontSize: w * 0.035,
+                          ),
+                          SvgPicture.asset(AppSvgs.editIcon),
+                        ],
+                      ),
+                    ],
+                  ),
+                  Divider(color: AppColors.containerLightOrange),
+
+                  SizedBox(height: h * 0.01),
+
+                  Row(
+                    children: [
+                      SvgPicture.asset(AppSvgs.greyClockIcon),
+                      SizedBox(width: w * 0.01),
+                      AppTextPoppins(
+                        text: booking['policy'] ?? '',
+                        fontSize: w * 0.035,
+                        color: AppColors.textGrey,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: h * 0.02),
+
+                  // Total row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          RichText(
+                            text: TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: "Total",
+                                  style: TextStyle(
+                                    fontSize: w * 0.035,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.black,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: "(USD)",
+                                  style: TextStyle(
+                                    fontSize: w * 0.035,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.textGrey,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          AppTextPoppins(
+                            text: "Inclusive of all taxes.",
+                            fontSize: w * 0.035,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.textGrey,
+                          ),
+                        ],
+                      ),
+                      AppTextPoppins(
+                        text: booking['total'] ?? '',
+                        fontSize: w * 0.035,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: h * 0.02),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
+  //--ashu
+  static const textGrey = Color(0xFF606060);
+  static const textGrey1 = Color(0xFF727272);
+  static const containerLightOrange = Color(0xFFFFE8E6);
+  static const cancledColor = Color(0xFFE04435);
+  static const ornageColor = Color(0xFFE19935);
+  static const greenColor = Color(0xFF1D4030);
+
   // -- Primary Colors
   static const primary = Color(0xFFDA7F03);
   static const appScaffold = Color(0xFFFFFEFD);
-
 
   static const yellow = Color(0xFFFEC92D);
   static const darkYellow = Color(0xFFE6A00D);
