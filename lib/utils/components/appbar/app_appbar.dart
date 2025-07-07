@@ -6,8 +6,9 @@ import '../../constants/app_sizes.dart';
 
 class AppAppBar extends StatelessWidget {
   final String title;
+  final bool? isBackIcon;
   final VoidCallback? onBack;
-  const AppAppBar({super.key, required this.title, this.onBack});
+  const AppAppBar({super.key, required this.title, this.isBackIcon, this.onBack});
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +18,9 @@ class AppAppBar extends StatelessWidget {
     return AppBar(
       surfaceTintColor: Colors.white,
       backgroundColor: Colors.white,
-      shadowColor: AppColors.grey.withOpacity(0.5),
+      shadowColor: AppColors.grey.withOpacity(0.2),
       elevation: 4.0,
-      leading: InkWell(
+      leading: isBackIcon == false ? null : InkWell(
         onTap: onBack ?? () => Navigator.pop(context),
         child: Icon(
           Icons.arrow_back_ios_new,
@@ -35,44 +36,5 @@ class AppAppBar extends StatelessWidget {
       ),
       centerTitle: true,
     );
-
-    // SafeArea(
-    //   bottom: false,
-    //   child: Container(
-    //     decoration: BoxDecoration(
-    //       color: AppColors.white,
-    //       boxShadow: [
-    //         BoxShadow(
-    //           color: AppColors.grey.withOpacity(0.5),
-    //           offset: const Offset(0, 2),
-    //           blurRadius: 2,
-    //         ),
-    //       ],
-    //     ),
-    //     padding: EdgeInsets.only(left: width * 0.02, bottom: height * 0.012),
-    //     child: Row(
-    //       crossAxisAlignment: CrossAxisAlignment.start,
-    //       children: [
-    //         InkWell(
-    //           onTap: onBack ?? () => Navigator.pop(context),
-    //           child: Padding(
-    //             padding:
-    //                 EdgeInsets.only(top: height * 0.01, left: width * 0.02),
-    //             child: Icon(
-    //               Icons.arrow_back_ios,
-    //               size: width * 0.045,
-    //             ),
-    //           ),
-    //         ),
-    //         SizedBox(width: width * 0.28),
-    //         AppTextLato(
-    //           text: title,
-    //           fontSize: AppSizer.fontSize20,
-    //           fontWeight: FontWeight.bold,
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
   }
 }
