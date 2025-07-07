@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/discover/view/screen/discover_screen.dart';
+import 'package:my_travel_kaki_app/features/notification/view/screens/notification_screen.dart';
 
-import '../../features/navigation/view/screen/dashboard_view.dart';
+import '../../features/navigation/view/screen/bottom_nav_bar.dart';
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
@@ -47,8 +48,9 @@ class AppGoRouter {
 
 
       // -- Tushar
-      _createRoute("/", const DashboardView()),
-      // _createRoute(AppRouter.dashboardView, const DashboardView()),
+      _createRoute("/", const BottomNavBar()),
+      // _createRoute(AppRouter.navigationMenu, const DashboardView()),
+      _createRoute(AppRouter.notification, const NotificationScreen()),
 
     ],
   );
@@ -93,12 +95,15 @@ abstract class AppRouter {
   static const navigation = '/navigation';
 
   // -- bottom navigation
-  static const dashboardView = '/dashboard-view';
+  static const navigationMenu = '/navigation-menu';
 
   static const home = '/home';
   static const discover = '/discover';
   static const bookingHistory = '/bookingHistory';
   static const profile = '/profile';
+
+  static const notification = '/notification';
+
 
   static const appSetting = '/app-setting';
   static const accountSetting = '/account-setting';
@@ -106,6 +111,5 @@ abstract class AppRouter {
   static const termsNConditon = '/terms-n-condition';
   static const changePassword = '/change-password';
   static const aboutUs = '/about-us';
-  static const notification = '/notification';
   static const faq = '/faq';
 }
