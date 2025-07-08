@@ -5,6 +5,7 @@ import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 
 class TripDetailsScreen extends StatefulWidget {
   const TripDetailsScreen({super.key});
@@ -282,7 +283,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
               ],
             ),
             CustomeButton(text: "Book Now!", onPressed: (){
-              // context.push();
+              context.push(AppRouter.trip_contact_info);
             }, buttonWidth: 30,verticalPadding: 1, horizontalPadding: width*0.1,borderRadius: width*0.2,),
           ],
         ),

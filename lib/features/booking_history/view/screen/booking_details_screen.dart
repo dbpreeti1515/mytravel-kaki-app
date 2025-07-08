@@ -6,6 +6,7 @@ import 'package:my_travel_kaki_app/features/booking_history/controller/booking_h
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 
 import '../../../../utils/constants/routers.dart';
@@ -349,9 +350,10 @@ Widget buildInputField(
 // ExpandableGuestCard widget
 class ExpandableGuestCard extends StatelessWidget {
   final int index;
+   bool isRemove ;
   final BookingDetilsController controller = Get.put(BookingDetilsController());
 
-  ExpandableGuestCard({super.key, required this.index});
+  ExpandableGuestCard({super.key, required this.index, this.isRemove = false});
 
   @override
   Widget build(BuildContext context) {
@@ -414,6 +416,10 @@ class ExpandableGuestCard extends StatelessWidget {
                       buildInputField(
                           context, "Age", controller.ageControllers[index],
                           keyboardType: TextInputType.number),
+                      SizedBox(height: h * 0.015),
+                      Align(
+                        alignment: Alignment.bottomRight,
+                          child: AppTextPoppins(text: "Remove", color: AppColors.errorColor, fontSize: AppSizer.fontSize12,)),
                     ],
                   )
                 else

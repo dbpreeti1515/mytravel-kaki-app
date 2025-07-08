@@ -13,6 +13,7 @@ import '../../features/auth/view/screen/preference_screen.dart';
 import '../../features/auth/view/screen/sign_in_otp_screen.dart';
 import '../../features/auth/view/screen/signin_screen.dart';
 import '../../features/auth/view/screen/signup_screen.dart';
+import '../../features/home/view/screen/search_screen.dart';
 import '../../features/profile/view/screen/edit_preference_screen.dart';
 import '../../features/profile/view/screen/edit_profile_screen.dart';
 import '../../features/profile/view/screen/help_support_screen.dart';
@@ -21,14 +22,17 @@ import 'package:my_travel_kaki_app/features/notification/view/screens/notificati
 
 import '../../features/navigation/view/screen/bottom_nav_bar.dart';
 import '../../features/static/onboarding/view/screen/on_boarding_screen.dart';
+import '../../features/trip_details/view/screen/trip_contact_info.dart';
 import '../../features/trip_details/view/screen/trip_details_screen.dart';
 
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
     routes: [
-      _createRoute("/",  SplashScreen()),
-      // _createRoute("/", const SplashScreen()),
+      // _createRoute("/",  SplashScreen()),
+      // _createRoute("/",  TripContactInfoScreen()),
+      // _createRoute("/",  BottomNavBar()),
+      _createRoute("/",  SearchScreen()),
       _createRoute(AppRouter.onBoarding,  OnboardingScreenView()),
       _createRoute(AppRouter.basic_info_screen,  BasicInfoScreen()),
       _createRoute(AppRouter.custom_travel_detail_screen,  CustomTravelDetailScreen()),
@@ -38,6 +42,8 @@ class AppGoRouter {
       _createRoute(AppRouter.signup_screen,  SignUpScreen()),
       _createRoute(AppRouter.preference_screen,  PreferenceScreen()),
       _createRoute(AppRouter.trip_details_screen,  TripDetailsScreen()),
+      _createRoute(AppRouter.trip_contact_info,  TripContactInfoScreen()),
+      _createRoute(AppRouter.search_screen,  SearchScreen()),
 
       // _createRoute(AppRouter.notification, const NotificationScreen()),
       // _createRoute(AppRouter.appSetting, const AppSettings()),
@@ -139,9 +145,11 @@ abstract class AppRouter {
   static const navigationMenu = '/navigation-menu';
 
   static const home = '/home';
+  static const search_screen = '/search_screen';
   static const discover = '/discover';
   static const bookingHistory = '/bookingHistory';
   static const trip_details_screen = '/trip_details_screen';
+  static const trip_contact_info = '/trip_contact_info';
   static const profile = '/profile';
   static const editProfile = '/edit_profile_screen';
   static const editPreference = '/edit_preference';

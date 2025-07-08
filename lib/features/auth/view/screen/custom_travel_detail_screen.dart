@@ -15,7 +15,8 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class CustomTravelDetailScreen extends StatelessWidget {
   final SignupController controller = Get.put(SignupController());
-  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passportController = TextEditingController();
+  final TextEditingController addressController = TextEditingController();
   final List<String> genders = [
     'Male',
     'Female',
@@ -94,12 +95,12 @@ class CustomTravelDetailScreen extends StatelessWidget {
                   // Email Field
                   CustomTextField(
                     label: 'Passport Number',
-                    controller: emailController,
+                    controller: passportController,
                   ),
                   SizedBox(height: AppRes.height*0.04,),                  // Email Field
                   CustomTextField(
                     label: 'Address',
-                    controller: emailController,
+                    controller: addressController,
                     maxLines: 2,
                   ),
                   Expanded(
@@ -112,7 +113,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                     colour: AppColors.primary,
                     onPressed: () {
                       context.push(AppRouter.preference_screen);
-                      controller.setEmail(emailController.text);
+                      controller.setEmail(passportController.text);
                       // Call OTP generation logic
                     },
                   ),
