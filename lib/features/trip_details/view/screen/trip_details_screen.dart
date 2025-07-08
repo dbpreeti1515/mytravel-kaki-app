@@ -1,6 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
+import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 
 class TripDetailsScreen extends StatefulWidget {
   const TripDetailsScreen({super.key});
@@ -56,7 +60,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            /// Image slider with buttons
+            /// Image slider with buttons 
             Stack(
               children: [
                 ClipRRect(
@@ -250,6 +254,39 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
           ],
         ),
       ),
+      bottomNavigationBar: Container(
+        padding: EdgeInsets.symmetric(horizontal: width * 0.04, vertical: height * 0.01),
+        height: height * 0.1,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    AppTextPoppins(text: "From ", fontSize: AppSizer.fontSize12,fontWeight: FontWeight.w500, color: AppColors.textGrey,),
+                    AppTextPoppins(text: "\$1,200", fontSize: AppSizer.fontSize12,fontWeight: FontWeight.w500, color: AppColors.textGrey, textDecoration: TextDecoration.lineThrough,),
+
+                  ],
+                ),
+                Row(
+                  children: [
+                    AppTextPoppins(text: "\$1050", fontSize: AppSizer.fontSize16, color: AppColors.primary, fontWeight: FontWeight.w600,),
+                    AppTextPoppins(text: " per person", fontSize: AppSizer.fontSize12,color:  AppColors.textGrey, fontWeight: FontWeight.w500,),
+
+                  ],
+                ),
+              ],
+            ),
+            CustomeButton(text: "Book Now!", onPressed: (){
+              // context.push();
+            }, buttonWidth: 30,verticalPadding: 1, horizontalPadding: width*0.1,borderRadius: width*0.2,),
+          ],
+        ),
+      ),
     );
   }
 
@@ -374,8 +411,18 @@ class _AboutTabViewState extends State<AboutTabView> {
       color: Color(0xFF727272),
       height: 20.0 / 14.0);
 
-  @override
+  final date =  'Mon, Apr 15';
+  final time =  '11:00 AM - 1:00 PM';
+  final description =  'Book For a Private group';
+  final originalPrice =  '\$1,200';
+  final discountedPrice =  '\$1,050';
+
+   @override
   Widget build(BuildContext context) {
+
+
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20.0),
       child: Column(
@@ -582,6 +629,91 @@ class _AboutTabViewState extends State<AboutTabView> {
                   ),
                 ),
               ),
+
+              SizedBox(height: 8,),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: List.generate(3, (index) {
+                    return Container(
+                      width: width * 0.6,
+                      margin: EdgeInsets.symmetric(horizontal: width*0.01),
+                      padding: EdgeInsets.all(16.0),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(15),
+                        border: Border.all(color: AppColors.containerLightGreyBorder),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Date
+                          AppTextPoppins(
+                            text: date,
+                            fontSize: AppSizer.fontSize14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                          SizedBox(height: 2),
+
+                          // Time
+                          AppTextPoppins(
+                            text: time,
+                            fontSize: AppSizer.fontSize12,
+                            color: Colors.black87,
+                          ),
+                          SizedBox(height: 2),
+
+                          // Description
+                          AppTextPoppins(
+                            text: description,
+                            fontSize: AppSizer.fontSize12,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black54,
+                          ),
+                          SizedBox(height: 12),
+
+                          // Price Information
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              AppTextPoppins(
+                                text: 'From ',
+                                fontSize: AppSizer.fontSize12,
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black54,
+                              ),
+                              AppTextPoppins(
+                                text: originalPrice,
+                                fontSize: AppSizer.fontSize14,
+                                fontWeight: FontWeight.w400,
+                                textDecoration: TextDecoration.lineThrough,
+                                color: Colors.grey,
+                              ),
+                              SizedBox(width: 8),
+                              AppTextPoppins(
+                                text: discountedPrice,
+                                fontSize: AppSizer.fontSize12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primary,
+                              ),
+                              SizedBox(width: 4),
+                              AppTextPoppins(
+                                text: 'per person',
+                                fontSize: AppSizer.fontSize12,
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black54,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                ),
+              )
+
             ],
           )
         ],
