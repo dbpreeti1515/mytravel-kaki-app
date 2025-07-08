@@ -2,14 +2,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 
-class BookingDetails extends StatefulWidget {
-  const BookingDetails({super.key});
+class TripDetailsScreen extends StatefulWidget {
+  const TripDetailsScreen({super.key});
 
   @override
-  State<BookingDetails> createState() => _BookingDetailsState();
+  State<TripDetailsScreen> createState() => _TripDetailsScreenState();
 }
 
-class _BookingDetailsState extends State<BookingDetails> {
+class _TripDetailsScreenState extends State<TripDetailsScreen> {
   final PageController _imageViewController = PageController();
   int _currentPage = 0;
   int _selectedIndex = 0;

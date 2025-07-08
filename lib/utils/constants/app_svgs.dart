@@ -2,7 +2,18 @@ class AppSvgs {
   // -- App Logo
   static const String baseUrl = 'assets/svgs';
   static const String appLogo = 'assets/svgs/app_logo.svg';
-  static const String editIcon = 'assets/svgs/edit_icon.svg';
+  // static const String editIcon = 'assets/svgs/edit_icon.svg';
+
+  //rohit auth - onboarding work
+  static const String ic_google = 'assets/svgs/ic_google.svg';
+  static const String ic_apple = 'assets/svgs/ic_apple.svg';
+  static const String back_icon = 'assets/svgs/back_icon.svg';
+  static const String adventure = 'assets/svgs/adventure.svg';
+  static const String culture = 'assets/svgs/culture.svg';
+  static const String luxury = 'assets/svgs/luxury.svg';
+  static const String nature = 'assets/svgs/nature.svg';
+  static const String religious = 'assets/svgs/religious.svg';
+  static const String sightseeing = 'assets/svgs/sightseeing.svg';
 
   // -- Bottom Nav T
   static const String homeSelected = 'assets/svgs/home_selected_icon.svg';
@@ -47,7 +58,10 @@ class AppSvgs {
   static const String likeIcon = '$baseUrl/like.svg';
   static const String bookIcon = '$baseUrl/book.svg';
   static const String lockIcon = '$baseUrl/lock.svg';
+  static const String delete_icon = '$baseUrl/delete_icon.svg';
+  static const String logout_icon = '$baseUrl/logout_icon.svg';
   static const String helpSupport = '$baseUrl/help_support.svg';
+
 
 
 }

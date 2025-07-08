@@ -63,7 +63,8 @@ class EditProfileScreen extends StatelessWidget {
               SizedBox(height: height * 0.015),
               CustomTextField(
                   label: 'Passport Number', controller: controller.passportController),
-              const Spacer(),
+
+              SizedBox(height: height * 0.2),
               SaveButton(),
             ],
           ),

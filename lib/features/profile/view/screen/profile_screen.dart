@@ -30,7 +30,9 @@ class ProfileScreen extends StatelessWidget {
     final List<ProfileItemModel> items = [
       ProfileItemModel(icon: AppSvgs.profileUnselected, label: "Personal Info",onTap:  () {
         context.push(AppRouter.editProfile);}),
-      ProfileItemModel(icon: AppSvgs.filterIcon, label: "Travel Preferences",onTap: ()  {}),
+      ProfileItemModel(icon: AppSvgs.filterIcon, label: "Travel Preferences",onTap: ()  {
+        context.push(AppRouter.editPreference);
+      }),
       ProfileItemModel(icon: AppSvgs.cardIcon, label: "Saved Cards", onTap: ()  {}),
       ProfileItemModel(icon: AppSvgs.notificationOutlineIcon, label: "Notifications", onTap: () {}),
       ProfileItemModel(icon: AppSvgs.likeIcon, label: "Help & Support",onTap: ()  {
@@ -42,6 +44,14 @@ class ProfileScreen extends StatelessWidget {
       ProfileItemModel(icon: AppSvgs.lockIcon, label: "Privacy Policy", onTap: ()  {
         context.push(AppRouter.privacyPolicy);
       }),
+      ProfileItemModel(icon: AppSvgs.logout_icon, isLogoutDelete: true, label: "Logout", onTap: ()  {
+        context.pushReplacement(AppRouter.signin_screen);
+      }),
+      ProfileItemModel(icon: AppSvgs.delete_icon, isLogoutDelete: true, label: "Delete Account", onTap: ()  {
+        context.pushReplacement(AppRouter.signin_screen);
+      }),
+
+
     ];
 
     return Scaffold(
@@ -85,25 +95,22 @@ class MenuTile extends StatelessWidget {
     final double width = MediaQuery.of(context).size.width;
     return InkWell(
       onTap: item.onTap,
-      child: Material(
-        borderRadius: BorderRadius.circular(16),
-        elevation: 0.9,
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color:  Color(0xFFE8ECEC), width: 1),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: ListTile(
+
+          leading: SvgPicture.asset(item.icon,),
+          title: AppTextPoppins(text: item.label,
+            fontSize: width * 0.036,
+            fontWeight: FontWeight.w500,
+            color: item.isLogoutDelete != null && item.isLogoutDelete == true ? AppColors.errorColor: Colors.black ,
           ),
-          child: ListTile(
-
-
-
-            leading: SvgPicture.asset(item.icon, color: Colors.black),
-            title: AppTextPoppins(text: item.label,
-              fontSize: width * 0.036,
-            fontWeight: FontWeight.w500,),
-            trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
-            onTap: item.onTap,
-          ),
+          trailing: item.isLogoutDelete != null && item.isLogoutDelete == false ? const Icon(Icons.arrow_forward_ios_rounded, size: 14) : SizedBox(),
+          onTap: item.onTap,
         ),
       ),
     );
@@ -114,9 +121,10 @@ class MenuTile extends StatelessWidget {
 class ProfileItemModel {
   final String icon;
   final String label;
+  final bool? isLogoutDelete;
   final GestureTapCallback? onTap;
 
-  ProfileItemModel( {required this.icon,required this.onTap, required this.label});
+  ProfileItemModel( {required this.icon,required this.onTap, this.isLogoutDelete = false, required this.label});
 }
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({super.key});
@@ -166,7 +174,7 @@ class ProfileHeader extends StatelessWidget {
                   AppSvgs.editIcon,
                   width: width* 0.06,
                   height: height * 0.03,
-                  placeholderBuilder: (context) => const Icon(Icons.edit_outlined, size: 16),
+                  placeholderBuilder: (context) => const Icon(Icons.edit_outlined, size: 16, color: Colors.grey,),
                 )
                 ,
               ),

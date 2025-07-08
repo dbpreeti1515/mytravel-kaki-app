@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/app_textfeild.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -8,6 +9,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
+import '../../../../utils/constants/routers.dart';
 import '../../controller/signup_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
@@ -24,7 +26,14 @@ class SignUpScreen extends StatelessWidget {
         children: [
           // Background Image (already provided)
           Image.asset(AppImages.auth_bg, fit: BoxFit.cover, height: double.infinity, width: double.infinity),
-
+          Positioned(
+            top: height * 0.08, // Adjust position
+            left: width * 0.07,
+            child : GestureDetector(
+                onTap: (){
+                  context.pop();
+                },child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+          ),
           // Sign Up text positioned outside the white container
           Positioned(
             top: height * 0.17, // Adjust position
@@ -86,6 +95,7 @@ class SignUpScreen extends StatelessWidget {
                     text: 'Generate OTP',
                     colour: AppColors.primary,
                     onPressed: () {
+                      context.push(AppRouter.email_verification_screen);
                       controller.setEmail(emailController.text);
                       // Call OTP generation logic
                     },
@@ -98,7 +108,7 @@ class SignUpScreen extends StatelessWidget {
                       AppTextInter(text : 'Already a member? ', color: Colors.black, fontSize: AppSizer.fontSize14,),
                       GestureDetector(
                         onTap: () {
-                          // Navigate to Sign In screen
+                          context.push(AppRouter.signin_screen);
                         },
                         child:  AppTextInter(text : ' Sign in ', color: AppColors.primary, fontSize: AppSizer.fontSize14,),
                                                 ),

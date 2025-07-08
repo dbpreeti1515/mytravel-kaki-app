@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 
 class BookingCard extends StatelessWidget {
@@ -63,12 +64,19 @@ class BookingCard extends StatelessWidget {
                           Row(
                             children: [
                               Icon(Icons.star,
-                                  size: w * 0.035, color: Colors.amber),
+                                  size:AppSizer.fontSize16, color: Colors.amber),
                               SizedBox(width: w * 0.01),
                               AppTextPoppins(
                                 text: booking['rating'] ?? '',
-                                fontSize: w * 0.035,
+                                fontSize: AppSizer.fontSize14,
                                 color: AppColors.textGrey,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              AppTextPoppins(
+                                text: " (${booking['reviews']})" ?? '',
+                                fontSize: AppSizer.fontSize10,
+                                color: AppColors.textGrey,
+                                textAlign: TextAlign.center,
                               ),
                             ],
                           ),
@@ -184,7 +192,7 @@ class BookingCard extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(
-                horizontal: w * 0.04,
+                horizontal: w * 0.0,
                 // vertical: h * 0.012,
               ),
               decoration: BoxDecoration(
@@ -196,107 +204,122 @@ class BookingCard extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Divider(color: AppColors.containerLightOrange),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppTextPoppins(
-                        text: "Date",
-                        fontSize: w * 0.035,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.textGrey,
-                      ),
-                      AppTextPoppins(
-                        text: booking['date'] ?? '',
-                        fontSize: w * 0.035,
-                      ),
-                    ],
-                  ),
+                  Padding(
+                    padding:EdgeInsets.symmetric(horizontal: w * 0.04,),
+                    child: Column(
+                      children: [
+                        Divider(color: AppColors.containerLightOrange),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            AppTextPoppins(
+                              text: "Date",
+                              fontSize: w * 0.035,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.textGrey,
+                            ),
+                            AppTextPoppins(
+                              text: booking['date'] ?? '',
+                              fontSize: w * 0.035,
+                            ),
+                          ],
+                        ),
 
-                  SizedBox(height: h * 0.01),
+                        SizedBox(height: h * 0.01),
 
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppTextPoppins(
-                        text: "Guests",
-                        fontSize: w * 0.035,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.textGrey,
-                      ),
-                      Row(
-                        children: [
-                          AppTextPoppins(
-                            text: booking['guests'] ?? '',
-                            fontSize: w * 0.035,
-                          ),
-                          SvgPicture.asset(AppSvgs.editIcon),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Divider(color: AppColors.containerLightOrange),
-
-                  SizedBox(height: h * 0.01),
-
-                  Row(
-                    children: [
-                      SvgPicture.asset(AppSvgs.greyClockIcon),
-                      SizedBox(width: w * 0.01),
-                      AppTextPoppins(
-                        text: booking['policy'] ?? '',
-                        fontSize: w * 0.035,
-                        color: AppColors.textGrey,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: h * 0.02),
-
-                  // Total row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          RichText(
-                            text: TextSpan(
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            AppTextPoppins(
+                              text: "Guests",
+                              fontSize: w * 0.035,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.textGrey,
+                            ),
+                            Row(
                               children: [
-                                TextSpan(
-                                  text: "Total",
-                                  style: TextStyle(
-                                    fontSize: w * 0.035,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.black,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text: "(USD)",
-                                  style: TextStyle(
-                                    fontSize: w * 0.035,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.textGrey,
-                                  ),
+                                AppTextPoppins(
+                                  text: booking['guests'] ?? '',
+                                  fontSize: w * 0.035,
                                 ),
                               ],
                             ),
+                          ],
+                        ),
+                        Divider(color: AppColors.containerLightOrange),
+
+                        SizedBox(height: h * 0.01),
+
+                        Row(
+                          children: [
+                            SvgPicture.asset(AppSvgs.greyClockIcon),
+                            SizedBox(width: w * 0.01),
+                            AppTextPoppins(
+                              text: booking['policy'] ?? '',
+                              fontSize: w * 0.035,
+                              color: AppColors.textGrey,
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: h * 0.02),
+                      ],
+                    ),
+                  ),
+
+                  // Total row
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Color(0xffF3F3F3),
+
+                    ),
+                    child:  Padding(
+                      padding:  EdgeInsets.symmetric(horizontal: w * 0.04,vertical: h*0.01),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: "Total",
+                                      style: TextStyle(
+                                        fontSize: w * 0.035,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.black,
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text: " (USD)",
+                                      style: TextStyle(
+                                        fontSize: w * 0.031,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppColors.textGrey,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              AppTextPoppins(
+                                text: "Inclusive of all taxes.",
+                                fontSize: w * 0.035,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.textGrey,
+                              ),
+                            ],
                           ),
                           AppTextPoppins(
-                            text: "Inclusive of all taxes.",
+                            text: booking['total'] ?? '',
                             fontSize: w * 0.035,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.textGrey,
+                            fontWeight: FontWeight.w600,
                           ),
                         ],
                       ),
-                      AppTextPoppins(
-                        text: booking['total'] ?? '',
-                        fontSize: w * 0.035,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ],
+                    ),
                   ),
-                  SizedBox(height: h * 0.02),
+
                 ],
               ),
             ),

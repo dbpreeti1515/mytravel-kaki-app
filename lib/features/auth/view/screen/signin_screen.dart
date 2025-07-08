@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/app_textfeild.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -8,6 +9,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
+import '../../../../utils/constants/routers.dart';
 import '../../controller/signup_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
@@ -26,6 +28,14 @@ class SigninScreen extends StatelessWidget {
           Image.asset(AppImages.auth_bg, fit: BoxFit.cover, height: double.infinity, width: double.infinity),
 
           // Sign Up text positioned outside the white container
+          Positioned(
+            top: height * 0.08, // Adjust position
+            left: width * 0.07,
+            child : GestureDetector(
+                onTap: (){
+                  context.pop();
+                },child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+          ),
           Positioned(
             top: height * 0.17, // Adjust position
             left: width * 0.07, // Adjust position from left
@@ -71,7 +81,7 @@ class SigninScreen extends StatelessWidget {
                   ),
                   AppTextPoppins(
                     text: 'Sign up to plan and book your next trip with ease!',
-                    fontSize: AppSizer.fontSize14, color: Colors.black45
+                    fontSize: AppSizer.fontSize12, color: Colors.black45
                     , fontWeight: FontWeight.w500,
                   ),
                   SizedBox(height: 30),
@@ -86,7 +96,8 @@ class SigninScreen extends StatelessWidget {
                     text: 'Generate OTP',
                     colour: AppColors.primary,
                     onPressed: () {
-                      controller.setEmail(emailController.text);
+                      context.push(AppRouter.sign_in_otp_screen);
+                      // controller.setEmail(emailController.text);
                       // Call OTP generation logic
                     },
                   ),
@@ -98,7 +109,7 @@ class SigninScreen extends StatelessWidget {
                       AppTextInter(text : 'New Here? ', color: Colors.black, fontSize: AppSizer.fontSize14,),
                       GestureDetector(
                         onTap: () {
-                          // Navigate to Sign In screen
+                          context.push(AppRouter.signup_screen);
                         },
                         child:  AppTextInter(text : ' Sign Up ', color: AppColors.primary, fontSize: AppSizer.fontSize14,),
                       ),
@@ -175,7 +186,6 @@ class SigninScreen extends StatelessWidget {
                         SizedBox(height: height*0.02),
                         GestureDetector(
                           onTap: () {
-                            // Google sign up
                           },
                           child: Container(
                             width: width*0.8,

@@ -23,7 +23,7 @@ class OnboardingScreenController extends GetxController {
       // If it's the last page, navigate to the login screen
       final prefs = UserPreferences();
       prefs.setIsFirstTime(false);
-      context.go(AppRouter.signIn);
+      context.go(AppRouter.signin_screen);
     } else {
       currentIndex.value = currentIndex.value + 1;
       pageController.nextPage(
@@ -37,7 +37,7 @@ class OnboardingScreenController extends GetxController {
   void skipToEnd(BuildContext context) {
     final prefs = UserPreferences();
     prefs.setIsFirstTime(false);
-    context.go(AppRouter.signIn);
+    context.go(AppRouter.signin_screen);
   }
 
   // Go to the previous page when swipe right

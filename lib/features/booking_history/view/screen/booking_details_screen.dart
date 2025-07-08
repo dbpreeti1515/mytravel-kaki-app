@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_detils_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
+
+import '../../../../utils/constants/routers.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   BookingDetailsScreen({
@@ -55,11 +58,15 @@ class BookingDetailsScreen extends StatelessWidget {
             // Image
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: Image.asset(
-                booking["imageUrl"] ?? AppImages.dummyPlaceFour,
-                width: w * 0.7,
-                height: h * 0.28,
-                fit: BoxFit.cover,
+              child: GestureDetector(
+                onTap: () {
+                  context.push(AppRouter.trip_details_screen);},
+                child: Image.asset(
+                  booking["imageUrl"] ?? AppImages.dummyPlaceFour,
+                  width: w * 0.7,
+                  height: h * 0.28,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             SizedBox(height: h * 0.02),

@@ -185,7 +185,7 @@ class OnboardingScreenView extends StatelessWidget {
               right: width * 0.05,
               child: GestureDetector(
                   onTap: () {
-                    context.push(AppRouter.signIn);
+                    context.push(AppRouter.signin_screen);
                   },
                   child: AppTextInter(
                     text: "Skip",
