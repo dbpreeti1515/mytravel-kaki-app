@@ -140,6 +140,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -147,11 +148,52 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 import '../../../../utils/components/text/app_text.dart';
+import '../../../../utils/constants/routers.dart';
 import '../../../auth/controller/signup_controller.dart';
 
-class SearchScreen extends StatelessWidget {
+class SearchScreen extends StatefulWidget {
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
   final SignupController controller = Get.put(SignupController());
+
   final TextEditingController emailController = TextEditingController();
+
+  // Sample list of items to display in dropdown
+  final List<String> _destinations = [
+    "Paris",
+    "Eiffel Tower",
+    "Paris, Ontario",
+    "Madagascar",
+    "India",
+    "China",
+    "Australia",
+    "Norway",
+  ];
+
+
+  List<String> _filteredDestinations = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _filteredDestinations = _destinations; // Show all initially
+  }
+
+  // Function to filter destinations based on search query
+  void _filterDestinations(String query) {
+    final filtered = _destinations
+        .where((destination) =>
+        destination.toLowerCase().contains(query.toLowerCase()))
+        .toList();
+    setState(() {
+      _filteredDestinations = filtered;
+    });
+  }
+  final TextEditingController _searchController = TextEditingController();
+
 
   @override
   Widget build(BuildContext context) {
@@ -173,7 +215,7 @@ class SearchScreen extends StatelessWidget {
             left: width * 0.07,
             child: GestureDetector(
                 onTap: () {
-                  // context.pop();
+                  Navigator.pop(context);
                 },
                 child:
                     SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
@@ -192,7 +234,7 @@ class SearchScreen extends StatelessWidget {
                   color: Colors.white,
                 ),
                 SizedBox(width: width * 0.56),
-                Image.asset(AppImages.filter_icon, height: height * 0.045),
+                GestureDetector(onTap : (){context.push(AppRouter.filter_trip_screen);},child: Image.asset(AppImages.filter_icon, height: height * 0.045)),
                 SizedBox(width: width * 0.03),
               ],
             ),
@@ -220,242 +262,263 @@ class SearchScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Text below the title
-                  SizedBox(height: 10),
-                  AppTextPoppins(
-                    text: "Let's find your next great experience",
-                    fontSize: AppSizer.fontSize16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  AppTextPoppins(
-                      text: 'Discover destinations curated for you.',
-                      fontSize: AppSizer.fontSize12,
-                      color: Colors.black45),
-                  SizedBox(height: 30),
-                  // Email Field
-                  Container(
-                    height: 48,
-                    padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.grey.shade500),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Text below the title
+                    SizedBox(height: 10),
+                    AppTextPoppins(
+                      text: "Let's find your next great experience",
+                      fontSize: AppSizer.fontSize16,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500,
                     ),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(AppSvgs.searchIcon,
-                            height: 20, color: Colors.black),
-                        SizedBox(width: width * 0.03),
-                        const AppTextPoppins(
-                          text: '|   Search',
-                          fontSize: 14,
-                          color: Colors.grey,
+                    AppTextPoppins(
+                        text: 'Discover destinations curated for you.',
+                        fontSize: AppSizer.fontSize12,
+                        color: Colors.black45),
+                    SizedBox(height: 30),
+
+                    // Email Field
+                    // Search field
+                    Container(
+                      height: 48,
+                      padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.grey.shade500),
+                      ),
+                      child: TextField(
+                        controller: _searchController,
+                        onChanged: _filterDestinations,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: "Search",
+                          hintStyle: TextStyle(color: Colors.grey),
+                          prefixIcon: Icon(Icons.search, color: Colors.black),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                  SizedBox(height: AppRes.height * 0.02),
-                  Row(
-                    children: [
-                      Image.asset(AppImages.map_icon, height: height * 0.051),
-                      AppTextPoppins(
-                        text: 'Top Picks for 2025!',
-                        fontSize: AppSizer.fontSize16,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: AppRes.height * 0.02),
+                    SizedBox(height: AppRes.height * 0.02),
 
-                  // Places Section with rounded corners
-                  Row(
-                    children: [
-                      // Place 1 (with rounded top-left corner)
-                      ClipRRect(
-                        borderRadius:
-                            BorderRadius.only(topLeft: Radius.circular(15)),
-                        child: Stack(
-                          children: [
-                            Image.asset(AppImages.dummyPlaceOne,
-                                height: height * 0.106),
-                            Positioned(
-                              bottom: 2,
-                              left: width * 0.02,
-                              child: AppTextPoppins(
-                                  text: 'Hungary',
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500),
-                            )
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: width * 0.02),
-                      ClipRRect(
-                        child: Stack(
-                          children: [
-                            Image.asset(AppImages.dummyPlaceTwo,
-                                height: height * 0.106),
-                            Positioned(
-                              bottom: 2,
-                              left: width * 0.02,
-                              child: AppTextPoppins(
-                                  text: 'Madagascar',
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500),
-                            )
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: width * 0.02),
-                      ClipRRect(
-                        borderRadius:
-                            BorderRadius.only(topRight: Radius.circular(15)),
-                        child: Stack(
-                          children: [
-                            Image.asset(AppImages.dummyPlaceThree,
-                                height: height * 0.106),
-                            Positioned(
-                              bottom: 2,
-                              left: width * 0.02,
-                              child: AppTextPoppins(
-                                  text: 'China',
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: AppRes.height * 0.02),
-
-                  Row(
-                    children: [
-                      // Place 1 (with rounded top-left corner)
-                      ClipRRect(
-                        borderRadius:
-                            BorderRadius.only(bottomLeft: Radius.circular(15)),
-                        child: Stack(
-                          children: [
-                            Image.asset(AppImages.dummyPlaceFour,
-                                height: height * 0.106),
-                            Positioned(
-                              bottom: 2,
-                              left: width * 0.02,
-                              child: AppTextPoppins(
-                                  text: 'Norway',
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500),
-                            )
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: width * 0.02),
-                      ClipRRect(
-                        child: Stack(
-                          children: [
-                            Image.asset(AppImages.dummyPlaceOne,
-                                height: height * 0.106),
-                            Positioned(
-                              bottom: 2,
-                              left: width * 0.02,
-                              child: AppTextPoppins(
-                                  text: 'India',
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500),
-                            )
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: width * 0.02),
-                      ClipRRect(
-                        borderRadius:
-                            BorderRadius.only(bottomRight: Radius.circular(15)),
-                        child: Stack(
-                          children: [
-                            Image.asset(AppImages.dummyPlaceTwo,
-                                height: height * 0.106),
-                            Positioned(
-                              bottom: 2,
-                              left: width * 0.02,
-                              child: AppTextPoppins(
-                                  text: 'Australia',
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: AppRes.height * 0.02),
-
-                  Card(
-                      elevation: 1,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.04, vertical: height * 0.02),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            AppTextPoppins(
-                                text: 'When',
-                                fontSize: AppSizer.fontSize12,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w500),
-                            AppTextPoppins(
-                                text: 'Date',
-                                fontSize: AppSizer.fontSize12,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w500),
-                          ],
-                        ),
-                      )),
-
-                  SizedBox(height: AppRes.height * 0.02),
-
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.02, vertical: height * 0.02),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // // Display filtered results
+                    // _filteredDestinations.isNotEmpty ?  Flexible(
+                    //   child: ListView.builder(
+                    //     itemCount: _filteredDestinations.length < 5 ? _filteredDestinations.length : 5,
+                    //     itemBuilder: (context, index) {
+                    //       return ListTile(
+                    //         title: Text(_filteredDestinations[index]),
+                    //         leading: Icon(Icons.location_on),
+                    //         onTap: () {
+                    //           // Handle item tap if needed
+                    //         },
+                    //       );
+                    //     },
+                    //   ),
+                    // ) : SizedBox.shrink(),
+                    // SizedBox(height: AppRes.height * 0.02),
+                    Row(
                       children: [
+                        Image.asset(AppImages.map_icon, height: height * 0.051),
                         AppTextPoppins(
-                            text: 'Clear All',
-                            fontSize: AppSizer.fontSize14,
-                            color: Colors.black,
-                            fontWeight: FontWeight.w500),
-                        CustomeButton(
-                          text: "Search",
-                          onPressed: () {},
-                          textSize: AppSizer.fontSize14,
-                          borderColor: AppColors.primary,
-                          textColour: AppColors.primary,
-                          colour: Colors.white,
-                          buttonHeight: height * 0.01,
-                          buttonWidth: width * 0.05,
-                          horizontalPadding: width * 0.04,
-                          verticalPadding: height * 0.01,
-                          borderRadius: 15,
-                          borderWidth: 1,
-                        )
+                          text: 'Top Picks for 2025!',
+                          fontSize: AppSizer.fontSize16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ],
                     ),
-                  ),
-                ],
+                    SizedBox(height: AppRes.height * 0.02),
+
+                    // Places Section with rounded corners
+                    Row(
+                      children: [
+                        // Place 1 (with rounded top-left corner)
+                        ClipRRect(
+                          borderRadius:
+                              BorderRadius.only(topLeft: Radius.circular(15)),
+                          child: Stack(
+                            children: [
+                              Image.asset(AppImages.dummyPlaceOne,
+                                  height: height * 0.106),
+                              Positioned(
+                                bottom: 2,
+                                left: width * 0.02,
+                                child: AppTextPoppins(
+                                    text: 'Hungary',
+                                    fontSize: AppSizer.fontSize12,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: width * 0.02),
+                        ClipRRect(
+                          child: Stack(
+                            children: [
+                              Image.asset(AppImages.dummyPlaceTwo,
+                                  height: height * 0.106),
+                              Positioned(
+                                bottom: 2,
+                                left: width * 0.02,
+                                child: AppTextPoppins(
+                                    text: 'Madagascar',
+                                    fontSize: AppSizer.fontSize12,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: width * 0.02),
+                        ClipRRect(
+                          borderRadius:
+                              BorderRadius.only(topRight: Radius.circular(15)),
+                          child: Stack(
+                            children: [
+                              Image.asset(AppImages.dummyPlaceThree,
+                                  height: height * 0.106),
+                              Positioned(
+                                bottom: 2,
+                                left: width * 0.02,
+                                child: AppTextPoppins(
+                                    text: 'China',
+                                    fontSize: AppSizer.fontSize12,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: AppRes.height * 0.02),
+
+                    Row(
+                      children: [
+                        // Place 1 (with rounded top-left corner)
+                        ClipRRect(
+                          borderRadius:
+                              BorderRadius.only(bottomLeft: Radius.circular(15)),
+                          child: Stack(
+                            children: [
+                              Image.asset(AppImages.dummyPlaceFour,
+                                  height: height * 0.106),
+                              Positioned(
+                                bottom: 2,
+                                left: width * 0.02,
+                                child: AppTextPoppins(
+                                    text: 'Norway',
+                                    fontSize: AppSizer.fontSize12,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: width * 0.02),
+                        ClipRRect(
+                          child: Stack(
+                            children: [
+                              Image.asset(AppImages.dummyPlaceOne,
+                                  height: height * 0.106),
+                              Positioned(
+                                bottom: 2,
+                                left: width * 0.02,
+                                child: AppTextPoppins(
+                                    text: 'India',
+                                    fontSize: AppSizer.fontSize12,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: width * 0.02),
+                        ClipRRect(
+                          borderRadius:
+                              BorderRadius.only(bottomRight: Radius.circular(15)),
+                          child: Stack(
+                            children: [
+                              Image.asset(AppImages.dummyPlaceTwo,
+                                  height: height * 0.106),
+                              Positioned(
+                                bottom: 2,
+                                left: width * 0.02,
+                                child: AppTextPoppins(
+                                    text: 'Australia',
+                                    fontSize: AppSizer.fontSize12,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: AppRes.height * 0.02),
+
+                    Card(
+                        elevation: 1,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: width * 0.04, vertical: height * 0.02),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              AppTextPoppins(
+                                  text: 'When',
+                                  fontSize: AppSizer.fontSize12,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w500),
+                              AppTextPoppins(
+                                  text: 'Date',
+                                  fontSize: AppSizer.fontSize12,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w500),
+                            ],
+                          ),
+                        )),
+
+                    SizedBox(height: AppRes.height * 0.02),
+
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.02, vertical: height * 0.02),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          AppTextPoppins(
+                              text: 'Clear All',
+                              fontSize: AppSizer.fontSize14,
+                              color: Colors.black,
+                              fontWeight: FontWeight.w500),
+                          CustomeButton(
+                            text: "Search",
+                            onPressed: () {
+                              context.push(AppRouter.filter_trip_screen);
+                            },
+                            textSize: AppSizer.fontSize14,
+                            borderColor: AppColors.primary,
+                            textColour: AppColors.primary,
+                            colour: Colors.white,
+                            buttonHeight: height * 0.01,
+                            buttonWidth: width * 0.05,
+                            horizontalPadding: width * 0.04,
+                            verticalPadding: height * 0.01,
+                            borderRadius: 15,
+                            borderWidth: 1,
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

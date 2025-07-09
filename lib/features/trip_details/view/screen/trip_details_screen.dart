@@ -1,11 +1,17 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/constants/routers.dart';
+
+import '../../../../utils/helper/dotted_line.dart';
+import '../../../../utils/utils.dart';
+import '../widgets/ride_icon_line_text.dart';
 
 class TripDetailsScreen extends StatefulWidget {
   const TripDetailsScreen({super.key});
@@ -61,7 +67,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            /// Image slider with buttons 
+            /// Image slider with buttons
             Stack(
               children: [
                 ClipRRect(
@@ -256,7 +262,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
         ),
       ),
       bottomNavigationBar: Container(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.04, vertical: height * 0.01),
+        padding: EdgeInsets.symmetric(
+            horizontal: width * 0.04, vertical: height * 0.01),
         height: height * 0.1,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -268,23 +275,49 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    AppTextPoppins(text: "From ", fontSize: AppSizer.fontSize12,fontWeight: FontWeight.w500, color: AppColors.textGrey,),
-                    AppTextPoppins(text: "\$1,200", fontSize: AppSizer.fontSize12,fontWeight: FontWeight.w500, color: AppColors.textGrey, textDecoration: TextDecoration.lineThrough,),
-
+                    AppTextPoppins(
+                      text: "From ",
+                      fontSize: AppSizer.fontSize12,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textGrey,
+                    ),
+                    AppTextPoppins(
+                      text: "\$1,200",
+                      fontSize: AppSizer.fontSize12,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textGrey,
+                      textDecoration: TextDecoration.lineThrough,
+                    ),
                   ],
                 ),
                 Row(
                   children: [
-                    AppTextPoppins(text: "\$1050", fontSize: AppSizer.fontSize16, color: AppColors.primary, fontWeight: FontWeight.w600,),
-                    AppTextPoppins(text: " per person", fontSize: AppSizer.fontSize12,color:  AppColors.textGrey, fontWeight: FontWeight.w500,),
-
+                    AppTextPoppins(
+                      text: "\$1050",
+                      fontSize: AppSizer.fontSize16,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    AppTextPoppins(
+                      text: " per person",
+                      fontSize: AppSizer.fontSize12,
+                      color: AppColors.textGrey,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ],
                 ),
               ],
             ),
-            CustomeButton(text: "Book Now!", onPressed: (){
-              context.push(AppRouter.trip_contact_info);
-            }, buttonWidth: 30,verticalPadding: 1, horizontalPadding: width*0.1,borderRadius: width*0.2,),
+            CustomeButton(
+              text: "Book Now!",
+              onPressed: () {
+                context.push(AppRouter.trip_contact_info);
+              },
+              buttonWidth: 30,
+              verticalPadding: 1,
+              horizontalPadding: width * 0.1,
+              borderRadius: width * 0.2,
+            ),
           ],
         ),
       ),
@@ -412,16 +445,14 @@ class _AboutTabViewState extends State<AboutTabView> {
       color: Color(0xFF727272),
       height: 20.0 / 14.0);
 
-  final date =  'Mon, Apr 15';
-  final time =  '11:00 AM - 1:00 PM';
-  final description =  'Book For a Private group';
-  final originalPrice =  '\$1,200';
-  final discountedPrice =  '\$1,050';
+  final date = 'Mon, Apr 15';
+  final time = '11:00 AM - 1:00 PM';
+  final description = 'Book For a Private group';
+  final originalPrice = '\$1,200';
+  final discountedPrice = '\$1,050';
 
-   @override
+  @override
   Widget build(BuildContext context) {
-
-
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
@@ -539,7 +570,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                 "Airport transfer from Charles de Gaulle International Airport to Deluxe Hotel",
                 "Daily Breakfast",
               ].map(
-                    (item) => Padding(
+                (item) => Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -592,7 +623,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                 "Expenses of a personal nature.",
                 "Meals not mentioned in the itinerary or inclusions",
               ].map(
-                    (item) => Padding(
+                (item) => Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -631,7 +662,9 @@ class _AboutTabViewState extends State<AboutTabView> {
                 ),
               ),
 
-              SizedBox(height: 8,),
+              SizedBox(
+                height: 8,
+              ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -639,12 +672,13 @@ class _AboutTabViewState extends State<AboutTabView> {
                   children: List.generate(3, (index) {
                     return Container(
                       width: width * 0.6,
-                      margin: EdgeInsets.symmetric(horizontal: width*0.01),
+                      margin: EdgeInsets.symmetric(horizontal: width * 0.01),
                       padding: EdgeInsets.all(16.0),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(15),
-                        border: Border.all(color: AppColors.containerLightGreyBorder),
+                        border: Border.all(
+                            color: AppColors.containerLightGreyBorder),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -714,7 +748,6 @@ class _AboutTabViewState extends State<AboutTabView> {
                   }),
                 ),
               )
-
             ],
           )
         ],
@@ -731,7 +764,7 @@ class ItineraryTabView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 20.0),
-      children: const [
+      children:  [
         ItineraryDayCard(day: 'Day 1', title: 'Daily Title'),
         SizedBox(height: 16),
         ItineraryDayCard(day: 'Day 2', title: 'Art & Culture'),
@@ -745,12 +778,61 @@ class ItineraryDayCard extends StatelessWidget {
   final String day;
   final String title;
 
-  const ItineraryDayCard({super.key, required this.day, required this.title});
+   ItineraryDayCard({super.key, required this.day, required this.title});
 
   @override
   Widget build(BuildContext context) {
+
+    final textArriveDetails = "Welcome to Paris! Upon arrival at the airport, get driven to your hotel. Post check-in, spend the day at your  leisure, where you can relax or explore the city on your own.";
+     final textPickupDetails = "Picking you up at 7:00 ";
+     final textBusDetails = "Hop-on-hop-off bus tour starts at 8:00";
+     final textLocation = "Louvre Museum at 12:00";
+     final textLocation2 = "Eiffel Tower visit at 17:00 ";
+     final textLocation3 = "Seine River and its bridges at 19:00";
+     final textPickupDetails2 = "Picking you up at 21:00 ";
+     final textTips = "Tips: Lunch and dinner are not included and will be at your own expense.";
+     final textDinner = "Our suggestion for dinner at 21:30";
+     final pickupDetails3 = "Picking you up at 23:30 ";
+     final arriveDetails = "Arrive at the hotel at 12:00";
+    // return Container(
+    //   height: 74,
+    //   padding: const EdgeInsets.all(16),
+    //   decoration: BoxDecoration(
+    //     color: Colors.white,
+    //     borderRadius: BorderRadius.circular(16),
+    //     boxShadow: const [
+    //       BoxShadow(
+    //         color: Color(0x1A838BB4), // #838BB4 with 10% opacity
+    //         blurRadius: 12,
+    //         offset: Offset(0, 4),
+    //       ),
+    //     ],
+    //   ),
+    //   child: Row(
+    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    //     children: [
+    //       Row(
+    //         children: [
+    //           Text(
+    //             day,
+    //             style: const TextStyle(
+    //                 fontSize: 16,
+    //                 fontWeight: FontWeight.bold,
+    //                 color: Color(0xFF3F3F3F)),
+    //           ),
+    //           const SizedBox(width: 16),
+    //           Text(
+    //             title,
+    //             style: const TextStyle(fontSize: 16, color: Color(0xFF727272)),
+    //           ),
+    //         ],
+    //       ),
+    //       const Icon(Icons.keyboard_arrow_down, color: Color(0xFF727272)),
+    //     ],
+    //   ),
+    // );
     return Container(
-      height: 74,
+      // height: 74,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -763,26 +845,79 @@ class ItineraryDayCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                day,
-                style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF3F3F3F)),
+              Row(
+                children: [
+                  Text(
+                    day,
+                    style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF3F3F3F)),
+                  ),
+                  const SizedBox(width: 16),
+                  Text(
+                    title,
+                    style:
+                        const TextStyle(fontSize: 16, color: Color(0xFF727272)),
+                  ),
+                ],
               ),
-              const SizedBox(width: 16),
-              Text(
-                title,
-                style: const TextStyle(fontSize: 16, color: Color(0xFF727272)),
-              ),
+              const Icon(Icons.keyboard_arrow_down, color: Color(0xFF727272)),
             ],
           ),
-          const Icon(Icons.keyboard_arrow_down, color: Color(0xFF727272)),
+          SizedBox(height: 8),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.start,
+          //   crossAxisAlignment: CrossAxisAlignment.start,
+          //   mainAxisSize: MainAxisSize.min,
+          //   children: [
+          //     Column(
+          //       children: [
+          //         SvgPicture.asset(
+          //           AppSvgs.logout_icon,
+          //           height: AppSizer.width*0.04,
+          //         ),
+          //         SizedBox(
+          //           height: AppSizer.height * 0.01,),
+          //         CustomPaint(
+          //           painter: DottedLinePainter(),
+          //           size: Size(0, dottedLineHeight+dottedOneLineHeight),
+          //         ),
+          //       ],
+          //     ),
+          //     SizedBox(
+          //       width: AppSizer.width * 0.04,
+          //     ),
+          //     SizedBox(
+          //         width: AppSizer.width * 0.7,
+          //         child: AppTextPoppins(
+          //           text:
+          //               "Welcome to Paris! Upon arrival at the airport, get driven to your hotel. Post check-in, spend the day at your  leisure, where you can relax or explore the city on your own.",
+          //           maxLines: 40,
+          //           fontSize: AppSizer.fontSize12,
+          //           color: AppColors.textGrey,
+          //         ),
+          //     ),
+          //   ],
+          // )
+
+          //String text, String icon_path, double lineHeight
+          RideIconLineText(textArriveDetails,AppSvgs.ic_info),
+          RideIconLineText(textPickupDetails,AppSvgs.ic_card_ride),
+          RideIconLineText(textBusDetails,AppSvgs.ic_train_ride),
+          RideIconLineText(textLocation,AppSvgs.ic_location_trip),
+          RideIconLineText(textLocation2,AppSvgs.ic_location_trip),
+          RideIconLineText(textLocation3,AppSvgs.ic_location_trip),
+          RideIconLineText(textPickupDetails2,AppSvgs.ic_card_ride),
+          RideIconLineText(textTips,AppSvgs.ic_info),
+          RideIconLineText(textDinner,AppSvgs.ic_dinner),
+          RideIconLineText(textPickupDetails2,AppSvgs.ic_card_ride),
+          RideIconLineText(textArriveDetails,AppSvgs.ic_info),
         ],
       ),
     );
@@ -973,7 +1108,7 @@ class ExperienceInclusions extends StatelessWidget {
               "Airport transfer from Charles de Gaulle International Airport to Deluxe Hotel",
               "Daily Breakfast",
             ].map(
-                  (item) => Padding(
+              (item) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1026,7 +1161,7 @@ class ExperienceInclusions extends StatelessWidget {
               "Expenses of a personal nature.",
               "Meals not mentioned in the itinerary or inclusions",
             ].map(
-                  (item) => Padding(
+              (item) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1070,4 +1205,3 @@ class ExperienceInclusions extends StatelessWidget {
     );
   }
 }
-

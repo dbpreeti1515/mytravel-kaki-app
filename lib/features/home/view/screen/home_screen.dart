@@ -68,24 +68,29 @@ class HomeScreen extends StatelessWidget {
               /// Search Bar
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                child: Container(
-                  height: 48,
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade300),
-                  ),
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(AppSvgs.searchIcon, height: 20),
-                      SizedBox(width: width * 0.03),
-                      const AppTextPoppins(
-                        text: 'Search',
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
-                    ],
+                child: GestureDetector(
+                  onTap: (){
+                    context.push(AppRouter.search_screen);
+                  },
+                  child: Container(
+                    height: 48,
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.grey.shade300),
+                    ),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(AppSvgs.searchIcon, height: 20),
+                        SizedBox(width: width * 0.03),
+                        const AppTextPoppins(
+                          text: 'Search',
+                          fontSize: 14,
+                          color: Colors.grey,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

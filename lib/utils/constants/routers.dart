@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/screen/booking_details_screen.dart';
 import 'package:my_travel_kaki_app/features/discover/view/screen/discover_screen.dart';
+import 'package:my_travel_kaki_app/features/home/view/screen/filter_trip_screen.dart';
 
 import 'package:my_travel_kaki_app/features/profile/view/screen/term_condition_screen.dart';
 import 'package:my_travel_kaki_app/features/profile/view/screen/privacy_policy_screen.dart';
@@ -30,9 +31,9 @@ class AppGoRouter {
   static GoRouter router = GoRouter(
     routes: [
       // _createRoute("/",  SplashScreen()),
-      // _createRoute("/",  TripContactInfoScreen()),
-      // _createRoute("/",  BottomNavBar()),
-      _createRoute("/",  SearchScreen()),
+      _createRoute("/",  TripDetailsScreen()),
+      // _createRoute("/",  FilterTripScreen()),
+      // _createRoute("/",  SearchScreen()),
       _createRoute(AppRouter.onBoarding,  OnboardingScreenView()),
       _createRoute(AppRouter.basic_info_screen,  BasicInfoScreen()),
       _createRoute(AppRouter.custom_travel_detail_screen,  CustomTravelDetailScreen()),
@@ -44,6 +45,7 @@ class AppGoRouter {
       _createRoute(AppRouter.trip_details_screen,  TripDetailsScreen()),
       _createRoute(AppRouter.trip_contact_info,  TripContactInfoScreen()),
       _createRoute(AppRouter.search_screen,  SearchScreen()),
+      _createRoute(AppRouter.filter_trip_screen,  FilterTripScreen()),
 
       // _createRoute(AppRouter.notification, const NotificationScreen()),
       // _createRoute(AppRouter.appSetting, const AppSettings()),
@@ -146,6 +148,7 @@ abstract class AppRouter {
 
   static const home = '/home';
   static const search_screen = '/search_screen';
+  static const filter_trip_screen = '/filter_trip_screen';
   static const discover = '/discover';
   static const bookingHistory = '/bookingHistory';
   static const trip_details_screen = '/trip_details_screen';

@@ -24,11 +24,6 @@ class BuildDottedLine extends StatelessWidget {
       width: width,
       child: CustomPaint(
         painter: DottedLinePainter(
-          color: color,
-          strokeWidth: strokeWidth,
-          dashLength: dashLength,
-          gapLength: gapLength,
-          vertical: vertical ?? false,
         ),
       ),
     );
@@ -36,48 +31,22 @@ class BuildDottedLine extends StatelessWidget {
 }
 
 class DottedLinePainter extends CustomPainter {
-  final Color color;
-  final double strokeWidth;
-  final double dashLength;
-  final double gapLength;
-  bool vertical = false;
-
-  DottedLinePainter({
-    required this.color,
-    required this.strokeWidth,
-    required this.dashLength,
-    required this.gapLength,
-    this.vertical = false,
-  });
-
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = color
-      ..strokeWidth = strokeWidth
-      ..style = PaintingStyle.stroke;
+    var paint = Paint()
+      ..color = Colors.grey
+      ..strokeWidth = 2;
 
-    double startX = 0;
+    var max = size.height;
+    var dashWidth = 4;
+    var dashSpace = 4;
     double startY = 0;
-    final double endX = size.width;
-    final double endY = size.height;
-    if (vertical == false) {
-      while (startX < endX) {
-        canvas.drawLine(Offset(startX, size.height / 2),
-            Offset(startX + dashLength, size.height / 2), paint);
-        startX += dashLength + gapLength;
-      }
-    } else {
-      while (startY < endY) {
-        canvas.drawLine(Offset(size.width / 2, startY),
-            Offset(size.width / 2, startY + dashLength), paint);
-        startY += dashLength + gapLength;
-      }
+    while (startY < max) {
+      canvas.drawLine(Offset(0, startY), Offset(0, startY + dashWidth), paint);
+      startY += dashWidth + dashSpace;
     }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return false;
-  }
+  bool shouldRepaint(CustomPainter oldDelegate) => false;
 }

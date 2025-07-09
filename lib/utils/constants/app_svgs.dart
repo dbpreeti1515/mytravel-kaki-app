@@ -15,6 +15,14 @@ class AppSvgs {
   static const String religious = 'assets/svgs/religious.svg';
   static const String sightseeing = 'assets/svgs/sightseeing.svg';
 
+  // -- Trip Icons
+  static const String ic_info = 'assets/svgs/ic_info.svg';
+  static const String ic_card_ride = 'assets/svgs/ic_card_ride.svg';
+  static const String ic_train_ride = 'assets/svgs/ic_train_ride.svg';
+  static const String ic_location_trip = 'assets/svgs/ic_location_trip.svg';
+  static const String ic_dinner = 'assets/svgs/ic_dinner.svg';
+  static const String ic_hotel = 'assets/svgs/ic_hotel.svg';
+
   // -- Bottom Nav T
   static const String homeSelected = 'assets/svgs/home_selected_icon.svg';
   static const String homeUnselected = 'assets/svgs/home_unselected_icon.svg';
@@ -42,6 +50,7 @@ class AppSvgs {
   static const String religiousIcon = 'assets/svgs/religious_icon.svg';
 
   static const String ratingStarIcon = 'assets/svgs/rating_star.svg';
+  static const String rate_icon_unfill = 'assets/svgs/rate_icon_unfill.svg';
 
 
   //---ashu---booking history----
