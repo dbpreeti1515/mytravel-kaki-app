@@ -22,6 +22,7 @@ class AppSvgs {
   static const String ic_location_trip = 'assets/svgs/ic_location_trip.svg';
   static const String ic_dinner = 'assets/svgs/ic_dinner.svg';
   static const String ic_hotel = 'assets/svgs/ic_hotel.svg';
+  static const String ic_ticket = 'assets/svgs/ic_ticket.svg';
 
   // -- Bottom Nav T
   static const String homeSelected = 'assets/svgs/home_selected_icon.svg';

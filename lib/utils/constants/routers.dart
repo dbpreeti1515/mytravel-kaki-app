@@ -30,8 +30,8 @@ import '../../features/trip_details/view/screen/trip_details_screen.dart';
 class AppGoRouter {
   static GoRouter router = GoRouter(
     routes: [
-      // _createRoute("/",  SplashScreen()),
-      _createRoute("/",  TripDetailsScreen()),
+      _createRoute("/",  SplashScreen()),
+      // _createRoute("/",  TripDetailsScreen()),
       // _createRoute("/",  FilterTripScreen()),
       // _createRoute("/",  SearchScreen()),
       _createRoute(AppRouter.onBoarding,  OnboardingScreenView()),

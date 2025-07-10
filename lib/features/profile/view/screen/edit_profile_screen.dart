@@ -35,38 +35,40 @@ class EditProfileScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(
               horizontal: width * 0.05, vertical: height * 0.025),
-          child: Column(
-            children: [
-              CustomTextField(
-                label: 'Name',
-                controller: controller.nameController,
-                keyboardType: TextInputType.name,
-                validator: (value) => Validator.validateName(value),
-              ),
-              SizedBox(height: height * 0.015),
-              CustomTextField(
-                label: 'Email',
-                controller: controller.emailController,
-                keyboardType: TextInputType.emailAddress,
-                validator: (value) => Validator.validateEmail(value),
-              ),
-              SizedBox(height: height * 0.015),
-              CustomTextField(
-                label: 'Address',
-                controller: controller.addressController,
-                keyboardType: TextInputType.streetAddress,
-
-                maxLines: 2,
-              ),
-              SizedBox(height: height * 0.015),
-              CustomDropDown(),
-              SizedBox(height: height * 0.015),
-              CustomTextField(
-                  label: 'Passport Number', controller: controller.passportController),
-
-              SizedBox(height: height * 0.2),
-              SaveButton(),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                CustomTextField(
+                  label: 'Name',
+                  controller: controller.nameController,
+                  keyboardType: TextInputType.name,
+                  validator: (value) => Validator.validateName(value),
+                ),
+                SizedBox(height: height * 0.015),
+                CustomTextField(
+                  label: 'Email',
+                  controller: controller.emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (value) => Validator.validateEmail(value),
+                ),
+                SizedBox(height: height * 0.015),
+                CustomTextField(
+                  label: 'Address',
+                  controller: controller.addressController,
+                  keyboardType: TextInputType.streetAddress,
+            
+                  maxLines: 2,
+                ),
+                SizedBox(height: height * 0.015),
+                CustomDropDown(),
+                SizedBox(height: height * 0.015),
+                CustomTextField(
+                    label: 'Passport Number', controller: controller.passportController),
+            
+                SizedBox(height: height * 0.2),
+                SaveButton(),
+              ],
+            ),
           ),
         ),
       ),
@@ -84,9 +86,7 @@ class SaveButton extends StatelessWidget {
       buttonColor: AppColors.primary,
       borderRadiuss: 8,
       fontColor: Colors.white,
-
-
-
+      
       onTap: () {
         // Save logic here
       },
