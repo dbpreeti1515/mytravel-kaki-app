@@ -7,7 +7,7 @@
 // import 'package:go_router/go_router.dart';
 // import 'package:shimmer/shimmer.dart';
 //
- import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/components/text/app_text.dart';
@@ -15,7 +15,6 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_images.dart';
 
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../../utils/constants/routers.dart';
@@ -28,30 +27,56 @@ class ProfileScreen extends StatelessWidget {
     final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
     final List<ProfileItemModel> items = [
-      ProfileItemModel(icon: AppSvgs.profileUnselected, label: "Personal Info",onTap:  () {
-        context.push(AppRouter.editProfile);}),
-      ProfileItemModel(icon: AppSvgs.filterIcon, label: "Travel Preferences",onTap: ()  {
-        context.push(AppRouter.editPreference);
-      }),
-      ProfileItemModel(icon: AppSvgs.cardIcon, label: "Saved Cards", onTap: ()  {}),
-      ProfileItemModel(icon: AppSvgs.notificationOutlineIcon, label: "Notifications", onTap: () {}),
-      ProfileItemModel(icon: AppSvgs.likeIcon, label: "Help & Support",onTap: ()  {
-      context.push(AppRouter.helpSupport);
-      }),
-      ProfileItemModel(icon: AppSvgs.bookIcon, label: "Terms and Conditions", onTap: ()  {
-        context.push(AppRouter.termsNConditon);
-      }),
-      ProfileItemModel(icon: AppSvgs.lockIcon, label: "Privacy Policy", onTap: ()  {
-        context.push(AppRouter.privacyPolicy);
-      }),
-      ProfileItemModel(icon: AppSvgs.logout_icon, isLogoutDelete: true, label: "Logout", onTap: ()  {
-        context.pushReplacement(AppRouter.signin_screen);
-      }),
-      ProfileItemModel(icon: AppSvgs.delete_icon, isLogoutDelete: true, label: "Delete Account", onTap: ()  {
-        context.pushReplacement(AppRouter.signin_screen);
-      }),
-
-
+      ProfileItemModel(
+          icon: AppSvgs.profileUnselected,
+          label: "Personal Info",
+          onTap: () {
+            context.push(AppRouter.editProfile);
+          }),
+      ProfileItemModel(
+          icon: AppSvgs.filterIcon,
+          label: "Travel Preferences",
+          onTap: () {
+            context.push(AppRouter.editPreference);
+          }),
+      ProfileItemModel(
+          icon: AppSvgs.cardIcon, label: "Saved Cards", onTap: () {}),
+      ProfileItemModel(
+          icon: AppSvgs.notificationOutlineIcon,
+          label: "Notifications",
+          onTap: () {}),
+      ProfileItemModel(
+          icon: AppSvgs.likeIcon,
+          label: "Help & Support",
+          onTap: () {
+            context.push(AppRouter.helpSupport);
+          }),
+      ProfileItemModel(
+          icon: AppSvgs.bookIcon,
+          label: "Terms and Conditions",
+          onTap: () {
+            context.push(AppRouter.termsNConditon);
+          }),
+      ProfileItemModel(
+          icon: AppSvgs.lockIcon,
+          label: "Privacy Policy",
+          onTap: () {
+            context.push(AppRouter.privacyPolicy);
+          }),
+      ProfileItemModel(
+          icon: AppSvgs.logout_icon,
+          isLogoutDelete: true,
+          label: "Logout",
+          onTap: () {
+            context.pushReplacement(AppRouter.signInScreen);
+          }),
+      ProfileItemModel(
+          icon: AppSvgs.delete_icon,
+          isLogoutDelete: true,
+          label: "Delete Account",
+          onTap: () {
+            context.pushReplacement(AppRouter.signInScreen);
+          }),
     ];
 
     return Scaffold(
@@ -59,14 +84,14 @@ class ProfileScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-             SizedBox(height: height * 0.02),
+            SizedBox(height: height * 0.02),
             ProfileHeader(),
             const SizedBox(height: 20),
             Expanded(
               child: ListView.separated(
-                padding:  EdgeInsets.symmetric(horizontal: width*0.05),
+                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 itemCount: items.length,
-                separatorBuilder: (_, __) =>  SizedBox(height: height*0.015),
+                separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
                 itemBuilder: (_, index) {
                   final item = items[index];
                   return MenuTile(item: item);
@@ -76,40 +101,41 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
       ),
-
     );
   }
-
-
-
-
-
 }
+
 class MenuTile extends StatelessWidget {
- final ProfileItemModel item;
- MenuTile({super.key, required this.item});
+  final ProfileItemModel item;
+  const MenuTile({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
-    final double height = MediaQuery.of(context).size.height;
+    // final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
     return InkWell(
       onTap: item.onTap,
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          border: Border.all(color:  Color(0xFFE8ECEC), width: 1),
+          border: Border.all(color: Color(0xFFE8ECEC), width: 1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: ListTile(
-
-          leading: SvgPicture.asset(item.icon,),
-          title: AppTextPoppins(text: item.label,
+          leading: SvgPicture.asset(
+            item.icon,
+          ),
+          title: AppTextPoppins(
+            text: item.label,
             fontSize: width * 0.036,
             fontWeight: FontWeight.w500,
-            color: item.isLogoutDelete != null && item.isLogoutDelete == true ? AppColors.errorColor: Colors.black ,
+            color: item.isLogoutDelete != null && item.isLogoutDelete == true
+                ? AppColors.errorColor
+                : Colors.black,
           ),
-          trailing: item.isLogoutDelete != null && item.isLogoutDelete == false ? const Icon(Icons.arrow_forward_ios_rounded, size: 14) : SizedBox(),
+          trailing: item.isLogoutDelete != null && item.isLogoutDelete == false
+              ? const Icon(Icons.arrow_forward_ios_rounded, size: 14)
+              : SizedBox(),
           onTap: item.onTap,
         ),
       ),
@@ -117,27 +143,29 @@ class MenuTile extends StatelessWidget {
   }
 }
 
-
 class ProfileItemModel {
   final String icon;
   final String label;
   final bool? isLogoutDelete;
   final GestureTapCallback? onTap;
 
-  ProfileItemModel( {required this.icon,required this.onTap, this.isLogoutDelete = false, required this.label});
+  ProfileItemModel(
+      {required this.icon,
+      required this.onTap,
+      this.isLogoutDelete = false,
+      required this.label});
 }
+
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-
-      final double height = MediaQuery.of(context).size.height;
-      final double width = MediaQuery.of(context).size.width;
+    final double height = MediaQuery.of(context).size.height;
+    final double width = MediaQuery.of(context).size.width;
     return Column(
       children: [
         SizedBox(height: height * 0.02),
-
         Stack(
           children: [
             Container(
@@ -145,8 +173,7 @@ class ProfileHeader extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: const LinearGradient(
-                  colors: [
-                    AppColors.primary, AppColors.darkGreen],
+                  colors: [AppColors.primary, AppColors.darkGreen],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -172,32 +199,31 @@ class ProfileHeader extends StatelessWidget {
                 ),
                 child: SvgPicture.asset(
                   AppSvgs.editIcon,
-                  width: width* 0.06,
+                  width: width * 0.06,
                   height: height * 0.03,
-                  placeholderBuilder: (context) => const Icon(Icons.edit_outlined, size: 16, color: Colors.grey,),
-                )
-                ,
+                  placeholderBuilder: (context) => const Icon(
+                    Icons.edit_outlined,
+                    size: 16,
+                    color: Colors.grey,
+                  ),
+                ),
               ),
             )
           ],
         ),
-         SizedBox(height: height * 0.01),
-         AppTextInter(
-          text:
-          'Kevin Khoo',
-        color: Colors.black,
-        fontSize: width * 0.041,
-        fontWeight: FontWeight.w600,),
-
-
-         AppTextInter(text:
-          'kevin_khoo@gmail.com',
+        SizedBox(height: height * 0.01),
+        AppTextInter(
+          text: 'Kevin Khoo',
+          color: Colors.black,
+          fontSize: width * 0.041,
+          fontWeight: FontWeight.w600,
+        ),
+        AppTextInter(
+          text: 'kevin_khoo@gmail.com',
           color: Colors.black.withOpacity(0.6),
-           fontSize: width * 0.036,
-
+          fontSize: width * 0.036,
         ),
       ],
     );
   }
 }
-

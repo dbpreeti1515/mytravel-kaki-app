@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_travel_kaki_app/utils/components/textfeild/app_textfeild.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
@@ -22,6 +21,8 @@ class BasicInfoScreen extends StatelessWidget {
     'Female',
     'Other',
   ];
+
+  BasicInfoScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -30,14 +31,19 @@ class BasicInfoScreen extends StatelessWidget {
       body: Stack(
         children: [
           // Background Image (already provided)
-          Image.asset(AppImages.auth_bg, fit: BoxFit.cover, height: double.infinity, width: double.infinity),
+          Image.asset(AppImages.auth_bg,
+              fit: BoxFit.cover,
+              height: double.infinity,
+              width: double.infinity),
           Positioned(
             top: height * 0.08, // Adjust position
             left: width * 0.07,
-            child : GestureDetector(
-                onTap: (){
+            child: GestureDetector(
+                onTap: () {
                   context.pop();
-                },child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                },
+                child:
+                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
           ),
           // Sign Up text positioned outside the white container
           Positioned(
@@ -80,36 +86,44 @@ class BasicInfoScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   AppTextPoppins(
                     text: 'Basic Information',
-                    fontSize: AppSizer.fontSize16, color: Colors.black
-                    , fontWeight: FontWeight.w600,
+                    fontSize: AppSizer.fontSize16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
                   ),
                   AppTextPoppins(
-                    text: 'Share your essential information so we can customize your travel recommendations!',
-                    fontSize: AppSizer.fontSize12, color: Colors.black45
-                  ),
+                      text:
+                          'Share your essential information so we can customize your travel recommendations!',
+                      fontSize: AppSizer.fontSize12,
+                      color: Colors.black45),
                   SizedBox(height: 30),
                   // Email Field
                   CustomTextField(
                     label: 'Name',
                     controller: nameController,
                   ),
-                  SizedBox(height: AppRes.height*0.04,),                  // Email Field
+                  SizedBox(
+                    height: AppRes.height * 0.04,
+                  ), // Email Field
                   CustomTextField(
                     label: 'Your Age',
                     controller: ageController,
                   ),
-                  SizedBox(height: AppRes.height*0.04,),                  // Email Field
+                  SizedBox(
+                    height: AppRes.height * 0.04,
+                  ), // Email Field
                   CustomDropDown2(
                     title: "Gender",
                     gender: genders,
                   ),
-                  SizedBox(height: AppRes.height*0.1,),
+                  SizedBox(
+                    height: AppRes.height * 0.1,
+                  ),
                   // Generate OTP Button
                   CustomeButton(
                     text: 'Next',
                     colour: AppColors.primary,
                     onPressed: () {
-                      context.push(AppRouter.custom_travel_detail_screen);
+                      context.push(AppRouter.customTravelDetailScreen);
                       controller.setEmail(nameController.text);
                       // Call OTP generation logic
                     },

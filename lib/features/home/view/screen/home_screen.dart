@@ -58,7 +58,11 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    InkWell(onTap: () {context.push(AppRouter.notification);}, child: SvgPicture.asset(AppSvgs.notificationIcon)),
+                    InkWell(
+                        onTap: () {
+                          context.push(AppRouter.notification);
+                        },
+                        child: SvgPicture.asset(AppSvgs.notificationIcon)),
                   ],
                 ),
               ),
@@ -69,8 +73,8 @@ class HomeScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 child: GestureDetector(
-                  onTap: (){
-                    context.push(AppRouter.search_screen);
+                  onTap: () {
+                    context.push(AppRouter.searchScreen);
                   },
                   child: Container(
                     height: 48,
@@ -111,7 +115,8 @@ class HomeScreen extends StatelessWidget {
                     return Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0xFFFF9900) : Colors.white,
+                        color:
+                            isSelected ? const Color(0xFFFF9900) : Colors.white,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: Colors.grey.shade300),
                       ),
@@ -187,7 +192,8 @@ class HomeScreen extends StatelessWidget {
                           duration: '1 Week',
                           price: 1500,
                           width: width * 0.7,
-                        ),SizedBox(width: width * 0.03),
+                        ),
+                        SizedBox(width: width * 0.03),
                         TravelExperienceCard(
                           imagePath: AppImages.dummyPlaceFour,
                           category: 'Outdoor Adventures',
@@ -210,7 +216,7 @@ class HomeScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children:  [
+                      children: [
                         AppTextPoppins(
                           text: "Popular Experiences",
                           fontSize: 16,

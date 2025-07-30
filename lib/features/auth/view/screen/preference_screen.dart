@@ -123,6 +123,8 @@ class PreferenceScreen extends StatelessWidget {
   // Initialize the correct controller
   final SignupController controller = Get.put(SignupController());
 
+  PreferenceScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -140,8 +142,10 @@ class PreferenceScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          Image.asset(AppImages.auth_bg, fit: BoxFit.cover, height: double.infinity, width: double.infinity),
-
+          Image.asset(AppImages.auth_bg,
+              fit: BoxFit.cover,
+              height: double.infinity,
+              width: double.infinity),
           Positioned(
             top: height * 0.08,
             left: width * 0.07,
@@ -149,9 +153,9 @@ class PreferenceScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.pop(context); // Go back when back icon is tapped
                 },
-                child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                child:
+                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
           ),
-
           Positioned(
             top: height * 0.17,
             left: width * 0.07,
@@ -162,7 +166,6 @@ class PreferenceScreen extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-
           Positioned(
             bottom: 0,
             left: 0,
@@ -195,10 +198,10 @@ class PreferenceScreen extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                   AppTextPoppins(
-                    text: 'Share your preferences, and we’ll tailor your trips to fit your style!',
-                    fontSize: AppSizer.fontSize12, color: Colors.black45
-
-                  ),
+                      text:
+                          'Share your preferences, and we’ll tailor your trips to fit your style!',
+                      fontSize: AppSizer.fontSize12,
+                      color: Colors.black45),
                   SizedBox(height: 30),
 
                   // Preferences List
@@ -213,7 +216,8 @@ class PreferenceScreen extends StatelessWidget {
                       itemBuilder: (context, index) {
                         var preference = preferences[index];
                         return Obx(() {
-                          bool isSelected = controller.selectedPreferences.contains(preference['title']);
+                          bool isSelected = controller.selectedPreferences
+                              .contains(preference['title']);
                           return GestureDetector(
                             onTap: () {
                               controller.togglePreference(preference['title']!);
@@ -221,10 +225,14 @@ class PreferenceScreen extends StatelessWidget {
                             child: Container(
                               padding: EdgeInsets.all(width * 0.03),
                               decoration: BoxDecoration(
-                                color: isSelected ? AppColors.containerFill : Colors.transparent,
+                                color: isSelected
+                                    ? AppColors.containerFill
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(15),
                                 border: Border.all(
-                                  color: isSelected ? AppColors.primary : AppColors.containerLightGreyBorder,
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : AppColors.containerLightGreyBorder,
                                   width: 1,
                                 ),
                               ),
@@ -233,12 +241,12 @@ class PreferenceScreen extends StatelessWidget {
                                 children: [
                                   SvgPicture.asset(
                                     preference['icon']!,
-                                    height: height*0.06,
+                                    height: height * 0.06,
                                     // color: isSelected ? Colors.white : Colors.black,
                                   ),
-                                  SizedBox(height: height*0.015),
+                                  SizedBox(height: height * 0.015),
                                   AppTextInter(
-                                    text : preference['title']!,
+                                    text: preference['title']!,
                                     color: Colors.black,
                                     fontSize: AppSizer.fontSize12,
                                     fontWeight: FontWeight.w500,
@@ -269,5 +277,3 @@ class PreferenceScreen extends StatelessWidget {
     );
   }
 }
-
-

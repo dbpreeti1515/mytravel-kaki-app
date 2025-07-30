@@ -164,6 +164,8 @@
 // }
 
 ///working with range slider and grid preference
+library;
+
 // import 'package:flutter/material.dart';
 // import 'package:flutter_svg/flutter_svg.dart';
 // import 'package:get/get.dart';
@@ -337,7 +339,6 @@ import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 import '../../../../utils/components/buttons/custom_button.dart';
-import '../../../../utils/constants/app_images.dart';
 import '../../controller/filter_controller.dart';
 import '../../widgets/budget_slider.dart';
 

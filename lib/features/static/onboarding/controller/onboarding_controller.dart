@@ -1,4 +1,3 @@
-import 'package:flutter/animation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
@@ -23,7 +22,7 @@ class OnboardingScreenController extends GetxController {
       // If it's the last page, navigate to the login screen
       final prefs = UserPreferences();
       prefs.setIsFirstTime(false);
-      context.go(AppRouter.signin_screen);
+      context.go(AppRouter.signInScreen);
     } else {
       currentIndex.value = currentIndex.value + 1;
       pageController.nextPage(
@@ -37,7 +36,7 @@ class OnboardingScreenController extends GetxController {
   void skipToEnd(BuildContext context) {
     final prefs = UserPreferences();
     prefs.setIsFirstTime(false);
-    context.go(AppRouter.signin_screen);
+    context.go(AppRouter.signInScreen);
   }
 
   // Go to the previous page when swipe right
@@ -49,10 +48,5 @@ class OnboardingScreenController extends GetxController {
         curve: Curves.ease,
       );
     }
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
   }
 }

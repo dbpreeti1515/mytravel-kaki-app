@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../utils/components/appbar/app_appbar.dart';
 class TermsAndConditionsScreen extends StatelessWidget {
+  const TermsAndConditionsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final double height = MediaQuery

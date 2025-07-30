@@ -1,8 +1,8 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -11,8 +11,6 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 
-import '../../../../utils/helper/dotted_line.dart';
-import '../../../../utils/utils.dart';
 import '../controller/trip_controller.dart';
 import '../widgets/ride_icon_line_text.dart';
 
@@ -239,21 +237,20 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
               ///
               // 1. CUSTOM TAB BAR
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 20.0, vertical: 16.0),
                 child: CustomTabBar(
                   selectedIndex: _selectedIndex,
                   onTap: _onTabTapped,
                 ),
               ),
 
-
               Column(
                 children: [
                   SizedBox(
-                    height:height*2,
+                    height: height * 2,
                     child: PageView(
-                    physics: NeverScrollableScrollPhysics(),
+                      physics: NeverScrollableScrollPhysics(),
                       controller: _pageController,
                       onPageChanged: (index) {
                         setState(() {
@@ -271,7 +268,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
               ),
 
               // 2. PAGE VIEW FOR TAB CONTENT
-
             ],
           ),
         ),
@@ -326,7 +322,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             CustomeButton(
               text: "Book Now!",
               onPressed: () {
-                context.push(AppRouter.trip_contact_info);
+                context.push(AppRouter.tripContactInfo);
               },
               buttonWidth: 30,
               verticalPadding: 1,
@@ -406,8 +402,8 @@ class CustomTabBar extends StatelessWidget {
     final inactiveTextStyle = const TextStyle(
         fontWeight: FontWeight.w500, fontSize: 14, color: Color(0xFF1F2937));
 
-    return Container(
-      width: AppSizer.width*0.25,
+    return SizedBox(
+      width: AppSizer.width * 0.25,
       child: GestureDetector(
         onTap: () => onTap(index),
         child: AnimatedContainer(
@@ -470,7 +466,7 @@ class _AboutTabViewState extends State<AboutTabView> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    // final height = MediaQuery.of(context).size.height;
     return ListView(
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -503,7 +499,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                             text: _isExpanded ? longText : shortText,
                           ),
                           TextSpan(
-                            text: _isExpanded ? ' Read Less...' : ' Read More...',
+                            text:
+                                _isExpanded ? ' Read Less...' : ' Read More...',
                             style: subTextStyle.copyWith(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
@@ -816,8 +813,8 @@ class ItineraryDayCard extends StatelessWidget {
     final textTips =
         "Tips: Lunch and dinner are not included and will be at your own expense.";
     final textDinner = "Our suggestion for dinner at 21:30";
-    final pickupDetails3 = "Picking you up at 23:30 ";
-    final arriveDetails = "Arrive at the hotel at 12:00";
+    // final pickupDetails3 = "Picking you up at 23:30 ";
+    // final arriveDetails = "Arrive at the hotel at 12:00";
 
     return Obx(() {
       return !isExpanded.value
@@ -856,7 +853,9 @@ class ItineraryDayCard extends StatelessWidget {
                     ],
                   ),
                   GestureDetector(
-                    onTap: (){isExpanded.value = !isExpanded.value;},
+                      onTap: () {
+                        isExpanded.value = !isExpanded.value;
+                      },
                       child: Icon(Icons.keyboard_arrow_down,
                           color: Color(0xFF727272))),
                 ],
@@ -899,8 +898,9 @@ class ItineraryDayCard extends StatelessWidget {
                         ],
                       ),
                       GestureDetector(
-                        onTap: (){isExpanded.value = !isExpanded.value;},
-
+                        onTap: () {
+                          isExpanded.value = !isExpanded.value;
+                        },
                         child: const Icon(Icons.keyboard_arrow_up,
                             color: Color(0xFF727272)),
                       ),
@@ -946,9 +946,12 @@ class ItineraryDayCard extends StatelessWidget {
                   RideIconLineText(textArriveDetails, AppSvgs.ic_info),
                   RideIconLineText(textPickupDetails, AppSvgs.ic_card_ride),
                   RideIconLineText(textBusDetails, AppSvgs.ic_train_ride),
-                  RideIconLineTextImage(textLocation, AppSvgs.ic_location_trip,"https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
-                  RideIconLineTextImage(textLocation2, AppSvgs.ic_location_trip,"https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
-                  RideIconLineTextImage(textLocation3, AppSvgs.ic_location_trip,"https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
+                  RideIconLineTextImage(textLocation, AppSvgs.ic_location_trip,
+                      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
+                  RideIconLineTextImage(textLocation2, AppSvgs.ic_location_trip,
+                      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
+                  RideIconLineTextImage(textLocation3, AppSvgs.ic_location_trip,
+                      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
                   RideIconLineText(textPickupDetails2, AppSvgs.ic_card_ride),
                   RideIconLineText(textTips, AppSvgs.ic_info),
                   RideIconLineText(textDinner, AppSvgs.ic_dinner),

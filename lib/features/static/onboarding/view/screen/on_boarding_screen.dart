@@ -131,7 +131,6 @@
 //   }
 // }
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -185,7 +184,7 @@ class OnboardingScreenView extends StatelessWidget {
               right: width * 0.05,
               child: GestureDetector(
                   onTap: () {
-                    context.push(AppRouter.signin_screen);
+                    context.push(AppRouter.signInScreen);
                   },
                   child: AppTextInter(
                     text: "Skip",
@@ -270,15 +269,15 @@ class OnBoardingWidget extends StatelessWidget {
   final String image;
 
   const OnBoardingWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.image,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
-    return Container(
+    return SizedBox(
       height: height, // Full screen height
       child: Center(
         child: Image.asset(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/screen/booking_details_screen.dart';
-import 'package:my_travel_kaki_app/features/discover/view/screen/discover_screen.dart';
 import 'package:my_travel_kaki_app/features/home/view/screen/filter_trip_screen.dart';
 
 import 'package:my_travel_kaki_app/features/profile/view/screen/term_condition_screen.dart';
@@ -26,26 +25,35 @@ import '../../features/static/onboarding/view/screen/on_boarding_screen.dart';
 import '../../features/trip_details/view/screen/trip_contact_info.dart';
 import '../../features/trip_details/view/screen/trip_details_screen.dart';
 
-
 class AppGoRouter {
   static GoRouter router = GoRouter(
     routes: [
-      _createRoute("/",  SplashScreen()),
-      // _createRoute("/",  TripDetailsScreen()),
-      // _createRoute("/",  FilterTripScreen()),
-      // _createRoute("/",  SearchScreen()),
-      _createRoute(AppRouter.onBoarding,  OnboardingScreenView()),
-      _createRoute(AppRouter.basic_info_screen,  BasicInfoScreen()),
-      _createRoute(AppRouter.custom_travel_detail_screen,  CustomTravelDetailScreen()),
-      _createRoute(AppRouter.sign_in_otp_screen,  SignInOtpScreen()),
-      _createRoute(AppRouter.email_verification_screen,  EmailVerificationScreen()),
-      _createRoute(AppRouter.signin_screen,  SigninScreen()),
-      _createRoute(AppRouter.signup_screen,  SignUpScreen()),
-      _createRoute(AppRouter.preference_screen,  PreferenceScreen()),
-      _createRoute(AppRouter.trip_details_screen,  TripDetailsScreen()),
-      _createRoute(AppRouter.trip_contact_info,  TripContactInfoScreen()),
-      _createRoute(AppRouter.search_screen,  SearchScreen()),
-      _createRoute(AppRouter.filter_trip_screen,  FilterTripScreen()),
+      _createRoute("/", SplashScreen()),
+      _createRoute(AppRouter.onBoarding, OnboardingScreenView()),
+      _createRoute(AppRouter.basicInfoScreen, BasicInfoScreen()),
+      _createRoute(
+          AppRouter.customTravelDetailScreen, CustomTravelDetailScreen()),
+      GoRoute(
+        path: AppRouter.signInOtpScreen,
+        name: 'signInOtpScreen', // optional if using goNamed/pushNamed
+        pageBuilder: (context, state) {
+          final email = state.extra as String? ?? '';
+          return _buildTransitionPage(
+            context,
+            state,
+            SignInOtpScreen(email: email),
+          );
+        },
+      ),
+      _createRoute(
+          AppRouter.emailVerificationScreen, EmailVerificationScreen()),
+      _createRoute(AppRouter.signInScreen, SigninScreen()),
+      _createRoute(AppRouter.signUpScreen, SignUpScreen()),
+      _createRoute(AppRouter.preferenceScreen, PreferenceScreen()),
+      _createRoute(AppRouter.tripDetailScreen, TripDetailsScreen()),
+      _createRoute(AppRouter.tripContactInfo, TripContactInfoScreen()),
+      _createRoute(AppRouter.searchScreen, SearchScreen()),
+      _createRoute(AppRouter.filterTripScreen, FilterTripScreen()),
 
       // _createRoute(AppRouter.notification, const NotificationScreen()),
       // _createRoute(AppRouter.appSetting, const AppSettings()),
@@ -86,19 +94,17 @@ class AppGoRouter {
       _createRoute(AppRouter.bottomNavBar, const BottomNavBar()),
       // _createRoute(AppRouter.navigationMenu, const DashboardView()),
       _createRoute(AppRouter.notification, const NotificationScreen()),
-      
+
 //       _createRoute("/", const DashboardView()),
       //-- Preeti
-      _createRoute(AppRouter.editProfile,  EditProfileScreen()),
-      _createRoute(AppRouter.editPreference,  EditPreferenceScreen()),
-      _createRoute(AppRouter.helpSupport,  HelpSupportScreen()),
-      _createRoute(AppRouter.termsNConditon,  TermsAndConditionsScreen()),
-      _createRoute(AppRouter.privacyPolicy,  PrivacyPolicyScreen()),
+      _createRoute(AppRouter.editProfile, EditProfileScreen()),
+      _createRoute(AppRouter.editPreference, EditPreferenceScreen()),
+      _createRoute(AppRouter.helpSupport, HelpSupportScreen()),
+      _createRoute(AppRouter.termsNConditon, TermsAndConditionsScreen()),
+      _createRoute(AppRouter.privacyPolicy, PrivacyPolicyScreen()),
 
       // -- Rohit
       // _createRoute("/",  OnboardingScreenView()),
-
-
     ],
   );
 
@@ -133,13 +139,13 @@ abstract class AppRouter {
   static const onBoarding = '/on-boarding';
   static const auth = '/auth';
 
-  static const basic_info_screen = '/basic_info_screen';
-  static const custom_travel_detail_screen = '/custom_travel_detail_screen';
-  static const sign_in_otp_screen = '/sign_in_otp_screen';
-  static const email_verification_screen = '/email_verification_screen';
-  static const signin_screen = '/signin_screen';
-  static const signup_screen = '/signup_screen';
-  static const preference_screen = '/preference_screen';
+  static const basicInfoScreen = '/basic_info_screen';
+  static const customTravelDetailScreen = '/custom_travel_detail_screen';
+  static const signInOtpScreen = '/sign_in_otp_screen';
+  static const emailVerificationScreen = '/email_verification_screen';
+  static const signInScreen = '/signin_screen';
+  static const signUpScreen = '/signup_screen';
+  static const preferenceScreen = '/preference_screen';
 
   static const bottomNavBar = '/bottom_nav_bar';
 
@@ -147,18 +153,17 @@ abstract class AppRouter {
   static const navigationMenu = '/navigation-menu';
 
   static const home = '/home';
-  static const search_screen = '/search_screen';
-  static const filter_trip_screen = '/filter_trip_screen';
+  static const searchScreen = '/search_screen';
+  static const filterTripScreen = '/filter_trip_screen';
   static const discover = '/discover';
   static const bookingHistory = '/bookingHistory';
-  static const trip_details_screen = '/trip_details_screen';
-  static const trip_contact_info = '/trip_contact_info';
+  static const tripDetailScreen = '/trip_details_screen';
+  static const tripContactInfo = '/trip_contact_info';
   static const profile = '/profile';
   static const editProfile = '/edit_profile_screen';
   static const editPreference = '/edit_preference';
 
   static const notification = '/notification';
-
 
   static const appSetting = '/app-setting';
   static const accountSetting = '/account-setting';

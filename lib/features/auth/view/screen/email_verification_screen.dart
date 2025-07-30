@@ -214,19 +214,16 @@
 //   }
 // }
 
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart'; // Import the Pinput package
-import 'package:my_travel_kaki_app/utils/components/textfeild/app_textfeild.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
-import '../../../../utils/components/textfeild/custom_textfield.dart';
 import '../../../../utils/constants/routers.dart';
 import '../../controller/signup_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -234,6 +231,8 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 class EmailVerificationScreen extends StatelessWidget {
   final SignupController controller = Get.put(SignupController());
   final TextEditingController emailController = TextEditingController();
+
+  EmailVerificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -243,14 +242,19 @@ class EmailVerificationScreen extends StatelessWidget {
       body: Stack(
         children: [
           // Background Image (already provided)
-          Image.asset(AppImages.auth_bg, fit: BoxFit.cover, height: double.infinity, width: double.infinity),
+          Image.asset(AppImages.auth_bg,
+              fit: BoxFit.cover,
+              height: double.infinity,
+              width: double.infinity),
           Positioned(
             top: height * 0.08, // Adjust position
             left: width * 0.07,
-            child : GestureDetector(
-                onTap: (){
+            child: GestureDetector(
+                onTap: () {
                   context.pop();
-                },child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                },
+                child:
+                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
           ),
           // Sign Up text positioned outside the white container
           Positioned(
@@ -293,13 +297,15 @@ class EmailVerificationScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   AppTextPoppins(
                     text: 'Let’s Verify Your Email',
-                    fontSize: AppSizer.fontSize16, color: Colors.black
-                    , fontWeight: FontWeight.w600,
+                    fontSize: AppSizer.fontSize16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
                   ),
                   AppTextPoppins(
-                    text: 'We sent your code to youremail@gmial.com, go ahead and enter it below.',
-                      fontSize: AppSizer.fontSize12, color: Colors.black45
-                  ),
+                      text:
+                          'We sent your code to youremail@gmial.com, go ahead and enter it below.',
+                      fontSize: AppSizer.fontSize12,
+                      color: Colors.black45),
                   SizedBox(height: 30),
                   // OTP Field with Pinput
                   Center(
@@ -314,9 +320,11 @@ class EmailVerificationScreen extends StatelessWidget {
                         height: 50,
                         textStyle: TextStyle(fontSize: 20, color: Colors.black),
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade200, // Light grey background color for each field
+                          color: Colors.grey
+                              .shade200, // Light grey background color for each field
                           // border: Border.all(color: Colors.grey.shade500), // Border color
-                          borderRadius: BorderRadius.circular(8), // Rounded corners
+                          borderRadius:
+                              BorderRadius.circular(8), // Rounded corners
                         ),
                       ),
                       // Adjust spacing between input fields
@@ -325,9 +333,11 @@ class EmailVerificationScreen extends StatelessWidget {
                         height: 50,
                         textStyle: TextStyle(fontSize: 20, color: Colors.black),
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade200, // Light grey background color for each field
+                          color: Colors.grey
+                              .shade200, // Light grey background color for each field
                           // border: Border.all(color: Colors.grey.shade500), // Border color
-                          borderRadius: BorderRadius.circular(8), // Rounded corners
+                          borderRadius:
+                              BorderRadius.circular(8), // Rounded corners
                         ),
                       ),
                       // separator: SizedBox(width: 12), // Space between each field
@@ -340,7 +350,7 @@ class EmailVerificationScreen extends StatelessWidget {
                     text: 'Verify OTP',
                     colour: AppColors.primary,
                     onPressed: () {
-                      context.push(AppRouter.basic_info_screen);
+                      context.push(AppRouter.basicInfoScreen);
                       controller.setEmail(emailController.text);
                       // Call OTP generation logic
                     },
@@ -350,12 +360,20 @@ class EmailVerificationScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      AppTextInter(text : 'I didn’t receive a code ', color: Colors.black, fontSize: AppSizer.fontSize14,),
+                      AppTextInter(
+                        text: 'I didn’t receive a code ',
+                        color: Colors.black,
+                        fontSize: AppSizer.fontSize14,
+                      ),
                       GestureDetector(
                         onTap: () {
                           // Resend OTP logic here
                         },
-                        child:  AppTextInter(text : ' Resend ', color: AppColors.primary, fontSize: AppSizer.fontSize14,),
+                        child: AppTextInter(
+                          text: ' Resend ',
+                          color: AppColors.primary,
+                          fontSize: AppSizer.fontSize14,
+                        ),
                       ),
                     ],
                   ),

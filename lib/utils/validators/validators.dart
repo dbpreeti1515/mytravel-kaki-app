@@ -107,4 +107,15 @@ class Validator {
     }
     return null;
   }
+
+  // VALIDATE OTP
+  static String? validateOtp(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter OTP';
+    }
+    if (value.length != 4) {
+      return 'Please enter valid 4-digit OTP';
+    }
+    return null;
+  }
 }

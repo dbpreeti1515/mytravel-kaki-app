@@ -9,7 +9,7 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
+    // final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(NavigationMenuController());
 
     return SafeArea(
@@ -20,7 +20,6 @@ class BottomNavBar extends StatelessWidget {
           onPageChanged: controller.onPageChanged,
           children: controller.pages,
         ),
-
         bottomNavigationBar: Container(
           height: height * 0.09,
           decoration: BoxDecoration(
@@ -59,7 +58,6 @@ class BottomNavBar extends StatelessWidget {
   }
 }
 
-
 class BottomNavBarItem extends StatelessWidget {
   final int index;
 
@@ -72,7 +70,7 @@ class BottomNavBarItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = NavigationMenuController.instance;
     return Obx(
-          () {
+      () {
         final isSelected = controller.selectedIndex.value == index;
         return Row(
           children: [

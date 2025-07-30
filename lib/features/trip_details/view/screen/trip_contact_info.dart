@@ -1,15 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
-import '../../../../utils/constants/app_text.dart';
 import '../../../../utils/constants/routers.dart';
 import '../../../booking_history/controller/booking_history_controller.dart';
 import '../../../booking_history/view/screen/booking_details_screen.dart';

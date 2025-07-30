@@ -146,12 +146,13 @@ import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/routers.dart';
 import '../../../auth/controller/signup_controller.dart';
 
 class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key});
+
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
@@ -173,7 +174,6 @@ class _SearchScreenState extends State<SearchScreen> {
     "Norway",
   ];
 
-
   List<String> _filteredDestinations = [];
 
   @override
@@ -186,14 +186,14 @@ class _SearchScreenState extends State<SearchScreen> {
   void _filterDestinations(String query) {
     final filtered = _destinations
         .where((destination) =>
-        destination.toLowerCase().contains(query.toLowerCase()))
+            destination.toLowerCase().contains(query.toLowerCase()))
         .toList();
     setState(() {
       _filteredDestinations = filtered;
     });
   }
-  final TextEditingController _searchController = TextEditingController();
 
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -234,7 +234,12 @@ class _SearchScreenState extends State<SearchScreen> {
                   color: Colors.white,
                 ),
                 SizedBox(width: width * 0.56),
-                GestureDetector(onTap : (){context.push(AppRouter.filter_trip_screen);},child: Image.asset(AppImages.filter_icon, height: height * 0.045)),
+                GestureDetector(
+                    onTap: () {
+                      context.push(AppRouter.filterTripScreen);
+                    },
+                    child: Image.asset(AppImages.filter_icon,
+                        height: height * 0.045)),
                 SizedBox(width: width * 0.03),
               ],
             ),
@@ -402,8 +407,8 @@ class _SearchScreenState extends State<SearchScreen> {
                       children: [
                         // Place 1 (with rounded top-left corner)
                         ClipRRect(
-                          borderRadius:
-                              BorderRadius.only(bottomLeft: Radius.circular(15)),
+                          borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(15)),
                           child: Stack(
                             children: [
                               Image.asset(AppImages.dummyPlaceFour,
@@ -440,8 +445,8 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                         SizedBox(width: width * 0.02),
                         ClipRRect(
-                          borderRadius:
-                              BorderRadius.only(bottomRight: Radius.circular(15)),
+                          borderRadius: BorderRadius.only(
+                              bottomRight: Radius.circular(15)),
                           child: Stack(
                             children: [
                               Image.asset(AppImages.dummyPlaceTwo,
@@ -467,7 +472,8 @@ class _SearchScreenState extends State<SearchScreen> {
                         elevation: 1,
                         child: Padding(
                           padding: EdgeInsets.symmetric(
-                              horizontal: width * 0.04, vertical: height * 0.02),
+                              horizontal: width * 0.04,
+                              vertical: height * 0.02),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -501,7 +507,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           CustomeButton(
                             text: "Search",
                             onPressed: () {
-                              context.push(AppRouter.filter_trip_screen);
+                              context.push(AppRouter.filterTripScreen);
                             },
                             textSize: AppSizer.fontSize14,
                             borderColor: AppColors.primary,

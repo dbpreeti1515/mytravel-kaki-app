@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_travel_kaki_app/utils/components/textfeild/app_textfeild.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
@@ -22,6 +21,8 @@ class CustomTravelDetailScreen extends StatelessWidget {
     'Female',
     'Other',
   ];
+
+  CustomTravelDetailScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -30,14 +31,19 @@ class CustomTravelDetailScreen extends StatelessWidget {
       body: Stack(
         children: [
           // Background Image (already provided)
-          Image.asset(AppImages.auth_bg, fit: BoxFit.cover, height: double.infinity, width: double.infinity),
+          Image.asset(AppImages.auth_bg,
+              fit: BoxFit.cover,
+              height: double.infinity,
+              width: double.infinity),
           Positioned(
             top: height * 0.08, // Adjust position
             left: width * 0.07,
-            child : GestureDetector(
-                onTap: (){
+            child: GestureDetector(
+                onTap: () {
                   context.pop();
-                },child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                },
+                child:
+                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
           ),
           // Sign Up text positioned outside the white container
           Positioned(
@@ -80,24 +86,30 @@ class CustomTravelDetailScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   AppTextPoppins(
                     text: 'Customize Your Travel Details',
-                    fontSize: AppSizer.fontSize16, color: Colors.black
-                    , fontWeight: FontWeight.w600,
+                    fontSize: AppSizer.fontSize16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
                   ),
                   AppTextPoppins(
-                    text: 'Enter your nationality, passport information, and other essential details to get started.',
-                    fontSize: AppSizer.fontSize14, color: Colors.black45
-                    , fontWeight: FontWeight.w500,
+                    text:
+                        'Enter your nationality, passport information, and other essential details to get started.',
+                    fontSize: AppSizer.fontSize14,
+                    color: Colors.black45,
+                    fontWeight: FontWeight.w500,
                   ),
                   SizedBox(height: 30),
-                  CustomDropDown(
+                  CustomDropDown(),
+                  SizedBox(
+                    height: AppRes.height * 0.031,
                   ),
-                  SizedBox(height: AppRes.height*0.031,),
                   // Email Field
                   CustomTextField(
                     label: 'Passport Number',
                     controller: passportController,
                   ),
-                  SizedBox(height: AppRes.height*0.04,),                  // Email Field
+                  SizedBox(
+                    height: AppRes.height * 0.04,
+                  ), // Email Field
                   CustomTextField(
                     label: 'Address',
                     controller: addressController,
@@ -105,14 +117,14 @@ class CustomTravelDetailScreen extends StatelessWidget {
                   ),
                   Expanded(
                     child: SizedBox(),
-                  ),                 // Email Field
+                  ), // Email Field
 
                   // Generate OTP Button
                   CustomeButton(
                     text: 'Next',
                     colour: AppColors.primary,
                     onPressed: () {
-                      context.push(AppRouter.preference_screen);
+                      context.push(AppRouter.preferenceScreen);
                       controller.setEmail(passportController.text);
                       // Call OTP generation logic
                     },

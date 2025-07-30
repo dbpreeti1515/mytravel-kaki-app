@@ -39,10 +39,10 @@ class TravelExperienceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final heightMedia = MediaQuery.sizeOf(context).height;
-    final widthMedia = MediaQuery.sizeOf(context).width;
+    // final widthMedia = MediaQuery.sizeOf(context).width;
     return GestureDetector(
-      onTap: (){
-        context.push(AppRouter.trip_details_screen);
+      onTap: () {
+        context.push(AppRouter.tripDetailScreen);
       },
       child: Container(
         width: width,
@@ -64,7 +64,8 @@ class TravelExperienceCard extends StatelessWidget {
           children: [
             /// Image
             ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(16)),
               child: Image.asset(
                 imagePath,
                 width: width,
@@ -117,7 +118,7 @@ class TravelExperienceCard extends StatelessWidget {
                     maxLines: 1,
                   ),
 
-                   SizedBox(height: heightMedia * 0.01),
+                  SizedBox(height: heightMedia * 0.01),
 
                   /// Location + Duration
                   AppTextInter(

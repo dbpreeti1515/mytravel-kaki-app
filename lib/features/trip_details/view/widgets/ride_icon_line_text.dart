@@ -10,7 +10,7 @@ import '../../../../utils/constants/app_svgs.dart';
 import '../../../../utils/helper/dotted_line.dart';
 import '../../../../utils/utils.dart';
 
-Widget RideIconLineText(String text, String icon_path, ) {
+Widget RideIconLineText(String text, String iconPath, ) {
   final dottedLineHeight =
   Utils.calculateDottedLineHeight(AppRes.appContext, text);
   // final dottedOneLineHeight = Utils.calculateDottedLineHeight(AppRes.appContext, "startAddress");
@@ -23,7 +23,7 @@ Widget RideIconLineText(String text, String icon_path, ) {
       Column(
         children: [
           SvgPicture.asset(
-            icon_path,
+            iconPath,
             height: AppSizer.width*0.04,
           ),
           SizedBox(
@@ -53,7 +53,7 @@ Widget RideIconLineText(String text, String icon_path, ) {
   );
 }
 
-Widget RideIconLineTextImage(String text, String icon_path,String image_path ) {
+Widget RideIconLineTextImage(String text, String iconPath,String imagePath ) {
   final dottedLineHeight =
   Utils.calculateDottedLineHeight(AppRes.appContext, text);
   final extraDottedLine =
@@ -68,7 +68,7 @@ Widget RideIconLineTextImage(String text, String icon_path,String image_path ) {
       Column(
         children: [
           SvgPicture.asset(
-            icon_path,
+            iconPath,
             height: AppSizer.width*0.04,
           ),
           SizedBox(

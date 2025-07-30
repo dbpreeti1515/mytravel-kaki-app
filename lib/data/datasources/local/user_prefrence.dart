@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
 import 'storage_utility.dart';
 import '../../../utils/extensions/extensions.dart';
 
 class UserPreferences {
-  final AppLocalStorage _storage = AppLocalStorage.instance();
+  final AppLocalStorage _storage = AppLocalStorage.instance;
 
   // -- Set isFirstTime
   Future<void> setIsFirstTime(bool isFirstTime) async {
@@ -52,6 +51,11 @@ class UserPreferences {
   // -- Get user-id
   Future<String> getUserId() async {
     return _storage.readData<String>("user_id") ?? "";
+  }
+
+  /// Stores full user data
+  Future<void> setUserData(Map<String, dynamic> userData) async {
+    await _storage.writeData('user_data', userData);
   }
 
   // -- Set user

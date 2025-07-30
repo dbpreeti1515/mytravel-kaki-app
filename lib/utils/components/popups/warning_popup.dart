@@ -21,7 +21,7 @@ class WarningPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
+    // final width = MediaQuery.sizeOf(context).width;
     return AlertDialog(
       title: AppTextPoppins(
         text: title,

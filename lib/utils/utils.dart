@@ -43,7 +43,7 @@ class Utils {
 
   // Calculate the height of the line based on the text
   static double calculateLineHeight(BuildContext context, String startAddress) {
-    final height = MediaQuery.sizeOf(context).height;
+    // final height = MediaQuery.sizeOf(context).height;
 
     // -- Calculate the height of the text
     final startAddressTextPainter = TextPainter(
@@ -60,7 +60,6 @@ class Utils {
     double totalHeight = startAddressTextPainter.height;
     return totalHeight;
   }
-
 
   // -- Datetime to 5.00 PM/AM
   static String formatTime(String dateTimeString) {
@@ -105,5 +104,4 @@ class Utils {
   static void onErrorHandler(Object? error, StackTrace stackTrace) {
     log("$error $stackTrace");
   }
-
 }

@@ -12,6 +12,7 @@ import '../../../utils/extensions/extensions.dart';
 
 typedef MapSS = Map<String, String>;
 typedef ResponseType = Map<String, dynamic>;
+typedef MapSD = Map<String, dynamic>;
 
 class NetworkApiServices {
   // -- Method to build the full URL with query parameters
@@ -27,9 +28,10 @@ class NetworkApiServices {
   }
 
   // SEND HTTP REQUEST WITH HEADER
-  Future sendHttpRequest({
+  Future<MapSD> sendHttpRequest({
     required Uri url,
     required HttpMethod method,
+    bool includeHeaders = true,
     MapSS? body,
     Map<String, String>? queryParams,
   }) async {

@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -61,7 +63,8 @@ class BookingDetailsScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: GestureDetector(
                 onTap: () {
-                  context.push(AppRouter.trip_details_screen);},
+                  context.push(AppRouter.tripDetailScreen);
+                },
                 child: Image.asset(
                   booking["imageUrl"] ?? AppImages.dummyPlaceFour,
                   width: w * 0.7,
@@ -350,7 +353,7 @@ Widget buildInputField(
 // ExpandableGuestCard widget
 class ExpandableGuestCard extends StatelessWidget {
   final int index;
-   bool isRemove ;
+  bool isRemove;
   final BookingDetilsController controller = Get.put(BookingDetilsController());
 
   ExpandableGuestCard({super.key, required this.index, this.isRemove = false});
@@ -418,8 +421,12 @@ class ExpandableGuestCard extends StatelessWidget {
                           keyboardType: TextInputType.number),
                       SizedBox(height: h * 0.015),
                       Align(
-                        alignment: Alignment.bottomRight,
-                          child: AppTextPoppins(text: "Remove", color: AppColors.errorColor, fontSize: AppSizer.fontSize12,)),
+                          alignment: Alignment.bottomRight,
+                          child: AppTextPoppins(
+                            text: "Remove",
+                            color: AppColors.errorColor,
+                            fontSize: AppSizer.fontSize12,
+                          )),
                     ],
                   )
                 else
