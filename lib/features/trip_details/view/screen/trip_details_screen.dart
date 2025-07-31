@@ -907,40 +907,6 @@ class ItineraryDayCard extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: 8),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.start,
-                  //   crossAxisAlignment: CrossAxisAlignment.start,
-                  //   mainAxisSize: MainAxisSize.min,
-                  //   children: [
-                  //     Column(
-                  //       children: [
-                  //         SvgPicture.asset(
-                  //           AppSvgs.logout_icon,
-                  //           height: AppSizer.width*0.04,
-                  //         ),
-                  //         SizedBox(
-                  //           height: AppSizer.height * 0.01,),
-                  //         CustomPaint(
-                  //           painter: DottedLinePainter(),
-                  //           size: Size(0, dottedLineHeight+dottedOneLineHeight),
-                  //         ),
-                  //       ],
-                  //     ),
-                  //     SizedBox(
-                  //       width: AppSizer.width * 0.04,
-                  //     ),
-                  //     SizedBox(
-                  //         width: AppSizer.width * 0.7,
-                  //         child: AppTextPoppins(
-                  //           text:
-                  //               "Welcome to Paris! Upon arrival at the airport, get driven to your hotel. Post check-in, spend the day at your  leisure, where you can relax or explore the city on your own.",
-                  //           maxLines: 40,
-                  //           fontSize: AppSizer.fontSize12,
-                  //           color: AppColors.textGrey,
-                  //         ),
-                  //     ),
-                  //   ],
-                  // )
 
                   //String text, String icon_path, double lineHeight
                   RideIconLineText(textArriveDetails, AppSvgs.ic_info),

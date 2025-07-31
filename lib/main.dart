@@ -9,11 +9,11 @@ import 'package:flutter/services.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // try {
-  //   await Firebase.initializeApp();
-  // } catch (e) {
-  //   print('🔥 Firebase init error: $e');
-  // }
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    print('🔥 Firebase init error: $e');
+  }
   await AppLocalStorage.init('myBucket');
   runApp(const MyApp());
 }
@@ -25,6 +25,18 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     AppRes.init(context);
 
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
+    );
+
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark, // black icons
+        statusBarBrightness: Brightness.light, // iOS support
+      ),
+    );
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
@@ -55,8 +67,7 @@ class MyApp extends StatelessWidget {
               colorScheme: const ColorScheme.light(
                 primary: AppColors.primary,
                 onPrimary: Colors.white,
-              )), // Apply the app theme
-          // key: navigatorKey,
+              )),
         ));
   }
 }

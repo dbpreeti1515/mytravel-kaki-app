@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "c"
+    namespace = "com.travel.my_travel_kaki_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

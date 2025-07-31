@@ -31,6 +31,19 @@ class AuthRepo {
     }
   }
 
+  // Goole Social sign IN
+  Future<MapSD> socialSignIn(MapSS body) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.socialLogin,
+          method: HttpMethod.post,
+          body: body,
+          includeHeaders: false);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 // Verify Otp
   Future<MapSD> otpVerify(MapSS body) async {
     try {

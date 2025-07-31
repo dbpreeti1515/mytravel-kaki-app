@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -9,18 +10,10 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
-import '../../controller/signup_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class CustomTravelDetailScreen extends StatelessWidget {
-  final SignupController controller = Get.put(SignupController());
-  final TextEditingController passportController = TextEditingController();
-  final TextEditingController addressController = TextEditingController();
-  final List<String> genders = [
-    'Male',
-    'Female',
-    'Other',
-  ];
+  final CreateProfileController controller = Get.put(CreateProfileController());
 
   CustomTravelDetailScreen({super.key});
   @override
@@ -98,21 +91,27 @@ class CustomTravelDetailScreen extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                   SizedBox(height: 30),
-                  CustomDropDown(),
+                  CustomDropDown2(
+                    hintText: 'Select Country',
+                    listOfItems: controller.nationality,
+                    title: 'Nationality',
+                  ),
                   SizedBox(
                     height: AppRes.height * 0.031,
                   ),
                   // Email Field
                   CustomTextField(
+                    hintText: 'Enter your passport number',
                     label: 'Passport Number',
-                    controller: passportController,
+                    controller: controller.passportController,
                   ),
                   SizedBox(
                     height: AppRes.height * 0.04,
                   ), // Email Field
                   CustomTextField(
+                    hintText: 'Enter your full address',
                     label: 'Address',
-                    controller: addressController,
+                    controller: controller.addressController,
                     maxLines: 2,
                   ),
                   Expanded(
@@ -125,7 +124,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                     colour: AppColors.primary,
                     onPressed: () {
                       context.pushNamed(RouteConstants.preferenceScreen);
-                      controller.setEmail(passportController.text);
+                      // controller.setEmail(passportController.text);
                       // Call OTP generation logic
                     },
                   ),

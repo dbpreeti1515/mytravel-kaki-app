@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
@@ -6,10 +5,10 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:http/http.dart' as http;
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/models/sign_in_model.dart';
+import 'package:my_travel_kaki_app/features/auth/models/social_login_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -95,47 +94,80 @@ class SignInScreenController extends GetxController {
 
   Future<void> userSignInWithGoogle(BuildContext context) async {
     try {
-      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-      if (googleUser == null) return; // User canceled
+      context.loaderOverlay.show();
 
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      // Step 1: Google Sign In
+      final googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) {
+        context.loaderOverlay.hide();
+        return; // User cancelled
+      }
 
+      final googleAuth = await googleUser.authentication;
+
+      // Step 2: Get Firebase Credential
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
-      // Sign in with Firebase
+      // Step 3: Firebase Sign In
       final userCredential =
           await FirebaseAuth.instance.signInWithCredential(credential);
       final user = userCredential.user;
 
-      if (user != null) {
-        // ✅ Call your API here
-        final body = {
-          "socialId": user.uid,
-          "socialType": "google",
-          "email": user.email,
-          "name": user.displayName,
-          "deviceToken": "some-device-token"
-        };
+      if (user == null) {
+        throw Exception("Firebase authentication failed.");
+      }
 
-        final res = await http.post(
-          Uri.parse("https://kaki-server.onrender.com/user/auth/social-login"),
-          headers: {"Content-Type": "application/json"},
-          body: json.encode(body),
+      // Step 4: Call your backend social login API
+      final body = {
+        "socialId": user.uid,
+        "socialType": "google",
+        "email": user.email ?? "",
+        "name": user.displayName ?? "",
+        "deviceToken": "some-device-token" // Replace with actual device token
+      };
+
+      final value = await authRepo.socialSignIn(body);
+      final socialLoginModel = SocialLoginModel.fromJson(value);
+      final userData = socialLoginModel.data;
+
+      // Step 5: Handle success
+      if (socialLoginModel.status == true && userData != null) {
+        log("✅ Google Sign In Success");
+        log("📧 Email: ${userData.email}");
+        log("📦 Data: ${userData.toJson()}");
+
+        Fluttertoast.showToast(
+          msg: socialLoginModel.message ?? "Login successful",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
         );
 
-        if (res.statusCode == 200) {
-          log("✅ Login success: ${res.body}");
-          // Navigate to next screen
-        } else {
-          log("❌ Server error: ${res.body}");
+        // Navigate to bottom nav screen
+        if (context.mounted) {
+          context.goNamed(RouteConstants.bottomNavBar);
         }
+
+        clearControllers();
+      } else {
+        throw Exception(socialLoginModel.message ?? "Google Sign In failed");
       }
-    } catch (e, st) {
-      log("❌ Google SignIn Exception: $e\n$st");
+    } catch (e, stackTrace) {
+      log("❌ Exception during Google Sign In",
+          error: e, stackTrace: stackTrace);
+      Fluttertoast.showToast(
+        msg: "Something went wrong: ${e.toString()}",
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
     }
   }
 }

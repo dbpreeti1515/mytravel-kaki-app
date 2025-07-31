@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -9,18 +10,17 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
-import '../../controller/signup_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class BasicInfoScreen extends StatelessWidget {
-  final SignupController controller = Get.put(SignupController());
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController ageController = TextEditingController();
-  final List<String> genders = [
-    'Male',
-    'Female',
-    'Other',
-  ];
+  final CreateProfileController controller = Get.put(CreateProfileController());
+  // final TextEditingController nameController = TextEditingController();
+  // final TextEditingController ageController = TextEditingController();
+  // final List<String> genders = [
+  //   'Male',
+  //   'Female',
+  //   'Other',
+  // ];
 
   BasicInfoScreen({super.key});
   @override
@@ -98,22 +98,25 @@ class BasicInfoScreen extends StatelessWidget {
                   SizedBox(height: 30),
                   // Email Field
                   CustomTextField(
+                    hintText: 'Enter your name',
                     label: 'Name',
-                    controller: nameController,
+                    controller: controller.nameController,
                   ),
                   SizedBox(
                     height: AppRes.height * 0.04,
                   ), // Email Field
                   CustomTextField(
+                    hintText: 'Enter your age',
                     label: 'Your Age',
-                    controller: ageController,
+                    controller: controller.ageController,
                   ),
                   SizedBox(
                     height: AppRes.height * 0.04,
                   ), // Email Field
                   CustomDropDown2(
                     title: "Gender",
-                    gender: genders,
+                    listOfItems: controller.genders,
+                    hintText: 'Gender',
                   ),
                   SizedBox(
                     height: AppRes.height * 0.1,
@@ -125,7 +128,6 @@ class BasicInfoScreen extends StatelessWidget {
                     onPressed: () {
                       context
                           .pushNamed(RouteConstants.customTravelDetailScreen);
-                      controller.setEmail(nameController.text);
                       // Call OTP generation logic
                     },
                   ),
