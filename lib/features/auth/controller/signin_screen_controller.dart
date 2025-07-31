@@ -1,16 +1,20 @@
+import 'dart:convert';
 import 'dart:developer';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:http/http.dart' as http;
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/models/sign_in_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 
-class SignInController extends GetxController {
+class SignInScreenController extends GetxController {
   //---------------------------------------controller-----------------------------------
   TextEditingController emailController = TextEditingController();
 
@@ -51,7 +55,8 @@ class SignInController extends GetxController {
 
         // Navigate
         if (context.mounted) {
-          context.push(AppRouter.signInOtpScreen);
+          context.pushNamed(RouteConstants.signInOtpScreen,
+              extra: emailController.text);
         }
 
         Fluttertoast.showToast(
@@ -86,9 +91,51 @@ class SignInController extends GetxController {
     }
   }
 
-  @override
-  void onClose() {
-    emailController.dispose();
-    super.onClose();
+  // google sign in
+
+  Future<void> userSignInWithGoogle(BuildContext context) async {
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) return; // User canceled
+
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      // Sign in with Firebase
+      final userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
+      final user = userCredential.user;
+
+      if (user != null) {
+        // ✅ Call your API here
+        final body = {
+          "socialId": user.uid,
+          "socialType": "google",
+          "email": user.email,
+          "name": user.displayName,
+          "deviceToken": "some-device-token"
+        };
+
+        final res = await http.post(
+          Uri.parse("https://kaki-server.onrender.com/user/auth/social-login"),
+          headers: {"Content-Type": "application/json"},
+          body: json.encode(body),
+        );
+
+        if (res.statusCode == 200) {
+          log("✅ Login success: ${res.body}");
+          // Navigate to next screen
+        } else {
+          log("❌ Server error: ${res.body}");
+        }
+      }
+    } catch (e, st) {
+      log("❌ Google SignIn Exception: $e\n$st");
+    }
   }
 }

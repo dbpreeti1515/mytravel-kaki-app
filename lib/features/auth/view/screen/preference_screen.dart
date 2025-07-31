@@ -89,7 +89,7 @@
 //                     text: 'Continue',
 //                     colour: AppColors.primary,
 //                     onPressed: () {
-//                       context.push(AppRouter.bottomNavBar);
+//                       context.pushNamed(AppRouter.bottomNavBar);
 //
 //                     },
 //                   ),
@@ -108,6 +108,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/signup_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -115,7 +116,6 @@ import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 
 import '../../../../utils/constants/app_sizes.dart';
-import '../../../../utils/constants/routers.dart';
 
 // Ensure the correct controller is imported
 
@@ -209,8 +209,8 @@ class PreferenceScreen extends StatelessWidget {
                     child: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 3,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
+                        crossAxisSpacing: width * .02,
+                        mainAxisSpacing: width * .05,
                       ),
                       itemCount: preferences.length,
                       itemBuilder: (context, index) {
@@ -265,7 +265,7 @@ class PreferenceScreen extends StatelessWidget {
                     text: 'Continue',
                     colour: AppColors.primary,
                     onPressed: () {
-                      context.push(AppRouter.bottomNavBar);
+                      context.pushNamed(RouteConstants.bottomNavBar);
                     },
                   ),
                 ],

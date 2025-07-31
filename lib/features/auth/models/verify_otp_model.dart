@@ -1,11 +1,11 @@
-class SignInOtpModel {
+class VerifyOtpModel {
   bool? status;
   String? message;
   OtpVerifyData? data;
 
-  SignInOtpModel({this.status, this.message, this.data});
+  VerifyOtpModel({this.status, this.message, this.data});
 
-  SignInOtpModel.fromJson(Map<String, dynamic> json) {
+  VerifyOtpModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     data = json['data'] != null ? OtpVerifyData.fromJson(json['data']) : null;
@@ -27,7 +27,7 @@ class OtpVerifyData {
   String? email;
   bool? isVerified;
   bool? isFormComplete;
-  bool? isPushNotificationEnabled;
+  bool? ispushNamedNotificationEnabled;
   String? token;
 
   OtpVerifyData(
@@ -35,7 +35,7 @@ class OtpVerifyData {
       this.email,
       this.isVerified,
       this.isFormComplete,
-      this.isPushNotificationEnabled,
+      this.ispushNamedNotificationEnabled,
       this.token});
 
   OtpVerifyData.fromJson(Map<String, dynamic> json) {
@@ -43,7 +43,7 @@ class OtpVerifyData {
     email = json['email'];
     isVerified = json['isVerified'];
     isFormComplete = json['isFormComplete'];
-    isPushNotificationEnabled = json['isPushNotificationEnabled'];
+    ispushNamedNotificationEnabled = json['ispushNamedNotificationEnabled'];
     token = json['token'];
   }
 
@@ -53,7 +53,7 @@ class OtpVerifyData {
     data['email'] = email;
     data['isVerified'] = isVerified;
     data['isFormComplete'] = isFormComplete;
-    data['isPushNotificationEnabled'] = isPushNotificationEnabled;
+    data['ispushNamedNotificationEnabled'] = ispushNamedNotificationEnabled;
     data['token'] = token;
     return data;
   }

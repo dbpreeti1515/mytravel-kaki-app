@@ -142,12 +142,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/text/app_text.dart';
-import '../../../../utils/constants/routers.dart';
 import '../../../auth/controller/signup_controller.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -236,7 +236,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 SizedBox(width: width * 0.56),
                 GestureDetector(
                     onTap: () {
-                      context.push(AppRouter.filterTripScreen);
+                      context.pushNamed(RouteConstants.filterTripScreen);
                     },
                     child: Image.asset(AppImages.filter_icon,
                         height: height * 0.045)),
@@ -507,7 +507,8 @@ class _SearchScreenState extends State<SearchScreen> {
                           CustomeButton(
                             text: "Search",
                             onPressed: () {
-                              context.push(AppRouter.filterTripScreen);
+                              context
+                                  .pushNamed(RouteConstants.filterTripScreen);
                             },
                             textSize: AppSizer.fontSize14,
                             borderColor: AppColors.primary,

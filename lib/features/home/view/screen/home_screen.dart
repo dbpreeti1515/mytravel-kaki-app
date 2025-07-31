@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/widgets/travel_experience_card.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_svgs.dart';
 
@@ -60,7 +60,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     InkWell(
                         onTap: () {
-                          context.push(AppRouter.notification);
+                          context.pushNamed(RouteConstants.notification);
                         },
                         child: SvgPicture.asset(AppSvgs.notificationIcon)),
                   ],
@@ -74,7 +74,7 @@ class HomeScreen extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 child: GestureDetector(
                   onTap: () {
-                    context.push(AppRouter.searchScreen);
+                    context.pushNamed(RouteConstants.searchScreen);
                   },
                   child: Container(
                     height: 48,

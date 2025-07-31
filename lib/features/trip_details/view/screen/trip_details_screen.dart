@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 
 import '../controller/trip_controller.dart';
 import '../widgets/ride_icon_line_text.dart';
@@ -322,7 +322,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             CustomeButton(
               text: "Book Now!",
               onPressed: () {
-                context.push(AppRouter.tripContactInfo);
+                context.pushNamed(RouteConstants.tripContactInfo);
               },
               buttonWidth: 30,
               verticalPadding: 1,

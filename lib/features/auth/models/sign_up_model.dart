@@ -27,21 +27,21 @@ class SignUpData {
   String? email;
   bool? isVerified;
   bool? isFormComplete;
-  bool? isPushNotificationEnabled;
+  bool? ispushNamedNotificationEnabled;
 
   SignUpData(
       {this.sId,
       this.email,
       this.isVerified,
       this.isFormComplete,
-      this.isPushNotificationEnabled});
+      this.ispushNamedNotificationEnabled});
 
   SignUpData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     email = json['email'];
     isVerified = json['isVerified'];
     isFormComplete = json['isFormComplete'];
-    isPushNotificationEnabled = json['isPushNotificationEnabled'];
+    ispushNamedNotificationEnabled = json['ispushNamedNotificationEnabled'];
   }
 
   Map<String, dynamic> toJson() {
@@ -50,7 +50,7 @@ class SignUpData {
     data['email'] = email;
     data['isVerified'] = isVerified;
     data['isFormComplete'] = isFormComplete;
-    data['isPushNotificationEnabled'] = isPushNotificationEnabled;
+    data['ispushNamedNotificationEnabled'] = ispushNamedNotificationEnabled;
     return data;
   }
 

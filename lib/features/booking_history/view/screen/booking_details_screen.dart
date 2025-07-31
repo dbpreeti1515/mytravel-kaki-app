@@ -5,13 +5,12 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_detils_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
-
-import '../../../../utils/constants/routers.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   BookingDetailsScreen({
@@ -63,7 +62,7 @@ class BookingDetailsScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: GestureDetector(
                 onTap: () {
-                  context.push(AppRouter.tripDetailScreen);
+                  context.pushNamed(RouteConstants.tripDetailScreen);
                 },
                 child: Image.asset(
                   booking["imageUrl"] ?? AppImages.dummyPlaceFour,

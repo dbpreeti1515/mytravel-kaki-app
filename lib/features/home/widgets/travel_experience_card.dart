@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 
 import '../../../utils/components/text/app_text.dart';
 import '../../../utils/constants/app_svgs.dart';
@@ -42,7 +42,7 @@ class TravelExperienceCard extends StatelessWidget {
     // final widthMedia = MediaQuery.sizeOf(context).width;
     return GestureDetector(
       onTap: () {
-        context.push(AppRouter.tripDetailScreen);
+        context.pushNamed(RouteConstants.tripDetailScreen);
       },
       child: Container(
         width: width,

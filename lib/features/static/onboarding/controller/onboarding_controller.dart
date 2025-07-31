@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 
 import '../../../../data/datasources/local/user_prefrence.dart';
 
@@ -22,7 +22,7 @@ class OnboardingScreenController extends GetxController {
       // If it's the last page, navigate to the login screen
       final prefs = UserPreferences();
       prefs.setIsFirstTime(false);
-      context.go(AppRouter.signInScreen);
+      context.goNamed(RouteConstants.signInScreen);
     } else {
       currentIndex.value = currentIndex.value + 1;
       pageController.nextPage(
@@ -36,7 +36,7 @@ class OnboardingScreenController extends GetxController {
   void skipToEnd(BuildContext context) {
     final prefs = UserPreferences();
     prefs.setIsFirstTime(false);
-    context.go(AppRouter.signInScreen);
+    context.goNamed(RouteConstants.signInScreen);
   }
 
   // Go to the previous page when swipe right

@@ -7,8 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/auth/models/sign_up_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 
 class SignupController extends GetxController {
   var email = ''.obs;
@@ -64,7 +64,8 @@ class SignupController extends GetxController {
         log("Data: ${signUpModel.data?.toJson()}");
 
         // Navigate
-        context.go(AppRouter.emailVerificationScreen);
+        context.goNamed(RouteConstants.emailVerificationScreen,
+            extra: emailController.text);
 
         Fluttertoast.showToast(
           msg: signUpModel.message ?? "OTP sent to your email",

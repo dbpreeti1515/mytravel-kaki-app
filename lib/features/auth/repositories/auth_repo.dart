@@ -31,12 +31,13 @@ class AuthRepo {
     }
   }
 
-  Future<MapSD> otpVerify(MapSS data) async {
+// Verify Otp
+  Future<MapSD> otpVerify(MapSS body) async {
     try {
       return await services.sendHttpRequest(
         url: AppUrls.verifyOtp,
         method: HttpMethod.post,
-        body: data,
+        body: body,
         includeHeaders: false,
       );
     } catch (e) {

@@ -1,19 +1,25 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/storage_utility.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/app_routes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // try {
+  //   await Firebase.initializeApp();
+  // } catch (e) {
+  //   print('🔥 Firebase init error: $e');
+  // }
   await AppLocalStorage.init('myBucket');
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -27,7 +33,7 @@ class MyApp extends StatelessWidget {
     return GlobalLoaderOverlay(
         duration: Durations.medium4,
         reverseDuration: Durations.medium4,
-        overlayColor: Colors.grey.withOpacity(0.6),
+        overlayColor: Colors.grey.withAlpha((0.6 * 255).round()),
         overlayWidgetBuilder: (_) {
           //ignored progress for the moment
           return Center(
@@ -36,10 +42,14 @@ class MyApp extends StatelessWidget {
         },
         child: MaterialApp.router(
           debugShowCheckedModeBanner: false, // Disable the debug banner
-          routeInformationParser: AppGoRouter.router.routeInformationParser,
-          routerDelegate: AppGoRouter.router.routerDelegate,
-          routeInformationProvider: AppGoRouter.router.routeInformationProvider,
-          title: 'MyTravelKaki', // Set the app title
+
+          //---------------------------------------------- Routing ----------------------------
+          routeInformationParser: AppRouter.router.routeInformationParser,
+          routerDelegate: AppRouter.router.routerDelegate,
+          routeInformationProvider: AppRouter.router.routeInformationProvider,
+
+          //----------------------------------------------Set Up---------------------------
+          title: 'MyTravelKaki',
           theme: ThemeData(
               scaffoldBackgroundColor: AppColors.appScaffold,
               colorScheme: const ColorScheme.light(

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
-import '../../../../utils/constants/routers.dart';
 import '../../controller/signup_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
@@ -123,7 +123,8 @@ class BasicInfoScreen extends StatelessWidget {
                     text: 'Next',
                     colour: AppColors.primary,
                     onPressed: () {
-                      context.push(AppRouter.customTravelDetailScreen);
+                      context
+                          .pushNamed(RouteConstants.customTravelDetailScreen);
                       controller.setEmail(nameController.text);
                       // Call OTP generation logic
                     },

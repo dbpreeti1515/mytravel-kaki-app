@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_travel_kaki_app/features/auth/controller/sign_in_controller.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/signin_screen_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-import 'package:my_travel_kaki_app/utils/constants/routers.dart';
 import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class SigninScreen extends StatelessWidget {
-  final SignInController controller = Get.put(SignInController());
+  final SignInScreenController controller = Get.put(SignInScreenController());
   final formKey = GlobalKey<FormState>();
 
   SigninScreen({super.key});
@@ -93,6 +93,9 @@ class SigninScreen extends StatelessWidget {
                             return;
                           }
                           controller.signInUser(context);
+                          // context.pushNamed(
+                          //   RouteConstants.signInOtpScreen,
+                          // );
                         }),
                     SizedBox(height: 20),
                     Row(
@@ -105,7 +108,7 @@ class SigninScreen extends StatelessWidget {
                         ),
                         GestureDetector(
                           onTap: () {
-                            context.push(AppRouter.signUpScreen);
+                            context.pushNamed(RouteConstants.signUpScreen);
                           },
                           child: AppTextInter(
                             text: ' Sign Up ',
@@ -140,11 +143,12 @@ class SigninScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          _buildSocialButton(
-                              AppSvgs.ic_google, "Sign up with Google", width),
+                          _buildSocialButton(() {
+                            controller.userSignInWithGoogle(context);
+                          }, AppSvgs.ic_google, "Sign up with Google", width),
                           SizedBox(height: height * 0.02),
-                          _buildSocialButton(
-                              AppSvgs.ic_apple, "Sign up with Apple", width),
+                          _buildSocialButton(() {}, AppSvgs.ic_apple,
+                              "Sign up with Apple", width),
                           SizedBox(height: height * 0.04),
                           Padding(
                             padding:
@@ -171,9 +175,10 @@ class SigninScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialButton(String icon, String text, double width) {
+  Widget _buildSocialButton(
+      Function()? onTap, String icon, String text, double width) {
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         width: width * 0.8,
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
@@ -295,7 +300,7 @@ class SigninScreen extends StatelessWidget {
 //                     text: 'Generate OTP',
 //                     colour: AppColors.primary,
 //                     onPressed: () {
-// context.push(AppRouter.sign_in_otp_screen);
+// context.pushNamed(AppRouter.sign_in_otp_screen);
 //                     },
 //                   ),
 //                   SizedBox(height: 20),
@@ -310,7 +315,7 @@ class SigninScreen extends StatelessWidget {
 //                       ),
 //                       GestureDetector(
 //                         onTap: () {
-// context.push(AppRouter.signup_screen);
+// context.pushNamed(AppRouter.signup_screen);
 //                         },
 //                         child: AppTextInter(
 //                           text: ' Sign Up ',

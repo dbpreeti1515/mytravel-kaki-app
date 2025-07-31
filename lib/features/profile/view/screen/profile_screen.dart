@@ -9,6 +9,7 @@
 //
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
@@ -17,7 +18,6 @@ import '../../../../utils/constants/app_images.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../utils/constants/app_svgs.dart';
-import '../../../../utils/constants/routers.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -31,13 +31,13 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.profileUnselected,
           label: "Personal Info",
           onTap: () {
-            context.push(AppRouter.editProfile);
+            context.pushNamed(RouteConstants.editProfile);
           }),
       ProfileItemModel(
           icon: AppSvgs.filterIcon,
           label: "Travel Preferences",
           onTap: () {
-            context.push(AppRouter.editPreference);
+            context.pushNamed(RouteConstants.editPreference);
           }),
       ProfileItemModel(
           icon: AppSvgs.cardIcon, label: "Saved Cards", onTap: () {}),
@@ -49,33 +49,33 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.likeIcon,
           label: "Help & Support",
           onTap: () {
-            context.push(AppRouter.helpSupport);
+            context.pushNamed(RouteConstants.helpSupport);
           }),
       ProfileItemModel(
           icon: AppSvgs.bookIcon,
           label: "Terms and Conditions",
           onTap: () {
-            context.push(AppRouter.termsNConditon);
+            context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,
           label: "Privacy Policy",
           onTap: () {
-            context.push(AppRouter.privacyPolicy);
+            context.pushNamed(RouteConstants.privacyPolicy);
           }),
       ProfileItemModel(
           icon: AppSvgs.logout_icon,
           isLogoutDelete: true,
           label: "Logout",
           onTap: () {
-            context.pushReplacement(AppRouter.signInScreen);
+            context.goNamed(RouteConstants.signInScreen);
           }),
       ProfileItemModel(
           icon: AppSvgs.delete_icon,
           isLogoutDelete: true,
           label: "Delete Account",
           onTap: () {
-            context.pushReplacement(AppRouter.signInScreen);
+            context.goNamed(RouteConstants.signInScreen);
           }),
     ];
 

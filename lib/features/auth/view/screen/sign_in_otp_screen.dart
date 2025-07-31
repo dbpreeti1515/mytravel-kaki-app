@@ -139,16 +139,14 @@ class SignInOtpScreen extends StatelessWidget {
                       text: 'Verify OTP',
                       colour: AppColors.primary,
                       onPressed: () {
-                        if (controller.formKey.currentState!.validate()) {
-                          return;
-                        }
+                        // if (controller.formKey.currentState!.validate()) {
+                        //   return;
+                        // }
                         controller.verifyOtp(context, email);
-
-                        // context.push(AppRouter.bottomNavBar);
+                        // context.pushNamed(RouteConstants.bottomNavBar);
                       },
                     ),
                     SizedBox(height: 20),
-                    // Sign in link
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

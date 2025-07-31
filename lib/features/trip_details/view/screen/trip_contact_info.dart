@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
-import '../../../../utils/constants/routers.dart';
 import '../../../booking_history/controller/booking_history_controller.dart';
 import '../../../booking_history/view/screen/booking_details_screen.dart';
 import '../../../booking_history/view/widgets/booking_card.dart';
@@ -17,8 +17,8 @@ class TripContactInfoScreen extends StatelessWidget {
       Get.put(BookingHistoryController());
 
   final nameController = TextEditingController(text: "Kevin Khoo");
-  final emailController = TextEditingController(text : "Kevin_khoo@gmail.com");
-  final passwordController = TextEditingController(text : "J89563356");
+  final emailController = TextEditingController(text: "Kevin_khoo@gmail.com");
+  final passwordController = TextEditingController(text: "J89563356");
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +56,8 @@ class TripContactInfoScreen extends StatelessWidget {
                     children: controller.currentList
                         .map((booking) => GestureDetector(
                               onTap: () {
-                                context.push(AppRouter.bookingDetails);
+                                context
+                                    .pushNamed(RouteConstants.bookingDetails);
                                 print(
                                     "--------------------bookingdetails-------screen navigate-------");
                               },
@@ -103,10 +104,11 @@ class TripContactInfoScreen extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                buildInputField(context, "Name", nameController),
+                                buildInputField(
+                                    context, "Name", nameController),
                                 SizedBox(height: height * 0.015),
-                                buildInputField(context, "Email",
-                                    emailController),
+                                buildInputField(
+                                    context, "Email", emailController),
                                 SizedBox(height: height * 0.015),
                                 buildInputField(context, "Passport number",
                                     passwordController),
@@ -137,15 +139,24 @@ class TripContactInfoScreen extends StatelessWidget {
                   SizedBox(
                     height: height * 0.01,
                   ),
-                  CustomeButton(text: "Add Guest", onPressed: (){}, colour: Colors.white, borderWidth : 1, textColour: Colors.black87, borderColor: AppColors.primary,)
-                  ,SizedBox(
+                  CustomeButton(
+                    text: "Add Guest",
+                    onPressed: () {},
+                    colour: Colors.white,
+                    borderWidth: 1,
+                    textColour: Colors.black87,
+                    borderColor: AppColors.primary,
+                  ),
+                  SizedBox(
                     height: height * 0.02,
                   ),
-                  CustomeButton(text: "Next", onPressed: (){},),
+                  CustomeButton(
+                    text: "Next",
+                    onPressed: () {},
+                  ),
                   SizedBox(
                     height: height * 0.08,
                   ),
-
                 ],
               ),
             ),
@@ -155,5 +166,3 @@ class TripContactInfoScreen extends StatelessWidget {
     );
   }
 }
-
-

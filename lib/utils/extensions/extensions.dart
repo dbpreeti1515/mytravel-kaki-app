@@ -5,7 +5,7 @@ import '../constants/enums.dart';
 
 // This extension is used to navigate to a new screen
 extension NavigationExtensions on BuildContext {
-  void pushNamedRoute(String routeName) {
+  void pushNamedNamedRoute(String routeName) {
     Navigator.pushNamed(this, routeName);
   }
 }
@@ -17,7 +17,7 @@ extension Log on Object {
 }
 
 extension NavigationExtension on NavigatorState {
-  Future pushScreen(Widget screen) async {
+  Future pushNamedScreen(Widget screen) async {
     return Navigator.push(
       context,
       MaterialPageRoute(
