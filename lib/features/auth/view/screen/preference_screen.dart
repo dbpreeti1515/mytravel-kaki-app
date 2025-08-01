@@ -270,7 +270,6 @@ class PreferenceScreen extends StatelessWidget {
                       print(controller.genderController.valueSelected.value);
                       print(controller
                           .nationalityDropdownController.valueSelected.value);
-                      print(controller.passportController.text);
                       print(controller.selectedPreferences);
                       controller.createUserProfile(context);
                       // context.pushNamed(RouteConstants.bottomNavBar);
