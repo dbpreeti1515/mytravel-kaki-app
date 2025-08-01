@@ -109,6 +109,9 @@ class SigninScreen extends StatelessWidget {
                           ),
                           GestureDetector(
                             onTap: () {
+                              if (formKey.currentState!.validate()) {
+                                return;
+                              }
                               context.pushNamed(RouteConstants.signUpScreen);
                             },
                             child: AppTextInter(
@@ -182,7 +185,8 @@ class SigninScreen extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: width * 0.8,
+        alignment: Alignment.center,
+        width: width * 0.85,
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.black),

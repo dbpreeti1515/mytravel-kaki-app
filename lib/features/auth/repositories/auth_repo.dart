@@ -57,4 +57,21 @@ class AuthRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> createProfile(MapSD body, String token) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.createProfile,
+        method: HttpMethod.post,
+        body: body,
+        headers: {
+          "Authorization": "Bearer $token", // ✅ Send as Bearer token
+          "Content-Type": "application/json"
+        },
+        useToken: false, // ✅ You're manually passing the token
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../../../utils/constants/enums.dart';
@@ -180,6 +181,111 @@ class NetworkApiServices {
       return responseJson;
     } on SocketException {
       throw FetchDataException("No Internet Connection");
+    }
+  }
+
+// for using to
+  Future<dynamic> sendHttpRequest0({
+    required Uri url,
+    required HttpMethod method,
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParams,
+    List<Map<String, dynamic>>? files, // List of file maps
+    Map<String, String>? headers,
+    bool useToken = false,
+  }) async {
+    // Check for internet connection
+    var connectivityResult = await Connectivity().checkConnectivity();
+    if (connectivityResult == ConnectivityResult.none) {
+      throw FetchDataException(
+          "No Internet Connection. Please check your network settings.");
+    }
+
+    // Append query params if any
+    final uri = queryParams != null && queryParams.isNotEmpty
+        ? url.replace(queryParameters: {
+            ...url.queryParameters,
+            ...queryParams,
+          })
+        : url;
+
+    print('🌐 Full URI: $uri');
+
+    // Get headers
+    Map<String, String> requestHeaders = headers ?? {};
+
+    if (headers == null && useToken) {
+      requestHeaders =
+          await UserPreferences().getHeader(); // from local storage
+    }
+
+    print('📦 Final Headers: $requestHeaders');
+
+    try {
+      http.BaseRequest request;
+
+      // If files are present, use Multipart request
+      if (files != null && files.isNotEmpty) {
+        print('📁 Preparing Multipart Request...');
+        if (method == HttpMethod.get) {
+          throw FetchDataException(
+              "GET method is not supported for multipart requests.");
+        }
+
+        final multipartRequest = http.MultipartRequest(method.name, uri)
+          ..headers.addAll(requestHeaders);
+
+        // Add body
+        body?.forEach((key, value) {
+          multipartRequest.fields[key] = value.toString();
+        });
+
+        // Add files
+        for (var fileMap in files) {
+          for (var entry in fileMap.entries) {
+            final key = entry.key;
+            final path = entry.value;
+            print("🖼️ Adding file to multipart - key: $key, path: $path");
+            multipartRequest.files
+                .add(await http.MultipartFile.fromPath(key, path));
+          }
+        }
+
+        print("🧾 Multipart Fields: ${multipartRequest.fields}");
+        request = multipartRequest;
+      } else {
+        print('📤 Preparing JSON Request...');
+        final httpRequest = http.Request(method.name, uri)
+          ..headers.addAll(requestHeaders);
+
+        if (method != HttpMethod.get && body != null) {
+          httpRequest.headers["Content-Type"] = "application/json";
+          httpRequest.body = jsonEncode(body);
+          print("🧾 JSON Body: ${httpRequest.body}");
+        }
+
+        request = httpRequest;
+      }
+
+      print("🚀 Sending ${method.name} request to: $uri");
+      final streamedResponse =
+          await request.send().timeout(const Duration(seconds: 30));
+      final response = await http.Response.fromStream(streamedResponse);
+
+      print("📬 Status Code: ${response.statusCode}");
+      print("📨 Raw Response Body: ${response.body}");
+
+      final responseJson = errorHandling(response);
+      print("✅ Parsed Response JSON: $responseJson");
+
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    } on TimeoutException {
+      throw FetchDataException("Request timed out. Please try again later.");
+    } catch (e) {
+      print('❌ Error occurred: $e');
+      throw FetchDataException(e.toString());
     }
   }
 

@@ -36,6 +36,25 @@ class Validator {
     return null;
   }
 
+// validate Ic number
+  static String? validateICNumber(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'IC number is required';
+    }
+
+    // Must be exactly 10 characters
+    if (value.length != 10) {
+      return 'IC number must be exactly 10 characters';
+    }
+
+    // Must be alphanumeric only
+    if (!RegExp(r'^[a-zA-Z0-9]+$').hasMatch(value)) {
+      return 'IC number must contain only letters and digits';
+    }
+
+    return null; // Valid
+  }
+
   // VALIDATE CONFIRM PASSWORD
   static String? validateConfirmPassword({
     required String? value,

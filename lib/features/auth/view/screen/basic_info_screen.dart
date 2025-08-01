@@ -4,23 +4,19 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class BasicInfoScreen extends StatelessWidget {
   final CreateProfileController controller = Get.put(CreateProfileController());
-  // final TextEditingController nameController = TextEditingController();
-  // final TextEditingController ageController = TextEditingController();
-  // final List<String> genders = [
-  //   'Male',
-  //   'Female',
-  //   'Other',
-  // ];
+  final formKey = GlobalKey<FormState>();
 
   BasicInfoScreen({super.key});
   @override
@@ -79,59 +75,74 @@ class BasicInfoScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Text below the title
-                  SizedBox(height: 10),
-                  AppTextPoppins(
-                    text: 'Basic Information',
-                    fontSize: AppSizer.fontSize16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600,
+              child: SingleChildScrollView(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Text below the title
+                      SizedBox(height: 10),
+                      AppTextPoppins(
+                        text: 'Basic Information',
+                        fontSize: AppSizer.fontSize16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      AppTextPoppins(
+                          text:
+                              'Share your essential information so we can customize your travel recommendations!',
+                          fontSize: AppSizer.fontSize12,
+                          color: Colors.black45),
+                      SizedBox(height: 30),
+                      // Email Field
+                      CustomTextField(
+                        hintText: 'Enter your name',
+                        label: 'Name',
+                        controller: controller.nameController,
+                        validator: Validator.validateName,
+                      ),
+                      SizedBox(
+                        height: AppRes.height * 0.04,
+                      ), // Email Field
+                      CustomTextField(
+                        hintText: 'Enter your age',
+                        label: 'Your Age',
+                        controller: controller.ageController,
+                        validator: Validator.nullValidator,
+                        keyboardType: TextInputType.number,
+                      ),
+                      SizedBox(
+                        height: AppRes.height * 0.04,
+                      ),
+                      CustomExpandedDropdown(
+                        validator: Validator.nullValidator,
+                        title: 'Gender',
+                        controller: controller.genderController,
+                        buttonWidth: width * .9,
+                        buttonHeight: width * .12,
+                        listOfItems: controller.genders,
+                        hintText: 'Gender',
+                      ),
+
+                      SizedBox(
+                        height: AppRes.height * 0.1,
+                      ),
+                      // Generate OTP Button
+                      CustomeButton(
+                        text: 'Next',
+                        colour: AppColors.primary,
+                        onPressed: () {
+                          if (formKey.currentState!.validate()) {
+                            context.pushNamed(
+                                RouteConstants.customTravelDetailScreen);
+                          }
+                          // Call OTP generation logic
+                        },
+                      ),
+                    ],
                   ),
-                  AppTextPoppins(
-                      text:
-                          'Share your essential information so we can customize your travel recommendations!',
-                      fontSize: AppSizer.fontSize12,
-                      color: Colors.black45),
-                  SizedBox(height: 30),
-                  // Email Field
-                  CustomTextField(
-                    hintText: 'Enter your name',
-                    label: 'Name',
-                    controller: controller.nameController,
-                  ),
-                  SizedBox(
-                    height: AppRes.height * 0.04,
-                  ), // Email Field
-                  CustomTextField(
-                    hintText: 'Enter your age',
-                    label: 'Your Age',
-                    controller: controller.ageController,
-                  ),
-                  SizedBox(
-                    height: AppRes.height * 0.04,
-                  ), // Email Field
-                  CustomDropDown2(
-                    title: "Gender",
-                    listOfItems: controller.genders,
-                    hintText: 'Gender',
-                  ),
-                  SizedBox(
-                    height: AppRes.height * 0.1,
-                  ),
-                  // Generate OTP Button
-                  CustomeButton(
-                    text: 'Next',
-                    colour: AppColors.primary,
-                    onPressed: () {
-                      context
-                          .pushNamed(RouteConstants.customTravelDetailScreen);
-                      // Call OTP generation logic
-                    },
-                  ),
-                ],
+                ),
               ),
             ),
           ),

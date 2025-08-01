@@ -106,22 +106,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:my_travel_kaki_app/features/auth/controller/signup_controller.dart';
-import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
-
 import '../../../../utils/constants/app_sizes.dart';
 
 // Ensure the correct controller is imported
 
 class PreferenceScreen extends StatelessWidget {
   // Initialize the correct controller
-  final SignupController controller = Get.put(SignupController());
+  final CreateProfileController controller = Get.put(CreateProfileController());
 
   PreferenceScreen({super.key});
 
@@ -130,14 +127,47 @@ class PreferenceScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    final preferences = [
-      {"title": "Nature", "icon": AppSvgs.nature},
-      {"title": "Adventure", "icon": AppSvgs.adventure},
-      {"title": "Culture", "icon": AppSvgs.culture},
-      {"title": "Sightseeing", "icon": AppSvgs.sightseeing},
-      {"title": "Luxury", "icon": AppSvgs.luxury},
-      {"title": "Religious", "icon": AppSvgs.religious}
+    List<Map<String, String>> preferences = [
+      {
+        "title": "Nature",
+        "id": "6870e30d21132b4d152a9f31",
+        "icon": AppSvgs.nature
+      },
+      {
+        "title": "Adventure",
+        "id": "6870e48521132b4d152a9f32",
+        "icon": AppSvgs.adventure
+      },
+      {
+        "title": "Culture",
+        "id": "6870e30d21132b4d152a9f33",
+        "icon": AppSvgs.culture
+      },
+      {
+        "title": "Sightseeing",
+        "id": "6870e30d21132b4d152a9f34",
+        "icon": AppSvgs.sightseeing
+      },
+      {
+        "title": "Luxury",
+        "id": "6870e30d21132b4d152a9f35",
+        "icon": AppSvgs.luxury
+      },
+      {
+        "title": "Religious",
+        "id": "6870e30d21132b4d152a9f36",
+        "icon": AppSvgs.religious
+      }
     ];
+
+    // final preferences = [
+    //   {"title": "Nature", "icon": AppSvgs.nature},
+    //   {"title": "Adventure", "icon": AppSvgs.adventure},
+    //   {"title": "Culture", "icon": AppSvgs.culture},
+    //   {"title": "Sightseeing", "icon": AppSvgs.sightseeing},
+    //   {"title": "Luxury", "icon": AppSvgs.luxury},
+    //   {"title": "Religious", "icon": AppSvgs.religious}
+    // ];
 
     return Scaffold(
       body: Stack(
@@ -153,8 +183,9 @@ class PreferenceScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.pop(context); // Go back when back icon is tapped
                 },
-                child:
-                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                child: SvgPicture.asset(AppSvgs.back_icon,
+                    colorFilter:
+                        ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
           ),
           Positioned(
             top: height * 0.17,
@@ -265,7 +296,16 @@ class PreferenceScreen extends StatelessWidget {
                     text: 'Continue',
                     colour: AppColors.primary,
                     onPressed: () {
-                      context.pushNamed(RouteConstants.bottomNavBar);
+                      print(controller.nameController.text);
+                      print(controller.addressController.text);
+                      print(controller.ageController.text);
+                      print(controller.genderController.valueSelected.value);
+                      print(controller
+                          .nationalityDropdownController.valueSelected.value);
+                      print(controller.passportController.text);
+                      print(controller.selectedPreferences);
+                      controller.createUserProfile(context);
+                      // context.pushNamed(RouteConstants.bottomNavBar);
                     },
                   ),
                 ],

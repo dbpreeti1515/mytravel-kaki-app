@@ -142,9 +142,9 @@ class SignUpScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             _buildSocialButton(() {
-                              // controller.userSignInWithGoogle(context);
-                              context.pushNamed(
-                                  RouteConstants.emailVerificationScreen);
+                              controller.userSignInWithGoogle(context);
+                              // context.pushNamed(
+                              //     RouteConstants.emailVerificationScreen);
                             }, AppSvgs.ic_google, "Sign up with Google", width),
                             SizedBox(height: height * 0.02),
                             _buildSocialButton(() {}, AppSvgs.ic_apple,

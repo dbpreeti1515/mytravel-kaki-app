@@ -4,16 +4,19 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class CustomTravelDetailScreen extends StatelessWidget {
   final CreateProfileController controller = Get.put(CreateProfileController());
+  final formKey = GlobalKey<FormState>();
 
   CustomTravelDetailScreen({super.key});
   @override
@@ -35,8 +38,9 @@ class CustomTravelDetailScreen extends StatelessWidget {
                 onTap: () {
                   context.pop();
                 },
-                child:
-                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                child: SvgPicture.asset(AppSvgs.back_icon,
+                    colorFilter:
+                        ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
           ),
           // Sign Up text positioned outside the white container
           Positioned(
@@ -72,63 +76,85 @@ class CustomTravelDetailScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Text below the title
-                  SizedBox(height: 10),
-                  AppTextPoppins(
-                    text: 'Customize Your Travel Details',
-                    fontSize: AppSizer.fontSize16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  AppTextPoppins(
-                    text:
-                        'Enter your nationality, passport information, and other essential details to get started.',
-                    fontSize: AppSizer.fontSize14,
-                    color: Colors.black45,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  SizedBox(height: 30),
-                  CustomDropDown2(
-                    hintText: 'Select Country',
-                    listOfItems: controller.nationality,
-                    title: 'Nationality',
-                  ),
-                  SizedBox(
-                    height: AppRes.height * 0.031,
-                  ),
-                  // Email Field
-                  CustomTextField(
-                    hintText: 'Enter your passport number',
-                    label: 'Passport Number',
-                    controller: controller.passportController,
-                  ),
-                  SizedBox(
-                    height: AppRes.height * 0.04,
-                  ), // Email Field
-                  CustomTextField(
-                    hintText: 'Enter your full address',
-                    label: 'Address',
-                    controller: controller.addressController,
-                    maxLines: 2,
-                  ),
-                  Expanded(
-                    child: SizedBox(),
-                  ), // Email Field
+              child: SingleChildScrollView(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Text below the title
+                      SizedBox(height: 10),
+                      AppTextPoppins(
+                        text: 'Customize Your Travel Details',
+                        fontSize: AppSizer.fontSize16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      AppTextPoppins(
+                        text:
+                            'Enter your nationality, passport information, and other essential details to get started.',
+                        fontSize: AppSizer.fontSize14,
+                        color: Colors.black45,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: 30),
+                      CustomExpandedDropdown(
+                          validator: Validator.nullValidator,
+                          title: 'Nationality',
+                          controller: controller.nationalityDropdownController,
+                          buttonWidth: width * .9,
+                          hintText: 'Select Country',
+                          buttonHeight: width * .12,
+                          listOfItems: controller.nationality),
+                      SizedBox(
+                        height: AppRes.height * 0.031,
+                      ),
+                      // Email Field
+                      Obx(() {
+                        final isMalaysia =
+                            controller.selectedNationality.value == 'Malesia';
+                        return CustomTextField(
+                          validator: isMalaysia
+                              ? Validator.validateICNumber
+                              : Validator.nullValidator,
+                          hintText: isMalaysia
+                              ? 'Enter your IC number'
+                              : 'Enter your passport number',
+                          label: isMalaysia ? 'IC Number' : 'Passport Number',
+                          controller: isMalaysia
+                              ? controller.icNumberController
+                              : controller.passportController,
+                        );
+                      }),
+                      SizedBox(
+                        height: AppRes.height * 0.04,
+                      ), // Email Field
+                      CustomTextField(
+                        validator: Validator.nullValidator,
+                        hintText: 'Enter your full address',
+                        label: 'Address',
+                        controller: controller.addressController,
+                        maxLines: 2,
+                      ),
+                      SizedBox(
+                        height: width * .1,
+                      ), // Email Field
 
-                  // Generate OTP Button
-                  CustomeButton(
-                    text: 'Next',
-                    colour: AppColors.primary,
-                    onPressed: () {
-                      context.pushNamed(RouteConstants.preferenceScreen);
-                      // controller.setEmail(passportController.text);
-                      // Call OTP generation logic
-                    },
+                      // Generate OTP Button
+                      CustomeButton(
+                        text: 'Next',
+                        colour: AppColors.primary,
+                        onPressed: () {
+                          if (formKey.currentState!.validate()) {
+                            context.pushNamed(RouteConstants.preferenceScreen);
+                          }
+                          // controller.setEmail(passportController.text);
+                          // Call OTP generation logic
+                        },
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

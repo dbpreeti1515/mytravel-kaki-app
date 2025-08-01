@@ -80,36 +80,5 @@ class SignInOtpController extends GetxController {
     } finally {
       context.loaderOverlay.hide();
     }
-
-    // try {
-    //   if (!formKey.currentState!.validate()) {
-    //     hasError.value = true;
-    //     return;
-    //   }
-    //   context.loaderOverlay.show();
-    //   await authRepo.otpVerify(body).then((value) async {
-    //     if (context.mounted) {
-    //       Fluttertoast.showToast(
-    //         msg: value['message'],
-    //         toastLength: Toast.LENGTH_SHORT,
-    //         gravity: ToastGravity.BOTTOM,
-    //         fontSize: 16.0,
-    //       );
-    //     }
-    //     if (context.mounted) {
-    // context.pushNamed(RouteConstants.bottomNavBar);
-    //     }
-    //   });
-    //   clearControllers();
-    // } catch (e, stackTrace) {
-    //   if (context.mounted) {
-    //     context.loaderOverlay.hide();
-    //   }
-    //   log(e.toString(), error: e, stackTrace: stackTrace);
-    // } finally {
-    //   if (context.mounted) {
-    //     context.loaderOverlay.hide();
-    //   }
-    // }
   }
 }
