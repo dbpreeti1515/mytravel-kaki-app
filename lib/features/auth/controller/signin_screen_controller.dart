@@ -1,5 +1,7 @@
 import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
@@ -36,9 +38,12 @@ class SignInScreenController extends GetxController {
   Future<void> signInUser(BuildContext context) async {
     context.loaderOverlay.show();
 
+    final String token = await FirebaseMessaging.instance.getToken() ?? '';
+
+    log("-------------------------Device Token: $token");
     final body = {
       "email": emailController.text.trim(),
-      "deviceToken": "x",
+      "deviceToken": token,
     };
 
     try {
@@ -46,7 +51,7 @@ class SignInScreenController extends GetxController {
       final signInModel = SignInModel.fromJson(value);
       final userData = signInModel.data;
 
-      if (signInModel.status == true && userData != null) {
+      if (signInModel.status! && userData != null) {
         // ✅ Success
         log("SignIn Success");
         log("User Email: ${userData.email}");

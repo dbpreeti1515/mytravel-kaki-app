@@ -17,8 +17,7 @@ class CreateProfileController extends GetxController {
   // ----------------------Controllers----------------------
   final TextEditingController nameController = TextEditingController();
   final TextEditingController ageController = TextEditingController();
-  final TextEditingController passportController = TextEditingController();
-  final TextEditingController icNumberController = TextEditingController();
+  final TextEditingController icPassController = TextEditingController();
   final TextEditingController addressController = TextEditingController();
   final DropdownController genderController = DropdownController();
   final DropdownController nationalityDropdownController = DropdownController();
@@ -92,7 +91,7 @@ class CreateProfileController extends GetxController {
   void clearControllers() {
     nameController.clear();
     ageController.clear();
-    passportController.clear();
+
     addressController.clear();
     genderController.closeDropdown();
     nationalityDropdownController.closeDropdown();
@@ -127,18 +126,13 @@ class CreateProfileController extends GetxController {
       "gender": genderController.valueSelected.value,
       "nationality": nationalityDropdownController.valueSelected.value,
       "address": addressController.text.trim(),
-      "passportNumber": passportController.text.trim().isEmpty
-          ? '2323232'
-          : passportController.text.trim(),
-      "icNumber": icNumberController.text.trim().isEmpty
-          ? '3443334323'
-          : icNumberController.text.trim(),
+      "passportNumber": icPassController.text.trim(),
+      "icNumber": icPassController.text.trim(),
       "travelExperienceCategories": selectedPreferences,
     };
 
     try {
-      final result = await authRepo.createProfile(body,
-          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODhjNjY1OGRiNDM1OWEyNzUwMjdkODciLCJlbWFpbCI6ImpvZmFrODUwMzBAZGV2ZGlncy5jb20iLCJpYXQiOjE3NTQwMzE3MzYsImV4cCI6MTc1NjYyMzczNn0.3kKDkBxQAM0-FlNawlIAiz1ZEo_NZa8kuCuScAlFbFM'); // token is not take this is null currently
+      final result = await authRepo.createProfile(body); // token is not take this is null currently
 
       final createProfileModel = CreateProfileModel.fromJson(result);
 

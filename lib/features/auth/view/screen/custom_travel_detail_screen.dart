@@ -104,7 +104,12 @@ class CustomTravelDetailScreen extends StatelessWidget {
                           controller: controller.nationalityDropdownController,
                           buttonWidth: width * .9,
                           hintText: 'Select Country',
+                          // onTap: (){
+                          //   controller.icNumberController.clear;
+                          //   controller.passportController.clear;
+                          // },
                           buttonHeight: width * .12,
+
                           listOfItems: controller.nationality),
                       SizedBox(
                         height: AppRes.height * 0.031,
@@ -121,9 +126,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                               ? 'Enter your IC number'
                               : 'Enter your passport number',
                           label: isMalaysia ? 'IC Number' : 'Passport Number',
-                          controller: isMalaysia
-                              ? controller.icNumberController
-                              : controller.passportController,
+                          controller: controller.icPassController
                         );
                       }),
                       SizedBox(

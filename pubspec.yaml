@@ -13,6 +13,9 @@ dependencies:
   flutter:
     sdk: flutter
 
+  #Firebase
+  firebase_messaging: ^16.0.0
+
   # Icons
   cupertino_icons: ^1.0.8
   iconsax_flutter: ^1.0.0

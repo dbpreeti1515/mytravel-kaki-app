@@ -44,7 +44,7 @@ class AppRouter {
       name: RouteConstants.initialRoutes,
       path: AppRoutes.initialRoutes,
       pageBuilder: (context, state) =>
-          _buildTransitionPage(context, state, SplashScreen()),
+          _buildTransitionPage(context, state, SigninScreen()),
     ),
     GoRoute(
       name: RouteConstants.onBoarding,

@@ -9,6 +9,8 @@ import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 
+import '../../../data/datasources/local/user_prefrence.dart';
+
 class EmailVerificationScreenController extends GetxController {
   //  ---------------------Controllers-----------------------
 
@@ -20,10 +22,12 @@ class EmailVerificationScreenController extends GetxController {
     otpController.clear();
   }
 
+
   //--------------------------------------Var---------------------------------------
 
   RxBool hasError = false.obs;
   final AuthRepo authRepo = AuthRepo();
+  final UserPreferences prefs = UserPreferences();
   final formKey = GlobalKey<FormState>();
 
   //---------------------------------------Api Call-----------------------------------------
@@ -46,6 +50,9 @@ class EmailVerificationScreenController extends GetxController {
 
         // Navigate
         if (context.mounted) {
+          await prefs.setToken(userData.token!); // Save Token
+          await prefs.setUserId(userData.sId!); //  Store User ID
+          await prefs.setIsLoggedIn(true);
           context.pushNamed(RouteConstants.basicInfoScreen);
         }
 
