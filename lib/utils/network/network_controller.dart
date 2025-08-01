@@ -1,10 +1,8 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import '../components/snackbar/app_snackbar.dart';
 
 class NetworkManager extends GetxController {
   static NetworkManager get instance => Get.find();

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../text/app_text.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_sizes.dart';
@@ -8,11 +7,12 @@ class AppAppBar extends StatelessWidget {
   final String title;
   final bool? isBackIcon;
   final VoidCallback? onBack;
-  const AppAppBar({super.key, required this.title, this.isBackIcon, this.onBack});
+  const AppAppBar(
+      {super.key, required this.title, this.isBackIcon, this.onBack});
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
+    // final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
     return AppBar(
@@ -20,14 +20,16 @@ class AppAppBar extends StatelessWidget {
       backgroundColor: Colors.white,
       shadowColor: AppColors.grey.withOpacity(0.2),
       elevation: 4.0,
-      leading: isBackIcon == false ? null : InkWell(
-        onTap: onBack ?? () => Navigator.pop(context),
-        child: Icon(
-          Icons.arrow_back,
-          color: AppColors.black,
-          size: width * 0.04,
-        ),
-      ),
+      leading: isBackIcon == false
+          ? null
+          : InkWell(
+              onTap: onBack ?? () => Navigator.pop(context),
+              child: Icon(
+                Icons.arrow_back,
+                color: AppColors.black,
+                size: width * 0.04,
+              ),
+            ),
       title: AppTextPoppins(
         text: title,
         fontSize: AppSizer.fontSize18,

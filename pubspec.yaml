@@ -16,7 +16,7 @@ dependencies:
   # Icons
   cupertino_icons: ^1.0.8
   iconsax_flutter: ^1.0.0
-  flutter_svg: ^2.0.10+1
+  flutter_svg: ^2.0.10
 
   # Utility Packages
   http: ^1.1.0
@@ -29,6 +29,8 @@ dependencies:
   logging: ^1.2.0
   intl: ^0.17.0
   pinput: ^5.0.1
+  lottie: ^3.3.1
+  dropdown_search: ^6.0.2
 
   # State Management
   get: ^4.6.6
@@ -43,7 +45,9 @@ dependencies:
   # File Picker
   image_picker: ^0.8.7+4
   cached_network_image: ^3.3.1
-
+  google_sign_in: ^6.1.5
+  firebase_core: ^4.0.0
+  firebase_auth: ^6.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -61,8 +65,10 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/
     - assets/images/
     - assets/svgs/
+    - assets/json/
     - assets/svgs/edit.svg
 
   # An image asset can refer to one or more resolution-specific "variants", see

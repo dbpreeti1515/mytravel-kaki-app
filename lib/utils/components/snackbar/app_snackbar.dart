@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart';
 import '../text/app_text.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_sizes.dart';

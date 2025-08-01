@@ -1,7 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import '../../constants/app_colors.dart';
-import '../../constants/app_images.dart';
 import '../shimmer/app_shimmer_effect.dart';
 
 class AppCacheImage extends StatelessWidget {

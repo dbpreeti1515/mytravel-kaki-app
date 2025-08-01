@@ -1,15 +1,16 @@
 class AppStrings {
   // -- Onboarding Screen
-  static const String onboardingTitle1 = "Welcome to Smart Ride!";
-  static const String onboardingTitle2 = "Drive & Earn Rewards";
-  static const String onboardingTitle3 = "Find Your Perfect Ride";
+  static const String onboardingTitle1 =
+      "Explore the World, One Step at a Time";
+  static const String onboardingTitle2 = "Tailor Your Trip,Your Way";
+  static const String onboardingTitle3 = "Real-Time Updates & Support";
 
   static const String onboardingSubtitle1 =
-      "Whether you're a driver or a rider, our app makes it easy to connect and travel together.";
+      "Find unforgettable places, hidden gems, and curated travel experiences — just for you.";
   static const String onboardingSubtitle2 =
-      "Become a driver, customize routes, manage requests in real-time, earn & redeem rewards - all in one place.";
+      "Stay informed with live updates, manage bookings easily, and get help whenever you need it.";
   static const String onboardingSubtitle3 =
-      "Find your perfect ride, track it live, and enjoy a safe journey with real-time updates and emergency help.";
+      "Stay informed with live updates, manage bookings easily, and get help whenever you need it.";
 
   // -- Authentication Headings
   static const String loginSubTitle =

@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
 
 import '../../constants/app_colors.dart';
 import '../../constants/app_sizes.dart';
@@ -117,7 +116,7 @@ class CustomeButton extends StatelessWidget {
     this.textSize, // Optional text size
     this.buttonWidth, // Optional button width
     this.buttonHeight, // Optional button height
-  })  : colour = colour ?? AppColor.primaryColor1,
+  })  : colour = colour ?? AppColors.primary,
         textColour = textColour ?? Colors.white;
 
   @override
@@ -137,7 +136,7 @@ class CustomeButton extends StatelessWidget {
             borderRadius ?? defaultBorderRadius, // Use user-defined or default
           ),
           side: BorderSide(
-            color: borderColor != null ? borderColor! : AppColor.primaryColor1,
+            color: borderColor != null ? borderColor! :  AppColors.primary,
             width: borderWidth ?? defaultBorderWidth, // Use user-defined or default
           ),
         ),
@@ -195,8 +194,8 @@ class CustomeLogOutButton extends StatelessWidget {
     this.borderWidth, // Optional user-defined border width
     this.icon, // Optional icon
     this.textSize, // Optional text size
-  })  : colour = colour ?? AppColor.white,
-        textColour = textColour ?? AppColor.logOutRed;
+  })  : colour = colour ??  AppColors.white,
+        textColour = textColour ??  AppColors.redColor;
 
   @override
   Widget build(BuildContext context) {
@@ -217,7 +216,7 @@ class CustomeLogOutButton extends StatelessWidget {
             borderRadius ?? defaultBorderRadius, // Use user-defined or default
           ),
           side: BorderSide(
-            color: AppColor.logOutRed,
+            color:  AppColors.redColor,
 
             width: borderWidth ??
                 defaultBorderWidth, // Use user-defined or default

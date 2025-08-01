@@ -1,0 +1,2 @@
+C:/Prashant Dev/Db tech/mytravelKaki-app/android/app/.cxx/Debug/2b46136r/x86/CMakeFiles/edit_cache.dir
+C:/Prashant Dev/Db tech/mytravelKaki-app/android/app/.cxx/Debug/2b46136r/x86/CMakeFiles/rebuild_cache.dir

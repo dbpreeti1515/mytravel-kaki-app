@@ -14,7 +14,7 @@ class HelpSupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
-    final TextEditingController _messageController = TextEditingController();
+    final TextEditingController messageController = TextEditingController();
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: Size(width, height * 0.065),
@@ -51,7 +51,7 @@ class HelpSupportScreen extends StatelessWidget {
             SizedBox(height: height * 0.01),
             AppTextField(
               isBorder: true,
-              controller: _messageController,
+              controller: messageController,
               borderColor: Colors.grey,
               maxLines: 5,
               hintText:
@@ -63,7 +63,7 @@ class HelpSupportScreen extends StatelessWidget {
               borderRadiuss: 8,
               fontColor: Colors.white,
               onTap: () {
-                final message = _messageController.text;
+                final message = messageController.text;
                 // Handle submit logic here
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Message submitted: $message')),

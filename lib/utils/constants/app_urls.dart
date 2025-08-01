@@ -1,5 +1,5 @@
 class AppUrls {
-  static final String _baseUrl = "";
+  static final String _baseUrl = "https://kaki-server.onrender.com";
   static final String deepLinkVideo = "";
 
   static Uri setUrls(String uri) {
@@ -30,11 +30,14 @@ class AppUrls {
       'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
 
   // -- Auth
-  static Uri auth = setUrls("/api/auth/verify-user");
-  static Uri login = setUrls("/api/auth/login");
+  static Uri signUp = setUrls("/user/auth/signup");
+  static Uri login = setUrls("/user/auth/login");
+  static Uri verifyOtp = setUrls("/user/auth/verify-otp");
+  static Uri socialLogin = setUrls("/user/auth/social-login");
+  static Uri createProfile = setUrls("/user/profile");
+
   static Uri register = setUrls("/api/auth/register");
   static Uri forgotPassword = setUrls("/api/auth/forgot-password");
-  static Uri verifyOtp = setUrls("/api/auth/verify-otp");
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri logout = setUrls("/api/auth/logout");
 

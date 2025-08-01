@@ -2,7 +2,31 @@ class AppSvgs {
   // -- App Logo
   static const String baseUrl = 'assets/svgs';
   static const String appLogo = 'assets/svgs/app_logo.svg';
-  static const String editIcon = 'assets/svgs/edit_icon.svg';
+  // static const String editIcon = 'assets/svgs/edit_icon.svg';
+
+  //rohit auth - onboarding work
+  static const onboarding1 = 'assets/svgs/onboarding1.svg';
+  static const onboarding2 = 'assets/svgs/onboarding2.svg';
+  static const onboarding3 = 'assets/svgs/onboarding3.svg';
+
+  static const String ic_google = 'assets/svgs/ic_google.svg';
+  static const String ic_apple = 'assets/svgs/ic_apple.svg';
+  static const String back_icon = 'assets/svgs/back_icon.svg';
+  static const String adventure = 'assets/svgs/adventure.svg';
+  static const String culture = 'assets/svgs/culture.svg';
+  static const String luxury = 'assets/svgs/luxury.svg';
+  static const String nature = 'assets/svgs/nature.svg';
+  static const String religious = 'assets/svgs/religious.svg';
+  static const String sightseeing = 'assets/svgs/sightseeing.svg';
+
+  // -- Trip Icons
+  static const String ic_info = 'assets/svgs/ic_info.svg';
+  static const String ic_card_ride = 'assets/svgs/ic_card_ride.svg';
+  static const String ic_train_ride = 'assets/svgs/ic_train_ride.svg';
+  static const String ic_location_trip = 'assets/svgs/ic_location_trip.svg';
+  static const String ic_dinner = 'assets/svgs/ic_dinner.svg';
+  static const String ic_hotel = 'assets/svgs/ic_hotel.svg';
+  static const String ic_ticket = 'assets/svgs/ic_ticket.svg';
 
   // -- Bottom Nav T
   static const String homeSelected = 'assets/svgs/home_selected_icon.svg';
@@ -31,7 +55,7 @@ class AppSvgs {
   static const String religiousIcon = 'assets/svgs/religious_icon.svg';
 
   static const String ratingStarIcon = 'assets/svgs/rating_star.svg';
-
+  static const String rate_icon_unfill = 'assets/svgs/rate_icon_unfill.svg';
 
   //---ashu---booking history----
   static const String greyClockIcon = 'assets/svgs/grey_clock.svg';
@@ -41,13 +65,14 @@ class AppSvgs {
 
   // -- Profile Screen
   static const String editIcon = '$baseUrl/edit_icon.svg';
-  static const String filterIcon ='$baseUrl/filter.svg';
+  static const String filterIcon = '$baseUrl/filter.svg';
   static const String cardIcon = '$baseUrl/card.svg';
-  static const String notificationOutlineIcon = '$baseUrl/notification-bing.svg';
+  static const String notificationOutlineIcon =
+      '$baseUrl/notification-bing.svg';
   static const String likeIcon = '$baseUrl/like.svg';
   static const String bookIcon = '$baseUrl/book.svg';
   static const String lockIcon = '$baseUrl/lock.svg';
+  static const String delete_icon = '$baseUrl/delete_icon.svg';
+  static const String logout_icon = '$baseUrl/logout_icon.svg';
   static const String helpSupport = '$baseUrl/help_support.svg';
-
-
 }

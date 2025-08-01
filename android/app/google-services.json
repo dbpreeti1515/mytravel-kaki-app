@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "230466815245",
+    "project_id": "mytravelkaki-app",
+    "storage_bucket": "mytravelkaki-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230466815245:android:a5bec078e002bd5db4dc44",
+        "android_client_info": {
+          "package_name": "com.travel.my_travel_kaki_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "230466815245-a09ih87gv6ao40dj63ovqm1r45rqbbto.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.travel.my_travel_kaki_app",
+            "certificate_hash": "285a3fc8f5a89fdbab319c3cb6d6eb24b6fa6cdc"
+          }
+        },
+        {
+          "client_id": "230466815245-5hshiimcaepe7d2r5a4e11i510lsv2g3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAv9YZ4h38UoEd2F1jP6xuprAJKuZ6S7Zg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "230466815245-5hshiimcaepe7d2r5a4e11i510lsv2g3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

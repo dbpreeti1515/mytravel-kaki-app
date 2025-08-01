@@ -1,10 +1,15 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_detils_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
@@ -55,11 +60,16 @@ class BookingDetailsScreen extends StatelessWidget {
             // Image
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: Image.asset(
-                booking["imageUrl"] ?? AppImages.dummyPlaceFour,
-                width: w * 0.7,
-                height: h * 0.28,
-                fit: BoxFit.cover,
+              child: GestureDetector(
+                onTap: () {
+                  context.pushNamed(RouteConstants.tripDetailScreen);
+                },
+                child: Image.asset(
+                  booking["imageUrl"] ?? AppImages.dummyPlaceFour,
+                  width: w * 0.7,
+                  height: h * 0.28,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             SizedBox(height: h * 0.02),
@@ -342,9 +352,10 @@ Widget buildInputField(
 // ExpandableGuestCard widget
 class ExpandableGuestCard extends StatelessWidget {
   final int index;
+  bool isRemove;
   final BookingDetilsController controller = Get.put(BookingDetilsController());
 
-  ExpandableGuestCard({super.key, required this.index});
+  ExpandableGuestCard({super.key, required this.index, this.isRemove = false});
 
   @override
   Widget build(BuildContext context) {
@@ -407,6 +418,14 @@ class ExpandableGuestCard extends StatelessWidget {
                       buildInputField(
                           context, "Age", controller.ageControllers[index],
                           keyboardType: TextInputType.number),
+                      SizedBox(height: h * 0.015),
+                      Align(
+                          alignment: Alignment.bottomRight,
+                          child: AppTextPoppins(
+                            text: "Remove",
+                            color: AppColors.errorColor,
+                            fontSize: AppSizer.fontSize12,
+                          )),
                     ],
                   )
                 else
