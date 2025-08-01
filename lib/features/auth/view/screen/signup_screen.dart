@@ -143,8 +143,7 @@ class SignUpScreen extends StatelessWidget {
                           children: [
                             _buildSocialButton(() {
                               controller.userSignInWithGoogle(context);
-                              // context.pushNamed(
-                              //     RouteConstants.emailVerificationScreen);
+                              // context.pushNamed(RouteConstants.basicInfoScreen);
                             }, AppSvgs.ic_google, "Sign up with Google", width),
                             SizedBox(height: height * 0.02),
                             _buildSocialButton(() {}, AppSvgs.ic_apple,
