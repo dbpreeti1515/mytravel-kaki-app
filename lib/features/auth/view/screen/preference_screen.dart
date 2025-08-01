@@ -127,39 +127,6 @@ class PreferenceScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    List<Map<String, String>> preferences = [
-      {
-        "title": "Nature",
-        "id": "6870e30d21132b4d152a9f31",
-        "icon": AppSvgs.nature
-      },
-      {
-        "title": "Adventure",
-        "id": "6870e48521132b4d152a9f32",
-        "icon": AppSvgs.adventure
-      },
-      {
-        "title": "Culture",
-        "id": "6870e30d21132b4d152a9f33",
-        "icon": AppSvgs.culture
-      },
-      {
-        "title": "Sightseeing",
-        "id": "6870e30d21132b4d152a9f34",
-        "icon": AppSvgs.sightseeing
-      },
-      {
-        "title": "Luxury",
-        "id": "6870e30d21132b4d152a9f35",
-        "icon": AppSvgs.luxury
-      },
-      {
-        "title": "Religious",
-        "id": "6870e30d21132b4d152a9f36",
-        "icon": AppSvgs.religious
-      }
-    ];
-
     // final preferences = [
     //   {"title": "Nature", "icon": AppSvgs.nature},
     //   {"title": "Adventure", "icon": AppSvgs.adventure},
@@ -243,12 +210,13 @@ class PreferenceScreen extends StatelessWidget {
                         crossAxisSpacing: width * .02,
                         mainAxisSpacing: width * .05,
                       ),
-                      itemCount: preferences.length,
+                      itemCount: controller.preferences.length,
                       itemBuilder: (context, index) {
-                        var preference = preferences[index];
+                        var preference = controller.preferences[index];
                         return Obx(() {
-                          bool isSelected = controller.selectedPreferences
-                              .contains(preference['title']);
+                          bool isSelected =
+                              controller.isSelected(preference['title']!);
+
                           return GestureDetector(
                             onTap: () {
                               controller.togglePreference(preference['title']!);

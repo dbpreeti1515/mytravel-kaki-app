@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:get/state_manager.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/models/create_profile_model.dart';
@@ -9,6 +8,7 @@ import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
 class CreateProfileController extends GetxController {
   // ----------------------Variables----------------------
@@ -27,37 +27,38 @@ class CreateProfileController extends GetxController {
   final RxList<String> selectedPreferences = <String>[].obs;
 
   // Preference data
-  final List<Map<String, String>> preferences = [
+
+  List<Map<String, String>> preferences = [
     {
-      "title": "Nature",
+      "title": PreferenceEnum.nature.name,
       "id": "6870e30d21132b4d152a9f31",
       "icon": AppSvgs.nature
     },
     {
-      "title": "Adventure",
-      "id": "6870e48521132b4d152a9f32",
+      "title": PreferenceEnum.adventure.name,
+      "id": "6870e48521132b4d152a9f34",
       "icon": AppSvgs.adventure
     },
     {
-      "title": "Culture",
-      "id": "6870e30d21132b4d152a9f33",
+      "title": PreferenceEnum.culture.name,
+      "id": "6889c163761ac2ba362ae6c2",
       "icon": AppSvgs.culture
     },
     {
-      "title": "Sightseeing",
+      "title": PreferenceEnum.sightseeing.name,
       "id": "6870e30d21132b4d152a9f34",
       "icon": AppSvgs.sightseeing
     },
     {
-      "title": "Luxury",
-      "id": "6870e30d21132b4d152a9f35",
+      "title": PreferenceEnum.luxury.name,
+      "id": "6889c248761ac2ba362ae6c4",
       "icon": AppSvgs.luxury
     },
     {
-      "title": "Religious",
-      "id": "6870e30d21132b4d152a9f36",
+      "title": PreferenceEnum.religious.name,
+      "id": "6889c22c761ac2ba362ae6c3",
       "icon": AppSvgs.religious
-    },
+    }
   ];
 
   // ----------------------Helper Functions -----------------------
