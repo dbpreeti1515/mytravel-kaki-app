@@ -136,7 +136,7 @@ class SignupController extends GetxController {
         "socialType": "google",
         "email": user.email ?? "",
         "name": user.displayName ?? "",
-        "deviceToken": "some-device-token" // Replace with actual device token
+        "deviceToken": "some-device-token"
       };
 
       final value = await authRepo.socialSignIn(body);
@@ -170,7 +170,7 @@ class SignupController extends GetxController {
       log("❌ Exception during Google Sign In",
           error: e, stackTrace: stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: ${e.toString()}",
+        msg: "Something went wrong: ${e.toString()} $stackTrace",
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

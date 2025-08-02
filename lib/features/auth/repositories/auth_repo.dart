@@ -8,11 +8,11 @@ class AuthRepo {
   // Sign Up
   Future<MapSD> signUp(MapSS body) async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
           url: AppUrls.signUp,
           method: HttpMethod.post,
           body: body,
-          includeHeaders: false);
+          useToken: false);
     } catch (e) {
       rethrow;
     }
@@ -21,11 +21,11 @@ class AuthRepo {
   // Sign In
   Future<MapSD> signIn(MapSS body) async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
           url: AppUrls.login,
           method: HttpMethod.post,
           body: body,
-          includeHeaders: false);
+          useToken: false);
     } catch (e) {
       rethrow;
     }
@@ -34,11 +34,11 @@ class AuthRepo {
   // Goole Social sign IN
   Future<MapSD> socialSignIn(MapSS body) async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
           url: AppUrls.socialLogin,
           method: HttpMethod.post,
           body: body,
-          includeHeaders: false);
+          useToken: false);
     } catch (e) {
       rethrow;
     }
@@ -47,18 +47,21 @@ class AuthRepo {
 // Verify Otp
   Future<MapSD> otpVerify(MapSS body) async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
         url: AppUrls.verifyOtp,
         method: HttpMethod.post,
         body: body,
-        includeHeaders: false,
+        useToken: false,
       );
     } catch (e) {
       rethrow;
     }
   }
 
-  Future<MapSD> createProfile(MapSD body,) async {
+// create profile
+  Future<MapSD> createProfile(
+    MapSD body,
+  ) async {
     try {
       return await services.sendHttpRequest0(
         url: AppUrls.createProfile,
