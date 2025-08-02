@@ -24,9 +24,9 @@ class CustomTravelDetailScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
+      // resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
-          // Background Image (already provided)
           Image.asset(AppImages.auth_bg,
               fit: BoxFit.cover,
               height: double.infinity,
@@ -109,7 +109,6 @@ class CustomTravelDetailScreen extends StatelessWidget {
                           //   controller.passportController.clear;
                           // },
                           buttonHeight: width * .12,
-
                           listOfItems: controller.nationality),
                       SizedBox(
                         height: AppRes.height * 0.031,
@@ -119,15 +118,14 @@ class CustomTravelDetailScreen extends StatelessWidget {
                         final isMalaysia =
                             controller.selectedNationality.value == 'Malesia';
                         return CustomTextField(
-                          validator: isMalaysia
-                              ? Validator.validateICNumber
-                              : Validator.nullValidator,
-                          hintText: isMalaysia
-                              ? 'Enter your IC number'
-                              : 'Enter your passport number',
-                          label: isMalaysia ? 'IC Number' : 'Passport Number',
-                          controller: controller.icPassController
-                        );
+                            validator: isMalaysia
+                                ? Validator.validateICNumber
+                                : Validator.nullValidator,
+                            hintText: isMalaysia
+                                ? 'Enter your IC number'
+                                : 'Enter your passport number',
+                            label: isMalaysia ? 'IC Number' : 'Passport Number',
+                            controller: controller.icPassController);
                       }),
                       SizedBox(
                         height: AppRes.height * 0.04,
