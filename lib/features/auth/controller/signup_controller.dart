@@ -129,7 +129,6 @@ class SignupController extends GetxController {
       if (user == null) {
         throw Exception("Firebase authentication failed.");
       }
-
       // Step 4: Call your backend social login API
       final body = {
         "socialId": user.uid,
@@ -138,7 +137,6 @@ class SignupController extends GetxController {
         "name": user.displayName ?? "",
         "deviceToken": "some-device-token"
       };
-
       final value = await authRepo.socialSignIn(body);
       final socialLoginModel = SocialLoginModel.fromJson(value);
       final userData = socialLoginModel.data;

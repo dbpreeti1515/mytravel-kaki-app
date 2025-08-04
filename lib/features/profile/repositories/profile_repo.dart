@@ -5,24 +5,36 @@ import 'package:my_travel_kaki_app/utils/constants/enums.dart';
 class ProfileRepo {
   NetworkApiServices services = NetworkApiServices();
 
-  // Future<Map<String, dynamic>> userProfile(String? id) async {
-  //   try {
-  //     return await services.sendHttpRequest(
-  //       url: AppUrls.userProfile,
-  //       method: HttpMethod.put,
-  //       id: id,
-  //     );
-  //   } catch (e) {
-  //     rethrow;
-  //   }
-  // }
-
-  Future<Map<String, dynamic>> updateProfile(String? id) async {
+  Future<MapSD> updateProfile(MapSD body) async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
         url: AppUrls.updateProfile,
         method: HttpMethod.put,
-        id: id,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> getUserProfile() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.userProfile,
+        method: HttpMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> deleteUserProfile() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.userProfile,
+        method: HttpMethod.delete,
+        useToken: true,
       );
     } catch (e) {
       rethrow;

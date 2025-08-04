@@ -8,9 +8,10 @@
 // import 'package:shimmer/shimmer.dart';
 //
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/view/widgets/pick_image_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
@@ -23,7 +24,8 @@ import 'package:flutter/material.dart';
 import '../../../../utils/constants/app_svgs.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  ProfileScreen({super.key});
+  final EditProfileController controller = Get.put(EditProfileController());
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.profileUnselected,
           label: "Personal Info",
           onTap: () {
-            context.pushNamed(RouteConstants.editProfile);
+            controller.getUserData(context);
           }),
       ProfileItemModel(
           icon: AppSvgs.filterIcon,
@@ -78,10 +80,9 @@ class ProfileScreen extends StatelessWidget {
           isLogoutDelete: true,
           label: "Delete Account",
           onTap: () {
-            context.goNamed(RouteConstants.signInScreen);
+            controller.deleteAccount(context);
           }),
     ];
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -160,14 +161,17 @@ class ProfileItemModel {
 }
 
 class ProfileHeader extends StatelessWidget {
-  ProfileHeader({super.key});
+  ProfileHeader({
+    super.key,
+  });
 
-  final ProfileController controller = ProfileController();
+  final ProfileController controller = Get.put(ProfileController());
 
   @override
   Widget build(BuildContext context) {
     final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
+    controller.fetchUserProfile();
     return Column(
       children: [
         SizedBox(height: height * 0.02),
@@ -218,6 +222,8 @@ class ProfileHeader extends StatelessWidget {
                       AppSvgs.editIcon,
                       width: width * 0.06,
                       height: height * 0.03,
+                      colorFilter:
+                          ColorFilter.mode(AppColors.black, BlendMode.srcIn),
                       placeholderBuilder: (context) => const Icon(
                         Icons.edit_outlined,
                         size: 16,
@@ -231,17 +237,26 @@ class ProfileHeader extends StatelessWidget {
           );
         }),
         SizedBox(height: height * 0.01),
-        AppTextInter(
-          text: 'Kevin Khoo',
-          color: Colors.black,
-          fontSize: width * 0.041,
-          fontWeight: FontWeight.w600,
-        ),
-        AppTextInter(
-          text: 'kevin_khoo@gmail.com',
-          color: Colors.black.withAlpha((0.6 * 255).round()),
-          fontSize: width * 0.036,
-        ),
+        Obx(() {
+          final user = controller.userData.value;
+          if (user == null) return CircularProgressIndicator();
+          return AppTextInter(
+            text: user.name ?? '',
+            color: Colors.black,
+            fontSize: width * 0.041,
+            fontWeight: FontWeight.w600,
+          );
+        }),
+        Obx(() {
+          final user = controller.userData.value;
+          if (user == null) return CircularProgressIndicator();
+          return AppTextInter(
+            text: user.email ?? '',
+            color: AppColors.black,
+            fontSize: width * 0.035,
+            fontWeight: FontWeight.w400,
+          );
+        }),
       ],
     );
   }

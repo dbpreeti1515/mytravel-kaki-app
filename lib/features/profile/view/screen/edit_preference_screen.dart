@@ -56,8 +56,8 @@ class EditPreferenceScreen extends StatelessWidget {
                 child: GridView.builder(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
+                    crossAxisSpacing: width * .02,
+                    mainAxisSpacing: width * .05,
                   ),
                   itemCount: preferences.length,
                   itemBuilder: (context, index) {
