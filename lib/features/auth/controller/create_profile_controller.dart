@@ -20,6 +20,7 @@ class CreateProfileController extends GetxController {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController ageController = TextEditingController();
   final TextEditingController icPassController = TextEditingController();
+  final TextEditingController passportController = TextEditingController();
   final TextEditingController addressController = TextEditingController();
   final DropdownController genderController = DropdownController();
   final DropdownController nationalityDropdownController = DropdownController();
@@ -122,6 +123,9 @@ class CreateProfileController extends GetxController {
   Future<void> createUserProfile(BuildContext context) async {
     context.loaderOverlay.show();
 
+    final hasIC = icPassController.text.trim().isNotEmpty;
+    final hasPassport = passportController.text.trim().isNotEmpty;
+
     final body = {
       "name": nameController.text.trim(),
       "age": int.tryParse(ageController.text.trim()),
@@ -129,27 +133,27 @@ class CreateProfileController extends GetxController {
       "nationality": nationalityDropdownController.valueSelected.value,
       "address": addressController.text.trim(),
       "passportNumber":
-          '000000000', // this is dummy when user is outside the malesia. icPassController.text.length this is solve by discuss backend team why we collect both IC number and passport number.
-      "icNumber": icPassController.text.trim(),
+          hasPassport ? passportController.text.trim() : "000000000",
+      "icNumber": hasIC ? icPassController.text.trim() : "000000000",
       "travelExperienceCategories": selectedPreferences,
     };
 
     try {
       final result = await authRepo.createProfile(body);
-      print(body);
       final createProfileModel = CreateProfileModel.fromJson(result);
       Fluttertoast.showToast(
         msg: createProfileModel.message ?? 'Profile created"',
         backgroundColor: AppColors.green,
         textColor: Colors.white,
       );
-      context.goNamed(AppRoutes.bottomNavBar);
+      context.goNamed(RouteConstants.bottomNavBar);
     } catch (e) {
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",
         backgroundColor: AppColors.redColor,
         textColor: Colors.white,
       );
+      print(e.toString());
     } finally {
       context.loaderOverlay.hide();
     }

@@ -12,6 +12,7 @@ class CustomExpandedDropdown extends StatefulWidget {
   final double buttonHeight;
   final List<String> listOfItems;
   final FormFieldValidator<String>? validator;
+  final ValueChanged<String>? onChanged; // <-- add this
 
   const CustomExpandedDropdown({
     super.key,
@@ -22,6 +23,7 @@ class CustomExpandedDropdown extends StatefulWidget {
     required this.listOfItems,
     this.title,
     this.validator,
+    this.onChanged,
   });
 
   @override
@@ -123,11 +125,16 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                                   field.didChange(option);
                                   widget.controller.selectOption(option);
                                   widget.controller.toggleDropdown();
+
+                                  // Call external callback
+                                  widget.onChanged?.call(option);
+
+                                  // Optional: handle nationality-specific logic
                                   if (widget.title == 'Nationality') {
                                     final profileController =
                                         Get.find<CreateProfileController>();
                                     profileController.selectNationality(option);
-                                    widget.controller.toggleDropdown();
+                                    // widget.controller.toggleDropdown();
                                   }
                                 },
                                 child: Container(

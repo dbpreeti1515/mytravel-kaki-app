@@ -55,6 +55,27 @@ class Validator {
     return null; // Valid
   }
 
+  // Validate passport Number
+
+  static String? validatePassportNumber(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Passport number is required';
+    }
+
+    final cleanedValue = value.trim();
+
+    if (cleanedValue.length < 6) {
+      return 'Passport number must be at least 6 characters';
+    }
+
+    final regex = RegExp(r'^[A-Za-z0-9]+$');
+    if (!regex.hasMatch(cleanedValue)) {
+      return 'Only letters and numbers allowed';
+    }
+
+    return null;
+  }
+
   // VALIDATE CONFIRM PASSWORD
   static String? validateConfirmPassword({
     required String? value,
