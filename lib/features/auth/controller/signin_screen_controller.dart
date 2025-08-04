@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -83,15 +82,14 @@ class SignInScreenController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      // ❌ Error
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: "Something went wrong: $e $stackTrace",
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      log("❌ Exception in signin: $e $stackTrace");
+      // log("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();
     }

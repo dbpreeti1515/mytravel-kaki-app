@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/models/create_profile_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
@@ -126,21 +128,22 @@ class CreateProfileController extends GetxController {
       "gender": genderController.valueSelected.value,
       "nationality": nationalityDropdownController.valueSelected.value,
       "address": addressController.text.trim(),
-      "passportNumber": icPassController.text.trim(),
+      "passportNumber":
+          '000000000', // this is dummy when user is outside the malesia. icPassController.text.length this is solve by discuss backend team why we collect both IC number and passport number.
       "icNumber": icPassController.text.trim(),
       "travelExperienceCategories": selectedPreferences,
     };
 
     try {
-      final result = await authRepo.createProfile(body); // token is not take this is null currently
-
+      final result = await authRepo.createProfile(body);
+      print(body);
       final createProfileModel = CreateProfileModel.fromJson(result);
-
       Fluttertoast.showToast(
         msg: createProfileModel.message ?? 'Profile created"',
         backgroundColor: AppColors.green,
         textColor: Colors.white,
       );
+      context.goNamed(AppRoutes.bottomNavBar);
     } catch (e) {
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",

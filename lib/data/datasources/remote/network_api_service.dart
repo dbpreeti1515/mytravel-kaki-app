@@ -2,12 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../../../utils/constants/enums.dart';
 import '../local/user_prefrence.dart';
-import '../../../utils/components/snackbar/app_snackbar.dart';
-
 import '../../exceptions/app_exception.dart';
 import '../../../utils/extensions/extensions.dart';
 
@@ -32,61 +31,189 @@ class NetworkApiServices {
   Future<MapSD> sendHttpRequest({
     required Uri url,
     required HttpMethod method,
-    bool includeHeaders = true,
     MapSS? body,
-    Map<String, String>? queryParams,
+    MapSS? queryParams,
+    Map<String, XFile>? files,
+    String? id,
+    bool includeHeaders = true,
+    bool showToastOnError = true,
   }) async {
-    final uri = url;
-    if (body != null) (body).log(uri.path);
-    dynamic responseJson;
-    final getHeader = await UserPreferences().getHeader();
+    // Process URL with ID and query parameters
+    final processedUrl = _buildUrl(url, id, queryParams);
+    log("👉 FINAL URL-----------------------: $processedUrl");
+
 
     try {
-      late final http.Request request;
-      switch (method) {
-        case HttpMethod.get:
-          request = http.Request('GET', uri);
-          request.headers.addAll(getHeader);
-          break;
-        case HttpMethod.post:
-          request = http.Request('POST', uri);
-          if (body != null) {
-            request.bodyFields = body;
-          }
-          request.headers.addAll(getHeader);
-          break;
-        case HttpMethod.put:
-          request = http.Request('PUT', uri);
-          request.body = json.encode(body);
-          request.headers.addAll(getHeader);
-          break;
-        case HttpMethod.delete:
-          request = http.Request('DELETE', uri);
-          if (body != null) {
-            request.bodyFields = body;
-          }
-          request.headers.addAll(getHeader);
-          break;
+      if (files != null && files.isNotEmpty) {
+        // Handle file upload requests
+        return await _sendMultipartRequest(
+          url: processedUrl,
+          method: method,
+          body: body,
+          files: files,
+          includeHeaders: includeHeaders,
+          showToastOnError: showToastOnError,
+        );
+      } else {
+        // Handle regular requests
+        return await _sendRegularRequest(
+          url: processedUrl,
+          method: method,
+          body: body,
+          includeHeaders: includeHeaders,
+          showToastOnError: showToastOnError,
+        );
       }
-      // request.headers.log("Header");
-      http.StreamedResponse streamedResponse =
-          await request.send().timeout(const Duration(seconds: 30));
-      http.Response response = await http.Response.fromStream(streamedResponse);
-      //  response.body.log(uri.path);
-
-      // log("--------------------ds ${response.statusCode}-----//////////////////////");
-      responseJson = errorHandling(response);
-      (response.statusCode).log(response.request!.url.path.toString());
-      return responseJson;
     } on SocketException {
+      Fluttertoast.showToast(msg: "No Internet Connection");
       throw FetchDataException("No Internet Connection");
     } on TimeoutException {
-      AppSnackBar.showToast(
-        message:
-            "We are unable to connect to the server. Please try again later.",
-      );
+      Fluttertoast.showToast(msg: "Request timed out. Please try again later.");
       throw FetchDataException("Request timed out. Please try again later.");
     }
+  }
+
+  Uri _buildUrl(Uri url, String? id, MapSS? queryParams) {
+    if (id != null && id.isNotEmpty) {
+      final pathWithId = '${url.path}/$id';
+      url = url.replace(path: pathWithId);
+    }
+    return queryParams != null
+        ? Uri.https(url.authority, url.path, queryParams)
+        : url;
+  }
+
+  // Private method to send regular HTTP requests
+  Future<MapSD> _sendRegularRequest({
+    required Uri url,
+    required HttpMethod method,
+    MapSS? body,
+    bool includeHeaders = true,
+    bool showToastOnError = true,
+  }) async {
+    final request = _createRequest(url, method, body);
+    log("request: $request");
+    if (includeHeaders) {
+      final headers = await UserPreferences().getHeader();
+      request.headers.addAll(headers);
+    } else {
+      request.headers.addAll({'Accept': 'application/json'});
+    }
+
+    request.headers.log("Headers");
+    final response = await _sendAndHandleRequest(request);
+    // return handleApiResponse(response);
+    return handleApiResponse(response, showToastOnError: showToastOnError);
+  }
+
+  Future<http.Response> _sendAndHandleRequest(http.BaseRequest request) async {
+    final streamedResponse =
+        await request.send().timeout(const Duration(seconds: 30));
+    return await http.Response.fromStream(streamedResponse);
+  }
+
+  MapSD handleApiResponse(http.Response response,
+      {bool showToastOnError = true}) {
+    try {
+      final statusCode = response.statusCode;
+      final responseJson = statusCode != 500 ? jsonDecode(response.body) : null;
+
+      print("responseBody--------------------: ${response.body}");
+
+      if (statusCode >= 200 && statusCode < 300) {
+        print("responseBody--------------------: $statusCode");
+        return responseJson;
+      } else if (statusCode >= 400 && statusCode < 500) {
+        if (responseJson != null && responseJson.containsKey('message')) {
+          final dynamic message = responseJson['message'];
+          String errorMessage = "An error occurred.";
+          if (message is List && message.isNotEmpty) {
+            errorMessage = message.join("\n");
+          } else if (message is String) {
+            errorMessage = message;
+          }
+
+          // 🔥 Show error message
+          // Fluttertoast.showToast(msg: errorMessage);
+          // 🔥 Conditionally show toast
+          if (showToastOnError) {
+            Fluttertoast.showToast(msg: errorMessage);
+          }
+          throw ApiException(errorMessage);
+        } else {
+          throw ApiException("An error occurred. Status code: $statusCode");
+        }
+      } else if (statusCode == 500) {
+        throw InternalSeverException(
+            "Internal server error. Please try again.");
+      } else {
+        throw Exception("Unexpected error. Status code: $statusCode");
+      }
+    } catch (e) {
+      throw FetchDataException("Failed to process response: ${e.toString()}");
+    }
+  }
+
+  // Private method to send multipart requests
+  Future<MapSD> _sendMultipartRequest({
+    required Uri url,
+    required HttpMethod method,
+    MapSS? body,
+    required Map<String, XFile> files,
+    bool includeHeaders = true,
+    bool showToastOnError = true,
+  }) async {
+    final request = http.MultipartRequest(method.name.toUpperCase(), url);
+
+    // Add fields to the request
+    if (body != null) {
+      request.fields.addAll(body);
+    }
+
+    // Add files to the request
+    for (var entry in files.entries) {
+      final file = entry.value;
+      final fileStream = http.ByteStream(file.openRead());
+      final fileLength = await file.length();
+      final multipartFile = http.MultipartFile(
+        entry.key,
+        fileStream,
+        fileLength,
+        filename: file.path.split('/').last,
+      );
+      request.files.add(multipartFile);
+    }
+
+    // Add headers
+    if (includeHeaders) {
+      final headers = await UserPreferences().getHeader();
+      request.headers.addAll(headers);
+    } else {
+      request.headers.addAll({'Accept': 'application/json'});
+    }
+
+    final response = await _sendAndHandleRequest(request);
+    return handleApiResponse(response);
+  }
+
+  // Private helper to create a request for regular HTTP methods
+  http.Request _createRequest(Uri url, HttpMethod method, MapSS? body) {
+    final request = http.Request(method.name.toUpperCase(), url);
+    if (body != null) {
+      request.body = jsonEncode(body);
+      request.headers['Content-Type'] = 'application/json';
+    }
+
+    // if (body != null) {
+    //   if (method == HttpMethod.post || method == HttpMethod.delete) {
+    //     // request.bodyFields = body;
+    //     request.body = jsonEncode(body);
+    //     request.headers['Content-Type'] = 'application/json';
+    //   } else if (method == HttpMethod.put) {
+    //     request.body = json.encode(body);
+    //   }
+    // }
+    return request;
   }
 
   // SEND HTTP REQUEST WITHOUT HEADER

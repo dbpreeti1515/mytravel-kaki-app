@@ -33,8 +33,10 @@ class AppColors {
   static const lightPink = Color(0xFFFBECEE);
   static const darkBlue = Color(0xFF0F3167);
   static const background = Color(0xFF0B090A);
+  static const fontBlack = Color(0xFF373B51);
   static const redColor = Color(0xFFC90921);
   static const green = Color(0xFF34C759);
+  static const backContainer = Color(0xFFF1F1F1);
 
   // Border color
   static const containerGreyBg = Color(0xFFF8F8F8);

@@ -34,7 +34,13 @@ class AppUrls {
   static Uri login = setUrls("/user/auth/login");
   static Uri verifyOtp = setUrls("/user/auth/verify-otp");
   static Uri socialLogin = setUrls("/user/auth/social-login");
+
+  // -- Profile
   static Uri createProfile = setUrls("/user/profile");
+  static Uri userProfile = setUrls("/user/profile");
+  static Uri updateProfile = setUrls("/user/profile");
+
+  //
 
   static Uri register = setUrls("/api/auth/register");
   static Uri forgotPassword = setUrls("/api/auth/forgot-password");
@@ -81,7 +87,6 @@ class AppUrls {
   static Uri getWatchedList = setUrls("/api/get-watched-video");
 
   static Uri getPages = setUrls("/api/get-pages");
-  static Uri updateProfile = setUrls("/api/update-profile");
 
   // -- Payment
   static Uri createIntent = setUrls("/api/createIntent");
