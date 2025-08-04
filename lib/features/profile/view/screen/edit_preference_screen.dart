@@ -11,7 +11,7 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../auth/controller/signup_controller.dart';
-import '../controller/edit_profile_controller.dart';
+import '../../controller/edit_profile_controller.dart';
 
 class EditPreferenceScreen extends StatelessWidget {
   EditPreferenceScreen({super.key});

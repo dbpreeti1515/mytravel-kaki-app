@@ -9,6 +9,9 @@ class AppSvgs {
   static const onboarding2 = 'assets/svgs/onboarding2.svg';
   static const onboarding3 = 'assets/svgs/onboarding3.svg';
 
+  static const camera = 'assets/svgs/camera.svg';
+  static const gallery = 'assets/svgs/gallery.svg';
+
   static const String ic_google = 'assets/svgs/ic_google.svg';
   static const String ic_apple = 'assets/svgs/ic_apple.svg';
   static const String back_icon = 'assets/svgs/back_icon.svg';

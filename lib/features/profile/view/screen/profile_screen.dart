@@ -8,9 +8,12 @@
 // import 'package:shimmer/shimmer.dart';
 //
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/view/widgets/pick_image_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
-
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_images.dart';
@@ -157,7 +160,9 @@ class ProfileItemModel {
 }
 
 class ProfileHeader extends StatelessWidget {
-  const ProfileHeader({super.key});
+  ProfileHeader({super.key});
+
+  final ProfileController controller = ProfileController();
 
   @override
   Widget build(BuildContext context) {
@@ -166,51 +171,65 @@ class ProfileHeader extends StatelessWidget {
     return Column(
       children: [
         SizedBox(height: height * 0.02),
-        Stack(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(2.5),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  colors: [AppColors.primary, AppColors.darkGreen],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              child: CircleAvatar(
-                radius: 50,
-                backgroundColor: Colors.white,
-                child: CircleAvatar(
-                  radius: 45,
-                  backgroundImage: AssetImage(AppImages.dummyProfile),
-                ),
-              ),
-            ),
-            Positioned(
-              bottom: 0,
-              right: 4,
-              child: Container(
-                padding: const EdgeInsets.all(4),
+        Obx(() {
+          return Stack(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(2.5),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white,
-                  border: Border.all(color: Colors.white, width: 2),
+                  gradient: const LinearGradient(
+                    colors: [AppColors.primary, AppColors.darkGreen],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                 ),
-                child: SvgPicture.asset(
-                  AppSvgs.editIcon,
-                  width: width * 0.06,
-                  height: height * 0.03,
-                  placeholderBuilder: (context) => const Icon(
-                    Icons.edit_outlined,
-                    size: 16,
-                    color: Colors.grey,
+                child: CircleAvatar(
+                  radius: 50,
+                  backgroundColor: Colors.white,
+                  child: CircleAvatar(
+                    radius: 45,
+                    backgroundImage: controller.pickedImage.value != null
+                        ? FileImage(controller.pickedImage.value!)
+                        : AssetImage(AppImages.dummyProfile) as ImageProvider,
                   ),
                 ),
               ),
-            )
-          ],
-        ),
+              Positioned(
+                bottom: 0,
+                right: 4,
+                child: InkWell(
+                  onTap: () =>
+                      showImagePickerBottomSheet(context, cameraTap: () {
+                    context.pop();
+                    controller.pickImage(ImageSource.camera);
+                  }, galleryTap: () {
+                    context.pop();
+                    controller.pickImage(ImageSource.gallery);
+                  }),
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white,
+                      border: Border.all(color: Colors.white, width: 2),
+                    ),
+                    child: SvgPicture.asset(
+                      AppSvgs.editIcon,
+                      width: width * 0.06,
+                      height: height * 0.03,
+                      placeholderBuilder: (context) => const Icon(
+                        Icons.edit_outlined,
+                        size: 16,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        }),
         SizedBox(height: height * 0.01),
         AppTextInter(
           text: 'Kevin Khoo',
@@ -220,7 +239,7 @@ class ProfileHeader extends StatelessWidget {
         ),
         AppTextInter(
           text: 'kevin_khoo@gmail.com',
-          color: Colors.black.withOpacity(0.6),
+          color: Colors.black.withAlpha((0.6 * 255).round()),
           fontSize: width * 0.036,
         ),
       ],

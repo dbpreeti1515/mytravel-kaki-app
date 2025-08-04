@@ -42,7 +42,7 @@ class AppButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(borderRadiuss ?? 100),
           color: !isLoading!
               ? buttonColor ?? AppColors.yellow
-              : AppColors.yellow.withOpacity(0.5),
+              : AppColors.yellow.withAlpha((0.5 * 255).round()),
         ),
         child: Center(
           child: isLoading!
@@ -66,7 +66,6 @@ class AppButton extends StatelessWidget {
     );
   }
 }
-
 
 class CustomBorderButton extends StatelessWidget {
   final double? vspacing;
