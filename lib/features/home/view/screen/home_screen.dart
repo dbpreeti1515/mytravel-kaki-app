@@ -1,14 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
 import 'package:my_travel_kaki_app/features/home/widgets/travel_experience_card.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_svgs.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+
+  HomeController controller = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {

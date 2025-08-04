@@ -42,6 +42,7 @@ class NetworkApiServices {
     final processedUrl = _buildUrl(url, id, queryParams);
     log("👉 FINAL URL-----------------------: $processedUrl");
 
+
     try {
       if (files != null && files.isNotEmpty) {
         // Handle file upload requests

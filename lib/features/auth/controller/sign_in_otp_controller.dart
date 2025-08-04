@@ -40,6 +40,7 @@ class SignInOtpController extends GetxController {
     };
     try {
       final value = await authRepo.otpVerify(body);
+
       final verifyOtpModel = VerifyOtpModel.fromJson(value);
       final userData = verifyOtpModel.data;
       if (verifyOtpModel.status == true && userData != null) {
