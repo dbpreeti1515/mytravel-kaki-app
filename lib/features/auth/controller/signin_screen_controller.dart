@@ -40,7 +40,7 @@ class SignInScreenController extends GetxController {
 
     final String token = await FirebaseMessaging.instance.getToken() ?? '';
 
-    log("-------------------------Device Token: $token");
+    log("-------------------------Device Token: $token  \n  email ${ emailController.text}");
     final body = {
       "email": emailController.text.trim(),
       "deviceToken": token,
@@ -48,6 +48,8 @@ class SignInScreenController extends GetxController {
 
     try {
       final value = await authRepo.signIn(body);
+      print("value: $value['status']");
+
       final signInModel = SignInModel.fromJson(value);
       final userData = signInModel.data;
 

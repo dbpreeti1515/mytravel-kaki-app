@@ -41,6 +41,10 @@ class AppUrls {
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri logout = setUrls("/api/auth/logout");
 
+
+  // --------------------rohit ----
+  static Uri getCategory = setUrls("/user/tour/category");
+
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
   static Uri getDashboardData = setUrls("/api/get-dashboard-data");

@@ -40,6 +40,7 @@ class NetworkApiServices {
     if (body != null) (body).log(uri.path);
     dynamic responseJson;
     final getHeader = await UserPreferences().getHeader();
+
     try {
       late final http.Request request;
       switch (method) {
@@ -72,6 +73,8 @@ class NetworkApiServices {
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
       //  response.body.log(uri.path);
+
+      // log("--------------------ds ${response.statusCode}-----//////////////////////");
       responseJson = errorHandling(response);
       (response.statusCode).log(response.request!.url.path.toString());
       return responseJson;

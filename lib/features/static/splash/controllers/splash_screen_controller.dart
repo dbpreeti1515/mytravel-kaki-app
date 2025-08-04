@@ -18,6 +18,9 @@ class SplashScreenController extends GetxController {
 
           print('---------------isFirstTime---$isFirstTime');
 
+          // -- temporary code for testing
+          // context.go(AppRoutes.bottomNavBar);
+
           if (isFirstTime) {
             await prefs.setIsFirstTimeFalse();
             context.goNamed(RouteConstants.onBoarding);
