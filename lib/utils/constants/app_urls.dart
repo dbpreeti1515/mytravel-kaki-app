@@ -40,13 +40,16 @@ class AppUrls {
   static Uri userProfile = setUrls("/user/profile");
   static Uri updateProfile = setUrls("/user/profile");
 
-  //
+  //----- My Bookings
+  static Uri activeOrders = setUrls("/user/booking/active");
+  static Uri cancelledOrders = setUrls("/user/booking/cancelled");
+  static Uri completedOrders = setUrls("/user/booking/completed");
+  static Uri orderDetail = setUrls("/user/booking/");
 
   static Uri register = setUrls("/api/auth/register");
   static Uri forgotPassword = setUrls("/api/auth/forgot-password");
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri logout = setUrls("/api/auth/logout");
-
 
   // --------------------rohit ----
   static Uri getCategory = setUrls("/user/tour/category");
