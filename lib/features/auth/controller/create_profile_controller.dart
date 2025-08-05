@@ -23,7 +23,7 @@ class CreateProfileController extends GetxController {
   final TextEditingController passportController = TextEditingController();
   final TextEditingController addressController = TextEditingController();
   final DropdownController genderController = DropdownController();
-  final DropdownController nationalityDropdownController = DropdownController();
+  final DropdownController nationalityController = DropdownController();
 
   // Toggle selection of preferences
   final RxList<String> selectedPreferences = <String>[].obs;
@@ -68,8 +68,9 @@ class CreateProfileController extends GetxController {
 // for change ic and passport number in labal and hint text
   void selectNationality(String option) {
     selectedNationality.value = option;
-    nationalityDropdownController.selectOption(option);
-    nationalityDropdownController.toggleDropdown();
+    nationalityController.selectOption(option);
+    icPassController.clear();
+    passportController.clear();
   }
 
   void togglePreference(String title) {
@@ -97,7 +98,7 @@ class CreateProfileController extends GetxController {
 
     addressController.clear();
     genderController.closeDropdown();
-    nationalityDropdownController.closeDropdown();
+    nationalityController.closeDropdown();
     selectedPreferences.clear();
   }
 
@@ -107,11 +108,7 @@ class CreateProfileController extends GetxController {
     'Female',
     'Other',
   ];
-  final List<String> nationality = [
-    'America',
-    'Malesia',
-    'Alaska',
-  ];
+  final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
 
   //--------------------------------------dep---------------------------------------
   final AuthRepo authRepo = AuthRepo();
@@ -130,7 +127,7 @@ class CreateProfileController extends GetxController {
       "name": nameController.text.trim(),
       "age": int.tryParse(ageController.text.trim()),
       "gender": genderController.valueSelected.value,
-      "nationality": nationalityDropdownController.valueSelected.value,
+      "nationality": nationalityController.valueSelected.value,
       "address": addressController.text.trim(),
       "passportNumber":
           hasPassport ? passportController.text.trim() : "000000000",

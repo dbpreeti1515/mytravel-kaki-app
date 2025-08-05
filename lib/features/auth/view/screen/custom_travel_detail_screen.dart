@@ -101,15 +101,15 @@ class CustomTravelDetailScreen extends StatelessWidget {
                       CustomExpandedDropdown(
                         validator: Validator.nullValidator,
                         title: 'Nationality',
-                        controller: controller.nationalityDropdownController,
+                        controller: controller.nationalityController,
                         buttonWidth: width * .9,
                         hintText: 'Select Country',
                         buttonHeight: width * .12,
                         listOfItems: controller.nationality,
                         onChanged: (value) {
+                          controller.selectedNationality(value);
                           controller.passportController.clear();
                           controller.icPassController.clear();
-                          controller.selectedNationality.value = value;
                         },
                       ),
                       SizedBox(
@@ -118,7 +118,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                       // Email Field
                       Obx(() {
                         final isMalaysia =
-                            controller.selectedNationality.value == 'Malesia';
+                            controller.selectedNationality.value == 'Malaysia';
                         return CustomTextField(
                           validator: isMalaysia
                               ? Validator.validateICNumber

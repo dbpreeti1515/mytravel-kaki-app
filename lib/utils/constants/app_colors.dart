@@ -41,6 +41,9 @@ class AppColors {
   // Border color
   static const containerGreyBg = Color(0xFFF8F8F8);
   static const textFieldBg = Color(0xFF131313);
+  static const shelterBlack = Color(0xFF0A0A0A);
+  static const shelterGrey = Color(0xFF727272);
+
   static const containerLightGreyBorder = Color(0xFFEBEBEB);
 
   // State colors

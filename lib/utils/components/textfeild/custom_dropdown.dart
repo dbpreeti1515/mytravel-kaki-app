@@ -132,9 +132,8 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                                   // Optional: handle nationality-specific logic
                                   if (widget.title == 'Nationality') {
                                     final profileController =
-                                        Get.find<CreateProfileController>();
+                                        Get.put(CreateProfileController());
                                     profileController.selectNationality(option);
-                                    // widget.controller.toggleDropdown();
                                   }
                                 },
                                 child: Container(

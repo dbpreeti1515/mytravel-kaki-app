@@ -32,18 +32,6 @@ class SignupController extends GetxController {
   final AuthRepo authRepo = AuthRepo();
   // final UserPreferences prefs = UserPreferences();
 
-  // List to store selected preferences
-  RxList<String> selectedPreferences = <String>[].obs;
-
-  // Toggle selection of preferences
-  void togglePreference(String preference) {
-    if (selectedPreferences.contains(preference)) {
-      selectedPreferences.remove(preference); // Deselect if already selected
-    } else {
-      selectedPreferences.add(preference); // Add to selected preferences
-    }
-  }
-
 // Additional functions like OTP generation can go here.
 
 //---------------------------------------Api Call-----------------------------------------

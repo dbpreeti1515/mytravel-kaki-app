@@ -24,7 +24,7 @@ class BookingCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: AppColors.textGrey1.withOpacity(0.2),
+            color: AppColors.textGrey1.withAlpha((0.2 * 255).round()),
             blurRadius: 8,
             offset: Offset(0, 4),
           ),

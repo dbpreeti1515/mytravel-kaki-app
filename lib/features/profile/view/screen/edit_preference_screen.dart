@@ -3,14 +3,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
+import 'package:my_travel_kaki_app/features/profile/controller/preference_screen_controller.dart';
 import '../../../../utils/components/appbar/app_appbar.dart';
 import '../../../../utils/components/buttons/app_button.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
-import '../../../../utils/constants/app_svgs.dart';
-import '../../../auth/controller/signup_controller.dart';
 import '../../controller/edit_profile_controller.dart';
 
 class EditPreferenceScreen extends StatelessWidget {
@@ -19,19 +17,11 @@ class EditPreferenceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SignupController controller = Get.put(SignupController());
+    final PreferenceScreenController controller =
+        Get.put(PreferenceScreenController());
 
     final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
-
-    final preferences = [
-      {"title": "Nature", "icon": AppSvgs.nature},
-      {"title": "Adventure", "icon": AppSvgs.adventure},
-      {"title": "Culture", "icon": AppSvgs.culture},
-      {"title": "Sightseeing", "icon": AppSvgs.sightseeing},
-      {"title": "Luxury", "icon": AppSvgs.luxury},
-      {"title": "Religious", "icon": AppSvgs.religious}
-    ];
 
     return Scaffold(
       appBar: PreferredSize(
@@ -59,9 +49,9 @@ class EditPreferenceScreen extends StatelessWidget {
                     crossAxisSpacing: width * .02,
                     mainAxisSpacing: width * .05,
                   ),
-                  itemCount: preferences.length,
+                  itemCount: controller.preferences.length,
                   itemBuilder: (context, index) {
-                    var preference = preferences[index];
+                    var preference = controller.preferences[index];
                     return Obx(() {
                       bool isSelected = controller.selectedPreferences
                           .contains(preference['title']);

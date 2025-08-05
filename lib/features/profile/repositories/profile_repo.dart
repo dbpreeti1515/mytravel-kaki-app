@@ -5,12 +5,13 @@ import 'package:my_travel_kaki_app/utils/constants/enums.dart';
 class ProfileRepo {
   NetworkApiServices services = NetworkApiServices();
 
-  Future<MapSD> updateProfile(MapSD body) async {
+  Future<MapSD> updateProfile(MapSS body) async {
     try {
-      return await services.sendHttpRequest0(
+      return await services.sendHttpRequest(
         url: AppUrls.updateProfile,
         method: HttpMethod.put,
-        useToken: true,
+        includeHeaders: true,
+        body: body,
       );
     } catch (e) {
       rethrow;
