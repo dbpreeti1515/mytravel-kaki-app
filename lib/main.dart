@@ -1,8 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/storage_utility.dart';
-import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/app_routes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
@@ -17,7 +15,6 @@ void main() async {
     print('🔥 Firebase init error: $e');
   }
   await AppLocalStorage.init('myBucket');
-  Get.put(CreateProfileController());
   runApp(const MyApp());
 }
 

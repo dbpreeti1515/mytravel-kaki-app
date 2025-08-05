@@ -20,18 +20,11 @@ class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;
   final selectedNationality = ''.obs;
 
-  final List<String> nationality = [
-    'America',
-    'Malesia',
-    'Alaska',
-  ];
+  final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
 
   void selectNationality(String option) {
     selectedNationality.value = option;
     nationallityController.selectOption(option);
-    nationallityController.toggleDropdown();
-
-    // Clear both fields when changing
     icPassController.clear();
     passportController.clear();
   }
@@ -56,12 +49,10 @@ class EditProfileController extends GetxController {
       final response = await profileRepo.getUserProfile();
       final userData = UserProfileModel.fromJson(response);
       final isMalaysia =
-          nationallityController.valueSelected.value == 'Malesia';
+          nationallityController.valueSelected.value == 'Malaysia';
 
       if (userData.status == true && userData.data != null) {
         final profile = userData.data!;
-
-        // Populate controllers with fetched data
         nameController.text = profile.name ?? '';
         emailController.text = profile.email ?? '';
         addressController.text = profile.address ?? '';
@@ -93,7 +84,7 @@ class EditProfileController extends GetxController {
   }
 
   // ---------------------- Update Profile ---------------------
-  Future<void> updateProfile(BuildContext context) async {
+  Future<void> profileUpdate(BuildContext context) async {
     context.loaderOverlay.show();
     final isMalaysia = nationallityController.valueSelected.value == 'Malesia';
     final body = {

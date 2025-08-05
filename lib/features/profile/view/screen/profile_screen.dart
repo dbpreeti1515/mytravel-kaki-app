@@ -80,6 +80,8 @@ class ProfileScreen extends StatelessWidget {
           isLogoutDelete: true,
           label: "Delete Account",
           onTap: () {
+            ProfileBottomSheets.showDeleteAccountBottomSheet(context,
+                submitTap: () {});
             controller.deleteAccount(context);
           }),
     ];
@@ -203,8 +205,8 @@ class ProfileHeader extends StatelessWidget {
                 bottom: 0,
                 right: 4,
                 child: InkWell(
-                  onTap: () =>
-                      showImagePickerBottomSheet(context, cameraTap: () {
+                  onTap: () => ProfileBottomSheets.showImagePickerBottomSheet(
+                      context, cameraTap: () {
                     context.pop();
                     controller.pickImage(ImageSource.camera);
                   }, galleryTap: () {
@@ -240,21 +242,21 @@ class ProfileHeader extends StatelessWidget {
         Obx(() {
           final user = controller.userData.value;
           if (user == null) return CircularProgressIndicator();
-          return AppTextInter(
-            text: user.name ?? '',
-            color: Colors.black,
-            fontSize: width * 0.041,
-            fontWeight: FontWeight.w600,
-          );
-        }),
-        Obx(() {
-          final user = controller.userData.value;
-          if (user == null) return CircularProgressIndicator();
-          return AppTextInter(
-            text: user.email ?? '',
-            color: AppColors.black,
-            fontSize: width * 0.035,
-            fontWeight: FontWeight.w400,
+          return Column(
+            children: [
+              AppTextInter(
+                text: user.name ?? '',
+                color: Colors.black,
+                fontSize: width * 0.041,
+                fontWeight: FontWeight.w600,
+              ),
+              AppTextInter(
+                text: user.email ?? '',
+                color: AppColors.black,
+                fontSize: width * 0.035,
+                fontWeight: FontWeight.w400,
+              )
+            ],
           );
         }),
       ],

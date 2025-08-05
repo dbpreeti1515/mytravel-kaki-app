@@ -64,12 +64,14 @@ class EditProfileScreen extends StatelessWidget {
                   hintText: 'Nationality',
                   onChanged: (value) {
                     controller.selectedNationality(value);
+                    controller.icPassController.clear();
+                    controller.passportController.clear();
                   },
                 ),
                 SizedBox(height: height * 0.015),
                 Obx(() {
                   final isMalaysia =
-                      controller.selectedNationality.value == 'Malesia';
+                      controller.selectedNationality.value == 'Malaysia';
                   return CustomTextField(
                     validator: isMalaysia
                         ? Validator.validateICNumber
@@ -89,7 +91,9 @@ class EditProfileScreen extends StatelessWidget {
                 AppButton(
                   text: 'Save',
                   onTap: () {
-                    controller.updateProfile(context);
+                    print(
+                        "name---------------  ${controller.nameController.text}");
+                    controller.profileUpdate(context);
                   },
                   buttonColor: AppColors.primary,
                   fontColor: AppColors.white,
