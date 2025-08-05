@@ -50,6 +50,8 @@ class AppUrls {
 
   // --------------------rohit ----
   static Uri getCategory = setUrls("/user/tour/category");
+  static Uri getPopularTour = setUrls("/user/tour/popular?limit=3&category=");
+  static Uri getTourDiscover = setUrls("/user/tour/discover?limit=5&page=1");
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");

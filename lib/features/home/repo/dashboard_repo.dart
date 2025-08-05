@@ -17,4 +17,30 @@ class DashboardRepo {
     }
   }
 
+
+  Future<MapSD> getPopularTours() async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.getPopularTour,
+          method: HttpMethod.get,
+          queryParams: {'category': '', 'limit': '3' },
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+
+  Future<MapSD> getTourDiscover() async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.getTourDiscover,
+          method: HttpMethod.get,
+          queryParams: {'page': '1', 'limit': '3' },
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 }

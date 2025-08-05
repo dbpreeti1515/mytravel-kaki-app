@@ -19,22 +19,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
 
+
+
   HomeController controller = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
-    final categories = [
-      {'icon': AppSvgs.allCategoryIcon, 'label': 'All'},
-      {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'},
-      {'icon': AppSvgs.cultureIcon, 'label': 'Culture'},
-      {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'},
-      {'icon': AppSvgs.natureIcon, 'label': 'Nature'},
-      {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'},
-      {'icon': AppSvgs.religiousIcon, 'label': 'Religious'},
-    ];
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -119,10 +111,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: ListView.separated(
                     padding: EdgeInsets.only(left: width * 0.05),
                     scrollDirection: Axis.horizontal,
-                    itemCount: categories.length,
+                    itemCount: controller.categories.length,
                     separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
                     itemBuilder: (_, index) {
-                      final item = categories[index];
+                      final item = controller.categories[index];
                       final isSelected = index == 0;
                       return Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -165,62 +157,44 @@ class _HomeScreenState extends State<HomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     /// Horizontal Scroll Section
+                    controller.discoverTour.isNotEmpty?
                     SizedBox(
                       height: height * 0.4,
-                      child: ListView(
+                      child: ListView.builder(
                         padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                        scrollDirection: Axis.horizontal,
-                        children: [
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceOne,
-                            category: 'Outdoor Adventures',
-                            rating: 4.8,
-                            reviews: 550,
-                            title: 'Exploring the Wonders of Sri Lanka',
-                            location: 'Sri Lanka',
-                            duration: '4 Days and 3 Night',
-                            price: 700,
+                        scrollDirection: Axis.horizontal, // SizedBox(width: width * 0.03),
+                        itemCount: controller.discoverTour.length,
+                        itemBuilder: (_, index) {
+                          // return TravelExperienceCard(
+                          //   imagePath: controller.discoverTour[index].images.first,
+                          //   category: controller.discoverTour[index].travelCategory,
+                          //   rating: controller.discoverTour[index].averageRating,
+                          //   reviews: controller.discoverTour[index].numberOfUsersRated,
+                          //   title: controller.discoverTour[index].title,
+                          //   location: controller.discoverTour[index].city,
+                          //   duration:
+                          //       '${controller.discoverTour[index].totalDurationDays} Days and ${controller.discoverTour[index].totalDurationNights} Nights',
+                          //   price: controller.discoverTour[index].discountedPrice,
+                          //   width: width * 0.7,
+                          // );
+                          final discoverTour = controller.discoverTour[index];
+                          return TravelExperienceCard(
+                            imagePath: discoverTour.images!,
+                            category: discoverTour.travelCategory!,
+                            rating: discoverTour.averageRating!,
+                            reviews: discoverTour.numberOfUsersRated!,
+                            title: discoverTour.title!,
+                            location: discoverTour.city!,
+                            duration: discoverTour.totalDurationDays! < 2
+                                ? '${discoverTour.totalDurationDays!} Day'
+                                : '${discoverTour.totalDurationDays!} Days',
+                            // pickup: popularTour.pickupAvailable! ? 'Pickup Available' : '',
+                            price: discoverTour.price!.toDouble(),
                             width: width * 0.7,
-                          ),
-                          SizedBox(width: width * 0.03),
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceTwo,
-                            category: 'Nature',
-                            rating: 4.6,
-                            reviews: 430,
-                            title: 'Alpine European Tour',
-                            location: 'Europe',
-                            duration: '12 Days',
-                            price: 2200,
-                            width: width * 0.7,
-                          ),
-                          SizedBox(width: width * 0.03),
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceThree,
-                            category: 'Nature',
-                            rating: 4.5,
-                            reviews: 800,
-                            title: 'Self-Guiding Hiking Tour',
-                            location: 'Austria',
-                            duration: '1 Week',
-                            price: 1500,
-                            width: width * 0.7,
-                          ),
-                          SizedBox(width: width * 0.03),
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceFour,
-                            category: 'Outdoor Adventures',
-                            rating: 4.6,
-                            reviews: 430,
-                            title: 'Provence Lavender Tours',
-                            location: 'France',
-                            duration: '1 Days',
-                            price: 60,
-                            width: width * 0.7,
-                          ),
-                        ],
+                          );
+                        } ,
                       ),
-                    ),
+                    ) : SizedBox(),
 
                     SizedBox(height: height * 0.03),
 
@@ -250,18 +224,28 @@ class _HomeScreenState extends State<HomeScreen> {
                     /// Vertical Cards
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                      child: TravelExperienceCard(
-                        imagePath: AppImages.dummyRafting,
-                        category: 'Water Activity',
-                        rating: 4.5,
-                        reviews: 780,
-                        title: 'Guided Kayaking Tour',
-                        location: 'New Zealand',
-                        duration: '6 Hours',
-                        pickup: 'Pickup Available',
-                        price: 30,
-                        width: double.infinity,
-                        height: 250,
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: controller.popularTours.length,
+                        itemBuilder: (context, index) {
+                          final popularTour = controller.popularTours[index];
+                          return TravelExperienceCard(
+                            imagePath: popularTour.images!,
+                            category: popularTour.travelCategory!,
+                            rating: popularTour.averageRating!,
+                            reviews: popularTour.numberOfUsersRated!,
+                            title: popularTour.title!,
+                            location: popularTour.city!,
+                            duration: popularTour.totalDurationDays! < 2
+                                ? '${popularTour.totalDurationDays!} Day'
+                                : '${popularTour.totalDurationDays!} Days',
+                            // pickup: popularTour.pickupAvailable! ? 'Pickup Available' : '',
+                            price: popularTour.price!.toDouble(),
+                            width: double.infinity,
+                            height: 250,
+                          );
+                        },
                       ),
                     ),
                   ],
