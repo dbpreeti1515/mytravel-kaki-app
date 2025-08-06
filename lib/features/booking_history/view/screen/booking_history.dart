@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_card.dart';
@@ -71,10 +72,21 @@ class BookingHistoryScreen extends StatelessWidget {
                 children: list.map((booking) {
                   return GestureDetector(
                     onTap: () {
-                      // final orderId = booking['orderId'];
-                      // print(orderId.toString());
-                      // controller.fetchBookingDetails(
-                      //     context, orderId.toString());
+                      final orderId = booking['id']; // 👈 Extract order ID
+                      final tourId = booking['tourId']; // 👈 Extract tour ID
+
+                      if (orderId != null &&
+                          orderId.isNotEmpty &&
+                          tourId != null &&
+                          tourId.isNotEmpty) {
+                        controller.fetchBookingDetails(
+                            context, orderId, tourId);
+                        print(
+                            "------------------------------------------------------${tourId}");
+                      } else {
+                        Fluttertoast.showToast(
+                            msg: "Order ID or Tour ID not available.");
+                      }
                     },
                     child: BookingCard(
                       booking: booking,

@@ -91,7 +91,7 @@ class TravelExperienceCard extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          SvgPicture.asset(AppSvgs.ratingStarIcon, height: 16),
+                          SvgPicture.asset(AppSvgs.rateIconUnfill, height: 16),
                           const SizedBox(width: 4),
                           AppTextPoppins(
                             text: "$rating ",

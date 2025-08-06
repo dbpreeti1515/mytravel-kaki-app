@@ -22,7 +22,6 @@ class EmailVerificationScreenController extends GetxController {
     otpController.clear();
   }
 
-
   //--------------------------------------Var---------------------------------------
 
   RxBool hasError = false.obs;
@@ -47,12 +46,14 @@ class EmailVerificationScreenController extends GetxController {
         log("Otp Verification Success");
         log("User Email: ${userData.email}");
         log("Data: ${verifyOtpModel.data?.toJson()}");
+        await prefs.setToken(userData.token!); // Save Token
+        await prefs.setUserId(userData.sId!); //  Store User ID
+        await prefs.setIsLoggedIn(true);
 
         // Navigate
-        if (context.mounted) {
-          await prefs.setToken(userData.token!); // Save Token
-          await prefs.setUserId(userData.sId!); //  Store User ID
-          await prefs.setIsLoggedIn(true);
+        if (userData.isFormComplete == true) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        } else {
           context.pushNamed(RouteConstants.basicInfoScreen);
         }
 

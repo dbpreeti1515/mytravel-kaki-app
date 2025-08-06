@@ -11,9 +11,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
-import 'package:my_travel_kaki_app/features/profile/view/widgets/pick_image_bottomsheet.dart';
+import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
@@ -26,6 +27,8 @@ import '../../../../utils/constants/app_svgs.dart';
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
   final EditProfileController controller = Get.put(EditProfileController());
+  final NotificationScreenController notificationScreenController =
+      Get.put(NotificationScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +52,10 @@ class ProfileScreen extends StatelessWidget {
       ProfileItemModel(
           icon: AppSvgs.notificationOutlineIcon,
           label: "Notifications",
-          onTap: () {}),
+          onTap: () {
+            notificationScreenController.fetchNotifications(context);
+            // context.pushNamed(RouteConstants.notification);
+          }),
       ProfileItemModel(
           icon: AppSvgs.likeIcon,
           label: "Help & Support",
@@ -60,20 +66,23 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.bookIcon,
           label: "Terms and Conditions",
           onTap: () {
-            context.pushNamed(RouteConstants.termsNConditon);
+            controller.termAndCondition(context);
+            // context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,
           label: "Privacy Policy",
           onTap: () {
-            context.pushNamed(RouteConstants.privacyPolicy);
+            controller.privacyPolicy(context);
+            // context.pushNamed(RouteConstants.privacyPolicy);
           }),
       ProfileItemModel(
           icon: AppSvgs.logout_icon,
           isLogoutDelete: true,
           label: "Logout",
           onTap: () {
-            context.goNamed(RouteConstants.signInScreen);
+            controller.logOutAccount(context);
+            // context.goNamed(RouteConstants.signInScreen);
           }),
       ProfileItemModel(
           icon: AppSvgs.delete_icon,

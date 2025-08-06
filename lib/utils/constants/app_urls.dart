@@ -34,17 +34,22 @@ class AppUrls {
   static Uri login = setUrls("/user/auth/login");
   static Uri verifyOtp = setUrls("/user/auth/verify-otp");
   static Uri socialLogin = setUrls("/user/auth/social-login");
+  static Uri logOut = setUrls("/user/auth/logout");
 
   // -- Profile
   static Uri createProfile = setUrls("/user/profile");
   static Uri userProfile = setUrls("/user/profile");
   static Uri updateProfile = setUrls("/user/profile");
+  static Uri privacyPolicy = setUrls("/user/cms/privacy-policy");
+  static Uri termAndCondition = setUrls("/user/cms/terms-and-conditions");
+  static Uri notification = setUrls("/user/notification");
 
   //----- My Bookings
   static Uri activeOrders = setUrls("/user/booking/active");
   static Uri cancelledOrders = setUrls("/user/booking/cancelled");
   static Uri completedOrders = setUrls("/user/booking/completed");
   static Uri orderDetail = setUrls("/user/booking/");
+  static Uri ratingAndReview = setUrls("/user/review");
 
   static Uri register = setUrls("/api/auth/register");
   static Uri forgotPassword = setUrls("/api/auth/forgot-password");

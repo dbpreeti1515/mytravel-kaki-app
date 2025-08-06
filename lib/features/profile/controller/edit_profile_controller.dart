@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
+import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
+import 'package:my_travel_kaki_app/features/profile/models/common_models/cms_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/delete_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/update_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/user_profile_model.dart';
@@ -19,6 +21,8 @@ class EditProfileController extends GetxController {
 
   RxBool isLoading = false.obs;
   final selectedNationality = ''.obs;
+  RxString cmsPrivacyHtmlData = ''.obs;
+  RxString cmsTermAndConditionHtmlData = ''.obs;
 
   final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
 
@@ -40,6 +44,7 @@ class EditProfileController extends GetxController {
 
   // ---------------------- Dependencies ---------------------
   final ProfileRepo profileRepo = ProfileRepo();
+  final AuthRepo authRepo = AuthRepo();
   final UserPreferences prefs = UserPreferences();
 
   // ---------------------- Get User Data ---------------------
@@ -126,6 +131,63 @@ class EditProfileController extends GetxController {
     }
   }
 
+// For Getting Privacy policy
+  Future<void> privacyPolicy(BuildContext context) async {
+    context.pushNamed(RouteConstants.privacyPolicy);
+    context.loaderOverlay.show();
+
+    try {
+      final response = await profileRepo.getPrivacyPolicy();
+      final model = CMSModel.fromJson(response);
+
+      if (model.status == true && model.data != null) {
+        cmsPrivacyHtmlData.value = model.data!;
+
+        Fluttertoast.showToast(
+          msg: model.message ?? 'Page fetched successfully.',
+          backgroundColor: AppColors.green,
+          textColor: Colors.white,
+        );
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  Future<void> termAndCondition(BuildContext context) async {
+    context.pushNamed(RouteConstants.termsNConditon);
+    context.loaderOverlay.show();
+
+    try {
+      final response = await profileRepo.getTermAndCondition();
+      final model = CMSModel.fromJson(response);
+
+      if (model.status == true && model.data != null) {
+        cmsTermAndConditionHtmlData.value = model.data!;
+
+        Fluttertoast.showToast(
+          msg: model.message ?? 'Page fetched successfully.',
+          backgroundColor: AppColors.green,
+          textColor: Colors.white,
+        );
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
   // For Delete Account
   Future<void> deleteAccount(BuildContext context) async {
     context.loaderOverlay.show();
@@ -134,6 +196,7 @@ class EditProfileController extends GetxController {
       final model = DeleteUserProfile.fromJson(response);
 
       if (model.status == true) {
+        prefs.removeIsLoggedIn();
         Fluttertoast.showToast(
           msg: model.message ?? 'Account deleted successfully!.',
           backgroundColor: AppColors.green,
@@ -141,6 +204,35 @@ class EditProfileController extends GetxController {
         );
         await prefs.setIsLoggedIn(false);
         context.goNamed(RouteConstants.signUpScreen);
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+// for Log out
+  Future<void> logOutAccount(BuildContext context) async {
+    context.loaderOverlay.show();
+    try {
+      final response = await authRepo.logOut();
+
+      if (response['status'] == true) {
+        await prefs.clearAll();
+        prefs.removeIsLoggedIn();
+        prefs.removeToken();
+        prefs.removeUserData();
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Logout successfully!.',
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+        );
+        context.goNamed(RouteConstants.signInScreen);
       }
     } catch (e) {
       Fluttertoast.showToast(
