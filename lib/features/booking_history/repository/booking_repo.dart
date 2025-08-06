@@ -53,4 +53,16 @@ class BookingRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> reviewAndRating(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.ratingAndReview,
+          method: HttpMethod.post,
+          body: body,
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

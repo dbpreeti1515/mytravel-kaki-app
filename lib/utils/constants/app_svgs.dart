@@ -21,6 +21,7 @@ class AppSvgs {
   static const String nature = 'assets/svgs/nature.svg';
   static const String religious = 'assets/svgs/religious.svg';
   static const String sightseeing = 'assets/svgs/sightseeing.svg';
+  static const String ratingIconStar = 'assets/svgs/rating_icon_star.svg';
 
   // -- Trip Icons
   static const String ic_info = 'assets/svgs/ic_info.svg';
@@ -57,8 +58,7 @@ class AppSvgs {
   static const String sightseeingIcon = 'assets/svgs/sightseeing_icon.svg';
   static const String religiousIcon = 'assets/svgs/religious_icon.svg';
 
-  static const String ratingStarIcon = 'assets/svgs/rating_star.svg';
-  static const String rate_icon_unfill = 'assets/svgs/rate_icon_unfill.svg';
+  static const String rateIconUnfill = 'assets/svgs/rating_star.svg';
 
   //---ashu---booking history----
   static const String greyClockIcon = 'assets/svgs/grey_clock.svg';

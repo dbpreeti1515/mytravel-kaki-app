@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/signin_screen_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -15,6 +16,8 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class SignUpScreen extends StatelessWidget {
   final SignupController controller = Get.put(SignupController());
+  final SignInScreenController socialController =
+      Get.put(SignInScreenController());
   final formKey = GlobalKey<FormState>();
 
   SignUpScreen({super.key});
@@ -143,8 +146,7 @@ class SignUpScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             _buildSocialButton(() {
-                              controller.userSignInWithGoogle(context);
-                              // context.pushNamed(RouteConstants.basicInfoScreen);
+                              socialController.userSignInWithGoogle(context);
                             }, AppSvgs.ic_google, "Sign up with Google", width),
                             SizedBox(height: height * 0.02),
                             _buildSocialButton(() {}, AppSvgs.ic_apple,

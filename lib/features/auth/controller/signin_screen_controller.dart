@@ -39,7 +39,7 @@ class SignInScreenController extends GetxController {
 
     final String token = await FirebaseMessaging.instance.getToken() ?? '';
 
-    log("-------------------------Device Token: $token  \n  email ${ emailController.text}");
+    log("-------------------------Device Token: $token  \n  email ${emailController.text}");
     final body = {
       "email": emailController.text.trim(),
       "deviceToken": token,
@@ -98,6 +98,8 @@ class SignInScreenController extends GetxController {
   // google sign in
 
   Future<void> userSignInWithGoogle(BuildContext context) async {
+    final String token = await FirebaseMessaging.instance.getToken() ?? '';
+
     try {
       context.loaderOverlay.show();
 
@@ -131,7 +133,7 @@ class SignInScreenController extends GetxController {
         "socialType": "google",
         "email": user.email ?? "",
         "name": user.displayName ?? "",
-        "deviceToken": "some-device-token" // Replace with actual device token
+        "deviceToken": token
       };
 
       final value = await authRepo.socialSignIn(body);
@@ -143,6 +145,11 @@ class SignInScreenController extends GetxController {
         log("✅ Google Sign In Success");
         log("📧 Email: ${userData.email}");
         log("📦 Data: ${userData.toJson()}");
+        await prefs.setToken(userData.token!); // Save Token
+        await prefs.setUserId(userData.sId!); //  Store User ID
+        await prefs.setIsLoggedIn(true);
+        print('-----------------------------------------${userData.sId}');
+        print(userData.token);
 
         Fluttertoast.showToast(
           msg: socialLoginModel.message ?? "Login successful",
@@ -153,8 +160,10 @@ class SignInScreenController extends GetxController {
         );
 
         // Navigate to bottom nav screen
-        if (context.mounted) {
+        if (userData.isFormComplete == true) {
           context.goNamed(RouteConstants.bottomNavBar);
+        } else {
+          context.pushNamed(RouteConstants.basicInfoScreen);
         }
 
         clearControllers();

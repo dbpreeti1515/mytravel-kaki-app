@@ -15,20 +15,48 @@ import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 
 class BookingHistoryController extends GetxController {
-  // ------------------- Variables -------------------------
+  // ------------------- Tabs -------------------------
   final historyTabs = ['Booked', 'Completed', 'Canceled'];
   final selectedTab = 0.obs;
+  var rating = 0.0.obs;
 
   final bookedList = <Map<String, String>>[].obs;
   final completedList = <Map<String, String>>[].obs;
   final canceledList = <Map<String, String>>[].obs;
+  final bookingDetail = Rxn<BookingDetailsData>();
+  final RxString selectedTourId = ''.obs;
+
+  // ------------------- Feedback ---------------------
+  RxBool isExpanded = false.obs;
+  RxInt selectedRating = 0.obs;
+  TextEditingController feedbackController = TextEditingController();
+
+  void selectRating(int rating) => selectedRating.value = rating;
+
+  void toggleExpanded() => isExpanded.toggle();
+
+  void toggleExpansion(int index) {
+    isExpandedList[index] = !isExpandedList[index];
+  }
+
+  // ------------------- Guest Card -------------------
+  final RxList<bool> isExpandedList = <bool>[true, false, false].obs;
+  final List<TextEditingController> nameControllers =
+      List.generate(3, (_) => TextEditingController(text: "Kevin Khoo"));
+  final List<TextEditingController> passportControllers =
+      List.generate(3, (_) => TextEditingController(text: "J89563356"));
+  final List<TextEditingController> ageControllers =
+      List.generate(3, (_) => TextEditingController(text: "27"));
+
+  void toggleGuestCardExpansion(int index) {
+    isExpandedList[index] = !isExpandedList[index];
+  }
 
   // ------------------- Dependencies ---------------------
   final BookingRepo bookingRepo = BookingRepo();
   final UserPreferences prefs = UserPreferences();
 
   // ------------------- Lifecycle ------------------------
-
   @override
   void onReady() {
     super.onReady();
@@ -38,7 +66,7 @@ class BookingHistoryController extends GetxController {
     }
   }
 
-  // ------------------- API Functions --------------------
+  // ------------------- API: Active Orders --------------------
   Future<void> fetchActiveOrders(BuildContext context) async {
     try {
       context.loaderOverlay.show();
@@ -47,14 +75,14 @@ class BookingHistoryController extends GetxController {
       final userData = ActiveOrderModel.fromJson(response);
 
       if (userData.status == true && userData.data != null) {
-        final List<Map<String, String>> parsedBookings =
-            userData.data!.map((order) {
+        final parsedBookings = userData.data!.map((order) {
           return {
-            'imageUrl': order.images ??
-                'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
+            'id': order.sId ?? '',
+            'tourId': order.tourId ?? '',
+            'imageUrl': order.images ?? AppImages.dummyPlaceOne,
             'category': order.travelCategory ?? 'Unknown',
             'title': order.title ?? 'Untitled',
-            'location': '', // Set if available from backend
+            'location': '',
             'duration':
                 '${order.totalDurationDays ?? 0} Days and ${order.totalDurationNights ?? 0} Nights',
             'rating': (order.averageRating ?? 0).toStringAsFixed(1),
@@ -63,7 +91,7 @@ class BookingHistoryController extends GetxController {
             'guests':
                 '${order.adults ?? 0} Adults${(order.children ?? 0) > 0 ? ' and ${order.children} Child' : ''}',
             'policy': order.freeCancellationMessage ?? '',
-            'total': '\$0', // You can update this if you have total cost info
+            'total': '\$0',
           };
         }).toList();
 
@@ -75,8 +103,8 @@ class BookingHistoryController extends GetxController {
           textColor: Colors.white,
         );
       }
-    } catch (e, stackTrace) {
-      print("❌ Error fetching bookings: $e\n$stackTrace");
+    } catch (e) {
+      print("❌ Error fetching bookings: $e");
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",
         backgroundColor: AppColors.redColor,
@@ -87,21 +115,18 @@ class BookingHistoryController extends GetxController {
     }
   }
 
-  // ---------------------- For Cencelled Order-----------------------------
+  // ------------------- API: Cancelled Orders --------------------
   Future<void> fetchCancelledOrders(BuildContext context) async {
     try {
-      context.loaderOverlay.show(); // Show loader
-
-      final response = await bookingRepo.getCancelOrders(); // API call
-      print('Responce----------------${response}');
+      context.loaderOverlay.show();
+      final response = await bookingRepo.getCancelOrders();
       final cancelOrderModel = CancelOrderModel.fromJson(response);
 
       if (cancelOrderModel.status == true && cancelOrderModel.data != null) {
         final parsedCancelled = cancelOrderModel.data!.map((order) {
-          final hasCancelledOn =
-              order.cancelledOn != null && order.cancelledOn!.trim().isNotEmpty;
-
           return {
+            'id': order.sId ?? '',
+            'tourId': order.tourId ?? '',
             'imageUrl': order.image ?? AppImages.dummyPlaceOne,
             'category': 'Cancelled Trip',
             'title': order.title ?? 'Untitled',
@@ -110,9 +135,9 @@ class BookingHistoryController extends GetxController {
                 '${order.totalDurationDays ?? 0} Days and ${order.totalDurationNights ?? 0} Nights',
             'rating': (order.averageRating ?? 0).toStringAsFixed(1),
             'reviews': (order.numberOfUsersRated ?? 0).toString(),
-            'date': '', // Not provided
-            'guests': '', // Not in model
-            'policy': hasCancelledOn
+            'date': '',
+            'guests': '',
+            'policy': order.cancelledOn?.isNotEmpty == true
                 ? 'Canceled on ${order.cancelledOn}'
                 : 'Canceled by user',
             'total': '\$0',
@@ -120,8 +145,7 @@ class BookingHistoryController extends GetxController {
           };
         }).toList();
 
-        canceledList.assignAll(parsedCancelled); // Update the canceled list
-        print("✅ Cancelled Orders Fetched: ${canceledList.length}");
+        canceledList.assignAll(parsedCancelled);
       } else {
         Fluttertoast.showToast(
           msg:
@@ -130,58 +154,8 @@ class BookingHistoryController extends GetxController {
           textColor: Colors.white,
         );
       }
-    } catch (e, stackTrace) {
-      print("❌ Error fetching cancelled orders: $e\n$stackTrace");
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
-    } finally {
-      context.loaderOverlay.hide(); // Hide loader
-    }
-  }
-
-  // ------------------------Completed Orders-----------------------------
-
-  Future<void> fetchCompletedOrders(BuildContext context) async {
-    try {
-      context.loaderOverlay.show();
-
-      final response = await bookingRepo.getCompletedOrders();
-      final completedOrderModel = CompletedOrderModel.fromJson(response);
-
-      if (completedOrderModel.status == true &&
-          completedOrderModel.data != null) {
-        final parsedCompleted = completedOrderModel.data!.map((order) {
-          return {
-            'imageUrl': order.image ?? AppImages.dummyPlaceOne,
-            'category': 'Completed Trip',
-            'title': order.title ?? 'Untitled',
-            'location': '',
-            'duration':
-                '${order.totalDurationDays ?? 0} Days and ${order.totalDurationNights ?? 0} Nights',
-            'rating': (order.averageRating ?? 0).toStringAsFixed(1),
-            'reviews': (order.numberOfUsersRated ?? 0).toString(),
-            'date': '', // optional if not available
-            'guests': '', // optional
-            'policy': 'You rated this trip: ${order.userRating ?? '-'} ★',
-            'total': '\$0',
-          };
-        }).toList();
-
-        completedList.assignAll(parsedCompleted);
-        print("✅ Completed Orders Fetched: ${completedList.length}");
-      } else {
-        Fluttertoast.showToast(
-          msg: completedOrderModel.message ??
-              'Failed to fetch completed bookings.',
-          backgroundColor: AppColors.redColor,
-          textColor: Colors.white,
-        );
-      }
-    } catch (e, stackTrace) {
-      print("❌ Error fetching completed orders: $e\n$stackTrace");
+    } catch (e) {
+      print("❌ Error fetching cancelled orders: $e");
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",
         backgroundColor: AppColors.redColor,
@@ -192,28 +166,124 @@ class BookingHistoryController extends GetxController {
     }
   }
 
-// for getting fetch booking details
-  Future<void> fetchBookingDetails(BuildContext context, String orderId) async {
+  // ------------------- API: Completed Orders --------------------
+  Future<void> fetchCompletedOrders(BuildContext context) async {
     try {
+      context.loaderOverlay.show();
+      final response = await bookingRepo.getCompletedOrders();
+      final completedOrderModel = CompletedOrderModel.fromJson(response);
+
+      if (completedOrderModel.status == true &&
+          completedOrderModel.data != null) {
+        final parsedCompleted = completedOrderModel.data!.map((order) {
+          return {
+            'id': order.sId ?? '',
+            'tourId': order.tourId ?? '',
+            'imageUrl': order.image ?? AppImages.dummyPlaceOne,
+            'category': 'Completed Trip',
+            'title': order.title ?? 'Untitled',
+            'location': '',
+            'duration':
+                '${order.totalDurationDays ?? 0} Days and ${order.totalDurationNights ?? 0} Nights',
+            'rating': (order.averageRating ?? 0).toStringAsFixed(1),
+            'reviews': (order.numberOfUsersRated ?? 0).toString(),
+            'date': '',
+            'guests': '',
+            'policy': 'You rated this trip: ${order.userRating ?? '-'} ★',
+            'total': '\$0',
+          };
+        }).toList();
+
+        completedList.assignAll(parsedCompleted);
+      } else {
+        Fluttertoast.showToast(
+          msg: completedOrderModel.message ??
+              'Failed to fetch completed bookings.',
+          backgroundColor: AppColors.redColor,
+          textColor: Colors.white,
+        );
+      }
+    } catch (e) {
+      print("❌ Error fetching completed orders: $e");
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  // ------------------- API: Booking Detail --------------------
+  Future<void> fetchBookingDetails(
+      BuildContext context, String orderId, String tourId) async {
+    try {
+      context.loaderOverlay.show();
       final response = await bookingRepo.getOrderDetail(orderId);
       final bookingData = BookingDetailsModel.fromJson(response);
 
-      if (bookingData.status == true) {
-        print("✅ Booking Title: ${bookingData.data?.title}");
-        // You can store bookingData in an observable or navigate to detail screen
-
-        context.pushNamed(RouteConstants.bookingDetails);
+      if (bookingData.status == true && bookingData.data != null) {
+        bookingDetail.value = bookingData.data;
+        selectedTourId.value = tourId;
+        context.pushNamed(
+          RouteConstants.bookingDetails,
+        );
       } else {
         Fluttertoast.showToast(
-            msg: bookingData.message ?? 'Something went wrong');
+          msg: bookingData.message ?? 'Something went wrong',
+        );
       }
     } catch (e) {
       print("❌ Error fetching booking details: $e");
       Fluttertoast.showToast(msg: "Error: $e");
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+//-------------------for posting a rating and review--------------------
+
+  Future<void> postRatingAndReview(BuildContext context, String tourId) async {
+    final body = {
+      "rating": rating.value.toInt(),
+      "review": feedbackController.text.trim(),
+      "tourId": tourId,
+    };
+
+    try {
+      context.loaderOverlay.show();
+
+      final response = await bookingRepo.reviewAndRating(body);
+
+      if (response['status'] == true) {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Review submitted successfully.",
+          backgroundColor: Colors.green,
+          textColor: Colors.white,
+        );
+        feedbackController.clear();
+        rating.value = 0;
+        isExpanded.value = false;
+      } else {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Failed to submit review.",
+          backgroundColor: Colors.red,
+          textColor: Colors.white,
+        );
+      }
+    } catch (e) {
+      print("❌ Exception in postRatingAndReview: $e");
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
     }
   }
 
-  // ------------------- Helper Functions -----------------
+  // ------------------- Helpers --------------------
   List<Map<String, String>> get currentList {
     switch (selectedTab.value) {
       case 1:

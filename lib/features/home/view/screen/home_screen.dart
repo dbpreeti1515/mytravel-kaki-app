@@ -5,6 +5,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
 import 'package:my_travel_kaki_app/features/home/widgets/travel_experience_card.dart';
+import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import '../../../../utils/components/text/app_text.dart';
@@ -18,8 +19,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   HomeController controller = Get.put(HomeController());
+  NotificationScreenController notificationScreenController =
+      Get.put(NotificationScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +74,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       InkWell(
                           onTap: () {
-                            context.pushNamed(RouteConstants.notification);
+                            notificationScreenController
+                                .fetchNotifications(context);
+                            // context.pushNamed(RouteConstants.notification);
                           },
                           child: SvgPicture.asset(AppSvgs.notificationIcon)),
                     ],

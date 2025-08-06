@@ -73,4 +73,17 @@ class AuthRepo {
       rethrow;
     }
   }
+
+  // for log out
+  Future<MapSD> logOut() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.logOut,
+        method: HttpMethod.post,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
