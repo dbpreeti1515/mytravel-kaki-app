@@ -54,10 +54,10 @@ class HomeController extends GetxController {
 
   Future<void> getCategory() async {
     isCategoryLoading.value = true;
-    print("---------------------token ${ await prefs.getToken()}");
+    // print("---------------------token ${ await prefs.getToken()}");
     try {
       final value = await dashboardRepo.getCategory();
-      print("---------------------value: $value['status']");
+   //   print("---------------------value: $value['status']");
 
       // final signInModel = SignInModel.fromJson(value);
 
@@ -66,7 +66,7 @@ class HomeController extends GetxController {
         categoryModel.value = (value['data'] as List)
             .map((item) => CategoryNameModel.fromJson(item))
             .toList();
-        log("----------Category success ");
+      //  log("----------Category success ");
 
         categoryModel.value.forEach((item) {
           switch (item.name) {
@@ -121,7 +121,7 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      log("❌ Exception in signin: $e $stackTrace");
+     // log("❌ Exception in signin: $e $stackTrace");
     } finally {
       isCategoryLoading.value = false;
     }
@@ -164,7 +164,7 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      log("❌ Exception in getPopularTours: $e $stackTrace");
+     // log("❌ Exception in getPopularTours: $e $stackTrace");
     }
     finally {
       isPopularTourLoading.value = false;
@@ -176,19 +176,19 @@ class HomeController extends GetxController {
       isDiscoverTourLoading.value = true;
       // print("---------------------token $token");
       final value = await dashboardRepo.getTourDiscover();
-      print("---------------------value: ${value['status']}");
+     // print("---------------------value: ${value['status']}");
 
       if (value['status']) {
         if (value['data'] != null && value['data'] is List) {
           discoverTour.value = (value['data'] as List)
               .map((item) => PopularTourModel.fromJson(item))
               .toList();
-          log("----------Discover Tours success. Total tours: ${discoverTour.length}");
+      //    log("----------Discover Tours success. Total tours: ${discoverTour.length}");
           log("----------${discoverTour}");
-          log("----------------------------------------");
-          log("----------${value['data']}");
+      //    log("----------------------------------------");
+         log("----------${value['data']}");
         } else {
-          log("----------Discover Tours success, but data is null or not a List");
+        //  log("----------Discover Tours success, but data is null or not a List");
         }
       } else {
         Fluttertoast.showToast(
@@ -208,7 +208,7 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      log("❌ Exception in getPopularTours: $e $stackTrace");
+    //  log("❌ Exception in getPopularTours: $e $stackTrace");
     }finally {
       isDiscoverTourLoading.value = false;
     }

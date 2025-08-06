@@ -43,4 +43,15 @@ class DashboardRepo {
     }
   }
 
+  Future<MapSD> getTourDetails() async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.getTourDetails,
+          method: HttpMethod.get,
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 }
