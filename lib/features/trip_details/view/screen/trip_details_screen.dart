@@ -1,5 +1,7 @@
 // ignore_for_file: must_be_immutable
 
+import 'dart:developer';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,8 +20,9 @@ import '../controller/trip_controller.dart';
 import '../widgets/ride_icon_line_text.dart';
 
 class TripDetailsScreen extends StatefulWidget {
-  TripDetailsScreen({super.key});
+  TripDetailsScreen({super.key , required this.tripId});
 
+  final tripId ;
   @override
   State<TripDetailsScreen> createState() => _TripDetailsScreenState();
 }
@@ -34,6 +37,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: _selectedIndex);
+    tripController.tripId.value = widget.tripId;
   }
 
   @override
@@ -60,7 +64,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
 
     return Scaffold(
       backgroundColor: Colors.white,

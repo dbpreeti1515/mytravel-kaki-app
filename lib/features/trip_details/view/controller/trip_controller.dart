@@ -18,6 +18,7 @@ class TripController extends GetxController {
   Rx<TourDetailModel> tourDetail = Rx<TourDetailModel>(TourDetailModel());
 
   RxBool isDetailFetched = false.obs;
+  RxString  tripId = "".obs;
   // RxBool isPopularTourLoading = false.obs;
   // RxBool isDiscoverTourLoading = false.obs;
 
@@ -36,7 +37,7 @@ class TripController extends GetxController {
       final token = await prefs.getToken();
       // print("---------------------token $token");
 
-      AppUrls.setTourDetails("6891b75bd471d2b83a434006");
+      AppUrls.setTourDetails(tripId.value);
 
       final value = await dashboardRepo.getTourDetails();
       // print("---------------------value: ${value['status']}");
