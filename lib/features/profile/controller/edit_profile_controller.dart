@@ -235,7 +235,7 @@ class EditProfileController extends GetxController {
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
-        Get.delete<NavigationMenuController>();
+        Get.deleteAll();
         context.goNamed(RouteConstants.signInScreen);
       }
     } catch (e) {
