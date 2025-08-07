@@ -6,7 +6,7 @@ import '../text/app_text.dart';
 class AppButton extends StatelessWidget {
   final double? vspacing, hspacing, width;
   final double? fontSize, borderRadiuss;
-  final Color? buttonColor, fontColor;
+  final Color? buttonColor, fontColor, borderColor;
   final String text;
   final VoidCallback onTap;
   final FontWeight? fontWeight;
@@ -24,6 +24,7 @@ class AppButton extends StatelessWidget {
     this.borderRadiuss,
     this.fontWeight,
     this.isLoading = false,
+    this.borderColor,
   });
 
   @override
@@ -39,7 +40,9 @@ class AppButton extends StatelessWidget {
           horizontal: hspacing ?? width * 0.02,
         ),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadiuss ?? 100),
+          borderRadius: BorderRadius.circular(borderRadiuss ?? width * .1),
+          border:
+              Border.all(width: 1, color: borderColor ?? Colors.transparent),
           color: !isLoading!
               ? buttonColor ?? AppColors.yellow
               : AppColors.yellow.withAlpha((0.5 * 255).round()),

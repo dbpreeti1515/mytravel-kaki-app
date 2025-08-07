@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/formatters/formatter.dart';
 
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 
 class NotificationItem extends StatelessWidget {
-  final String heading;
-  // final String description;
+  final String title;
+  final String message;
   final String time;
 
   const NotificationItem({
     super.key,
-    required this.heading,
-    // required this.description,
+    required this.title,
+    required this.message,
     required this.time,
   });
 
@@ -22,37 +23,47 @@ class NotificationItem extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Container(
-      margin: EdgeInsets.only(bottom: height * 0.02),
-      padding: EdgeInsets.all(width * 0.04),
-      decoration: BoxDecoration(
-        // color: theme.primaryColor.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(10),
-      ),
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: width * 0.04),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SvgPicture.asset(AppSvgs.notificationIcon, height: height * 0.055),
+              SvgPicture.asset(AppSvgs.notificationIcon, height: height * 0.06),
               SizedBox(width: width * 0.03),
-              SizedBox(
-                width: width * 0.57,
-                child: AppTextPoppins(
-                  text: heading,
-                  fontSize: width * 0.038,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.black,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppTextPoppins(
+                      text: title,
+                      fontSize: width * 0.038,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.black,
+                    ),
+                    SizedBox(height: height * 0.005),
+                    AppTextPoppins(
+                      text: message,
+                      fontSize: width * 0.035,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.textGrey,
+                    ),
+                  ],
                 ),
               ),
-              const Spacer(),
-              AppTextPoppins(
-                text: time,
-                fontSize: width * 0.030,
-                color: Colors.grey.shade600,
-              ),
             ],
+          ),
+          AppTextPoppins(
+            text: TFormatter.getFormattedTime(time),
+            fontSize: width * 0.030,
+            color: Colors.grey.shade600,
+          ),
+          Divider(
+            color: AppColors.grey,
+            thickness: 0.5,
           ),
         ],
       ),

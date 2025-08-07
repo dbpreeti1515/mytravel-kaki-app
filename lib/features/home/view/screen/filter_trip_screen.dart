@@ -355,18 +355,32 @@ class FilterTripScreen extends StatelessWidget {
   ];
 
   final pricesPref = [
-    {"title": "Price (Low to High)", },
-    {"title": "Price (High to Low)", },
-    {"title": "Most Reviewed",},
-
+    {
+      "title": "Price (Low to High)",
+    },
+    {
+      "title": "Price (High to Low)",
+    },
+    {
+      "title": "Most Reviewed",
+    },
   ];
   final ratePref = [
-    {"title": "1", },
-    {"title": "2", },
-    {"title": "3",},
-    {"title": "4",},
-    {"title": "5",},
-
+    {
+      "title": "1",
+    },
+    {
+      "title": "2",
+    },
+    {
+      "title": "3",
+    },
+    {
+      "title": "4",
+    },
+    {
+      "title": "5",
+    },
   ];
 
   final FilterTripController controller = Get.put(FilterTripController());
@@ -378,9 +392,9 @@ class FilterTripScreen extends StatelessWidget {
     double minAge = 0;
     double maxAge = 8500;
     TextEditingController minController =
-    TextEditingController(text: minAge.toString());
+        TextEditingController(text: minAge.toString());
     TextEditingController maxController =
-    TextEditingController(text: maxAge.toString());
+        TextEditingController(text: maxAge.toString());
 
     Rx<RangeValues> rangeValues = Rx<RangeValues>(RangeValues(minAge, maxAge));
 
@@ -415,7 +429,6 @@ class FilterTripScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             AppTextPoppins(
               text: "Sort By",
               fontSize: AppSizer.fontSize18,
@@ -429,8 +442,8 @@ class FilterTripScreen extends StatelessWidget {
               runSpacing: 10, // Vertical spacing between rows
               children: pricesPref.map((preference) {
                 return Obx(() {
-                  bool isSelected =
-                  controller.selectedPricesPref.contains(preference['title']);
+                  bool isSelected = controller.selectedPricesPref
+                      .contains(preference['title']);
                   return GestureDetector(
                     onTap: () {
                       controller.togglepricesPref(preference['title']!);
@@ -503,8 +516,8 @@ class FilterTripScreen extends StatelessWidget {
               runSpacing: 10, // Vertical spacing between rows
               children: preferences.map((preference) {
                 return Obx(() {
-                  bool isSelected =
-                  controller.selectedPreferences.contains(preference['title']);
+                  bool isSelected = controller.selectedPreferences
+                      .contains(preference['title']);
                   return GestureDetector(
                     onTap: () {
                       controller.togglePreference(preference['title']!);
@@ -605,7 +618,7 @@ class FilterTripScreen extends StatelessWidget {
               children: ratePref.map((preference) {
                 return Obx(() {
                   bool isSelected =
-                  controller.selectedRatePref.contains(preference['title']);
+                      controller.selectedRatePref.contains(preference['title']);
                   return GestureDetector(
                     onTap: () {
                       controller.toggleRatePref(preference['title']!);
@@ -628,7 +641,9 @@ class FilterTripScreen extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           SvgPicture.asset(
-                            isSelected ? AppSvgs.ratingStarIcon : AppSvgs.rate_icon_unfill,
+                            isSelected
+                                ? AppSvgs.rateIconUnfill
+                                : AppSvgs.rateIconUnfill,
                             height: height * 0.03,
                           ),
                           SizedBox(width: width * 0.015),
@@ -647,10 +662,7 @@ class FilterTripScreen extends StatelessWidget {
             ),
 
             SizedBox(height: height * 0.02),
-
           ],
-
-
         ),
       ),
       bottomNavigationBar: Padding(

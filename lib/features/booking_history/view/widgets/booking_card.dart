@@ -24,7 +24,7 @@ class BookingCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: AppColors.textGrey1.withOpacity(0.2),
+            color: AppColors.textGrey1.withAlpha((0.2 * 255).round()),
             blurRadius: 8,
             offset: Offset(0, 4),
           ),
@@ -37,13 +37,18 @@ class BookingCard extends StatelessWidget {
             padding: EdgeInsets.all(w * 0.04),
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(
-                    booking['imageUrl'] ?? '',
-                    width: w * 0.25,
-                    height: h * 0.11,
-                    fit: BoxFit.cover,
+                SizedBox(
+                  width: w * .2,
+                  height: w * .2,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(
+                      booking['imageUrl'] ??
+                          'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
+                      width: w * 0.25,
+                      height: h * 0.11,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 SizedBox(width: w * 0.04),
@@ -56,7 +61,7 @@ class BookingCard extends StatelessWidget {
                         children: [
                           AppTextInter(
                             text: booking['category'] ?? '',
-                            fontSize: w * 0.03,
+                            fontSize: AppSizer.fontSize12,
                             color: AppColors.textGrey,
                             fontWeight: FontWeight.w600,
                           ),
@@ -88,13 +93,11 @@ class BookingCard extends StatelessWidget {
                         fontSize: w * 0.035,
                         fontWeight: FontWeight.w500,
                       ),
-                      SizedBox(height: h * 0.005),
                       AppTextInter(
-                        text: booking['location'] ?? '',
+                        text: "${booking['location']} ${booking['duration']}",
                         fontSize: w * 0.035,
                         color: AppColors.textGrey1,
                       ),
-                      SizedBox(height: h * 0.005),
                     ],
                   ),
                 ),

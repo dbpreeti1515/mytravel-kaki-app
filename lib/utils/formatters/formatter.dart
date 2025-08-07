@@ -54,4 +54,14 @@ class TFormatter {
 
     return formattedNumber.toString();
   }
+
+  static String getFormattedTime(String? dateTimeString) {
+    if (dateTimeString == null) return '';
+    try {
+      final dt = DateTime.parse(dateTimeString);
+      return DateFormat.Hm().format(dt); // returns '09:41'
+    } catch (e) {
+      return '';
+    }
+  }
 }

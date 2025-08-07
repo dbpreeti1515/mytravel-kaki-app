@@ -42,7 +42,6 @@ class NetworkApiServices {
     final processedUrl = _buildUrl(url, id, queryParams);
     log("👉 FINAL URL-----------------------: $processedUrl");
 
-
     try {
       if (files != null && files.isNotEmpty) {
         // Handle file upload requests
@@ -73,7 +72,7 @@ class NetworkApiServices {
     }
   }
 
-  Uri _buildUrl(Uri url, String? id, MapSS? queryParams) {
+  Uri _buildUrl(Uri url, String? id, MapSD? queryParams) {
     if (id != null && id.isNotEmpty) {
       final pathWithId = '${url.path}/$id';
       url = url.replace(path: pathWithId);
@@ -241,6 +240,10 @@ class NetworkApiServices {
           request = http.Request('PUT', uri);
           request.body = json.encode(body);
           break;
+        case HttpMethod.patch:
+          request = http.Request('PATCH', uri);
+          request.body = json.encode(body);
+          break;
         case HttpMethod.delete:
           request = http.Request('DELETE', uri);
           if (body != null) {
@@ -393,7 +396,7 @@ class NetworkApiServices {
         if (method != HttpMethod.get && body != null) {
           httpRequest.headers["Content-Type"] = "application/json";
           httpRequest.body = jsonEncode(body);
-          print("🧾 JSON Body: ${httpRequest.body}");
+          print("🧾 JSON Body:--------- ${httpRequest.body}");
         }
 
         request = httpRequest;
@@ -440,4 +443,101 @@ class NetworkApiServices {
         throw Exception('Failed to load data: ${response.statusCode}');
     }
   }
+
+  // Future sendHttpRequest1({
+  //   required Uri url,
+  //   required HttpMethod method,
+  //   Map<String, dynamic>? body,
+  //   Map<String, dynamic>? queryParams,
+  //   String? id,
+  //   bool useToken = false,
+  // }) async {
+  //   if (id != null) {
+  //     url = Uri.parse(url.toString() + "/$id");
+  //   }
+
+  //   print('url: $url');
+
+  //   final uri = _buildUrl(url, id, queryParams);
+  //   print(uri);
+  //   print(
+  //       "(((((((((((((((((((((((((((((((((((((object)))))))))))))))))))))))))))))))))))))");
+  //   if (body != null) (body).log(uri.path);
+  //   dynamic responseJson;
+
+  //   print(useToken);
+  //   final getHeader = await UserPreferences().getHeader1(useToken);
+  //   print(getHeader);
+  //   try {
+  //     late final http.Request request;
+  //     switch (method) {
+  //       case HttpMethod.get:
+  //         request = http.Request('GET', uri);
+  //         request.headers.addAll(getHeader);
+  //         break;
+  //       case HttpMethod.post:
+  //         request = http.Request('POST', uri);
+  //         if (body != null) {
+  //           print("Request body before encoding: $body");
+
+  //           request.body = jsonEncode(body); // Encode body as JSON
+  //         }
+  //         request.headers.addAll({
+  //           ...getHeader,
+  //           "Content-Type": "application/json", // Use JSON content-type
+  //         });
+  //         break;
+
+  //       case HttpMethod.put:
+  //         request = http.Request('PUT', uri);
+  //         request.body = json.encode(body); // Encode body as JSON
+  //         request.headers.addAll(getHeader);
+  //         break;
+
+  //       case HttpMethod.delete:
+  //         request = http.Request('DELETE', uri);
+  //         if (body != null) {
+  //           request.body = jsonEncode(body); // Encode body as JSON
+  //         }
+  //         request.headers.addAll(getHeader);
+  //         break;
+  //       case HttpMethod.patch:
+  //         request = http.Request('PATCH', uri);
+  //         request.body = jsonEncode(body); // Encode body as JSON
+  //         request.headers.addAll(getHeader);
+  //         break;
+  //     }
+
+  //     request.headers.log("Header🎏🎎🎍🎋");
+  //     http.StreamedResponse streamedResponse =
+  //         await request.send().timeout(const Duration(seconds: 30));
+
+  //     http.Response response = await http.Response.fromStream(streamedResponse);
+  //     response.body.log(uri.path);
+  //     print(response.statusCode);
+  //     print(
+  //         "responseJson ---------------------------- ${response.body} resssssssssssssssss");
+
+  //     ///response handle
+  //     responseJson = errorHandling(response);
+  //     (response.statusCode).log(response.request!.url.path.toString());
+  //     print(
+  //         "responseJson ---------------------------- $responseJson resssssssssssssssss");
+  //     return responseJson;
+  //   } on SocketException {
+  //     print(
+  //         "responseJson -----------------444444----------- ${responseJson} resssssssssssssssss");
+
+  //     throw FetchDataException("No Internet Connection");
+  //   } on TimeoutException {
+  //     print(
+  //         "responseJson -----------------555555555----------- ${responseJson} resssssssssssssssss");
+
+  //     throw FetchDataException("Request timed out. Please try again later.");
+  //   } catch (e) {
+  //     print(
+  //         "responseJson -----------------66666666666----------- ${e.toString()} resssssssssssssssss");
+  //     throw FetchDataException(e.toString());
+  //   }
+  // }
 }

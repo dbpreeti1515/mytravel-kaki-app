@@ -99,33 +99,38 @@ class CustomTravelDetailScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 30),
                       CustomExpandedDropdown(
-                          validator: Validator.nullValidator,
-                          title: 'Nationality',
-                          controller: controller.nationalityDropdownController,
-                          buttonWidth: width * .9,
-                          hintText: 'Select Country',
-                          // onTap: (){
-                          //   controller.icNumberController.clear;
-                          //   controller.passportController.clear;
-                          // },
-                          buttonHeight: width * .12,
-                          listOfItems: controller.nationality),
+                        validator: Validator.nullValidator,
+                        title: 'Nationality',
+                        controller: controller.nationalityController,
+                        buttonWidth: width * .9,
+                        hintText: 'Select Country',
+                        buttonHeight: width * .12,
+                        listOfItems: controller.nationality,
+                        onChanged: (value) {
+                          controller.selectedNationality(value);
+                          controller.passportController.clear();
+                          controller.icPassController.clear();
+                        },
+                      ),
                       SizedBox(
                         height: AppRes.height * 0.031,
                       ),
                       // Email Field
                       Obx(() {
                         final isMalaysia =
-                            controller.selectedNationality.value == 'Malesia';
+                            controller.selectedNationality.value == 'Malaysia';
                         return CustomTextField(
-                            validator: isMalaysia
-                                ? Validator.validateICNumber
-                                : Validator.nullValidator,
-                            hintText: isMalaysia
-                                ? 'Enter your IC number'
-                                : 'Enter your passport number',
-                            label: isMalaysia ? 'IC Number' : 'Passport Number',
-                            controller: controller.icPassController);
+                          validator: isMalaysia
+                              ? Validator.validateICNumber
+                              : Validator.validatePassportNumber,
+                          hintText: isMalaysia
+                              ? 'Enter your IC number'
+                              : 'Enter your passport number',
+                          label: isMalaysia ? 'IC Number' : 'Passport Number',
+                          controller: isMalaysia
+                              ? controller.icPassController
+                              : controller.passportController,
+                        );
                       }),
                       SizedBox(
                         height: AppRes.height * 0.04,

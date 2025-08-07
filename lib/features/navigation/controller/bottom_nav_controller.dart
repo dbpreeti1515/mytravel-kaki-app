@@ -79,5 +79,3 @@ class BottomBarItemModel {
     required this.unselectedIcon,
   });
 }
-
-
