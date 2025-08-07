@@ -2,6 +2,8 @@ class AppSvgs {
   // -- App Logo
   static const String baseUrl = 'assets/svgs';
   static const String appLogo = 'assets/svgs/app_logo.svg';
+  static const String logoIcon = 'assets/svgs/logo_icon.svg';
+  static const String verifiedOtp = 'assets/svgs/verified_otp.svg';
   // static const String editIcon = 'assets/svgs/edit_icon.svg';
 
   //rohit auth - onboarding work

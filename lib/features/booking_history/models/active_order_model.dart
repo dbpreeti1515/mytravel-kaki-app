@@ -36,41 +36,42 @@ class ActiveOrderData {
   int? totalDurationNights;
   String? travelCategory;
   int? numberOfUsersRated;
-  int? averageRating;
+  double? averageRating;
   String? dateRange;
   String? freeCancellationMessage;
   int? adults;
   int? children;
 
-  ActiveOrderData(
-      {this.sId,
-      this.tourId,
-      this.title,
-      this.images,
-      this.totalDurationDays,
-      this.totalDurationNights,
-      this.travelCategory,
-      this.numberOfUsersRated,
-      this.averageRating,
-      this.dateRange,
-      this.freeCancellationMessage,
-      this.adults,
-      this.children});
+  ActiveOrderData({
+    this.sId,
+    this.tourId,
+    this.title,
+    this.images,
+    this.totalDurationDays,
+    this.totalDurationNights,
+    this.travelCategory,
+    this.numberOfUsersRated,
+    this.averageRating,
+    this.dateRange,
+    this.freeCancellationMessage,
+    this.adults,
+    this.children,
+  });
 
   ActiveOrderData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     tourId = json['tourId'];
     title = json['title'];
     images = json['images'];
-    totalDurationDays = json['totalDurationDays'];
-    totalDurationNights = json['totalDurationNights'];
+    totalDurationDays = (json['totalDurationDays'] as num?)?.toInt();
+    totalDurationNights = (json['totalDurationNights'] as num?)?.toInt();
     travelCategory = json['travelCategory'];
-    numberOfUsersRated = json['numberOfUsersRated'];
-    averageRating = json['averageRating'];
+    numberOfUsersRated = (json['numberOfUsersRated'] as num?)?.toInt();
+    averageRating = (json['averageRating'] as num?)?.toDouble();
     dateRange = json['dateRange'];
     freeCancellationMessage = json['freeCancellationMessage'];
-    adults = json['adults'];
-    children = json['children'];
+    adults = (json['adults'] as num?)?.toInt();
+    children = (json['children'] as num?)?.toInt();
   }
 
   Map<String, dynamic> toJson() {

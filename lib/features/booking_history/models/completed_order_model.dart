@@ -32,7 +32,7 @@ class CompletedOrderData {
   String? tourId;
   String? title;
   String? image;
-  int? averageRating;
+  double? averageRating;
   int? numberOfUsersRated;
   int? totalDurationDays;
   int? totalDurationNights;

@@ -10,6 +10,7 @@ import 'package:my_travel_kaki_app/features/booking_history/models/booking_detai
 import 'package:my_travel_kaki_app/features/booking_history/models/cancel_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/completed_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/repository/booking_repo.dart';
+import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -31,7 +32,7 @@ class BookingHistoryController extends GetxController {
   RxInt selectedRating = 0.obs;
   TextEditingController feedbackController = TextEditingController();
 
-  void selectRating(int rating) => selectedRating.value = rating;
+  // void selectRating(int rating) => selectedRating.value = rating;
 
   void toggleExpanded() => isExpanded.toggle();
 
@@ -256,11 +257,9 @@ class BookingHistoryController extends GetxController {
       final response = await bookingRepo.reviewAndRating(body);
 
       if (response['status'] == true) {
-        Fluttertoast.showToast(
-          msg: response['message'] ?? "Review submitted successfully.",
-          backgroundColor: Colors.green,
-          textColor: Colors.white,
-        );
+        BookingScreenBottomsheet.submitReviewAndRating(context, onTap: () {
+          context.pop();
+        });
         feedbackController.clear();
         rating.value = 0;
         isExpanded.value = false;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/app_button.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -18,7 +19,7 @@ class BookingScreenBottomsheet {
       context: context,
       shape: RoundedRectangleBorder(
         borderRadius:
-            BorderRadius.vertical(top: Radius.circular(mq.width * .04)),
+            BorderRadius.vertical(top: Radius.circular(mq.width * .07)),
       ),
       builder: (_) {
         return Padding(
@@ -104,16 +105,19 @@ class BookingScreenBottomsheet {
 
 // auto close bottomSheet
   static void showAutoCloseBottomSheet(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
       isDismissible: false,
       enableDrag: false,
+      shape: RoundedRectangleBorder(
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(mq.width * .07)),
+      ),
       builder: (context) {
-        var mq = MediaQuery.of(context).size;
         // Start the timer after the sheet is built
         Future.delayed(Duration(seconds: 3), () {
           context.pop();
-          // context.goNamed(RouteConstants.signInScreen);
         });
 
         return SafeArea(
@@ -153,11 +157,15 @@ class BookingScreenBottomsheet {
   }
 
   static void showCancellationPolicy(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
+
     showModalBottomSheet(
       context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(mq.width * .07)),
+      ),
       builder: (context) {
-        var mq = MediaQuery.of(context).size;
-
         return SafeArea(
           child: Container(
             padding: EdgeInsets.all(mq.width * .025),
@@ -191,23 +199,57 @@ class BookingScreenBottomsheet {
   }
 
 // review and rating
-  static void submitReviewAndRating(
-    BuildContext context,
-  ) {
+  static void submitReviewAndRating(BuildContext context,
+      {required Function() onTap}) {
     var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
       shape: RoundedRectangleBorder(
         borderRadius:
-            BorderRadius.vertical(top: Radius.circular(mq.width * .04)),
+            BorderRadius.vertical(top: Radius.circular(mq.width * .07)),
       ),
       builder: (_) {
-        return Padding(
+        return Container(
+          width: double.infinity,
           padding: EdgeInsets.symmetric(
-              vertical: mq.width * .025, horizontal: mq.width * .035),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            // AppSvgs.
-          ]),
+              vertical: mq.width * .1, horizontal: mq.width * .1),
+          child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(
+                  AppSvgs.logoIcon,
+                  width: mq.width * .4,
+                ),
+                SizedBox(
+                  height: mq.width * .05,
+                ),
+                AppTextInter(
+                  text: 'Thank You For The Review !',
+                  fontSize: AppSizer.fontSize20,
+                  color: AppColors.shelterBlack,
+                  fontWeight: FontWeight.w500,
+                ),
+                AppTextInter(
+                  text:
+                      'Your review helps us continue to provide excellent service to all our customers. ',
+                  fontSize: AppSizer.fontSize14,
+                  color: AppColors.grey,
+                  fontWeight: FontWeight.w500,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(
+                  height: mq.width * .05,
+                ),
+                AppButton(
+                  text: 'OK',
+                  onTap: onTap,
+                  buttonColor: AppColors.primary,
+                  borderRadiuss: mq.width * .035,
+                  fontColor: AppColors.white,
+                )
+              ]),
         );
       },
     );

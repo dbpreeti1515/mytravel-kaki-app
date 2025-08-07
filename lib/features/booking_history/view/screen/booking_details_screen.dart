@@ -105,7 +105,9 @@ class BookingDetailsScreen extends StatelessWidget {
                       vertical: h * 0.015,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.orange.shade50,
+                      color: booking.cancelledOn!.isEmpty
+                          ? AppColors.bookedContainer
+                          : AppColors.containerLightOrange,
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(12),
                         topRight: Radius.circular(12),
@@ -130,7 +132,7 @@ class BookingDetailsScreen extends StatelessWidget {
                               : booking.cancelledOn ?? '',
                           fontSize: w * 0.035,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.primary,
+                          color: AppColors.shadeBlack,
                         ),
                       ],
                     ),
@@ -295,7 +297,7 @@ Widget buildInputField(
       SizedBox(height: 6),
       TextFormField(
         readOnly: true,
-        // controller: controller,
+        controller: controller,
         keyboardType: keyboardType,
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
