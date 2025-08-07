@@ -121,15 +121,11 @@ class AppTextField extends StatelessWidget {
                 : keyboardType ?? TextInputType.text,
             textAlign: TextAlign.start,
             style: GoogleFonts.inter(
-              fontSize:  AppSizer.fontSize14,
-              fontWeight:  FontWeight.normal,
+              fontSize: AppSizer.fontSize14,
+              fontWeight: FontWeight.normal,
               fontStyle: FontStyle.normal,
-              color:  Colors.black,
-
-
+              color: Colors.black,
             ),
-
-
             textAlignVertical: TextAlignVertical.center,
             decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(

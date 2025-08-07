@@ -38,8 +38,9 @@ class EditPreferenceScreen extends StatelessWidget {
               AppTextPoppins(
                 text:
                     'Share your preferences, and we’ll tailor your trips to fit your style!',
-                fontSize: 14,
+                fontSize: AppSizer.fontSize14,
                 fontWeight: FontWeight.w400,
+                color: AppColors.grey2,
               ),
               SizedBox(height: height * 0.015),
               Expanded(

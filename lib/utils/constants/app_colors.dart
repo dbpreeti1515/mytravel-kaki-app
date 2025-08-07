@@ -25,6 +25,7 @@ class AppColors {
   static const black = Colors.black;
   static const grey = Color(0xFFB3B3B3);
   static const darkGreen = Color(0xFF375E18);
+  static const shadeBlack = Color(0xFF3F3F3F);
 
   // -- Primary Colors
 
@@ -51,4 +52,8 @@ class AppColors {
   static const Color warningColor = Color(0xFFFFD700); // Yellow
   static const Color errorColor = Color(0xFFB00020); // Red
   static const Color successColor = Color(0xFF008000); // Green
+
+  // Prashant Colors
+  static const Color bookedContainer = Color(0xFFFBF2E6); // Green
+  static const grey2 = Color(0xFF5F5F5F);
 }
