@@ -53,13 +53,8 @@ class SignInOtpController extends GetxController {
         await prefs.setUserId(userData.sId!); //  Store User ID
         await prefs.setIsLoggedIn(true);
 
-        // Navigate
-        if (userData.isFormComplete == true) {
-          context.goNamed(RouteConstants.bottomNavBar);
-        } else {
-          context.pushNamed(RouteConstants.basicInfoScreen);
-        }
-        AuthBottomSheets.showOtpVerificationBottomSheet(context);
+        AuthBottomSheets.showOtpVerificationBottomSheet(context, userData);
+
         clearControllers();
       } else {
         Fluttertoast.showToast(

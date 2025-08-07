@@ -1,20 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/models/verify_otp_model.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 
+import '../../../../../utils/components/routes/routes_const.dart';
+
 class AuthBottomSheets {
-  static void showOtpVerificationBottomSheet(BuildContext context) {
+  static void showOtpVerificationBottomSheet(BuildContext context,OtpVerifyData userData ) {
     showModalBottomSheet(
       context: context,
       enableDrag: false,
       builder: (context) {
         var mq = MediaQuery.of(context).size;
         Future.delayed(Duration(seconds: 3), () {
-          context.pop();
+          // Navigate
+          if (userData.isFormComplete == true) {
+            context.goNamed(RouteConstants.bottomNavBar);
+          } else {
+            context.pushNamed(RouteConstants.basicInfoScreen);
+          }
         });
 
         return SafeArea(

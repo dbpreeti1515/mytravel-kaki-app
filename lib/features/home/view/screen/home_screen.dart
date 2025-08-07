@@ -103,6 +103,31 @@ class HomeScreen extends StatelessWidget {
                 Obx(() => controller.isCategoryLoading.value
                     ? _buildCategoryShimmer(width)
                     : _buildCategoryList(width)),
+
+                SizedBox(height: height * 0.03),
+
+                /// Popular Experiences Header
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppTextPoppins(
+                        text: "Popular Experiences",
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      AppTextPoppins(
+                        text: "See More",
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFFFF9900),
+                      ),
+                    ],
+                  ),
+                ),
+
+
               ],
             ),
 
@@ -115,20 +140,20 @@ class HomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     /// Horizontal Scroll Section
-                    Obx(() => controller.isDiscoverTourLoading.value
-                        ? _buildDiscoverTourShimmer(height, width)
-                        : _buildDiscoverTourList(height, width)),
+                    Obx(() => controller.isPopularTourLoading.value
+                        ? _buildPopularTourShimmer(height, width)
+                        : _buildPopularTourList(height, width)),
 
                     SizedBox(height: height * 0.03),
 
-                    /// Popular Experiences Header
+                    /// Discover New Experience Header
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           AppTextPoppins(
-                            text: "Popular Experiences",
+                            text: "Newly Discover",
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
@@ -145,9 +170,9 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: height * 0.02),
 
                     /// Vertical Cards
-                    Obx(() => controller.isPopularTourLoading.value
-                        ? _buildPopularTourShimmer(width)
-                        : _buildPopularTourList(width)),
+                    Obx(() => controller.isDiscoverTourLoading.value
+                        ? _buildDiscoverTourShimmer(width)
+                        : _buildDiscoverTourList(width)),
                   ],
                 ),
               ),
@@ -281,7 +306,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDiscoverTourShimmer(double height, double width) {
+  Widget _buildPopularTourShimmer(double height, double width) {
     return SizedBox(
       height: height * 0.3,
       child: ListView.builder(
@@ -306,32 +331,32 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDiscoverTourList(double height, double width) {
-    return controller.discoverTour.isNotEmpty
+  Widget _buildPopularTourList(double height, double width) {
+    return controller.popularTours.isNotEmpty
         ? SizedBox(
             height: height * 0.4,
             child: ListView.separated(
               padding: EdgeInsets.symmetric(horizontal: width * 0.05),
               scrollDirection: Axis.horizontal,
-              itemCount: controller.discoverTour.length,
+              itemCount: controller.popularTours.length,
               separatorBuilder: (_, __) => SizedBox(
                 width: width * 0.04,
               ),
               itemBuilder: (_, index) {
-                final discoverTour = controller.discoverTour[index];
+                final popularTours = controller.popularTours[index];
                 return TravelExperienceCard(
-                  imagePath: discoverTour.images!,
-                  category: discoverTour.travelCategory!,
-                  rating: discoverTour.averageRating!,
-                  reviews: discoverTour.numberOfUsersRated!,
-                  title: discoverTour.title!,
-                  location: discoverTour.city!,
-                  duration: discoverTour.totalDurationDays! < 2
-                      ? '${discoverTour.totalDurationDays!} Day'
-                      : '${discoverTour.totalDurationDays!} Days',
-                  price: discoverTour.price!.toDouble(),
+                  imagePath: popularTours.images!,
+                  category: popularTours.travelCategory!,
+                  rating: popularTours.averageRating!,
+                  reviews: popularTours.numberOfUsersRated!,
+                  title: popularTours.title!,
+                  location: popularTours.city!,
+                  duration: popularTours.totalDurationDays! < 2
+                      ? '${popularTours.totalDurationDays!} Day'
+                      : '${popularTours.totalDurationDays!} Days',
+                  price: popularTours.price!.toDouble(),
                   width: width * 0.7,
-                  id : discoverTour.id!,
+                  id : popularTours.id!,
                 );
               },
             ),
@@ -339,7 +364,7 @@ class HomeScreen extends StatelessWidget {
         : SizedBox();
   }
 
-  Widget _buildPopularTourShimmer(double width) {
+  Widget _buildDiscoverTourShimmer(double width) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
       child: ListView.builder(
@@ -364,26 +389,26 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPopularTourList(double width) {
+  Widget _buildDiscoverTourList(double width) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
       child: ListView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemCount: controller.popularTours.length,
+        itemCount: controller.discoverTour.length,
         itemBuilder: (context, index) {
-          final popularTour = controller.popularTours[index];
+          final discoverTour = controller.discoverTour[index];
           return TravelExperienceCard(
-            imagePath: popularTour.images!,
-            category: popularTour.travelCategory!,
-            rating: popularTour.averageRating!,
-            reviews: popularTour.numberOfUsersRated!,
-            title: popularTour.title!,
-            location: popularTour.city!,
-            duration: popularTour.totalDurationDays! < 2
-                ? '${popularTour.totalDurationDays!} Day'
-                : '${popularTour.totalDurationDays!} Days',
-            price: popularTour.price!.toDouble(),
+            imagePath: discoverTour.images!,
+            category: discoverTour.travelCategory!,
+            rating: discoverTour.averageRating!,
+            reviews: discoverTour.numberOfUsersRated!,
+            title: discoverTour.title!,
+            location: discoverTour.city!,
+            duration: discoverTour.totalDurationDays! < 2
+                ? '${discoverTour.totalDurationDays!} Day'
+                : '${discoverTour.totalDurationDays!} Days',
+            price: discoverTour.price!.toDouble(),
             width: double.infinity,
             height: 250,
           );
