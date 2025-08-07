@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -9,6 +11,7 @@ import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/text/app_text.dart';
+import '../../../../utils/constants/app_sizes.dart';
 import '../../../../utils/constants/app_svgs.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -183,42 +186,98 @@ class HomeScreen extends StatelessWidget {
   Widget _buildCategoryList(double width) {
     return SizedBox(
       height: 40,
-      child: ListView.separated(
-        padding: EdgeInsets.only(left: width * 0.05),
-        scrollDirection: Axis.horizontal,
-        itemCount: controller.categories.length,
-        separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
-        itemBuilder: (_, index) {
-          final item = controller.categories[index];
-          final isSelected = index == 0;
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? const Color(0xFFFF9900)
-                  : Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey.shade300),
-            ),
-            child: Row(
-              children: [
-                SvgPicture.asset(
-                  item['icon']!,
-                  height: 18,
-                  color: isSelected ? Colors.white : Colors.black,
-                ),
-                const SizedBox(width: 8),
-                AppTextPoppins(
-                  text: item['label']!,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: isSelected ? Colors.white : Colors.black,
-                ),
-              ],
-            ),
-          );
-        },
-      ),
+      child: Obx(() {
+        controller.categoryModel.value;
+        return ListView.separated(
+          padding: EdgeInsets.only(left: width * 0.05),
+          scrollDirection: Axis.horizontal,
+          itemCount: controller.categoryModel.value.length,
+          separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
+          itemBuilder: (_, index) {
+            final item = controller.categoryModel.value[index];
+            final isSelected = index == 0;
+            return GestureDetector(
+              onTap: () {
+                log(
+                    "-------------------cattt = ${controller.categoryModel.value[index].activate}");
+                // test cases manage for tapping ALL category chip
+                if(controller.categoryModel.value[index].name == "All"){
+                  log("__________ index = 0 and  ${controller.categoryModel.value[0].activate}");
+                  if (controller.categoryModel.value[0].activate == false) {
+                    for (int i = 1;
+                    i < controller.categoryModel.value.length;
+                    i++) {
+                      controller.categoryModel.value[i].activate = false;
+                    }
+                    controller.categoryModel.value[0].activate = true;
+                  }
+                }else{
+
+                  controller.categoryModel.value[0].activate = false;
+
+                  if (item.activate == null) {
+                    item.activate! == false ;
+                  }
+                  //toggle item activate
+                  item.name != 'All' ?  item.activate = item.activate == false ? true :  false : null;
+                }
+                controller.categoryModel.refresh();
+                controller.getPopularTours();
+                log("------------");
+                for (final item in controller.categoryModel.value) {
+                  log("id: ${item.id}, name: ${item.name}, activate: ${item.activate}");
+                }
+                log("------------");
+              },
+              child: Obx(() {
+                controller.categoryModel.value;
+                return Row(
+                  children: [
+                    Container(
+                      height: AppRes.height * 0.04,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: item.activate ?? false
+                            ? const Color(0xFFFF9900)
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.grey.shade300),
+                      ),
+                      child: Row(
+                        children: [
+                          Image.network(item.image ?? "",
+                              height: 18,
+                              color: item.activate ?? false
+                                  ? Colors.white
+                                  : Colors.black,
+                              errorBuilder: (context, error, stackTrace) {
+                            return SvgPicture.asset(
+                              AppSvgs.allCategoryIcon,
+                              color: item.activate ?? false
+                                  ? Colors.white
+                                  : Colors.black,
+                              height: 18,
+                            );
+                          }),
+                          const SizedBox(width: 8),
+                          AppTextPoppins(
+                            text: item.name ?? "Unknown",
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: item.activate ?? false
+                                ? Colors.white
+                                : Colors.black,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              }),
+            );
+          },
+        );
+      }),
     );
   }
 
@@ -255,7 +314,9 @@ class HomeScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: width * 0.05),
               scrollDirection: Axis.horizontal,
               itemCount: controller.discoverTour.length,
-              separatorBuilder: (_,__)=>SizedBox(width: width*0.04,),
+              separatorBuilder: (_, __) => SizedBox(
+                width: width * 0.04,
+              ),
               itemBuilder: (_, index) {
                 final discoverTour = controller.discoverTour[index];
                 return TravelExperienceCard(

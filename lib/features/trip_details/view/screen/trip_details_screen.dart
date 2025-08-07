@@ -61,6 +61,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(

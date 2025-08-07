@@ -1,18 +1,27 @@
+import 'dart:ffi';
+
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+
 class CategoryNameModel {
   String? id;
   String? name;
+  String? image;
+  bool? activate = false;
 
-  CategoryNameModel({this.id, this.name});
+
+  CategoryNameModel({this.id, this.name, this.image, this.activate});
 
   CategoryNameModel.fromJson(Map<String, dynamic> json) {
     id = json['_id'];
     name = json['name'];
+    image = json['image'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['_id'] = id;
     data['name'] = name;
+    data['image'] = image;
     return data;
   }
 }

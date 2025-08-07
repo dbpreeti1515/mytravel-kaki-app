@@ -32,15 +32,15 @@ class HomeController extends GetxController {
   RxBool isPopularTourLoading = false.obs;
   RxBool isDiscoverTourLoading = false.obs;
 
-  var categories = [
-    {'icon': AppSvgs.allCategoryIcon, 'label': 'All'},
-    // {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'},
-    // {'icon': AppSvgs.cultureIcon, 'label': 'Culture'},
-    // {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'},
-    // {'icon': AppSvgs.natureIcon, 'label': 'Nature'},
-    // {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'},
-    // {'icon': AppSvgs.religiousIcon, 'label': 'Religious'},
-  ];
+  // var categories = [
+  //   {'icon': AppSvgs.allCategoryIcon, 'label': 'All'},
+  //   // {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'},
+  //   // {'icon': AppSvgs.cultureIcon, 'label': 'Culture'},
+  //   // {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'},
+  //   // {'icon': AppSvgs.natureIcon, 'label': 'Nature'},
+  //   // {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'},
+  //   // {'icon': AppSvgs.religiousIcon, 'label': 'Religious'},
+  // ];
 
   // -- init -- //
   @override
@@ -66,42 +66,44 @@ class HomeController extends GetxController {
         categoryModel.value = (value['data'] as List)
             .map((item) => CategoryNameModel.fromJson(item))
             .toList();
-      //  log("----------Category success ");
 
-        categoryModel.value.forEach((item) {
-          switch (item.name) {
-            case "Luxury":
-              categories.add(
-                {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'}
-              );
-              break;
-            case "Culture":
-              categories.add(
-                {'icon': AppSvgs.cultureIcon, 'label': 'Culture'}
-              );
-              break;
-            case "Adventure":
-              categories.add(
-                {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'}
-              );
-              break;
-            case "Nature":
-              categories.add(
-                {'icon': AppSvgs.natureIcon, 'label': 'Nature'}
-              );
-              break;
-            case "Sightseeing":
-              categories.add(
-                {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'}
-              );
-              break;
-            case "Religious":
-              categories.add(
-                {'icon': AppSvgs.religiousIcon, 'label': 'Religious'}
-              );
-              break;
-          }
-        });
+        categoryModel.value.insert(0, CategoryNameModel(name: "All", id: "", image: AppSvgs.allCategoryIcon, activate: true));
+       log("----------Category success ------------- ${value['data']}");
+
+        // categoryModel.value.forEach((item) {
+        //   switch (item.name) {
+        //     case "Luxury":
+        //       categories.add(
+        //         {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'}
+        //       );
+        //       break;
+        //     case "Culture":
+        //       categories.add(
+        //         {'icon': AppSvgs.cultureIcon, 'label': 'Culture'}
+        //       );
+        //       break;
+        //     case "Adventure":
+        //       categories.add(
+        //         {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'}
+        //       );
+        //       break;
+        //     case "Nature":
+        //       categories.add(
+        //         {'icon': AppSvgs.natureIcon, 'label': 'Nature'}
+        //       );
+        //       break;
+        //     case "Sightseeing":
+        //       categories.add(
+        //         {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'}
+        //       );
+        //       break;
+        //     case "Religious":
+        //       categories.add(
+        //         {'icon': AppSvgs.religiousIcon, 'label': 'Religious'}
+        //       );
+        //       break;
+        //   }
+        // });
 
       } else {
         Fluttertoast.showToast(
@@ -132,8 +134,13 @@ class HomeController extends GetxController {
       isPopularTourLoading.value = true;
       final token = await prefs.getToken();
       // print("---------------------token $token");
-      
-      final value = await dashboardRepo.getPopularTours();
+      List<String?> catIds = [];
+       var value = <String, dynamic>{} ;
+      if(categoryModel.isNotEmpty){
+        catIds = categoryModel.where((item) => item.activate == true && item.name != 'All').map((item) => item.id).toList();
+         value = await dashboardRepo.getPopularTours(catIds);
+      }else{value = await dashboardRepo.getPopularTours([]);}
+
       // print("---------------------value: ${value['status']}");
 
       if (value['status']) {
@@ -213,6 +220,5 @@ class HomeController extends GetxController {
       isDiscoverTourLoading.value = false;
     }
   }
-
 
 }
