@@ -35,6 +35,9 @@ class RouteConstants {
   static const aboutUs = 'aboutUs';
   static const faq = 'faq';
   static const bookingDetails = 'bookingDetails';
+
+  //rohit
+  static const popular_experience = 'popular_experience';
 }
 
 class AppRoutes {
@@ -74,4 +77,7 @@ class AppRoutes {
   static const aboutUs = '/about-us';
   static const faq = '/faq';
   static const bookingDetails = '/booking_details_screen';
+
+  //rohit
+  static const popular_experience = '/popular_experience';
 }

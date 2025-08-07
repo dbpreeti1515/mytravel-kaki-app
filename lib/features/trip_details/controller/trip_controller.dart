@@ -7,7 +7,8 @@ import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model
 import '../../../../data/datasources/local/user_prefrence.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_urls.dart';
-import '../../../home/repo/dashboard_repo.dart';
+import '../../home/repo/dashboard_repo.dart';
+
 
 class TripController extends GetxController {
   var isItinery = false.obs;
@@ -23,13 +24,6 @@ class TripController extends GetxController {
   // RxBool isDiscoverTourLoading = false.obs;
 
   // -- init -- //
-
-  @override
-  void onInit() {
-    super.onInit();
-    getTourDetails();
-    // getTourPdf();
-  }
 
   Future<void> getTourDetails() async {
     try {
