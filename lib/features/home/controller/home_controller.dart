@@ -51,7 +51,7 @@ class HomeController extends GetxController {
     getToursDiscover(); // Add this line to fetch popular tours when the controller initializes
   }
 
-
+    // -- get category -- //
   Future<void> getCategory() async {
     isCategoryLoading.value = true;
     // print("---------------------token ${ await prefs.getToken()}");
