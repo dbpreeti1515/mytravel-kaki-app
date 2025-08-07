@@ -58,6 +58,21 @@ class AppUrls {
 
   // --------------------rohit ----
   static Uri getCategory = setUrls("/user/tour/category");
+  static Uri getPopularTour = setUrls("/user/tour/popular?limit=3&category=");
+  static Uri getTourDiscover = setUrls("/user/tour/discover?limit=5&page=1");
+  static Uri getTourDetails = setUrls("/user/tour/");
+  static Uri getTourPdf = setUrls("/user/tour/download/");
+
+//--------------------rohit ----
+  // setter function to set get Tour Details uri from parameter
+  static setTourDetails(String id) {
+    getTourDetails =  setUrls("/user/tour/$id");
+  }
+
+  static setTourPdf(String id) {
+    getTourDetails =  setUrls("/user/tour/download/$id");
+  }
+
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");

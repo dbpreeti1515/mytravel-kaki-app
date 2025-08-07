@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -5,38 +7,20 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
 import 'package:my_travel_kaki_app/features/home/widgets/travel_experience_card.dart';
-import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/text/app_text.dart';
+import '../../../../utils/constants/app_sizes.dart';
 import '../../../../utils/constants/app_svgs.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  HomeController controller = Get.put(HomeController());
-  NotificationScreenController notificationScreenController =
-      Get.put(NotificationScreenController());
+class HomeScreen extends StatelessWidget {
+  final HomeController controller = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
-
-    final categories = [
-      {'icon': AppSvgs.allCategoryIcon, 'label': 'All'},
-      {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'},
-      {'icon': AppSvgs.cultureIcon, 'label': 'Culture'},
-      {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'},
-      {'icon': AppSvgs.natureIcon, 'label': 'Nature'},
-      {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'},
-      {'icon': AppSvgs.religiousIcon, 'label': 'Religious'},
-    ];
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -74,9 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       InkWell(
                           onTap: () {
-                            notificationScreenController
-                                .fetchNotifications(context);
-                            // context.pushNamed(RouteConstants.notification);
+                            context.pushNamed(RouteConstants.notification);
                           },
                           child: SvgPicture.asset(AppSvgs.notificationIcon)),
                     ],
@@ -118,45 +100,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(height: height * 0.025),
 
                 /// Category Chips
-                SizedBox(
-                  height: 40,
-                  child: ListView.separated(
-                    padding: EdgeInsets.only(left: width * 0.05),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: categories.length,
-                    separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
-                    itemBuilder: (_, index) {
-                      final item = categories[index];
-                      final isSelected = index == 0;
-                      return Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? const Color(0xFFFF9900)
-                              : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.grey.shade300),
-                        ),
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(
-                              item['icon']!,
-                              height: 18,
-                              color: isSelected ? Colors.white : Colors.black,
-                            ),
-                            const SizedBox(width: 8),
-                            AppTextPoppins(
-                              text: item['label']!,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: isSelected ? Colors.white : Colors.black,
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ),
+                Obx(() => controller.isCategoryLoading.value
+                    ? _buildCategoryShimmer(width)
+                    : _buildCategoryList(width)),
               ],
             ),
 
@@ -169,62 +115,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     /// Horizontal Scroll Section
-                    SizedBox(
-                      height: height * 0.4,
-                      child: ListView(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                        scrollDirection: Axis.horizontal,
-                        children: [
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceOne,
-                            category: 'Outdoor Adventures',
-                            rating: 4.8,
-                            reviews: 550,
-                            title: 'Exploring the Wonders of Sri Lanka',
-                            location: 'Sri Lanka',
-                            duration: '4 Days and 3 Night',
-                            price: 700,
-                            width: width * 0.7,
-                          ),
-                          SizedBox(width: width * 0.03),
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceTwo,
-                            category: 'Nature',
-                            rating: 4.6,
-                            reviews: 430,
-                            title: 'Alpine European Tour',
-                            location: 'Europe',
-                            duration: '12 Days',
-                            price: 2200,
-                            width: width * 0.7,
-                          ),
-                          SizedBox(width: width * 0.03),
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceThree,
-                            category: 'Nature',
-                            rating: 4.5,
-                            reviews: 800,
-                            title: 'Self-Guiding Hiking Tour',
-                            location: 'Austria',
-                            duration: '1 Week',
-                            price: 1500,
-                            width: width * 0.7,
-                          ),
-                          SizedBox(width: width * 0.03),
-                          TravelExperienceCard(
-                            imagePath: AppImages.dummyPlaceFour,
-                            category: 'Outdoor Adventures',
-                            rating: 4.6,
-                            reviews: 430,
-                            title: 'Provence Lavender Tours',
-                            location: 'France',
-                            duration: '1 Days',
-                            price: 60,
-                            width: width * 0.7,
-                          ),
-                        ],
-                      ),
-                    ),
+                    Obx(() => controller.isDiscoverTourLoading.value
+                        ? _buildDiscoverTourShimmer(height, width)
+                        : _buildDiscoverTourList(height, width)),
 
                     SizedBox(height: height * 0.03),
 
@@ -252,28 +145,249 @@ class _HomeScreenState extends State<HomeScreen> {
                     SizedBox(height: height * 0.02),
 
                     /// Vertical Cards
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                      child: TravelExperienceCard(
-                        imagePath: AppImages.dummyRafting,
-                        category: 'Water Activity',
-                        rating: 4.5,
-                        reviews: 780,
-                        title: 'Guided Kayaking Tour',
-                        location: 'New Zealand',
-                        duration: '6 Hours',
-                        pickup: 'Pickup Available',
-                        price: 30,
-                        width: double.infinity,
-                        height: 250,
-                      ),
-                    ),
+                    Obx(() => controller.isPopularTourLoading.value
+                        ? _buildPopularTourShimmer(width)
+                        : _buildPopularTourList(width)),
                   ],
                 ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildCategoryShimmer(double width) {
+    return SizedBox(
+      height: 40,
+      child: ListView.separated(
+        padding: EdgeInsets.only(left: width * 0.05),
+        scrollDirection: Axis.horizontal,
+        itemCount: 5,
+        separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
+        itemBuilder: (_, index) {
+          return Shimmer.fromColors(
+            baseColor: Colors.grey[300]!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              width: 100,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildCategoryList(double width) {
+    return SizedBox(
+      height: 40,
+      child: Obx(() {
+        controller.categoryModel.value;
+        return ListView.separated(
+          padding: EdgeInsets.only(left: width * 0.05),
+          scrollDirection: Axis.horizontal,
+          itemCount: controller.categoryModel.value.length,
+          separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
+          itemBuilder: (_, index) {
+            final item = controller.categoryModel.value[index];
+            final isSelected = index == 0;
+            return GestureDetector(
+              onTap: () {
+                log(
+                    "-------------------cattt = ${controller.categoryModel.value[index].activate}");
+                // test cases manage for tapping ALL category chip
+                if(controller.categoryModel.value[index].name == "All"){
+                  log("__________ index = 0 and  ${controller.categoryModel.value[0].activate}");
+                  if (controller.categoryModel.value[0].activate == false) {
+                    for (int i = 1;
+                    i < controller.categoryModel.value.length;
+                    i++) {
+                      controller.categoryModel.value[i].activate = false;
+                    }
+                    controller.categoryModel.value[0].activate = true;
+                  }
+                }else{
+
+                  controller.categoryModel.value[0].activate = false;
+
+                  if (item.activate == null) {
+                    item.activate! == false ;
+                  }
+                  //toggle item activate
+                  item.name != 'All' ?  item.activate = item.activate == false ? true :  false : null;
+                }
+                controller.categoryModel.refresh();
+                controller.getPopularTours();
+                log("------------");
+                for (final item in controller.categoryModel.value) {
+                  log("id: ${item.id}, name: ${item.name}, activate: ${item.activate}");
+                }
+                log("------------");
+              },
+              child: Obx(() {
+                controller.categoryModel.value;
+                return Row(
+                  children: [
+                    Container(
+                      height: AppRes.height * 0.04,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: item.activate ?? false
+                            ? const Color(0xFFFF9900)
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.grey.shade300),
+                      ),
+                      child: Row(
+                        children: [
+                          Image.network(item.image ?? "",
+                              height: 18,
+                              color: item.activate ?? false
+                                  ? Colors.white
+                                  : Colors.black,
+                              errorBuilder: (context, error, stackTrace) {
+                            return SvgPicture.asset(
+                              AppSvgs.allCategoryIcon,
+                              color: item.activate ?? false
+                                  ? Colors.white
+                                  : Colors.black,
+                              height: 18,
+                            );
+                          }),
+                          const SizedBox(width: 8),
+                          AppTextPoppins(
+                            text: item.name ?? "Unknown",
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: item.activate ?? false
+                                ? Colors.white
+                                : Colors.black,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              }),
+            );
+          },
+        );
+      }),
+    );
+  }
+
+  Widget _buildDiscoverTourShimmer(double height, double width) {
+    return SizedBox(
+      height: height * 0.3,
+      child: ListView.builder(
+        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+        scrollDirection: Axis.horizontal,
+        itemCount: 3,
+        itemBuilder: (_, index) {
+          return Shimmer.fromColors(
+            baseColor: Colors.grey[300]!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              width: width * 0.7,
+              margin: EdgeInsets.only(right: width * 0.03),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildDiscoverTourList(double height, double width) {
+    return controller.discoverTour.isNotEmpty
+        ? SizedBox(
+            height: height * 0.4,
+            child: ListView.separated(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+              scrollDirection: Axis.horizontal,
+              itemCount: controller.discoverTour.length,
+              separatorBuilder: (_, __) => SizedBox(
+                width: width * 0.04,
+              ),
+              itemBuilder: (_, index) {
+                final discoverTour = controller.discoverTour[index];
+                return TravelExperienceCard(
+                  imagePath: discoverTour.images!,
+                  category: discoverTour.travelCategory!,
+                  rating: discoverTour.averageRating!,
+                  reviews: discoverTour.numberOfUsersRated!,
+                  title: discoverTour.title!,
+                  location: discoverTour.city!,
+                  duration: discoverTour.totalDurationDays! < 2
+                      ? '${discoverTour.totalDurationDays!} Day'
+                      : '${discoverTour.totalDurationDays!} Days',
+                  price: discoverTour.price!.toDouble(),
+                  width: width * 0.7,
+                  id : discoverTour.id!,
+                );
+              },
+            ),
+          )
+        : SizedBox();
+  }
+
+  Widget _buildPopularTourShimmer(double width) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: 3,
+        itemBuilder: (context, index) {
+          return Shimmer.fromColors(
+            baseColor: Colors.grey[300]!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              height: 250,
+              margin: const EdgeInsets.only(bottom: 16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildPopularTourList(double width) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: controller.popularTours.length,
+        itemBuilder: (context, index) {
+          final popularTour = controller.popularTours[index];
+          return TravelExperienceCard(
+            imagePath: popularTour.images!,
+            category: popularTour.travelCategory!,
+            rating: popularTour.averageRating!,
+            reviews: popularTour.numberOfUsersRated!,
+            title: popularTour.title!,
+            location: popularTour.city!,
+            duration: popularTour.totalDurationDays! < 2
+                ? '${popularTour.totalDurationDays!} Day'
+                : '${popularTour.totalDurationDays!} Days',
+            price: popularTour.price!.toDouble(),
+            width: double.infinity,
+            height: 250,
+          );
+        },
       ),
     );
   }

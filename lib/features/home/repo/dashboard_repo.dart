@@ -17,4 +17,53 @@ class DashboardRepo {
     }
   }
 
+
+  Future<MapSD> getPopularTours(List<String?>? catIds) async {
+    try {
+      print("________________________ ${catIds?.join(',') }");
+      return await services.sendHttpRequest0(
+          url: AppUrls.getPopularTour,
+          method: HttpMethod.get,
+          queryParams: {'category': catIds != null ? catIds.join(',') :'', 'limit': '3' },
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+
+  Future<MapSD> getTourDiscover() async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.getTourDiscover,
+          method: HttpMethod.get,
+          queryParams: {'page': '1', 'limit': '3' },
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> getTourDetails() async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.getTourDetails,
+          method: HttpMethod.get,
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> getTourPdf() async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.getTourPdf,
+          method: HttpMethod.get,
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 }

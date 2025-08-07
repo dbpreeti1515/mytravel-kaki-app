@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 
 import '../../../utils/components/text/app_text.dart';
+import '../../../utils/constants/app_images.dart';
 import '../../../utils/constants/app_svgs.dart';
 
 class TravelExperienceCard extends StatelessWidget {
@@ -66,11 +67,19 @@ class TravelExperienceCard extends StatelessWidget {
             ClipRRect(
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(16)),
-              child: Image.asset(
+              child: Image.network(
                 imagePath,
                 width: width,
                 height: imgHeight ?? 160,
                 fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) {
+                  return Image.network(
+                    "https://picsum.photos/id/237/200/300",
+                    width: width,
+                    height: imgHeight ?? 160,
+                    fit: BoxFit.cover,
+                  );
+                },
               ),
             ),
 
