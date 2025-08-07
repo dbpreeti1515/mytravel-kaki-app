@@ -331,6 +331,7 @@ class HomeScreen extends StatelessWidget {
                       : '${discoverTour.totalDurationDays!} Days',
                   price: discoverTour.price!.toDouble(),
                   width: width * 0.7,
+                  id : discoverTour.id!,
                 );
               },
             ),

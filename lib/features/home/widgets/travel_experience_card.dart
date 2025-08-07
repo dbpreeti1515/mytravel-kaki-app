@@ -20,6 +20,7 @@ class TravelExperienceCard extends StatelessWidget {
   final double? width;
   final double? height;
   final double? imgHeight;
+  final String? id;
 
   const TravelExperienceCard({
     super.key,
@@ -30,6 +31,7 @@ class TravelExperienceCard extends StatelessWidget {
     required this.title,
     required this.location,
     required this.duration,
+      this.id,
     this.pickup,
     required this.price,
     this.width,
@@ -43,8 +45,9 @@ class TravelExperienceCard extends StatelessWidget {
     // final widthMedia = MediaQuery.sizeOf(context).width;
     return GestureDetector(
       onTap: () {
-        context.pushNamed(RouteConstants.tripDetailScreen);
+        context.pushNamed(RouteConstants.tripDetailScreen, extra : id ?? "");
       },
+
       child: Container(
         width: width,
         // height: height,

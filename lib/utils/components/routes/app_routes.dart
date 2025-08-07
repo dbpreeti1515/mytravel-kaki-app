@@ -46,7 +46,6 @@ class AppRouter {
       pageBuilder: (context, state) =>
           _buildTransitionPage(context, state, SplashScreen()),
     ),
-
     GoRoute(
       name: RouteConstants.onBoarding,
       path: AppRoutes.onBoarding,
@@ -101,11 +100,12 @@ class AppRouter {
           _buildTransitionPage(context, state, PreferenceScreen()),
     ),
     GoRoute(
-      name: RouteConstants.tripDetailScreen,
-      path: AppRoutes.tripDetailScreen,
-      pageBuilder: (context, state) =>
-          _buildTransitionPage(context, state, TripDetailsScreen()),
-    ),
+        name: RouteConstants.tripDetailScreen,
+        path: AppRoutes.tripDetailScreen,
+        pageBuilder: (context, state) {
+          String tripId = state.extra as String? ?? '';
+          return _buildTransitionPage(context, state, TripDetailsScreen(tripId: tripId));
+        }),
     GoRoute(
       name: RouteConstants.tripContactInfo,
       path: AppRoutes.tripContactInfo,
