@@ -145,11 +145,11 @@ class CreateProfileController extends GetxController {
       );
       context.goNamed(RouteConstants.bottomNavBar);
     } catch (e) {
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
       print(e.toString());
     } finally {
       context.loaderOverlay.hide();

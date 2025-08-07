@@ -28,6 +28,7 @@ class BookingDetailsScreen extends StatelessWidget {
     final booking = controller.bookingDetail.value;
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: AppColors.white,
@@ -244,7 +245,7 @@ class BookingDetailsScreen extends StatelessWidget {
                 : SizedBox.shrink(),
 
             SizedBox(
-              height: h * .003,
+              height: h * .05,
             )
           ],
         ),
@@ -419,14 +420,87 @@ class FeedbackExpandableSection extends StatelessWidget {
   final String tourId;
   FeedbackExpandableSection({super.key, required this.tourId});
 
-  final BookingHistoryController controller =
-      Get.put(BookingHistoryController());
+  final BookingHistoryController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
 
+    // Check if user has already submitted feedback
+    final existingRating = controller.existingRating?.value;
+    final existingReview = controller.existingReview?.value;
+
+    final hasSubmittedFeedback =
+        existingRating != null && existingReview != null;
+
+    if (hasSubmittedFeedback) {
+      return Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: w * 0.04, vertical: h * 0.02),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 6,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            AppTextPoppins(
+              text: "Your Review",
+              fontSize: w * 0.045,
+              fontWeight: FontWeight.w600,
+              color: AppColors.greenColor,
+            ),
+            SizedBox(height: h * 0.01),
+            RatingBarIndicator(
+              rating: existingRating.toDouble(),
+              itemBuilder: (context, _) => SvgPicture.asset(
+                AppSvgs.ratingIconStar,
+                colorFilter:
+                    ColorFilter.mode(AppColors.ratingIcon, BlendMode.srcIn),
+                height: w * .093,
+              ),
+              itemCount: 5,
+              itemPadding: EdgeInsets.all(w * .01),
+              unratedColor: AppColors.grey.withAlpha((.3 * 255).round()),
+            ),
+            SizedBox(height: h * 0.02),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AppTextPoppins(
+                text: "Review",
+                fontSize: w * 0.04,
+                fontWeight: FontWeight.w500,
+                color: AppColors.black,
+              ),
+            ),
+            SizedBox(height: h * 0.01),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(w * 0.03),
+              decoration: BoxDecoration(
+                  color: AppColors.grey.withAlpha((0.1 * 255).round()),
+                  borderRadius: BorderRadius.circular(w * .035),
+                  border: Border.all(width: w * .0005)),
+              child: AppTextInter(
+                text: existingReview,
+                fontSize: w * 0.035,
+                color: AppColors.shadeBlack,
+                maxLines: 5,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // If feedback not submitted, show interactive section
     return Obx(
       () => GestureDetector(
         onTap: controller.toggleExpanded,
@@ -462,26 +536,24 @@ class FeedbackExpandableSection extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: h * 0.02),
-              Obx(
-                () => RatingBar.builder(
-                  initialRating: controller.rating.value,
-                  minRating: 1,
-                  itemPadding: EdgeInsets.all(w * .01),
-                  direction: Axis.horizontal,
-                  allowHalfRating: false,
-                  itemCount: 5,
-                  unratedColor: AppColors.grey.withAlpha((.3 * 255).round()),
-                  itemBuilder: (context, _) => SvgPicture.asset(
-                    AppSvgs.ratingIconStar,
-                    colorFilter:
-                        ColorFilter.mode(AppColors.ratingIcon, BlendMode.srcIn),
-                    height: w * .093,
-                  ),
-                  onRatingUpdate: (value) {
-                    controller.rating.value = value;
-                    controller.isExpanded.value = true;
-                  },
+              RatingBar.builder(
+                initialRating: controller.rating.value,
+                minRating: 1,
+                itemPadding: EdgeInsets.all(w * .01),
+                direction: Axis.horizontal,
+                allowHalfRating: false,
+                itemCount: 5,
+                unratedColor: AppColors.grey.withAlpha((.3 * 255).round()),
+                itemBuilder: (context, _) => SvgPicture.asset(
+                  AppSvgs.ratingIconStar,
+                  colorFilter:
+                      ColorFilter.mode(AppColors.ratingIcon, BlendMode.srcIn),
+                  height: w * .093,
                 ),
+                onRatingUpdate: (value) {
+                  controller.rating.value = value;
+                  controller.isExpanded.value = true;
+                },
               ),
               if (controller.isExpanded.value) ...[
                 SizedBox(height: h * 0.02),
@@ -509,7 +581,8 @@ class FeedbackExpandableSection extends StatelessWidget {
                       contentPadding:
                           EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                       border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                     ),
                   ),
                 ),
