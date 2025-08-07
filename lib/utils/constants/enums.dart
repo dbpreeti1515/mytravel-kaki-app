@@ -1,5 +1,5 @@
 // -- Enum for HTTP Method --
-enum HttpMethod { get, post, put, delete }
+enum HttpMethod { get, post, put, delete, patch }
 
 // -- Enum for Vehicle Status --
 enum VehicleStatusEnum { empty, pending, rejected, verified }

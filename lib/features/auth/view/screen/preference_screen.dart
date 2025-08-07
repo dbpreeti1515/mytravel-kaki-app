@@ -137,6 +137,7 @@ class PreferenceScreen extends StatelessWidget {
     // ];
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           Image.asset(AppImages.auth_bg,
@@ -264,13 +265,13 @@ class PreferenceScreen extends StatelessWidget {
                     text: 'Continue',
                     colour: AppColors.primary,
                     onPressed: () {
-                      print(controller.nameController.text);
-                      print(controller.addressController.text);
-                      print(controller.ageController.text);
-                      print(controller.genderController.valueSelected.value);
-                      print(controller
-                          .nationalityDropdownController.valueSelected.value);
-                      print(controller.selectedPreferences);
+                      // print(controller.nameController.text);
+                      // print(controller.addressController.text);
+                      // print(controller.ageController.text);
+                      // print(controller.genderController.valueSelected.value);
+                      // print(controller
+                      //     .nationalityDropdownController.valueSelected.value);
+                      // print(controller.selectedPreferences);
                       controller.createUserProfile(context);
                       // context.pushNamed(RouteConstants.bottomNavBar);
                     },

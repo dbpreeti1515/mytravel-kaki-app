@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/app_textfeild.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
@@ -63,15 +66,17 @@ class HelpSupportScreen extends StatelessWidget {
               borderRadiuss: 8,
               fontColor: Colors.white,
               onTap: () {
-                final message = messageController.text;
+                // final message = messageController.text;
                 // Handle submit logic here
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Message submitted: $message')),
-                );
+
+                ProfileBottomSheets.helpAndSupportDialog(context, onTap: () {
+                  context.goNamed(
+                    RouteConstants.bottomNavBar,
+                  );
+                });
               },
               text: 'Submit',
             ),
-
           ],
         ),
       ),

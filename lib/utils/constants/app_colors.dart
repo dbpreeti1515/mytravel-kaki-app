@@ -8,6 +8,7 @@ class AppColors {
   static const cancledColor = Color(0xFFE04435);
   static const ornageColor = Color(0xFFE19935);
   static const greenColor = Color(0xFF1D4030);
+  static const ratingIcon = Color(0xFFE19935);
 
   // -- Primary Colors
   static const primary = Color(0xFFDA7F03);
@@ -24,6 +25,7 @@ class AppColors {
   static const black = Colors.black;
   static const grey = Color(0xFFB3B3B3);
   static const darkGreen = Color(0xFF375E18);
+  static const shadeBlack = Color(0xFF3F3F3F);
 
   // -- Primary Colors
 
@@ -41,10 +43,17 @@ class AppColors {
   // Border color
   static const containerGreyBg = Color(0xFFF8F8F8);
   static const textFieldBg = Color(0xFF131313);
+  static const shelterBlack = Color(0xFF0A0A0A);
+  static const shelterGrey = Color(0xFF727272);
+
   static const containerLightGreyBorder = Color(0xFFEBEBEB);
 
   // State colors
   static const Color warningColor = Color(0xFFFFD700); // Yellow
   static const Color errorColor = Color(0xFFB00020); // Red
   static const Color successColor = Color(0xFF008000); // Green
+
+  // Prashant Colors
+  static const Color bookedContainer = Color(0xFFFBF2E6); // Green
+  static const grey2 = Color(0xFF5F5F5F);
 }

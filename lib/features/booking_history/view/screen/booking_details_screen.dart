@@ -1,15 +1,17 @@
 // ignore_for_file: must_be_immutable
 
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_travel_kaki_app/features/booking_history/controller/booking_detils_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
+import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
@@ -19,34 +21,21 @@ class BookingDetailsScreen extends StatelessWidget {
   final BookingHistoryController controller =
       Get.put(BookingHistoryController());
 
-  final booking = {
-    "imageUrl": AppImages.dummyPlaceFour,
-    "title": "Double Dreams in Paris",
-    "agency": "City Breaks Agency",
-    "bookedOn": "12 Jan 2025",
-    "dateRange": "Jan 16 - Jan 20, 2025",
-    "guests": "2 Adults and 1 Child",
-    "orderId": "1212352151484",
-  };
-
   @override
   Widget build(BuildContext context) {
     final h = MediaQuery.sizeOf(context).height;
     final w = MediaQuery.sizeOf(context).width;
+    final booking = controller.bookingDetail.value;
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            AppTextPoppins(
-              text: AppText.bookingDetails,
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: AppColors.black,
-            ),
-            Container()
-          ],
+        centerTitle: true,
+        backgroundColor: AppColors.white,
+        title: AppTextPoppins(
+          text: AppText.bookingDetails,
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black,
         ),
       ),
       backgroundColor: Colors.white,
@@ -64,8 +53,9 @@ class BookingDetailsScreen extends StatelessWidget {
                 onTap: () {
                   context.pushNamed(RouteConstants.tripDetailScreen);
                 },
-                child: Image.asset(
-                  booking["imageUrl"] ?? AppImages.dummyPlaceFour,
+                child: Image.network(
+                  booking?.images!.first ??
+                      'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
                   width: w * 0.7,
                   height: h * 0.28,
                   fit: BoxFit.cover,
@@ -76,7 +66,7 @@ class BookingDetailsScreen extends StatelessWidget {
 
             // Title
             AppTextPoppins(
-              text: booking["title"] ?? '',
+              text: booking!.title ?? '',
               fontSize: w * 0.05,
               fontWeight: FontWeight.w600,
               color: AppColors.greenColor,
@@ -85,7 +75,7 @@ class BookingDetailsScreen extends StatelessWidget {
 
             // Agency
             AppTextInter(
-              text: "Agency: ${booking["agency"] ?? ''}",
+              text: "Agency: ${booking.hostedBy ?? ''}",
               fontSize: w * 0.035,
               fontWeight: FontWeight.w500,
               color: AppColors.textGrey,
@@ -100,7 +90,7 @@ class BookingDetailsScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withAlpha((0.1 * 255).round()),
                     blurRadius: 6,
                     offset: Offset(0, 3),
                   ),
@@ -115,7 +105,9 @@ class BookingDetailsScreen extends StatelessWidget {
                       vertical: h * 0.015,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.orange.shade50,
+                      color: booking.cancelledOn!.isEmpty
+                          ? AppColors.bookedContainer
+                          : AppColors.containerLightOrange,
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(12),
                         topRight: Radius.circular(12),
@@ -125,16 +117,22 @@ class BookingDetailsScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         AppTextPoppins(
-                          text: "Booked On",
+                          text: booking.cancelledOn!.isEmpty
+                              ? "Booked On"
+                              : "Cancelled On",
                           fontSize: w * 0.04,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.primary,
+                          color: booking.cancelledOn!.isEmpty
+                              ? AppColors.primary
+                              : AppColors.redColor,
                         ),
                         AppTextPoppins(
-                          text: booking["bookedOn"] ?? '',
+                          text: booking.cancelledOn!.isEmpty
+                              ? booking.bookedOn ?? ''
+                              : booking.cancelledOn ?? '',
                           fontSize: w * 0.035,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.primary,
+                          color: AppColors.shadeBlack,
                         ),
                       ],
                     ),
@@ -152,20 +150,20 @@ class BookingDetailsScreen extends StatelessWidget {
                         bookingDetailRow(
                           context,
                           title: "Date",
-                          value: booking["dateRange"] ?? '',
+                          value: booking.dateRange ?? '',
                         ),
                         SizedBox(height: h * 0.01),
-                        bookingDetailRow(
-                          context,
-                          title: "Guests",
-                          value: booking["guests"] ?? '',
-                          isLink: true,
-                        ),
+                        bookingDetailRow(context,
+                            title: "Guests",
+                            value:
+                                "${booking.adults} Adults${(booking.children ?? 0) > 0 ? ' and ${booking.children} Child' : ''}",
+                            isLink: true,
+                            textDecoration: TextDecoration.underline),
                         SizedBox(height: h * 0.01),
                         bookingDetailRow(
                           context,
                           title: "Order ID",
-                          value: booking["orderId"] ?? '',
+                          value: booking.orderId ?? '',
                         ),
                       ],
                     ),
@@ -176,119 +174,78 @@ class BookingDetailsScreen extends StatelessWidget {
             SizedBox(height: h * 0.03),
 
             // Feedback Section
-            FeedbackExpandableSection(),
-
-            // Container(
-            //   width: double.infinity,
-            //   padding: EdgeInsets.symmetric(
-            //     horizontal: w * 0.04,
-            //     vertical: h * 0.02,
-            //   ),
-            //   decoration: BoxDecoration(
-            //     color: Colors.white,
-            //     borderRadius: BorderRadius.circular(12),
-            //     boxShadow: [
-            //       BoxShadow(
-            //         color: Colors.black12,
-            //         blurRadius: 6,
-            //         offset: Offset(0, 3),
-            //       ),
-            //     ],
-            //   ),
-            //   child: Column(
-            //     children: [
-            //       AppTextPoppins(
-            //         text: "Your feedback matters!",
-            //         fontSize: w * 0.045,
-            //         fontWeight: FontWeight.w600,
-            //         color: AppColors.greenColor,
-            //       ),
-            //       SizedBox(height: h * 0.01),
-            //       AppTextInter(
-            //         text:
-            //             "Share your experience and help us improve – rate your service now!",
-            //         fontSize: w * 0.035,
-            //         color: AppColors.textGrey,
-            //         textAlign: TextAlign.center,
-            //       ),
-            //       SizedBox(height: h * 0.02),
-            //       // Rating Stars Placeholder
-            //       Row(
-            //         mainAxisAlignment: MainAxisAlignment.center,
-            //         children: List.generate(
-            //           5,
-            //           (index) => Icon(Icons.star_border,
-            //               color: Colors.amber, size: w * 0.08),
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
+            booking.cancelledOn?.isEmpty == true
+                ? FeedbackExpandableSection(
+                    tourId: controller.selectedTourId.value)
+                : SizedBox.shrink(),
 
             SizedBox(height: h * 0.03),
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 6,
-                    offset: Offset(0, 3),
+            Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: w * 0.04,
+                    vertical: h * 0.015,
                   ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: w * 0.04,
-                      vertical: h * 0.015,
+                  decoration: BoxDecoration(
+                    color: Colors.orange.shade50,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(12),
+                      topRight: Radius.circular(12),
                     ),
-                    decoration: BoxDecoration(
-                      color: Colors.orange.shade50,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        topRight: Radius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppTextPoppins(
+                        text: "Guests Details",
+                        fontSize: w * 0.04,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.primary,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        AppTextPoppins(
-                          text: "Guests Details",
-                          fontSize: w * 0.04,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.primary,
-                        ),
-                      ],
-                    ),
+                    ],
                   ),
-                  Container(
-                    margin: EdgeInsets.only(bottom: h * 0.015),
-                    padding: EdgeInsets.symmetric(
-                        horizontal: w * 0.04, vertical: h * 0.015),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 6,
-                            offset: Offset(0, 3))
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        ...List.generate(
-                            3, (index) => ExpandableGuestCard(index: index)),
-                      ],
-                    ),
+                ),
+                Container(
+                  margin: EdgeInsets.only(bottom: h * 0.015),
+                  padding: EdgeInsets.symmetric(
+                      horizontal: w * 0.04, vertical: h * 0.015),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 6,
+                          offset: Offset(0, 3))
+                    ],
                   ),
-                ],
-              ),
+                  child: Column(
+                    children: [
+                      ...List.generate(
+                          3, (index) => ExpandableGuestCard(index: index)),
+                    ],
+                  ),
+                ),
+              ],
             ),
+            booking.cancelledOn!.isEmpty
+                ? InkWell(
+                    onTap: () {
+                      BookingScreenBottomsheet.showCencelOrderBottom(context);
+                    },
+                    child: AppTextInter(
+                      text: 'Cancel Booking',
+                      color: AppColors.redColor,
+                      fontSize: AppSizer.fontSize16,
+                      textDecoration: TextDecoration.underline,
+                    ),
+                  )
+                : SizedBox.shrink(),
+
+            SizedBox(
+              height: h * .003,
+            )
           ],
         ),
       ),
@@ -300,6 +257,7 @@ Widget bookingDetailRow(
   BuildContext context, {
   required String title,
   required String value,
+  TextDecoration? textDecoration,
   bool isLink = false,
 }) {
   final w = MediaQuery.of(context).size.width;
@@ -317,7 +275,7 @@ Widget bookingDetailRow(
         fontSize: w * 0.035,
         fontWeight: FontWeight.w500,
         color: AppColors.black,
-        // decoration: isLink ? TextDecoration.underline : TextDecoration.none,
+        textDecoration: textDecoration,
       ),
     ],
   );
@@ -338,6 +296,7 @@ Widget buildInputField(
       ),
       SizedBox(height: 6),
       TextFormField(
+        readOnly: true,
         controller: controller,
         keyboardType: keyboardType,
         decoration: InputDecoration(
@@ -353,7 +312,8 @@ Widget buildInputField(
 class ExpandableGuestCard extends StatelessWidget {
   final int index;
   bool isRemove;
-  final BookingDetilsController controller = Get.put(BookingDetilsController());
+  final BookingHistoryController controller =
+      Get.put(BookingHistoryController());
 
   ExpandableGuestCard({super.key, required this.index, this.isRemove = false});
 
@@ -456,9 +416,11 @@ class ExpandableGuestCard extends StatelessWidget {
 }
 
 class FeedbackExpandableSection extends StatelessWidget {
-  FeedbackExpandableSection({super.key});
+  final String tourId;
+  FeedbackExpandableSection({super.key, required this.tourId});
 
-  final BookingDetilsController controller = Get.put(BookingDetilsController());
+  final BookingHistoryController controller =
+      Get.put(BookingHistoryController());
 
   @override
   Widget build(BuildContext context) {
@@ -500,20 +462,25 @@ class FeedbackExpandableSection extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: h * 0.02),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  5,
-                  (index) => IconButton(
-                    icon: Icon(
-                      index < controller.selectedRating.value
-                          ? Icons.star
-                          : Icons.star_border,
-                      color: Colors.amber,
-                      size: w * 0.08,
-                    ),
-                    onPressed: () => controller.selectRating(index + 1),
+              Obx(
+                () => RatingBar.builder(
+                  initialRating: controller.rating.value,
+                  minRating: 1,
+                  itemPadding: EdgeInsets.all(w * .01),
+                  direction: Axis.horizontal,
+                  allowHalfRating: false,
+                  itemCount: 5,
+                  unratedColor: AppColors.grey.withAlpha((.3 * 255).round()),
+                  itemBuilder: (context, _) => SvgPicture.asset(
+                    AppSvgs.ratingIconStar,
+                    colorFilter:
+                        ColorFilter.mode(AppColors.ratingIcon, BlendMode.srcIn),
+                    height: w * .093,
                   ),
+                  onRatingUpdate: (value) {
+                    controller.rating.value = value;
+                    controller.isExpanded.value = true;
+                  },
                 ),
               ),
               if (controller.isExpanded.value) ...[
@@ -557,7 +524,9 @@ class FeedbackExpandableSection extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    onPressed: controller.submitFeedback,
+                    onPressed: () {
+                      controller.postRatingAndReview(context, tourId);
+                    },
                     child: AppTextPoppins(
                       text: "Submit Your Review",
                       fontSize: w * 0.04,

@@ -1,9 +1,26 @@
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:my_travel_kaki_app/features/profile/models/user_profile_model.dart';
+import 'package:my_travel_kaki_app/features/profile/repositories/profile_repo.dart';
 
 class ProfileController extends GetxController {
   static ProfileController get instance => Get.find();
+  final userData = Rxn<UserProfileData>();
+
+  final ProfileRepo profileRepo = ProfileRepo();
+
+  Future<void> fetchUserProfile() async {
+    try {
+      final response = await profileRepo.getUserProfile();
+      final profile = UserProfileModel.fromJson(response);
+      if (profile.status == true && profile.data != null) {
+        userData.value = profile.data;
+      }
+    } catch (e) {
+      print("Error fetching profile: $e");
+    }
+  }
 
   RxBool isProfileUpdate = false.obs;
   RxBool isLoading = false.obs;

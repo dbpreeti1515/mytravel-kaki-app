@@ -13,7 +13,7 @@ import '../../controller/edit_profile_controller.dart';
 
 class EditProfileScreen extends StatelessWidget {
   EditProfileScreen({super.key});
-  final controller = Get.put(EditProfileController());
+  final EditProfileController controller = Get.put(EditProfileController());
 
   @override
   Widget build(BuildContext context) {
@@ -36,14 +36,14 @@ class EditProfileScreen extends StatelessWidget {
                   label: 'Name',
                   controller: controller.nameController,
                   keyboardType: TextInputType.name,
-                  validator: (value) => Validator.validateName(value),
+                  validator: Validator.validateName,
                 ),
                 SizedBox(height: height * 0.015),
                 CustomTextField(
                   label: 'Email',
                   controller: controller.emailController,
                   keyboardType: TextInputType.emailAddress,
-                  validator: (value) => Validator.validateEmail(value),
+                  validator: Validator.validateEmail,
                 ),
                 SizedBox(height: height * 0.015),
                 CustomTextField(
@@ -51,26 +51,50 @@ class EditProfileScreen extends StatelessWidget {
                   controller: controller.addressController,
                   keyboardType: TextInputType.streetAddress,
                   maxLines: 2,
+                  validator: Validator.nullValidator,
                 ),
                 SizedBox(height: height * 0.015),
                 CustomExpandedDropdown(
                   validator: Validator.nullValidator,
-                  title: 'Gender',
+                  title: 'Nationality',
                   controller: controller.nationallityController,
                   buttonWidth: width * .9,
                   buttonHeight: width * .12,
                   listOfItems: controller.nationality,
                   hintText: 'Nationality',
+                  onChanged: (value) {
+                    controller.selectedNationality(value);
+                    controller.icPassController.clear();
+                    controller.passportController.clear();
+                  },
                 ),
                 SizedBox(height: height * 0.015),
-                CustomTextField(
-                    label: 'Passport Number',
-                    controller: controller.passportController),
+                Obx(() {
+                  final isMalaysia =
+                      controller.selectedNationality.value == 'Malaysia';
+                  return CustomTextField(
+                    validator: isMalaysia
+                        ? Validator.validateICNumber
+                        : Validator.validatePassportNumber,
+                    hintText: isMalaysia
+                        ? 'Enter your IC number'
+                        : 'Enter your passport number',
+                    label: isMalaysia ? 'IC Number' : 'Passport Number',
+                    controller: isMalaysia
+                        ? controller.icPassController
+                        : controller.passportController,
+                  );
+                }),
+
                 SizedBox(height: height * 0.2),
                 // SaveButton(),
                 AppButton(
                   text: 'Save',
-                  onTap: () {},
+                  onTap: () {
+                    print(
+                        "name---------------  ${controller.nameController.text}");
+                    controller.profileUpdate(context);
+                  },
                   buttonColor: AppColors.primary,
                   fontColor: AppColors.white,
                   borderRadiuss: width * .03,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import '../../validators/validators.dart';
 import '../text/app_text.dart';
 import 'app_textfeild.dart';
@@ -40,6 +41,7 @@ class CustomTextField extends StatelessWidget {
           hintText: hintText,
           keyboardType: keyboardType ?? TextInputType.text,
           validator: validator ?? Validator.nullValidator,
+          textSize: AppSizer.fontSize14,
           // contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           //border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
         ),

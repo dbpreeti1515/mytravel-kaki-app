@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/auth/models/verify_otp_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
+import 'package:my_travel_kaki_app/features/home/view/screen/widgets/auth_bottom_sheets.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 
@@ -21,7 +22,6 @@ class EmailVerificationScreenController extends GetxController {
   void clearControllers() {
     otpController.clear();
   }
-
 
   //--------------------------------------Var---------------------------------------
 
@@ -47,22 +47,17 @@ class EmailVerificationScreenController extends GetxController {
         log("Otp Verification Success");
         log("User Email: ${userData.email}");
         log("Data: ${verifyOtpModel.data?.toJson()}");
+        await prefs.setToken(userData.token!); // Save Token
+        await prefs.setUserId(userData.sId!); //  Store User ID
+        await prefs.setIsLoggedIn(true);
 
         // Navigate
-        if (context.mounted) {
-          await prefs.setToken(userData.token!); // Save Token
-          await prefs.setUserId(userData.sId!); //  Store User ID
-          await prefs.setIsLoggedIn(true);
+        if (userData.isFormComplete == true) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        } else {
           context.pushNamed(RouteConstants.basicInfoScreen);
         }
-
-        Fluttertoast.showToast(
-          msg: verifyOtpModel.message ?? "OTP verified successfully",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
-        );
+        AuthBottomSheets.showOtpVerificationBottomSheet(context);
         clearControllers();
       } else {
         Fluttertoast.showToast(
