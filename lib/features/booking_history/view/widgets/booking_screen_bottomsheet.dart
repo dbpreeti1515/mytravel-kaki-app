@@ -17,86 +17,91 @@ class BookingScreenBottomsheet {
     var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(mq.width * .07)),
       ),
       builder: (_) {
         return Padding(
-          padding: EdgeInsets.symmetric(
-              vertical: mq.width * .025, horizontal: mq.width * .035),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(height: mq.width * .035),
-              Row(
+          padding: MediaQuery.of(context).viewInsets,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                  vertical: mq.width * .025, horizontal: mq.width * .035),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  AppTextInter(
-                    text: 'Booking Cancellation !',
-                    fontSize: AppSizer.fontSize20,
-                    color: AppColors.fontBlack,
-                    fontWeight: FontWeight.w500,
+                  SizedBox(height: mq.width * .035),
+                  Row(
+                    children: [
+                      AppTextInter(
+                        text: 'Booking Cancellation !',
+                        fontSize: AppSizer.fontSize20,
+                        color: AppColors.fontBlack,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(
+                        width: mq.width * .05,
+                      ),
+                      InkWell(
+                          onTap: () => showCancellationPolicy(context),
+                          child: Icon(Icons.error_outline))
+                    ],
                   ),
                   SizedBox(
-                    width: mq.width * .05,
+                    height: mq.height * .025,
                   ),
-                  InkWell(
-                      onTap: () => showCancellationPolicy(context),
-                      child: Icon(Icons.error_outline))
+                  CustomTextField(
+                    label: 'Reason For Cancellation',
+                    controller: controller,
+                    maxLines: 3,
+                    hintText: 'Please let us know the reason for canceling...',
+                  ),
+                  SizedBox(height: mq.width * .05),
+                  AppTextInter(
+                    text:
+                        'Your refund will be processed based on the cancellation policy. Refunds may take 5-7 business days to appear.',
+                    fontSize: AppSizer.fontSize12,
+                    color: AppColors.grey,
+                    fontWeight: FontWeight.w500,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(
+                    height: mq.height * .025,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Expanded(
+                        child: AppButton(
+                          text: 'Close',
+                          onTap: () {
+                            context.pop();
+                          },
+                          buttonColor: AppColors.white,
+                          borderColor: AppColors.shelterGrey,
+                          fontColor: AppColors.shelterGrey,
+                          borderRadiuss: mq.width * .035,
+                        ),
+                      ),
+                      SizedBox(width: mq.width * .02),
+                      Expanded(
+                          child: AppButton(
+                        text: 'Proceed',
+                        onTap: () {
+                          showAutoCloseBottomSheet(context);
+                        },
+                        buttonColor: AppColors.cancledColor,
+                        fontColor: AppColors.white,
+                        borderRadiuss: mq.width * .035,
+                      )),
+                    ],
+                  ),
                 ],
               ),
-              SizedBox(
-                height: mq.height * .025,
-              ),
-              CustomTextField(
-                label: 'Reason For Cancellation',
-                controller: controller,
-                maxLines: 3,
-                hintText: 'Please let us know the reason for canceling...',
-              ),
-              SizedBox(height: mq.width * .05),
-              AppTextInter(
-                text:
-                    'Your refund will be processed based on the cancellation policy. Refunds may take 5-7 business days to appear.',
-                fontSize: AppSizer.fontSize12,
-                color: AppColors.grey,
-                fontWeight: FontWeight.w500,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(
-                height: mq.height * .025,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: AppButton(
-                      text: 'Close',
-                      onTap: () {
-                        context.pop();
-                      },
-                      buttonColor: AppColors.white,
-                      borderColor: AppColors.shelterGrey,
-                      fontColor: AppColors.shelterGrey,
-                      borderRadiuss: mq.width * .035,
-                    ),
-                  ),
-                  SizedBox(width: mq.width * .02),
-                  Expanded(
-                      child: AppButton(
-                    text: 'Proceed',
-                    onTap: () {
-                      context.pop();
-                      showAutoCloseBottomSheet(context);
-                    },
-                    buttonColor: AppColors.cancledColor,
-                    fontColor: AppColors.white,
-                    borderRadiuss: mq.width * .035,
-                  )),
-                ],
-              ),
-            ],
+            ),
           ),
         );
       },
