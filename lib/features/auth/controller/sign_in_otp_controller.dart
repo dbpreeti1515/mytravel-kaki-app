@@ -52,8 +52,13 @@ class SignInOtpController extends GetxController {
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
         await prefs.setIsLoggedIn(true);
+        if (userData.isFormComplete == true) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        } else {
+          context.pushNamed(RouteConstants.basicInfoScreen);
+        }
 
-        AuthBottomSheets.showOtpVerificationBottomSheet(context, userData);
+        // AuthBottomSheets.showOtpVerificationBottomSheet(context, userData);
 
         clearControllers();
       } else {

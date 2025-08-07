@@ -52,12 +52,12 @@ class EmailVerificationScreenController extends GetxController {
         await prefs.setIsLoggedIn(true);
 
         // // Navigate
-        // if (userData.isFormComplete == true) {
-        //   context.goNamed(RouteConstants.bottomNavBar);
-        // } else {
-        //   context.pushNamed(RouteConstants.basicInfoScreen);
-        // }
-        AuthBottomSheets.showOtpVerificationBottomSheet(context,userData);
+        if (userData.isFormComplete == true) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        } else {
+          context.pushNamed(RouteConstants.basicInfoScreen);
+        }
+
         clearControllers();
       } else {
         Fluttertoast.showToast(

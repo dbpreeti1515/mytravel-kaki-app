@@ -44,7 +44,8 @@ class TourDetailModel {
   factory TourDetailModel.fromJson(Map<String, dynamic> json) {
     return TourDetailModel(
       id: json['_id'] as String?,
-      images: (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      images:
+          (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
       title: json['title'] as String?,
       travelCategory: json['travelCategory'] as String?,
       state: json['state'] as String?,
@@ -52,9 +53,15 @@ class TourDetailModel {
       totalDurationDays: json['totalDurationDays'] as int?,
       totalDurationNights: json['totalDurationNights'] as int?,
       about: json['about'] as String?,
-      languages: (json['languages'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      inclusion: (json['inclusion'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      exclusion: (json['exclusion'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      languages: (json['languages'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      inclusion: (json['inclusion'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      exclusion: (json['exclusion'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       reviews: (json['reviews'] as List<dynamic>?)
           ?.map((e) => Review.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -150,7 +157,8 @@ class Itinerary {
       day: json['day'] as int?,
       title: json['title'] as String?,
       description: json['description'] as String?,
-      meals: (json['meals'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      meals:
+          (json['meals'] as List<dynamic>?)?.map((e) => e as String).toList(),
       activities: (json['activities'] as List<dynamic>?)
           ?.map((e) => Activity.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -189,7 +197,8 @@ class Activity {
     return Activity(
       label: json['label'] as String?,
       icon: json['icon'] as String?,
-      images: (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      images:
+          (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
       ticketIncluded: json['ticketIncluded'] as bool?,
       note: json['note'] as String?,
     );

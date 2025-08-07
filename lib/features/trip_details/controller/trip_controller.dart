@@ -4,10 +4,10 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
 
-import '../../../../data/datasources/local/user_prefrence.dart';
-import '../../../../utils/constants/app_colors.dart';
-import '../../../../utils/constants/app_urls.dart';
-import '../../../home/repo/dashboard_repo.dart';
+import '../../../data/datasources/local/user_prefrence.dart';
+import '../../../utils/constants/app_colors.dart';
+import '../../../utils/constants/app_urls.dart';
+import '../../home/repo/dashboard_repo.dart';
 
 class TripController extends GetxController {
   var isItinery = false.obs;
@@ -18,7 +18,7 @@ class TripController extends GetxController {
   Rx<TourDetailModel> tourDetail = Rx<TourDetailModel>(TourDetailModel());
 
   RxBool isDetailFetched = false.obs;
-  RxString  tripId = "".obs;
+  RxString tripId = "".obs;
   // RxBool isPopularTourLoading = false.obs;
   // RxBool isDiscoverTourLoading = false.obs;
 
@@ -158,5 +158,4 @@ class TripController extends GetxController {
   //     isDetailFetched.value = false;
   //   }
   // }
-
 }

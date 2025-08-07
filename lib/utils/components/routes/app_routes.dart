@@ -104,13 +104,17 @@ class AppRouter {
         path: AppRoutes.tripDetailScreen,
         pageBuilder: (context, state) {
           String tripId = state.extra as String? ?? '';
-          return _buildTransitionPage(context, state, TripDetailsScreen(tripId: tripId));
+          return _buildTransitionPage(
+              context, state, TripDetailsScreen(tripId: tripId));
         }),
     GoRoute(
       name: RouteConstants.tripContactInfo,
       path: AppRoutes.tripContactInfo,
-      pageBuilder: (context, state) =>
-          _buildTransitionPage(context, state, TripContactInfoScreen()),
+      pageBuilder: (context, state) {
+        String tripId = state.extra as String? ?? '';
+        return _buildTransitionPage(
+            context, state, TripContactInfoScreen(tripId: tripId));
+      },
     ),
     GoRoute(
       name: RouteConstants.searchScreen,
