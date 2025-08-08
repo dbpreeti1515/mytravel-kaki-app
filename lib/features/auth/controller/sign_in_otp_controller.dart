@@ -55,6 +55,7 @@ class SignInOtpController extends GetxController {
         } else {
           context.pushNamed(RouteConstants.basicInfoScreen);
         }
+
         // AuthBottomSheets.showOtpVerificationBottomSheet(context, userData);
 
         clearControllers();

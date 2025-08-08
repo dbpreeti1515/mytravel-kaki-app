@@ -21,7 +21,9 @@ import '../widgets/ride_icon_line_text.dart';
 class TripDetailsScreen extends StatefulWidget {
   TripDetailsScreen({super.key, required this.tripId});
 
-  final tripId;
+
+  final String tripId;
+
   @override
   State<TripDetailsScreen> createState() => _TripDetailsScreenState();
 }
@@ -388,7 +390,11 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     CustomeButton(
                       text: "Book Now!",
                       onPressed: () {
-                        context.pushNamed(RouteConstants.tripContactInfo);
+
+                        context.pushNamed(RouteConstants.tripContactInfo,
+                            extra: widget.tripId);
+                        log("---------------------navigate to contact screen : ${widget.tripId}");
+
                       },
                       buttonWidth: 30,
                       verticalPadding: 1,
@@ -1172,8 +1178,14 @@ class ReviewsTabView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    final numberOfUsersRated =
+        tripController.tourDetail.value?.numberOfUsersRated ?? 0;
+    final averageRating = tripController.tourDetail.value?.averageRating ?? 0;
+
+
     final numberOfUsersRated = tripController.tourDetail.value?.numberOfUsersRated ?? 0;
     double averageRating = double.parse(tripController.tourDetail.value!.averageRating!.toStringAsFixed(2)) ?? 0;
+
 
     return ListView(
       physics: NeverScrollableScrollPhysics(),

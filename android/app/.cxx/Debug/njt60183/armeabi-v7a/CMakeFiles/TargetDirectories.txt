@@ -1,0 +1,2 @@
+C:/Flutter projects/kaki app/mytravelKaki-app/android/app/.cxx/Debug/njt60183/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Flutter projects/kaki app/mytravelKaki-app/android/app/.cxx/Debug/njt60183/armeabi-v7a/CMakeFiles/rebuild_cache.dir
