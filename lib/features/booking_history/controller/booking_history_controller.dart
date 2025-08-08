@@ -26,6 +26,8 @@ class BookingHistoryController extends GetxController {
   final canceledList = <Map<String, String>>[].obs;
   final bookingDetail = Rxn<BookingDetailsData>();
   final RxString selectedTourId = ''.obs;
+  RxInt? existingRating;
+  RxString? existingReview;
 
   // ------------------- Feedback ---------------------
   RxBool isExpanded = false.obs;
@@ -106,11 +108,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching bookings: $e");
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -157,11 +159,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching cancelled orders: $e");
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -206,11 +208,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching completed orders: $e");
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -227,9 +229,18 @@ class BookingHistoryController extends GetxController {
       if (bookingData.status == true && bookingData.data != null) {
         bookingDetail.value = bookingData.data;
         selectedTourId.value = tourId;
-        context.pushNamed(
-          RouteConstants.bookingDetails,
-        );
+
+        /// 👇 Extract userReview if available
+        final review = bookingData.data?.userReview;
+        if (review != null) {
+          existingRating = RxInt(review.rating ?? 0);
+          existingReview = RxString(review.review ?? '');
+        } else {
+          existingRating = null;
+          existingReview = null;
+        }
+
+        context.pushNamed(RouteConstants.bookingDetails);
       } else {
         Fluttertoast.showToast(
           msg: bookingData.message ?? 'Something went wrong',
@@ -237,11 +248,12 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching booking details: $e");
-      Fluttertoast.showToast(msg: "Error: $e");
+      // Fluttertoast.showToast(msg: "Error: $e");
     } finally {
       context.loaderOverlay.hide();
     }
   }
+
 //-------------------for posting a rating and review--------------------
 
   Future<void> postRatingAndReview(BuildContext context, String tourId) async {
@@ -272,11 +284,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Exception in postRatingAndReview: $e");
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   backgroundColor: Colors.red,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }

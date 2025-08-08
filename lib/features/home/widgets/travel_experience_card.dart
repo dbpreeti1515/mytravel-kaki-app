@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -45,6 +47,7 @@ class TravelExperienceCard extends StatelessWidget {
     // final widthMedia = MediaQuery.sizeOf(context).width;
     return GestureDetector(
       onTap: () {
+        // log("-------------------tripId : ${id}");
         context.pushNamed(RouteConstants.tripDetailScreen, extra : id ?? "");
       },
 
@@ -103,7 +106,7 @@ class TravelExperienceCard extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          SvgPicture.asset(AppSvgs.rateIconUnfill, height: 16),
+                          SvgPicture.asset(AppSvgs.rateIcon, height: 16),
                           const SizedBox(width: 4),
                           AppTextPoppins(
                             text: "$rating ",

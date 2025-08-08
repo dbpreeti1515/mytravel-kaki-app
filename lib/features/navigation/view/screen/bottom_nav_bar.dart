@@ -6,6 +6,7 @@ import '../../controller/bottom_nav_controller.dart';
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({super.key});
 
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;

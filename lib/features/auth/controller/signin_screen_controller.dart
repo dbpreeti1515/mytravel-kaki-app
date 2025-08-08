@@ -81,15 +81,8 @@ class SignInScreenController extends GetxController {
           textColor: AppColors.white,
         );
       }
-    } catch (e, stackTrace) {
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e $stackTrace",
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
-      );
-      // log("❌ Exception in signin: $e $stackTrace");
+    } catch (e) {
+      return;
     } finally {
       context.loaderOverlay.hide();
     }
@@ -174,7 +167,7 @@ class SignInScreenController extends GetxController {
       log("❌ Exception during Google Sign In",
           error: e, stackTrace: stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: ${e.toString()}",
+        msg: "Something went wrong: ${stackTrace.toString()}",
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

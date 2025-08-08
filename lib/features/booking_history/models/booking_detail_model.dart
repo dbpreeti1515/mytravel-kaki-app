@@ -110,19 +110,19 @@ class Guest {
 }
 
 class UserReview {
-  String? comment;
+  String? review;
   int? rating;
 
-  UserReview({this.comment, this.rating});
+  UserReview({this.review, this.rating});
 
   UserReview.fromJson(Map<String, dynamic> json) {
-    comment = json['comment'];
+    review = json['review'];
     rating = json['rating'];
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'comment': comment,
+      'review': review,
       'rating': rating,
     };
   }
