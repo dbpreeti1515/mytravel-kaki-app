@@ -38,6 +38,7 @@ class RouteConstants {
 
   //rohit
   static const popular_experience = 'popular_experience';
+  static const pdf_view_screen = 'pdf_view_screen';
 }
 
 class AppRoutes {
@@ -80,4 +81,5 @@ class AppRoutes {
 
   //rohit
   static const popular_experience = '/popular_experience';
+  static const pdf_view_screen = '/pdf_view_screen';
 }

@@ -38,7 +38,7 @@ class DiscoverScreen extends StatelessWidget {
               child: AppTextPoppins(text: 'New Experience', fontSize: AppSizer.fontSize16, fontWeight: FontWeight.w600,),
             ),
             SizedBox(height: height * 0.04),
-            // TravelExperienceCard(
+             // TravelExperienceCard(
             //   imagePath: AppImages.dummyRafting,
             //   category: 'Water Activity',
             //   rating: 4.5,
