@@ -9,7 +9,6 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_urls.dart';
 import '../../home/repo/dashboard_repo.dart';
 
-
 class TripController extends GetxController {
   var isItinery = false.obs;
 
@@ -20,10 +19,18 @@ class TripController extends GetxController {
 
   RxBool isDetailFetched = false.obs;
   RxString  tripId = "".obs;
+
   // RxBool isPopularTourLoading = false.obs;
   // RxBool isDiscoverTourLoading = false.obs;
 
   // -- init -- //
+
+  @override
+  void onInit() {
+    super.onInit();
+    getTourDetails();
+    // getTourPdf();
+  }
 
   Future<void> getTourDetails() async {
     try {
@@ -152,5 +159,4 @@ class TripController extends GetxController {
   //     isDetailFetched.value = false;
   //   }
   // }
-
 }

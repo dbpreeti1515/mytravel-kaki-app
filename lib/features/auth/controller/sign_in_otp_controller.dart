@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
@@ -7,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/auth/models/verify_otp_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
-import 'package:my_travel_kaki_app/features/home/view/screen/widgets/auth_bottom_sheets.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 
@@ -52,8 +50,12 @@ class SignInOtpController extends GetxController {
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
         await prefs.setIsLoggedIn(true);
-
-        AuthBottomSheets.showOtpVerificationBottomSheet(context, userData);
+        if (userData.isFormComplete == true) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        } else {
+          context.pushNamed(RouteConstants.basicInfoScreen);
+        }
+        // AuthBottomSheets.showOtpVerificationBottomSheet(context, userData);
 
         clearControllers();
       } else {
@@ -67,13 +69,13 @@ class SignInOtpController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   toastLength: Toast.LENGTH_LONG,
+      //   gravity: ToastGravity.BOTTOM,
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: AppColors.white,
+      // );
       log("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();
