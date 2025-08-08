@@ -69,8 +69,10 @@ class AppUrls {
     getTourDetails = setUrls("/user/tour/$id");
   }
 
-  static setTourPdf(String id) {
-    getTourDetails = setUrls("/user/tour/download/$id");
+
+  static setTourPdfId(String id) {
+    getTourPdf =  setUrls("/user/tour/download/$id");
+
   }
 
 //-----------ashu----------------------

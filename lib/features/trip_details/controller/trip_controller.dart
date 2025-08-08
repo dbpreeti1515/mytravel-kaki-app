@@ -22,6 +22,8 @@ class TripController extends GetxController {
   RxBool isDetailFetched = false.obs;
 
   RxString  tripId = "".obs;
+  RxString  pdfUrl = "".obs;
+
 
 
   // RxBool isPopularTourLoading = false.obs;
@@ -96,6 +98,51 @@ class TripController extends GetxController {
             departureTime: "10:00 AM"),
       ];
       log("-------------����������������������������������----------");
+      isDetailFetched.value = false;
+    }
+  }
+
+
+  Future<void> getPdfUrl(String ttripId) async {
+    try {
+      isDetailFetched.value = true;
+      final token = await prefs.getToken();
+      // print("---------------------token $token");
+
+      AppUrls.setTourPdfId(ttripId);
+
+      final value = await dashboardRepo.getTourPdf();
+      print("---------------------value: ${value['status']}");
+
+      if (value['status']) {
+        if (value['data'] != null) {
+          pdfUrl.value = value['data'];
+          log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
+          log("----------Title : ${pdfUrl}");
+          log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
+        } else {
+          // log("----------Popular Tours success, but data is null or not a List");
+        }
+      } else {
+        Fluttertoast.showToast(
+          msg: value['message'] ?? "Failed to fetch pdf url",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
+        );
+      }
+    } catch (e, stackTrace) {
+      // ❌ Error
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
+      log("❌ Exception in getPopularTours: $e $stackTrace");
+    } finally {
       isDetailFetched.value = false;
     }
   }

@@ -14,6 +14,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:shimmer/shimmer.dart';
+import '../../../../utils/components/image/app_cache_image.dart';
 import '../../../../utils/components/shimmer/app_text_shimmer.dart';
 import '../../controller/trip_controller.dart';
 import '../widgets/ride_icon_line_text.dart';
@@ -104,9 +105,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                         return Stack(
                                           fit: StackFit.expand,
                                           children: [
-                                            Image.network(
-                                              tripController.tourDetail.value
+                                            CacheImage(
+                                             image:  tripController.tourDetail.value
                                                   .images![index],
+                                              isNetworkImage:true,
                                               fit: BoxFit.cover,
                                             ),
                                             Container(
@@ -137,9 +139,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                _circularIconButton(Icons.arrow_back),
+                                _circularIconButton(Icons.arrow_back, (){Navigator.of(context).pop();}),
                                 _circularIconButton(
-                                    Icons.file_download_outlined),
+                                    Icons.file_download_outlined , (){context.push(AppRoutes.pdf_view_screen, extra: tripController.tourDetail.value.id);}),
                               ],
                             ),
                           ),
@@ -409,9 +411,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     );
   }
 
-  Widget _circularIconButton(IconData icon) {
+  Widget _circularIconButton(IconData icon , VoidCallback onTap) {
     return GestureDetector(
-      onTap: () => Navigator.of(context).pop(),
+      onTap: () => onTap(),
       child: Container(
         width: 48,
         height: 48,

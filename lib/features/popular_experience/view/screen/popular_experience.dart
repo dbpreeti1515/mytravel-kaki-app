@@ -54,8 +54,8 @@ class PopularExperience extends StatelessWidget {
 
               /// Vertical Cards
               Obx(() => controller.isPopularTourLoading.value
-                  ? buildDiscoverTourShimmer(width ,controller)
-                  : buildDiscoverTourList(width ,controller)),
+                  ? buildPopularTourShimmer(width ,height , controller, isHorizontalScroll: false)
+                  : buildPopularTourList(width , height ,controller, isHorizontalScroll: false)),
             ],
           ),
         )

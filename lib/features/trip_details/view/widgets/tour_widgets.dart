@@ -136,8 +136,9 @@ Widget buildCategoryList(double width, HomeController controller) {
   );
 }
 
-Widget buildPopularTourShimmer(double height, double width, HomeController controller) {
-  return SizedBox(
+Widget buildPopularTourShimmer(double height, double width, HomeController controller,
+    {bool isHorizontalScroll = true}) {
+  return isHorizontalScroll ?  SizedBox(
     height: height * 0.3,
     child: ListView.builder(
       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
@@ -158,12 +159,34 @@ Widget buildPopularTourShimmer(double height, double width, HomeController contr
         );
       },
     ),
-  );
+  ) : Padding(
+    padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+    child: ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 3,
+      itemBuilder: (context, index) {
+        return Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            height: 250,
+            margin: const EdgeInsets.only(bottom: 16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        );
+      },
+    ),
+  ) ;
 }
 
-Widget buildPopularTourList(double height, double width, HomeController controller) {
+Widget buildPopularTourList(double height, double width, HomeController controller,
+    {bool isHorizontalScroll = true}) {
   return controller.popularTours.isNotEmpty
-      ? SizedBox(
+      ? isHorizontalScroll ? SizedBox(
     height: height * 0.4,
     child: ListView.separated(
       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
@@ -190,8 +213,31 @@ Widget buildPopularTourList(double height, double width, HomeController controll
         );
       },
     ),
-  )
-      : SizedBox();
+  ) : Padding(
+    padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+    child: ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: controller.popularTours.length,
+      itemBuilder: (context, index) {
+        final discoverTour = controller.popularTours[index];
+        return TravelExperienceCard(
+          imagePath: discoverTour.images!,
+          category: discoverTour.travelCategory!,
+          rating: discoverTour.averageRating!,
+          reviews: discoverTour.numberOfUsersRated!,
+          title: discoverTour.title!,
+          location: discoverTour.city!,
+          duration: discoverTour.totalDurationDays! < 2
+              ? '${discoverTour.totalDurationDays!} Day'
+              : '${discoverTour.totalDurationDays!} Days',
+          price: discoverTour.price!.toDouble(),
+          width: double.infinity,
+          height: 250,
+        );
+      },
+    ),
+  ): SizedBox();
 }
 
 Widget buildDiscoverTourShimmer(double width, HomeController controller) {
