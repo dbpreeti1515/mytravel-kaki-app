@@ -67,6 +67,8 @@ class GetBookingcartData {
       this.freeCancellationMessage,
       this.couponCode});
 
+  GetBookingcartData.empty();
+
   GetBookingcartData.fromJson(Map<String, dynamic> json) {
     if (json['guests'] != null) {
       guests = <Guests>[];

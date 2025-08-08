@@ -393,8 +393,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                       text: "Book Now!",
                       onPressed: () {
 
-                        context.pushNamed(RouteConstants.tripContactInfo,
-                            extra: widget.tripId);
+                        tripController.addAndUpdateCart(widget.tripId,context);
+                        // context.pushNamed(RouteConstants.tripContactInfo,
+                        //     extra: widget.tripId);
                         log("---------------------navigate to contact screen : ${widget.tripId}");
 
                       },
@@ -843,8 +844,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                               ? SizedBox(
                                   height: AppSizer.height * 0.17,
                                   child: ListView.separated(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: width * 0.05),
+                                      padding: EdgeInsets.only(
+                                          right: width * 0.03),
                                       scrollDirection: Axis.horizontal,
                                       itemCount: tripController.tourDetail.value
                                           .availableSlot!.length,
@@ -869,104 +870,111 @@ class _AboutTabViewState extends State<AboutTabView> {
                                             '${availableSlot.price ?? 0}';
                                         final discountedPrice =
                                             '${availableSlot.discountedPrice ?? 0}';
-                                        return Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.65,
-                                            margin: EdgeInsets.symmetric(
-                                                horizontal:
-                                                    MediaQuery.of(context)
-                                                            .size
-                                                            .width *
-                                                        0.01),
-                                            padding: EdgeInsets.all(16.0),
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                              border: Border.all(
-                                                  color: AppColors
-                                                      .containerLightGreyBorder),
-                                            ),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                // Date
-                                                AppTextPoppins(
-                                                  text: date,
-                                                  fontSize: AppSizer.fontSize14,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: AppColors.primary,
+                                        return GestureDetector(
+                                          onTap:(){
+                                            tripController.selectedSlotId.value = availableSlot.id!;
+                                            },
+                                          child: Obx(
+                                              () => Container(
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.65,
+                                                margin: EdgeInsets.symmetric(
+                                                    horizontal:
+                                                        MediaQuery.of(context)
+                                                                .size
+                                                                .width *
+                                                            0.01),
+                                                padding: EdgeInsets.all(16.0),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
+                                                  border: Border.all(
+                                                      color: availableSlot.id == tripController.selectedSlotId.value ? AppColors.primary : AppColors
+                                                          .containerLightGreyBorder),
                                                 ),
-                                                SizedBox(height: 2),
-
-                                                // Time
-                                                AppTextPoppins(
-                                                  text: time,
-                                                  fontSize: AppSizer.fontSize12,
-                                                  color: Colors.black87,
-                                                ),
-                                                SizedBox(height: 2),
-
-                                                // Description
-                                                AppTextPoppins(
-                                                  text: description,
-                                                  fontSize: AppSizer.fontSize12,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: Colors.black54,
-                                                ),
-                                                SizedBox(height: 12),
-
-                                                // Price Information
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
+                                                    // Date
                                                     AppTextPoppins(
-                                                      text: 'From ',
-                                                      fontSize:
-                                                          AppSizer.fontSize12,
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color: Colors.black54,
-                                                    ),
-                                                    AppTextPoppins(
-                                                      text: originalPrice,
-                                                      fontSize:
-                                                          AppSizer.fontSize14,
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      textDecoration:
-                                                          TextDecoration
-                                                              .lineThrough,
-                                                      color: Colors.grey,
-                                                    ),
-                                                    SizedBox(width: 8),
-                                                    AppTextPoppins(
-                                                      text: discountedPrice,
-                                                      fontSize:
-                                                          AppSizer.fontSize12,
-                                                      fontWeight:
-                                                          FontWeight.w600,
+                                                      text: date,
+                                                      fontSize: AppSizer.fontSize14,
+                                                      fontWeight: FontWeight.w600,
                                                       color: AppColors.primary,
                                                     ),
-                                                    SizedBox(width: 4),
+                                                    SizedBox(height: 2),
+
+                                                    // Time
                                                     AppTextPoppins(
-                                                      text: 'per person',
-                                                      fontSize:
-                                                          AppSizer.fontSize12,
-                                                      fontWeight:
-                                                          FontWeight.w400,
+                                                      text: time,
+                                                      fontSize: AppSizer.fontSize12,
+                                                      color: Colors.black87,
+                                                    ),
+                                                    SizedBox(height: 2),
+
+                                                    // Description
+                                                    AppTextPoppins(
+                                                      text: description,
+                                                      fontSize: AppSizer.fontSize12,
+                                                      fontWeight: FontWeight.w400,
                                                       color: Colors.black54,
                                                     ),
+                                                    SizedBox(height: 12),
+
+                                                    // Price Information
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment.start,
+                                                      children: [
+                                                        AppTextPoppins(
+                                                          text: 'From ',
+                                                          fontSize:
+                                                              AppSizer.fontSize12,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: Colors.black54,
+                                                        ),
+                                                        AppTextPoppins(
+                                                          text: originalPrice,
+                                                          fontSize:
+                                                              AppSizer.fontSize14,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          textDecoration:
+                                                              TextDecoration
+                                                                  .lineThrough,
+                                                          color: Colors.grey,
+                                                        ),
+                                                        SizedBox(width: 8),
+                                                        AppTextPoppins(
+                                                          text: discountedPrice,
+                                                          fontSize:
+                                                              AppSizer.fontSize12,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          color: AppColors.primary,
+                                                        ),
+                                                        SizedBox(width: 4),
+                                                        AppTextPoppins(
+                                                          text: 'per person',
+                                                          fontSize:
+                                                              AppSizer.fontSize12,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: Colors.black54,
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ],
-                                                ),
-                                              ],
-                                            ));
+                                                )),
+                                          ),
+                                        );
                                       }))
-                              : SizedBox()
+                              : SizedBox(child: Center(child: Text("No Slots Available"))),
                         ])
                   ],
                 ),
@@ -1179,11 +1187,6 @@ class ReviewsTabView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    final numberOfUsersRated =
-        tripController.tourDetail.value?.numberOfUsersRated ?? 0;
-    final averageRating = tripController.tourDetail.value?.averageRating ?? 0;
-
 
     final numberOfUsersRated = tripController.tourDetail.value?.numberOfUsersRated ?? 0;
     double averageRating = double.parse(tripController.tourDetail.value!.averageRating!.toStringAsFixed(2)) ?? 0;

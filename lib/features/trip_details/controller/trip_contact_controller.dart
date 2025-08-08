@@ -7,6 +7,8 @@ import 'package:my_travel_kaki_app/features/trip_details/model/get_booking_cart_
 import 'package:my_travel_kaki_app/features/trip_details/repo/booking_cart_repo.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 
+import '../../booking_history/models/booking_detail_model.dart';
+
 class TripContactController extends GetxController {
   final BookingCartRepo bookingCartRepo = BookingCartRepo();
   RxBool isDetailFetched = false.obs;
@@ -14,11 +16,35 @@ class TripContactController extends GetxController {
   RxBool isLoading = true.obs;
   Rx<GetBookingcart?> bookingCart = Rx<GetBookingcart?>(null);
 
+  ///guest add remove
+  RxList<Guest> guests = <Guest>[].obs;  // Observable list to store guest data
+
+  // Method to add a new guest (with empty values initially)
+  void addGuest() {
+    guests.add(Guest(name: '', passportNumber: '', age: 0));  // Add guest with empty fields
+  }
+
+  // Method to remove a guest by index
+  void removeGuest(int index) {
+    guests.removeAt(index);
+  }
+
+  // Method to update a guest's details (use it when fields are updated)
+  void updateGuest(int index, String name, String password, int age) {
+    guests[index].name = name;
+    guests[index].passportNumber = password;
+    guests[index].age = age;
+  }
+
+
+
   Future<void> getTourDetails(String tripId) async {
     try {
       isLoading.value = true;
 
+      log("---------------------.....");
       final response = await bookingCartRepo.getBookingCart(tripId);
+      log("---------------------..... value: ${response['status']}   msg : ${response['message']}");
       // print("---------------------value: ${value['status']}");
 
       if (response['status']) {

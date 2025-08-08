@@ -9,10 +9,15 @@ class BookingCartRepo {
   // Sign Up
   Future<MapSD> getBookingCart(String tripId) async {
     try {
-      return await services.sendHttpRequest(
-          url: AppUrls.getBookingCart, method: HttpMethod.get, id: tripId);
+      return await services.sendHttpRequest0(
+          url: AppUrls.getBookingCart,
+          method: HttpMethod.get,
+          useToken: true,
+      );
     } catch (e) {
       rethrow;
     }
   }
+
 }
+
