@@ -283,8 +283,8 @@ Widget bookingDetailRow(
 }
 
 Widget buildInputField(
-    BuildContext context, String label, TextEditingController controller,
-    {TextInputType keyboardType = TextInputType.text}) {
+    BuildContext context, String label, TextEditingController? controller,
+    {TextInputType keyboardType = TextInputType.text, bool isReadOnly = true,Function(String)? onChanged}) {
   final w = MediaQuery.of(context).size.width;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -297,8 +297,9 @@ Widget buildInputField(
       ),
       SizedBox(height: 6),
       TextFormField(
-        readOnly: true,
-        controller: controller,
+        readOnly: isReadOnly ,
+        controller: controller ?? null,
+        onChanged: onChanged,
         keyboardType: keyboardType,
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
