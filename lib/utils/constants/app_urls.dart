@@ -66,13 +66,17 @@ class AppUrls {
 //--------------------rohit ----
   // setter function to set get Tour Details uri from parameter
   static setTourDetails(String id) {
-    getTourDetails =  setUrls("/user/tour/$id");
+    getTourDetails = setUrls("/user/tour/$id");
   }
+
 
   static setTourPdfId(String id) {
     getTourPdf =  setUrls("/user/tour/download/$id");
+
   }
 
+//-----------ashu----------------------
+  static Uri getBookingCart = setUrls("/user/cart");
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
