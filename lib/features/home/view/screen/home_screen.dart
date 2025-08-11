@@ -1,24 +1,19 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
-import 'package:my_travel_kaki_app/features/home/widgets/travel_experience_card.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
-import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/text/app_text.dart';
-import '../../../../utils/constants/app_sizes.dart';
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../navigation/controller/bottom_nav_controller.dart';
-import '../../../navigation/view/screen/bottom_nav_bar.dart';
 import '../../../trip_details/view/widgets/tour_widgets.dart';
 
 class HomeScreen extends StatelessWidget {
+  HomeScreen({super.key});
+
   final HomeController controller = Get.put(HomeController());
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
@@ -103,9 +98,8 @@ class HomeScreen extends StatelessWidget {
 
                 /// Category Chips
                 Obx(() => controller.isCategoryLoading.value
-                    ? buildCategoryShimmer(width ,controller)
-                    : buildCategoryList(width ,controller)),
-
+                    ? buildCategoryShimmer(width, controller)
+                    : buildCategoryList(width, controller)),
               ],
             ),
 
@@ -117,8 +111,6 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
-
                     SizedBox(height: height * 0.03),
 
                     /// Popular Experiences Header
@@ -133,8 +125,9 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                           GestureDetector(
-                            onTap:(){
-                              context.pushNamed(RouteConstants.popular_experience);
+                            onTap: () {
+                              context
+                                  .pushNamed(RouteConstants.popular_experience);
                             },
                             child: AppTextPoppins(
                               text: "See More",
@@ -151,8 +144,8 @@ class HomeScreen extends StatelessWidget {
 
                     /// Horizontal Scroll Section
                     Obx(() => controller.isPopularTourLoading.value
-                        ? buildPopularTourShimmer(height, width ,controller)
-                        : buildPopularTourList(height, width ,controller)),
+                        ? buildPopularTourShimmer(height, width, controller)
+                        : buildPopularTourList(height, width, controller)),
 
                     SizedBox(height: height * 0.03),
 
@@ -168,8 +161,9 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                           GestureDetector(
-                            onTap: (){
-            Get.put(NavigationMenuController()).onItemTapped(1);
+                            onTap: () {
+                              Get.put(NavigationMenuController())
+                                  .onItemTapped(1);
                             },
                             child: AppTextPoppins(
                               text: "See More",
@@ -186,8 +180,8 @@ class HomeScreen extends StatelessWidget {
 
                     /// Vertical Cards
                     Obx(() => controller.isDiscoverTourLoading.value
-                        ? buildDiscoverTourShimmer(width ,controller)
-                        : buildDiscoverTourList(width ,controller)),
+                        ? buildDiscoverTourShimmer(width, controller)
+                        : buildDiscoverTourList(width, controller)),
                   ],
                 ),
               ),
@@ -197,5 +191,4 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
 }
