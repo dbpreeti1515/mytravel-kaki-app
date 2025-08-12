@@ -233,7 +233,6 @@
 //   }
 // }
 
-
 ///
 import 'dart:async';
 import 'dart:io';
@@ -246,22 +245,20 @@ import 'package:path_provider/path_provider.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../../../utils/components/appbar/app_appbar.dart';
-import '../../../../utils/components/text/app_text.dart';
-import '../../../../utils/constants/app_sizes.dart';
 import 'package:open_file/open_file.dart';
 import 'package:http/http.dart' as http;
 
 class PdfViewScreen extends StatefulWidget {
   final String tripId;
 
-  PdfViewScreen({Key? key, required this.tripId}) : super(key: key);
+  const PdfViewScreen({super.key, required this.tripId});
 
   @override
   _PdfViewScreenState createState() => _PdfViewScreenState();
 }
 
 class _PdfViewScreenState extends State<PdfViewScreen> {
-  late PdfViewerController _pdfViewerController;
+  late PdfViewerController pdfViewerController;
   Uint8List? _pdfData;
   int _retryCount = 0;
 
@@ -351,7 +348,8 @@ class _PdfViewScreenState extends State<PdfViewScreen> {
                     children: [
                       Text(
                         'PDF not found. Retrying...',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       CircularProgressIndicator(),
                     ],
@@ -377,4 +375,3 @@ class _PdfViewScreenState extends State<PdfViewScreen> {
     );
   }
 }
-

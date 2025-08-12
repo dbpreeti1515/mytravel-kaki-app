@@ -5,39 +5,37 @@ import '../../../utils/constants/enums.dart';
 class DashboardRepo {
   NetworkApiServices services = NetworkApiServices();
 
-  // Sign Up
   Future<MapSD> getCategory() async {
     try {
       return await services.sendHttpRequest0(
-          url: AppUrls.getCategory,
-          method: HttpMethod.get,
-          useToken: true);
+          url: AppUrls.getCategory, method: HttpMethod.get, useToken: true);
     } catch (e) {
       rethrow;
     }
   }
-
 
   Future<MapSD> getPopularTours(List<String?>? catIds) async {
     try {
-      print("________________________ ${catIds?.join(',') }");
+      print("________________________ ${catIds?.join(',')}");
       return await services.sendHttpRequest0(
           url: AppUrls.getPopularTour,
           method: HttpMethod.get,
-          queryParams: {'category': catIds != null ? catIds.join(',') :'', 'limit': '3' },
+          queryParams: {
+            'category': catIds != null ? catIds.join(',') : '',
+            'limit': '3'
+          },
           useToken: true);
     } catch (e) {
       rethrow;
     }
   }
-
 
   Future<MapSD> getTourDiscover() async {
     try {
       return await services.sendHttpRequest0(
           url: AppUrls.getTourDiscover,
           method: HttpMethod.get,
-          queryParams: {'page': '1', 'limit': '3' },
+          queryParams: {'page': '1', 'limit': '3'},
           useToken: true);
     } catch (e) {
       rethrow;
@@ -47,9 +45,7 @@ class DashboardRepo {
   Future<MapSD> getTourDetails() async {
     try {
       return await services.sendHttpRequest0(
-          url: AppUrls.getTourDetails,
-          method: HttpMethod.get,
-          useToken: true);
+          url: AppUrls.getTourDetails, method: HttpMethod.get, useToken: true);
     } catch (e) {
       rethrow;
     }
@@ -58,17 +54,15 @@ class DashboardRepo {
   Future<MapSD> getTourPdf() async {
     try {
       return await services.sendHttpRequest0(
-          url: AppUrls.getTourPdf,
-          method: HttpMethod.get,
-          useToken: true);
+          url: AppUrls.getTourPdf, method: HttpMethod.get, useToken: true);
     } catch (e) {
       rethrow;
     }
   }
 
   Future<MapSD> addAndUpdateCart(
-      MapSD body,
-      ) async {
+    MapSD body,
+  ) async {
     try {
       return await services.sendHttpRequest0(
         url: AppUrls.addAndUpdateCart,
@@ -80,5 +74,4 @@ class DashboardRepo {
       rethrow;
     }
   }
-
 }

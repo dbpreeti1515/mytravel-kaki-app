@@ -54,10 +54,10 @@ class CompletedOrderData {
     tourId = json['tourId'];
     title = json['title'];
     image = json['image'];
-    averageRating = json['averageRating'];
-    numberOfUsersRated = json['numberOfUsersRated'];
-    totalDurationDays = json['totalDurationDays'];
-    totalDurationNights = json['totalDurationNights'];
+    averageRating = (json['averageRating'] as num?)?.toDouble();
+    numberOfUsersRated = (json['numberOfUsersRated'] as num?)?.toInt();
+    totalDurationDays = (json['totalDurationDays'] as num?)?.toInt();
+    totalDurationNights = (json['totalDurationNights'] as num?)?.toInt();
     userRating = json['userRating'];
   }
 

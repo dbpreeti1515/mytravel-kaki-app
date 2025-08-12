@@ -1,14 +1,10 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
-
 import '../../../utils/components/text/app_text.dart';
-import '../../../utils/constants/app_images.dart';
 import '../../../utils/constants/app_svgs.dart';
 
 class TravelExperienceCard extends StatelessWidget {
@@ -35,7 +31,7 @@ class TravelExperienceCard extends StatelessWidget {
     required this.title,
     required this.location,
     required this.duration,
-      this.id,
+    this.id,
     this.pickup,
     required this.price,
     this.width,
@@ -50,9 +46,8 @@ class TravelExperienceCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // log("-------------------tripId : ${id}");
-        context.pushNamed(RouteConstants.tripDetailScreen, extra : id ?? "");
+        context.pushNamed(RouteConstants.tripDetailScreen, extra: id ?? "");
       },
-
       child: Container(
         width: width,
         // height: height,
@@ -73,21 +68,19 @@ class TravelExperienceCard extends StatelessWidget {
           children: [
             /// Image
             ClipRRect(
-              borderRadius:
-                   BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
               child: CacheImage(
-               image :  imagePath,
-                isNetworkImage: true,
-                width: width ?? AppSizer.width,
-                height: imgHeight ?? 160,
-                fit: BoxFit.cover,
-                errorWidget: Image.network(
-                  "https://picsum.photos/id/237/200/300",
-                  width: width,
+                  image: imagePath,
+                  isNetworkImage: true,
+                  width: width ?? AppSizer.width,
                   height: imgHeight ?? 160,
                   fit: BoxFit.cover,
-                )
-              ),
+                  errorWidget: Image.network(
+                    "https://picsum.photos/id/237/200/300",
+                    width: width,
+                    height: imgHeight ?? 160,
+                    fit: BoxFit.cover,
+                  )),
             ),
 
             Padding(

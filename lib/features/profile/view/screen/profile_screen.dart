@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -7,12 +9,10 @@ import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_cont
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
-import '../../../../utils/constants/app_images.dart';
-
 import 'package:flutter/material.dart';
-
 import '../../../../utils/constants/app_svgs.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -164,9 +164,7 @@ class ProfileItemModel {
 }
 
 class ProfileHeader extends StatelessWidget {
-  ProfileHeader({
-    super.key,
-  });
+  ProfileHeader({super.key});
 
   final ProfileController controller = Get.put(ProfileController());
 
@@ -174,11 +172,14 @@ class ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
-    controller.fetchUserProfile();
+
     return Column(
       children: [
         SizedBox(height: height * 0.02),
         Obx(() {
+          final user = controller.userData.value;
+          final profileUrl = user?.profilePhoto;
+
           return Stack(
             children: [
               Container(
@@ -196,9 +197,12 @@ class ProfileHeader extends StatelessWidget {
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 45,
-                    backgroundImage: controller.pickedImage.value != null
-                        ? FileImage(controller.pickedImage.value!)
-                        : AssetImage(AppImages.dummyProfile) as ImageProvider,
+                    backgroundImage: controller.pickedImage != null
+                        ? FileImage(File(controller.profileImagePath.value))
+                        : (profileUrl != null && profileUrl.isNotEmpty
+                                ? NetworkImage(profileUrl)
+                                : AssetImage(AppImages.dummyImage))
+                            as ImageProvider<Object>?,
                   ),
                 ),
               ),
@@ -207,19 +211,26 @@ class ProfileHeader extends StatelessWidget {
                 right: 4,
                 child: InkWell(
                   onTap: () => ProfileBottomSheets.showImagePickerBottomSheet(
-                      context, cameraTap: () {
-                    context.pop();
-                    controller.pickImage(ImageSource.camera);
-                  }, galleryTap: () {
-                    context.pop();
-                    controller.pickImage(ImageSource.gallery);
-                  }),
+                    context,
+                    cameraTap: () {
+                      context.pop();
+                      ProfileController.instance
+                          .pickImages(context, ImageSource.camera);
+                    },
+                    galleryTap: () {
+                      context.pop();
+                      ProfileController.instance.pickImages(
+                        context,
+                        ImageSource.gallery,
+                      );
+                    },
+                  ),
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white,
-                      border: Border.all(color: Colors.white, width: 2),
+                      color: AppColors.white,
+                      border: Border.all(color: AppColors.white, width: 2),
                     ),
                     child: SvgPicture.asset(
                       AppSvgs.editIcon,
@@ -242,7 +253,9 @@ class ProfileHeader extends StatelessWidget {
         SizedBox(height: height * 0.01),
         Obx(() {
           final user = controller.userData.value;
-          if (user == null) return CircularProgressIndicator();
+          if (user == null) {
+            return const CircularProgressIndicator();
+          }
           return Column(
             children: [
               AppTextInter(

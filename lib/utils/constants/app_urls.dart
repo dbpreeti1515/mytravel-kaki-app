@@ -55,6 +55,11 @@ class AppUrls {
   static Uri forgotPassword = setUrls("/api/auth/forgot-password");
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri logout = setUrls("/api/auth/logout");
+  static Uri cancelOrder = setUrls("/user/booking/");
+
+  static cancelBookedOrder(String id) {
+    cancelOrder = setUrls("/user/booking/$id");
+  }
 
   // --------------------rohit ----
   static Uri getCategory = setUrls("/user/tour/category");
@@ -70,10 +75,8 @@ class AppUrls {
     getTourDetails = setUrls("/user/tour/$id");
   }
 
-
   static setTourPdfId(String id) {
-    getTourPdf =  setUrls("/user/tour/download/$id");
-
+    getTourPdf = setUrls("/user/tour/download/$id");
   }
 
 //-----------ashu----------------------

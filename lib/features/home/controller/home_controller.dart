@@ -4,7 +4,6 @@ import 'package:get/state_manager.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/home/models/dashboard_model.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
-
 import '../../../utils/constants/app_svgs.dart';
 import '../repo/dashboard_repo.dart';
 
@@ -20,86 +19,44 @@ class HomeController extends GetxController {
   RxBool isPopularTourLoading = false.obs;
   RxBool isDiscoverTourLoading = false.obs;
 
-  // var categories = [
-  //   {'icon': AppSvgs.allCategoryIcon, 'label': 'All'},
-  //   // {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'},
-  //   // {'icon': AppSvgs.cultureIcon, 'label': 'Culture'},
-  //   // {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'},
-  //   // {'icon': AppSvgs.natureIcon, 'label': 'Nature'},
-  //   // {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'},
-  //   // {'icon': AppSvgs.religiousIcon, 'label': 'Religious'},
-  // ];
-
   // -- init -- //
   @override
   void onInit() {
     super.onInit();
     getCategory();
-    getPopularTours(); // Add this line to fetch popular tours when the controller initializes
-    getToursDiscover(); // Add this line to fetch popular tours when the controller initializes
+    getPopularTours();
+    getToursDiscover();
   }
 
   // -- get category -- //
   Future<void> getCategory() async {
     isCategoryLoading.value = true;
-    // print("---------------------token ${ await prefs.getToken()}");
     try {
       final value = await dashboardRepo.getCategory();
-      //   print("---------------------value: $value['status']");
 
-      // final signInModel = SignInModel.fromJson(value);
+      if (value['status'] == true) {
+        if (value['data'] is List) {
+          categoryModel.value = (value['data'] as List)
+              .map((item) => CategoryNameModel.fromJson(item))
+              .toList();
 
-      if (value['status']) {
-        categoryModel.value = (value['data'] as List)
-            .map((item) => CategoryNameModel.fromJson(item))
-            .toList();
-
-        categoryModel.value.insert(
+          categoryModel.insert(
             0,
             CategoryNameModel(
-                name: "All",
-                id: "",
-                image: AppSvgs.allCategoryIcon,
-                activate: true));
-        log("----------Category success ------------- ${value['data']}");
+              name: "All",
+              id: "",
+              image: AppSvgs.allCategoryIcon,
+              activate: true,
+            ),
+          );
 
-        // categoryModel.value.forEach((item) {
-        //   switch (item.name) {
-        //     case "Luxury":
-        //       categories.add(
-        //         {'icon': AppSvgs.luxuryIcon, 'label': 'Luxury'}
-        //       );
-        //       break;
-        //     case "Culture":
-        //       categories.add(
-        //         {'icon': AppSvgs.cultureIcon, 'label': 'Culture'}
-        //       );
-        //       break;
-        //     case "Adventure":
-        //       categories.add(
-        //         {'icon': AppSvgs.adventureIcon, 'label': 'Adventure'}
-        //       );
-        //       break;
-        //     case "Nature":
-        //       categories.add(
-        //         {'icon': AppSvgs.natureIcon, 'label': 'Nature'}
-        //       );
-        //       break;
-        //     case "Sightseeing":
-        //       categories.add(
-        //         {'icon': AppSvgs.sightseeingIcon, 'label': 'Sightseeing'}
-        //       );
-        //       break;
-        //     case "Religious":
-        //       categories.add(
-        //         {'icon': AppSvgs.religiousIcon, 'label': 'Religious'}
-        //       );
-        //       break;
-        //   }
-        // });
+          log("----------Category success ------------- ${value['data']}");
+        } else {
+          Fluttertoast.showToast(msg: "Unexpected category data format");
+        }
       } else {
         Fluttertoast.showToast(
-          msg: value['message'] ?? "Sign In failed",
+          msg: value['message'] ?? "Failed to fetch categories",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: AppColors.redColor,
@@ -108,8 +65,6 @@ class HomeController extends GetxController {
       }
     } catch (e, stackTrace) {
       print(stackTrace);
-
-      // ❌ Error
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",
         toastLength: Toast.LENGTH_LONG,
@@ -117,19 +72,18 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      // log("❌ Exception in signin: $e $stackTrace");
     } finally {
       isCategoryLoading.value = false;
     }
   }
 
+  // -- get popular tours -- //
   Future<void> getPopularTours() async {
     try {
       isPopularTourLoading.value = true;
-      final token = await prefs.getToken();
-      // print("---------------------token $token");
       List<String?> catIds = [];
-      var value = <String, dynamic>{};
+      Map<String, dynamic> value = {};
+
       if (categoryModel.isNotEmpty) {
         catIds = categoryModel
             .where((item) => item.activate == true && item.name != 'All')
@@ -140,17 +94,17 @@ class HomeController extends GetxController {
         value = await dashboardRepo.getPopularTours([]);
       }
 
-      // print("---------------------value: ${value['status']}");
+      if (value['status'] == true) {
+        final data = value['data'];
 
-      if (value['status']) {
-        if (value['data'] != null && value['data'] is List) {
-          popularTours.value = (value['data'] as List)
-              .map((item) => PopularTourModel.fromJson(item))
-              .toList();
-          // log("----------Popular Tours success. Total tours: ${popularTours.length}");
-          // log("----------${popularTours}");
+        if (data is List) {
+          popularTours.value =
+              data.map((item) => PopularTourModel.fromJson(item)).toList();
+        } else if (data is Map<String, dynamic>) {
+          popularTours.value = [PopularTourModel.fromJson(data)];
         } else {
-          // log("----------Popular Tours success, but data is null or not a List");
+          Fluttertoast.showToast(
+              msg: "Unexpected data format for popular tours");
         }
       } else {
         Fluttertoast.showToast(
@@ -163,7 +117,6 @@ class HomeController extends GetxController {
       }
     } catch (e, stackTrace) {
       print(stackTrace);
-      // ❌ Error
       Fluttertoast.showToast(
         msg: "Something went wrong: $e",
         toastLength: Toast.LENGTH_LONG,
@@ -171,34 +124,32 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      // log("❌ Exception in getPopularTours: $e $stackTrace");
     } finally {
       isPopularTourLoading.value = false;
     }
   }
 
+  // -- get discover tours -- //
   Future<void> getToursDiscover() async {
     try {
       isDiscoverTourLoading.value = true;
-      // print("---------------------token $token");
       final value = await dashboardRepo.getTourDiscover();
-      // print("---------------------value: ${value['status']}");
 
-      if (value['status']) {
-        if (value['data'] != null && value['data'] is List) {
-          discoverTour.value = (value['data'] as List)
-              .map((item) => PopularTourModel.fromJson(item))
-              .toList();
-          //    log("----------Discover Tours success. Total tours: ${discoverTour.length}");
-          log("----------${discoverTour}");
-          //    log("----------------------------------------");
-          log("----------${value['data']}");
+      if (value['status'] == true) {
+        final data = value['data'];
+
+        if (data is List) {
+          discoverTour.value =
+              data.map((item) => PopularTourModel.fromJson(item)).toList();
+        } else if (data is Map<String, dynamic>) {
+          discoverTour.value = [PopularTourModel.fromJson(data)];
         } else {
-          //  log("----------Discover Tours success, but data is null or not a List");
+          Fluttertoast.showToast(
+              msg: "Unexpected data format for discover tours");
         }
       } else {
         Fluttertoast.showToast(
-          msg: value['message'] ?? "Failed to fetch popular tours",
+          msg: value['message'] ?? "Failed to fetch discover tours",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: AppColors.redColor,
@@ -207,7 +158,6 @@ class HomeController extends GetxController {
       }
     } catch (e, stackTrace) {
       print(stackTrace);
-      // ❌ Error
       Fluttertoast.showToast(
         msg: "Something went wrong: $e ",
         toastLength: Toast.LENGTH_LONG,
@@ -215,7 +165,6 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      //  log("❌ Exception in getPopularTours: $e $stackTrace");
     } finally {
       isDiscoverTourLoading.value = false;
     }
