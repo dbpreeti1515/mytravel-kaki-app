@@ -33,8 +33,9 @@ class SearchScreen extends StatelessWidget {
             left: width * 0.07,
             child: GestureDetector(
                 onTap: () => Navigator.pop(context),
-                child:
-                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                child: SvgPicture.asset(AppSvgs.back_icon,
+                    colorFilter:
+                        ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
           ),
           Positioned(
             top: height * 0.17,
@@ -127,6 +128,8 @@ class SearchScreen extends StatelessWidget {
                           itemCount: controller.filteredDestinations.length,
                           itemBuilder: (context, index) {
                             return ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              minTileHeight: width * .05,
                               title:
                                   Text(controller.filteredDestinations[index]),
                               leading: const Icon(Icons.location_on),

@@ -65,4 +65,17 @@ class BookingRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> cancelOrder(MapSS body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.cancelOrder,
+        method: HttpMethod.put,
+        useToken: true,
+        body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

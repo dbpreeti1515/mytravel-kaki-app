@@ -9,11 +9,9 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 
 class BookingScreenBottomsheet {
-  static void showCencelOrderBottom(
-    BuildContext context,
-  ) {
-    final controller = TextEditingController();
-
+  static void showCencelOrderBottom(BuildContext context,
+      {required TextEditingController controller,
+      required Function() proceedTap}) {
     var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
@@ -90,9 +88,10 @@ class BookingScreenBottomsheet {
                       Expanded(
                           child: AppButton(
                         text: 'Proceed',
-                        onTap: () {
-                          showAutoCloseBottomSheet(context);
-                        },
+                        onTap: proceedTap,
+                        // onTap: () {
+                        //   showAutoCloseBottomSheet(context);
+                        // },
                         buttonColor: AppColors.cancledColor,
                         fontColor: AppColors.white,
                         borderRadiuss: mq.width * .035,
@@ -209,6 +208,7 @@ class BookingScreenBottomsheet {
     var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
+      isDismissible: false,
       shape: RoundedRectangleBorder(
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(mq.width * .07)),

@@ -233,7 +233,12 @@ class BookingDetailsScreen extends StatelessWidget {
             booking.cancelledOn!.isEmpty
                 ? InkWell(
                     onTap: () {
-                      BookingScreenBottomsheet.showCencelOrderBottom(context);
+                      BookingScreenBottomsheet.showCencelOrderBottom(context,
+                          controller: controller.cancelOrderController,
+                          proceedTap: () {
+                        controller.cancelBookedOrder(
+                            context, controller.selectedId.value);
+                      });
                     },
                     child: AppTextInter(
                       text: 'Cancel Booking',
@@ -284,7 +289,9 @@ Widget bookingDetailRow(
 
 Widget buildInputField(
     BuildContext context, String label, TextEditingController? controller,
-    {TextInputType keyboardType = TextInputType.text, bool isReadOnly = true,Function(String)? onChanged}) {
+    {TextInputType keyboardType = TextInputType.text,
+    bool isReadOnly = true,
+    Function(String)? onChanged}) {
   final w = MediaQuery.of(context).size.width;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -297,8 +304,8 @@ Widget buildInputField(
       ),
       SizedBox(height: 6),
       TextFormField(
-        readOnly: isReadOnly ,
-        controller: controller ?? null,
+        readOnly: isReadOnly,
+        controller: controller,
         onChanged: onChanged,
         keyboardType: keyboardType,
         decoration: InputDecoration(
@@ -428,12 +435,13 @@ class FeedbackExpandableSection extends StatelessWidget {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
 
-    // Check if user has already submitted feedback
+    // Listen to the reactive variables
     final existingRating = controller.existingRating?.value;
     final existingReview = controller.existingReview?.value;
 
-    final hasSubmittedFeedback =
-        existingRating != null && existingReview != null;
+    final hasSubmittedFeedback = existingRating != null &&
+        existingReview != null &&
+        existingReview.isNotEmpty;
 
     if (hasSubmittedFeedback) {
       return Container(
@@ -599,7 +607,8 @@ class FeedbackExpandableSection extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      controller.postRatingAndReview(context, tourId);
+                      controller.postRatingAndReview(
+                          context, tourId, controller.selectedId.value);
                     },
                     child: AppTextPoppins(
                       text: "Submit Your Review",

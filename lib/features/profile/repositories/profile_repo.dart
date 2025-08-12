@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:my_travel_kaki_app/data/datasources/remote/network_api_service.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_urls.dart';
 import 'package:my_travel_kaki_app/utils/constants/enums.dart';
@@ -25,6 +26,20 @@ class ProfileRepo {
         method: HttpMethod.get,
         useToken: true,
       );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> updateProfilePicture(XFile image) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.updateProfile,
+          method: HttpMethod.patch,
+          files: {
+            "profile": image,
+          },
+          includeHeaders: true);
     } catch (e) {
       rethrow;
     }
