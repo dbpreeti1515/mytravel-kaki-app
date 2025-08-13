@@ -4,7 +4,6 @@ import 'package:get/state_manager.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/home/models/dashboard_model.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
-import '../../../utils/constants/app_svgs.dart';
 import '../repo/dashboard_repo.dart';
 
 class HomeController extends GetxController {
@@ -45,7 +44,7 @@ class HomeController extends GetxController {
             CategoryNameModel(
               name: "All",
               id: "",
-              image: AppSvgs.allCategoryIcon,
+              image: '',
               activate: true,
             ),
           );

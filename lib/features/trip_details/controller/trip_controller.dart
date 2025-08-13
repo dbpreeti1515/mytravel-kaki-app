@@ -36,14 +36,15 @@ class TripController extends GetxController {
 
   // -- init -- //
 
-  @override
-  void onInit() {
-    super.onInit();
-    getTourDetails();
-    // getTourPdf();
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   // getTourDetails();
+  //   // getTourPdf();
+  // }
 
-  Future<void> getTourDetails() async {
+  Future<void> getTourDetails(BuildContext context) async {
+    context.loaderOverlay.show();
     try {
       isDetailFetched.value = true;
       // final token = await prefs.getToken();
@@ -52,7 +53,6 @@ class TripController extends GetxController {
       AppUrls.setTourDetails(tripId.value);
 
       final value = await dashboardRepo.getTourDetails();
-      // print("---------------------value: ${value['status']}");
 
       if (value['status']) {
         if (value['data'] != null) {
@@ -88,6 +88,7 @@ class TripController extends GetxController {
     } finally {
       // log("-------------����������������������������������----------");
       isDetailFetched.value = false;
+      context.loaderOverlay.hide();
     }
   }
 
@@ -139,7 +140,7 @@ class TripController extends GetxController {
     try {
       context.loaderOverlay.show();
       if (selectedSlotId.isEmpty) {
-        print("---------------------selectedSlotId: ${selectedSlotId}");
+        // print("---------------------selectedSlotId: ${selectedSlotId}");
         Fluttertoast.showToast(
           msg: "Please select a slot",
           toastLength: Toast.LENGTH_SHORT,
@@ -163,8 +164,7 @@ class TripController extends GetxController {
           bookingCart.value = GetBookingcartData.fromJson(value['data']);
 
           if (bookingCart.value.title != null) {
-            context.push(AppRoutes.tripContactInfo,
-                extra: bookingCart.value as GetBookingcartData);
+            context.push(AppRoutes.tripContactInfo, extra: bookingCart.value);
           } else {
             Fluttertoast.showToast(
               msg: "Something went wrong",

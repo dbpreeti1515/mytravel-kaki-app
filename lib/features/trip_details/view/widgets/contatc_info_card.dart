@@ -45,7 +45,7 @@ class ContatcInfoCard extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: CacheImage(
-                     image:  booking['imageUrl'] ??
+                      image: booking['imageUrl'] ??
                           'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
                       width: w * 0.25,
                       height: h * 0.11,
@@ -108,37 +108,37 @@ class ContatcInfoCard extends StatelessWidget {
           ),
           SizedBox(height: h * 0.01),
 
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(
-              horizontal: w * 0.04,
-              vertical: h * 0.014,
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.containerLightOrange,
-              borderRadius: const BorderRadius.only(
-                bottomLeft: Radius.circular(16),
-                bottomRight: Radius.circular(16),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AppTextPoppins(
-                  text: "Cancelled On",
-                  fontSize: w * 0.035,
-                  color: AppColors.cancledColor,
-                  fontWeight: FontWeight.w600,
-                ),
-                AppTextPoppins(
-                  text: booking['canceledOn'] ?? '',
-                  fontSize: w * 0.035,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.w500,
-                ),
-              ],
-            ),
-          ),
+          // Container(
+          //   width: double.infinity,
+          //   padding: EdgeInsets.symmetric(
+          //     horizontal: w * 0.04,
+          //     vertical: h * 0.014,
+          //   ),
+          //   decoration: BoxDecoration(
+          //     color: AppColors.containerLightOrange,
+          //     borderRadius: const BorderRadius.only(
+          //       bottomLeft: Radius.circular(16),
+          //       bottomRight: Radius.circular(16),
+          //     ),
+          //   ),
+          //   // child: Row(
+          //   //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   //   children: [
+          //   //     AppTextPoppins(
+          //   //       text: "Cancelled On",
+          //   //       fontSize: w * 0.035,
+          //   //       color: AppColors.cancledColor,
+          //   //       fontWeight: FontWeight.w600,
+          //   //     ),
+          //   //     AppTextPoppins(
+          //   //       text: booking['canceledOn'] ?? '',
+          //   //       fontSize: w * 0.035,
+          //   //       color: AppColors.black,
+          //   //       fontWeight: FontWeight.w500,
+          //   //     ),
+          //   //   ],
+          //   // ),
+          // ),
           // else if (selectedTab == 1)
           //   Container(
           //     width: double.infinity,
