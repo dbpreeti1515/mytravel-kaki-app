@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import '../../../utils/components/text/app_text.dart';
 import '../../../utils/constants/app_svgs.dart';
@@ -45,7 +46,7 @@ class TravelExperienceCard extends StatelessWidget {
     // final widthMedia = MediaQuery.sizeOf(context).width;
     return GestureDetector(
       onTap: () {
-        // log("-------------------tripId : ${id}");
+        // print("-------------------tripId : $id");
         context.pushNamed(RouteConstants.tripDetailScreen, extra: id ?? "");
       },
       child: Container(
@@ -57,7 +58,7 @@ class TravelExperienceCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: AppColors.black.withAlpha((0.05 * 255).round()),
               blurRadius: 12,
               offset: const Offset(0, 8),
             ),

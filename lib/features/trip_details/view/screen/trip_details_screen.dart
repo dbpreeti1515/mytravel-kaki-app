@@ -22,7 +22,6 @@ import '../widgets/ride_icon_line_text.dart';
 class TripDetailsScreen extends StatefulWidget {
   TripDetailsScreen({super.key, required this.tripId});
 
-
   final String tripId;
 
   @override
@@ -41,7 +40,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     _pageController = PageController(initialPage: _selectedIndex);
     tripController.tripId.value = widget.tripId;
     tripController.getTourDetails();
-
   }
 
   @override
@@ -106,9 +104,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                           fit: StackFit.expand,
                                           children: [
                                             CacheImage(
-                                             image:  tripController.tourDetail.value
-                                                  .images![index],
-                                              isNetworkImage:true,
+                                              image: tripController.tourDetail
+                                                  .value.images![index],
+                                              isNetworkImage: true,
                                               fit: BoxFit.cover,
                                             ),
                                             Container(
@@ -139,9 +137,15 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                _circularIconButton(Icons.arrow_back, (){Navigator.of(context).pop();}),
+                                _circularIconButton(Icons.arrow_back, () {
+                                  Navigator.of(context).pop();
+                                }),
                                 _circularIconButton(
-                                    Icons.file_download_outlined , (){context.push(AppRoutes.pdf_view_screen, extra: tripController.tourDetail.value.id);}),
+                                    Icons.file_download_outlined, () {
+                                  context.push(AppRoutes.pdf_view_screen,
+                                      extra:
+                                          tripController.tourDetail.value.id);
+                                }),
                               ],
                             ),
                           ),
@@ -392,12 +396,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     CustomeButton(
                       text: "Book Now!",
                       onPressed: () {
-
-                        tripController.addAndUpdateCart(widget.tripId,context);
+                        tripController.addAndUpdateCart(widget.tripId, context);
                         // context.pushNamed(RouteConstants.tripContactInfo,
                         //     extra: widget.tripId);
                         log("---------------------navigate to contact screen : ${widget.tripId}");
-
                       },
                       buttonWidth: 30,
                       verticalPadding: 1,
@@ -412,7 +414,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     );
   }
 
-  Widget _circularIconButton(IconData icon , VoidCallback onTap) {
+  Widget _circularIconButton(IconData icon, VoidCallback onTap) {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
@@ -844,8 +846,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                               ? SizedBox(
                                   height: AppSizer.height * 0.17,
                                   child: ListView.separated(
-                                      padding: EdgeInsets.only(
-                                          right: width * 0.03),
+                                      padding:
+                                          EdgeInsets.only(right: width * 0.03),
                                       scrollDirection: Axis.horizontal,
                                       itemCount: tripController.tourDetail.value
                                           .availableSlot!.length,
@@ -871,11 +873,12 @@ class _AboutTabViewState extends State<AboutTabView> {
                                         final discountedPrice =
                                             '${availableSlot.discountedPrice ?? 0}';
                                         return GestureDetector(
-                                          onTap:(){
-                                            tripController.selectedSlotId.value = availableSlot.id!;
-                                            },
+                                          onTap: () {
+                                            tripController.selectedSlotId
+                                                .value = availableSlot.id!;
+                                          },
                                           child: Obx(
-                                              () => Container(
+                                            () => Container(
                                                 width: MediaQuery.of(context)
                                                         .size
                                                         .width *
@@ -892,8 +895,13 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                   borderRadius:
                                                       BorderRadius.circular(15),
                                                   border: Border.all(
-                                                      color: availableSlot.id == tripController.selectedSlotId.value ? AppColors.primary : AppColors
-                                                          .containerLightGreyBorder),
+                                                      color: availableSlot.id ==
+                                                              tripController
+                                                                  .selectedSlotId
+                                                                  .value
+                                                          ? AppColors.primary
+                                                          : AppColors
+                                                              .containerLightGreyBorder),
                                                 ),
                                                 child: Column(
                                                   crossAxisAlignment:
@@ -902,8 +910,10 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                     // Date
                                                     AppTextPoppins(
                                                       text: date,
-                                                      fontSize: AppSizer.fontSize14,
-                                                      fontWeight: FontWeight.w600,
+                                                      fontSize:
+                                                          AppSizer.fontSize14,
+                                                      fontWeight:
+                                                          FontWeight.w600,
                                                       color: AppColors.primary,
                                                     ),
                                                     SizedBox(height: 2),
@@ -911,7 +921,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                     // Time
                                                     AppTextPoppins(
                                                       text: time,
-                                                      fontSize: AppSizer.fontSize12,
+                                                      fontSize:
+                                                          AppSizer.fontSize12,
                                                       color: Colors.black87,
                                                     ),
                                                     SizedBox(height: 2),
@@ -919,8 +930,10 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                     // Description
                                                     AppTextPoppins(
                                                       text: description,
-                                                      fontSize: AppSizer.fontSize12,
-                                                      fontWeight: FontWeight.w400,
+                                                      fontSize:
+                                                          AppSizer.fontSize12,
+                                                      fontWeight:
+                                                          FontWeight.w400,
                                                       color: Colors.black54,
                                                     ),
                                                     SizedBox(height: 12),
@@ -928,20 +941,21 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                     // Price Information
                                                     Row(
                                                       mainAxisAlignment:
-                                                          MainAxisAlignment.start,
+                                                          MainAxisAlignment
+                                                              .start,
                                                       children: [
                                                         AppTextPoppins(
                                                           text: 'From ',
-                                                          fontSize:
-                                                              AppSizer.fontSize12,
+                                                          fontSize: AppSizer
+                                                              .fontSize12,
                                                           fontWeight:
                                                               FontWeight.w400,
                                                           color: Colors.black54,
                                                         ),
                                                         AppTextPoppins(
                                                           text: originalPrice,
-                                                          fontSize:
-                                                              AppSizer.fontSize14,
+                                                          fontSize: AppSizer
+                                                              .fontSize14,
                                                           fontWeight:
                                                               FontWeight.w400,
                                                           textDecoration:
@@ -952,17 +966,18 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                         SizedBox(width: 8),
                                                         AppTextPoppins(
                                                           text: discountedPrice,
-                                                          fontSize:
-                                                              AppSizer.fontSize12,
+                                                          fontSize: AppSizer
+                                                              .fontSize12,
                                                           fontWeight:
                                                               FontWeight.w600,
-                                                          color: AppColors.primary,
+                                                          color:
+                                                              AppColors.primary,
                                                         ),
                                                         SizedBox(width: 4),
                                                         AppTextPoppins(
                                                           text: 'per person',
-                                                          fontSize:
-                                                              AppSizer.fontSize12,
+                                                          fontSize: AppSizer
+                                                              .fontSize12,
                                                           fontWeight:
                                                               FontWeight.w400,
                                                           color: Colors.black54,
@@ -974,7 +989,9 @@ class _AboutTabViewState extends State<AboutTabView> {
                                           ),
                                         );
                                       }))
-                              : SizedBox(child: Center(child: Text("No Slots Available"))),
+                              : SizedBox(
+                                  child: Center(
+                                      child: Text("No Slots Available"))),
                         ])
                   ],
                 ),
@@ -1187,10 +1204,12 @@ class ReviewsTabView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    final numberOfUsersRated = tripController.tourDetail.value?.numberOfUsersRated ?? 0;
-    double averageRating = double.parse(tripController.tourDetail.value!.averageRating!.toStringAsFixed(2)) ?? 0;
-
+    final numberOfUsersRated =
+        tripController.tourDetail.value?.numberOfUsersRated ?? 0;
+    double averageRating = double.parse(tripController
+            .tourDetail.value!.averageRating!
+            .toStringAsFixed(2)) ??
+        0;
 
     return ListView(
       physics: NeverScrollableScrollPhysics(),
