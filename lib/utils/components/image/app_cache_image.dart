@@ -70,8 +70,6 @@ class AppCacheImage extends StatelessWidget {
   }
 }
 
-
-
 class CacheImage extends StatelessWidget {
   const CacheImage({
     super.key,
@@ -110,34 +108,33 @@ class CacheImage extends StatelessWidget {
         ),
         child: isNetworkImage
             ? CachedNetworkImage(
-          height: height,
-          fit: fit,
-          imageUrl: image,
-          filterQuality: FilterQuality.high,
-          progressIndicatorBuilder: progressIndicatorBuilder ??
-                  (context, url, progress) => Shimmer.fromColors(
-                baseColor: Colors.grey[300]!,
-                highlightColor: Colors.grey[400]!,
-                child: Container(
-                  width: width,
-                  height: height,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    // borderRadius: BorderRadius.circular(100),
-                  ),
-                ),
-              ),
-          errorListener: (value) => const Icon(Icons.error),
-          errorWidget: (_, __, ___) => errorWidget ?? Icon(Icons.error),
-          // const Icon(Icons.error),
-        )
+                height: height,
+                fit: fit,
+                imageUrl: image,
+                filterQuality: FilterQuality.high,
+                progressIndicatorBuilder: progressIndicatorBuilder ??
+                    (context, url, progress) => Shimmer.fromColors(
+                          baseColor: Colors.grey[300]!,
+                          highlightColor: Colors.grey[400]!,
+                          child: Container(
+                            width: width,
+                            height: height,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              // borderRadius: BorderRadius.circular(100),
+                            ),
+                          ),
+                        ),
+                errorListener: (value) => const Icon(Icons.error),
+                errorWidget: (_, __, ___) => errorWidget ?? Icon(Icons.error),
+                // const Icon(Icons.error),
+              )
             : emptyWidget ??
-            Image(
-              fit: fit,
-              image:
-              AssetImage(emptyImage ?? AppImages.onboarding1),
-              height: height,
-            ),
+                Image(
+                  fit: fit,
+                  image: AssetImage(emptyImage ?? AppImages.onboarding1),
+                  height: height,
+                ),
       ),
     );
   }
