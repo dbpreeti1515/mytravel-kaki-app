@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
@@ -43,8 +44,8 @@ class ContatcInfoCard extends StatelessWidget {
                   height: w * .2,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      booking['imageUrl'] ??
+                    child: CacheImage(
+                     image:  booking['imageUrl'] ??
                           'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
                       width: w * 0.25,
                       height: h * 0.11,
@@ -92,7 +93,7 @@ class ContatcInfoCard extends StatelessWidget {
                       AppTextPoppins(
                         text: booking['title'] ?? '',
                         fontSize: w * 0.035,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w600,
                       ),
                       AppTextInter(
                         text: "${booking['location']} ${booking['duration']}",

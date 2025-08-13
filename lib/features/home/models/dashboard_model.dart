@@ -1,13 +1,8 @@
-import 'dart:ffi';
-
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-
 class CategoryNameModel {
   String? id;
   String? name;
   String? image;
   bool? activate = false;
-
 
   CategoryNameModel({this.id, this.name, this.image, this.activate});
 

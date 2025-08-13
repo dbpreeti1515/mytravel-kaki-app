@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_contact_controller.dart';
+import 'package:my_travel_kaki_app/features/trip_details/model/get_booking_cart_model.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/contatc_info_card.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
@@ -13,10 +14,12 @@ import '../../../../utils/constants/app_sizes.dart';
 import '../../../booking_history/controller/booking_history_controller.dart';
 import '../../../booking_history/view/screen/booking_details_screen.dart';
 import '../../../booking_history/view/widgets/booking_card.dart';
+import '../../model/guest_model.dart';
 
 class TripContactInfoScreen extends StatefulWidget {
-  final String tripId;
-  TripContactInfoScreen({super.key, required this.tripId});
+  final String tripId = "";
+  final GetBookingcartData bookingCart;
+  TripContactInfoScreen({super.key, required this.bookingCart});
 
   @override
   State<TripContactInfoScreen> createState() => _TripContactInfoScreenState();
@@ -29,7 +32,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.getTourDetails(widget.tripId);
+      // controller.getTourDetails(widget.tripId);
     });
   }
 
@@ -38,16 +41,24 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
+    // controller.getTourDetails("123");
+
+    // print("trip id ${widget.bookingCart.toString()}");
+    // print("booking cart guests ${widget.bookingCart.guests}");
+    // print("booking cart title ${widget.bookingCart.city}");
+    // print("booking cart available dates ${widget.bookingCart.state}");
+    // print("booking cart total ${widget.bookingCart.totalDurationDays}");
+    // print("booking cart total ${widget.bookingCart.totalDurationNights}");
+
     return Scaffold(
       appBar: AppBar(
-        title: Center(
-          child: AppTextPoppins(
-            text: "Contact Info",
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.black,
-          ),
+        title: AppTextPoppins(
+          text: "Contact Info",
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black,
         ),
+        centerTitle: true,
         leading: GestureDetector(
             onTap: () {
               Navigator.pop(context);
@@ -58,6 +69,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
       ),
       body: SafeArea(
         child: Obx(() {
+          controller.isLoading.value;
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.04),
             child: SingleChildScrollView(
@@ -68,10 +80,24 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                   ContatcInfoCard(
                     // booking: controller.currentList.first,
                     booking: {
-                      "title": "Trip to Bali",
-                      "location": "Bali",
-                      "duration": "3 days",
+                      "category": widget.bookingCart.travelCategory ?? "Unknown",
+                      "title": widget.bookingCart.title!.trim() ?? "Unknown",
+                      // "location": "${ widget.bookingCart.city} , ${widget.bookingCart.state}"  ?? "Unknown",
+                      "location": "Paris, France"  ?? "Unknown",
+                      "duration": ", ${widget.bookingCart.totalDurationDays} Day , ${widget.bookingCart.totalDurationNights} Night" ?? "Unknown",
                       "canceledOn": "2022-01-01",
+                      "imageUrl": "${widget.bookingCart.images}",
+                      "date": widget.bookingCart.dateRange ?? "Unknown",
+                      "guests": "${widget.bookingCart.adults ?? 0} adults, ${widget.bookingCart.children ?? 0} children",
+                      "rating": "${double.parse(widget.bookingCart.averageRating!.toStringAsFixed(2))}",
+                      "reviews": "${widget.bookingCart.numberOfUsersRated}",
+                      "canceledOn": "",
+                      "date": widget.bookingCart.dateRange ?? "Unknown",
+                      "guests": "${widget.bookingCart.adults ?? 0} adults, ${widget.bookingCart.children ?? 0} children",
+                      "rating": "${double.parse(widget.bookingCart.averageRating!.toStringAsFixed(2))}",
+                      "reviews": "${widget.bookingCart.numberOfUsersRated}",
+                      "policy": "${widget.bookingCart.freeCancellationMessage}",
+                      "total": "${widget.bookingCart.total}",
                     },
                   ),
                   // Column(
@@ -103,44 +129,39 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                   SizedBox(
                     height: height * 0.01,
                   ),
-                  // Column(
-                  //   children: [
-                  //     Container(
-                  //       margin: EdgeInsets.only(bottom: height * 0.015),
-                  //       padding: EdgeInsets.symmetric(
-                  //           horizontal: width * 0.04, vertical: height * 0.015),
-                  //       decoration: BoxDecoration(
-                  //         color: Colors.white,
-                  //         borderRadius: BorderRadius.circular(12),
-                  //         boxShadow: [
-                  //           BoxShadow(
-                  //               color: Colors.black12,
-                  //               blurRadius: 6,
-                  //               offset: Offset(0, 3))
-                  //         ],
-                  //       ),
-                  //       child: Column(
-                  //         crossAxisAlignment: CrossAxisAlignment.start,
-                  //         children: [
-                  //           // Header row
-                  //           Column(
-                  //             crossAxisAlignment: CrossAxisAlignment.start,
-                  //             children: [
-                  //               buildInputField(
-                  //                   context, "Name", nameController),
-                  //               SizedBox(height: height * 0.015),
-                  //               buildInputField(
-                  //                   context, "Email", emailController),
-                  //               SizedBox(height: height * 0.015),
-                  //               buildInputField(context, "Passport number",
-                  //                   passwordController),
-                  //             ],
-                  //           )
-                  //         ],
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
+                  SizedBox(
+                    height: height * 0.01,
+                  ),
+
+                  Container(
+                    margin: EdgeInsets.only(bottom: height * 0.015),
+                    padding:
+                    EdgeInsets.symmetric(horizontal: width * 0.04, vertical: height * 0.015),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                            color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        buildInputField(
+                            context, "Name",TextEditingController(text: "Kevin Khoo")),
+                        SizedBox(height: height * 0.015),
+                        buildInputField(context, "Email",
+                            TextEditingController(text: "kevin_khoo@gmail.com")),
+                        SizedBox(height: height * 0.015),
+                        buildInputField(
+                            context, "Password Number", TextEditingController(text: "J89563356"),
+                            keyboardType: TextInputType.number),
+                        SizedBox(height: height * 0.015),
+                      ],
+                    ),
+                  ),
+
                   SizedBox(
                     height: height * 0.01,
                   ),
@@ -151,19 +172,48 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                     color: AppColors.black,
                     textAlign: TextAlign.start,
                   ),
+
                   SizedBox(
                     height: height * 0.01,
                   ),
-                  ExpandableGuestCard(
-                    index: 0,
-                    isRemove: true,
+
+              Obx(() {
+                return SingleChildScrollView(
+                  padding: EdgeInsets.all(width * 0.015),
+                  child: Column(
+                    children: [
+                      // Existing contact form for the main contact info
+                      // You can put this part in your current body
+
+                      // Add Guest Section
+                      for (int i = 0; i < controller.guests.length; i++)
+                        GuestForm(
+                          index: i,
+                          guest: controller.guests[i],
+                          onRemove: () => controller.removeGuest(i),
+                          onUpdate: (name, password, age) {
+                            controller.updateGuest(i, name, password, age);
+                          },
+                        ),
+                    ],
                   ),
+                );
+              }),
+
+                  // ExpandableGuestCard(
+                  //   index: 0,
+                  //   isRemove: true,
+                  // ),
+                  //
+
+
                   SizedBox(
                     height: height * 0.01,
                   ),
+
                   CustomeButton(
                     text: "Add Guest",
-                    onPressed: () {},
+                    onPressed: controller.addGuest,
                     colour: Colors.white,
                     borderWidth: 1,
                     textColour: Colors.black87,
@@ -174,7 +224,11 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                   ),
                   CustomeButton(
                     text: "Next",
-                    onPressed: () {},
+                    onPressed:() {
+                      controller.guests.forEach((guest) {
+                        print('Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');
+                      });
+                    },
                   ),
                   SizedBox(
                     height: height * 0.08,

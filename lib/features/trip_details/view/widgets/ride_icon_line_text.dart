@@ -12,7 +12,6 @@ import '../../../../utils/helper/dotted_line.dart';
 import '../../../../utils/utils.dart';
 
 Widget RideIconLineText(Activity activity) {
-
   var dottedLineHeight = 0.0;
   var titleDottedLine = Utils.calculateDottedLineHeight(
       AppRes.appContext, activity.label ?? "Data Unavailable");
@@ -20,8 +19,8 @@ Widget RideIconLineText(Activity activity) {
       Utils.calculateDottedLineHeight(AppRes.appContext, "text") + 24;
   final imageDottedLine =
       Utils.calculateDottedLineHeight(AppRes.appContext, "text") * 3.2 + 24;
-  final noteDottedLine =
-      Utils.calculateDottedLineHeight(AppRes.appContext, activity.note ?? "Data Unavailable") ;
+  final noteDottedLine = Utils.calculateDottedLineHeight(
+      AppRes.appContext, activity.note ?? "Data Unavailable");
 
   if (activity.label != null && activity.label!.isNotEmpty) {
     dottedLineHeight += titleDottedLine;
@@ -33,7 +32,8 @@ Widget RideIconLineText(Activity activity) {
     dottedLineHeight += ticketDottedLine;
   }
 
-  print("-------------heigth of AppRes.height * 0.03 = ${AppRes.height * 0.03}-----------//total $dottedLineHeight text $titleDottedLine  image $imageDottedLine = ${AppRes.height * 0.08}");
+  print(
+      "-------------heigth of AppRes.height * 0.03 = ${AppRes.height * 0.03}-----------//total $dottedLineHeight text $titleDottedLine  image $imageDottedLine = ${AppRes.height * 0.08}");
 
   return Column(
     mainAxisAlignment: MainAxisAlignment.start,
@@ -69,71 +69,73 @@ Widget RideIconLineText(Activity activity) {
           SizedBox(
             width: AppSizer.width * 0.04,
           ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                child: AppTextPoppins(
-                  text: activity.label ?? "Data Unavailable",
-                  maxLines: 40,
-                  fontSize: AppSizer.fontSize12,
-                  color: AppColors.textGrey,
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  child: AppTextPoppins(
+                    text: activity.label ?? "Data Unavailable",
+                    maxLines: 40,
+                    fontSize: AppSizer.fontSize12,
+                    color: AppColors.textGrey,
+                  ),
                 ),
-              ),
-              activity.images != null
-                  ? SizedBox(height: AppRes.height * 0.02)
-                  : SizedBox(),
-              activity.images != null
-                  ? Container(
-                      width: AppRes.width * 0.732,
-                      height: AppRes.height * 0.11,
-                      child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: activity.images!.length,
-                          separatorBuilder: (_, __) =>
-                              SizedBox(width: AppRes.width * 0.01),
-                          itemBuilder: (_, index) {
-                            return ClipRRect(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(15)),
-                              child: Image.network(activity.images![index],
-                                  height: AppRes.height * 0.08,
-                                  width: AppRes.width * 0.42,
-                                  errorBuilder: (context, error, stackTrace) {
-                                return Image.asset(AppImages.onboarding1,
-                                    height: AppRes.height * 0.12);
-                              }),
-                            );
-                          }),
-                    )
-                  : SizedBox(),
-              activity.ticketIncluded ?? false
-                  ? SizedBox(height: AppRes.height * 0.02)
-                  : SizedBox(),
-              activity.ticketIncluded ?? false
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SvgPicture.asset(
-                          AppSvgs.ic_ticket,
-                          height: AppRes.height * 0.021,
-                        ),
-                        SizedBox(
-                          width: AppRes.width * 0.02,
-                        ),
-                        AppTextPoppins(
-                          text: "Ticket Included",
-                          fontSize: AppSizer.fontSize12,
-                          color: AppColors.green,
-                        ),
-                      ],
-                    )
-                  : SizedBox(),
-                     SizedBox(height: AppRes.height * 0.02)
-            ],
+                activity.images != null
+                    ? SizedBox(height: AppRes.height * 0.02)
+                    : SizedBox(),
+                activity.images != null
+                    ? Container(
+                        width: AppRes.width * 0.732,
+                        height: AppRes.height * 0.11,
+                        child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: activity.images!.length,
+                            separatorBuilder: (_, __) =>
+                                SizedBox(width: AppRes.width * 0.01),
+                            itemBuilder: (_, index) {
+                              return ClipRRect(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(15)),
+                                child: Image.network(activity.images![index],
+                                    height: AppRes.height * 0.08,
+                                    width: AppRes.width * 0.42,
+                                    errorBuilder: (context, error, stackTrace) {
+                                  return Image.asset(AppImages.onboarding1,
+                                      height: AppRes.height * 0.12);
+                                }),
+                              );
+                            }),
+                      )
+                    : SizedBox(),
+                activity.ticketIncluded ?? false
+                    ? SizedBox(height: AppRes.height * 0.02)
+                    : SizedBox(),
+                activity.ticketIncluded ?? false
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SvgPicture.asset(
+                            AppSvgs.ic_ticket,
+                            height: AppRes.height * 0.021,
+                          ),
+                          SizedBox(
+                            width: AppRes.width * 0.02,
+                          ),
+                          AppTextPoppins(
+                            text: "Ticket Included",
+                            fontSize: AppSizer.fontSize12,
+                            color: AppColors.green,
+                          ),
+                        ],
+                      )
+                    : SizedBox(),
+                SizedBox(height: AppRes.height * 0.02)
+              ],
+            ),
           ),
         ],
       ),

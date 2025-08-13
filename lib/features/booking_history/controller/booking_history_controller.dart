@@ -14,6 +14,7 @@ import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_urls.dart';
 
 class BookingHistoryController extends GetxController {
   // ------------------- Tabs -------------------------
@@ -26,6 +27,7 @@ class BookingHistoryController extends GetxController {
   final canceledList = <Map<String, String>>[].obs;
   final bookingDetail = Rxn<BookingDetailsData>();
   final RxString selectedTourId = ''.obs;
+  final RxString selectedId = ''.obs;
   RxInt? existingRating;
   RxString? existingReview;
 
@@ -33,6 +35,7 @@ class BookingHistoryController extends GetxController {
   RxBool isExpanded = false.obs;
   RxInt selectedRating = 0.obs;
   TextEditingController feedbackController = TextEditingController();
+  TextEditingController cancelOrderController = TextEditingController();
 
   // void selectRating(int rating) => selectedRating.value = rating;
 
@@ -229,6 +232,7 @@ class BookingHistoryController extends GetxController {
       if (bookingData.status == true && bookingData.data != null) {
         bookingDetail.value = bookingData.data;
         selectedTourId.value = tourId;
+        selectedId.value = orderId;
 
         /// 👇 Extract userReview if available
         final review = bookingData.data?.userReview;
@@ -256,7 +260,8 @@ class BookingHistoryController extends GetxController {
 
 //-------------------for posting a rating and review--------------------
 
-  Future<void> postRatingAndReview(BuildContext context, String tourId) async {
+  Future<void> postRatingAndReview(
+      BuildContext context, String tourId, String orderId) async {
     final body = {
       "rating": rating.value.toInt(),
       "review": feedbackController.text.trim(),
@@ -266,12 +271,19 @@ class BookingHistoryController extends GetxController {
     try {
       context.loaderOverlay.show();
 
+      // Submit the rating and review
       final response = await bookingRepo.reviewAndRating(body);
 
       if (response['status'] == true) {
-        BookingScreenBottomsheet.submitReviewAndRating(context, onTap: () {
+        // Review submitted successfully, now fetch updated booking details
+
+        // Show success message and reset UI state
+        BookingScreenBottomsheet.submitReviewAndRating(context,
+            onTap: () async {
+          await fetchBookingDetails(context, orderId, tourId);
           context.pop();
         });
+
         feedbackController.clear();
         rating.value = 0;
         isExpanded.value = false;
@@ -284,13 +296,45 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Exception in postRatingAndReview: $e");
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   backgroundColor: Colors.red,
-      //   textColor: Colors.white,
-      // );
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+// for cancel the order
+  Future<void> cancelBookedOrder(BuildContext context, String tourId) async {
+    final body = {
+      "reason": cancelOrderController.text.isEmpty
+          ? 'Not'
+          : cancelOrderController.text,
+    };
+
+    try {
+      context.loaderOverlay.show();
+
+      AppUrls.cancelBookedOrder(tourId);
+      final response = await bookingRepo.cancelOrder(body);
+      print("-------------------------------${selectedId.value}");
+
+      if (response['status'] == true) {
+        // Handle success
+        fetchActiveOrders(context);
+        context.goNamed(RouteConstants.bottomNavBar, extra: {'index': 2});
+        // BookingScreenBottomsheet.showAutoCloseBottomSheet(context);
+      } else {
+        // Handle failure
+        print("❌ Failed to cancel booking: ${response['message']}");
+      }
+    } catch (e) {
+      print("❌ Exception in cancelBookedOrder: $e");
+    } finally {
+      context.loaderOverlay.hide();
+      cancelOrderController.clear();
     }
   }
 

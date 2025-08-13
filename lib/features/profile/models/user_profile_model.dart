@@ -8,7 +8,9 @@ class UserProfileModel {
   UserProfileModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? UserProfileData.fromJson(json['data']) : null;
+    data = json['data'] != null
+        ? new UserProfileData.fromJson(json['data'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -29,6 +31,7 @@ class UserProfileData {
   bool? isFormComplete;
   List<String>? travelExperienceCategories;
   bool? isPushNotificationEnabled;
+  String? profilePhoto;
   bool? status;
   String? address;
   int? age;
@@ -45,6 +48,7 @@ class UserProfileData {
       this.isFormComplete,
       this.travelExperienceCategories,
       this.isPushNotificationEnabled,
+      this.profilePhoto,
       this.status,
       this.address,
       this.age,
@@ -62,6 +66,7 @@ class UserProfileData {
     travelExperienceCategories =
         json['travelExperienceCategories'].cast<String>();
     isPushNotificationEnabled = json['isPushNotificationEnabled'];
+    profilePhoto = json['profilePhoto'];
     status = json['status'];
     address = json['address'];
     age = json['age'];
@@ -80,6 +85,7 @@ class UserProfileData {
     data['isFormComplete'] = isFormComplete;
     data['travelExperienceCategories'] = travelExperienceCategories;
     data['isPushNotificationEnabled'] = isPushNotificationEnabled;
+    data['profilePhoto'] = profilePhoto;
     data['status'] = status;
     data['address'] = address;
     data['age'] = age;
@@ -90,6 +96,4 @@ class UserProfileData {
     data['passportNumber'] = passportNumber;
     return data;
   }
-
-  static UserProfileData empty() => UserProfileData();
 }
