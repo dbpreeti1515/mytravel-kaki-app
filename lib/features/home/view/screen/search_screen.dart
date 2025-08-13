@@ -109,7 +109,13 @@ class SearchScreen extends StatelessWidget {
                       child: TextField(
                         focusNode: controller.searchFocusNode,
                         controller: controller.searchController,
-                        onChanged: controller.filterDestinations,
+                        onTapAlwaysCalled: true,
+                        onTap: () {
+                          controller.getSearchCities();
+                        },
+                        onChanged: (value) {
+                          controller.filterDestinations(value);
+                        },
                         decoration: const InputDecoration(
                           border: InputBorder.none,
                           hintText: "Search",
@@ -118,7 +124,7 @@ class SearchScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Suggestion List
+
                     Obx(() {
                       if (controller.isSearchActive.value &&
                           controller.filteredDestinations.isNotEmpty) {
@@ -162,36 +168,40 @@ class SearchScreen extends StatelessWidget {
                     ),
                     SizedBox(height: AppRes.height * 0.02),
 
-                    Row(
-                      children: [
-                        _placeCard(
-                            AppImages.dummyPlaceOne, 'Hungary', height, width,
-                            topLeft: true),
-                        SizedBox(width: AppRes.height * 0.005),
-                        _placeCard(AppImages.dummyPlaceTwo, 'Madagascar',
-                            height, width),
-                        SizedBox(width: AppRes.height * 0.005),
-                        _placeCard(
-                            AppImages.dummyPlaceThree, 'China', height, width,
-                            topRight: true),
-                      ],
-                    ),
-                    SizedBox(height: AppRes.height * 0.005),
-                    Row(
-                      children: [
-                        _placeCard(
-                            AppImages.dummyPlaceFour, 'Norway', height, width,
-                            bottomLeft: true),
-                        SizedBox(width: AppRes.height * 0.005),
-                        _placeCard(
-                            AppImages.dummyPlaceOne, 'India', height, width),
-                        SizedBox(width: AppRes.height * 0.005),
-                        _placeCard(
-                            AppImages.dummyPlaceTwo, 'Australia', height, width,
-                            bottomRight: true),
-                      ],
-                    ),
+                    Obx(() {
+                      if (controller.isLoadingTopPicks.value) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
 
+                      if (controller.topPicks.isEmpty) {
+                        return const Center(child: Text("No top picks found."));
+                      }
+                      // Wrap GridView in SizedBox and shrinkWrap
+                      return SizedBox(
+                        height: 300, // Adjust height as needed
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          padding: const EdgeInsets.all(12),
+                          itemCount: controller.topPicks.length,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            // crossAxisSpacing: 10,
+                            // mainAxisSpacing: 10,
+                            // childAspectRatio: 0.85,
+                          ),
+                          itemBuilder: (context, index) {
+                            final pick = controller.topPicks[index];
+                            return TopPickCard(
+                              name: pick.name ?? '',
+                              imageUrl: pick.image ?? '',
+                              bookingCount: pick.bookingCount ?? 0,
+                            );
+                          },
+                        ),
+                      );
+                    }),
                     SizedBox(height: AppRes.height * 0.02),
 
                     Card(
@@ -262,33 +272,90 @@ class SearchScreen extends StatelessWidget {
     );
   }
 
-  Widget _placeCard(String image, String name, double height, double width,
-      {bool topLeft = false,
-      bool topRight = false,
-      bool bottomLeft = false,
-      bool bottomRight = false}) {
-    return Expanded(
-      child: ClipRRect(
-        borderRadius: BorderRadius.only(
-          topLeft: topLeft ? Radius.circular(width * .05) : Radius.zero,
-          topRight: topRight ? Radius.circular(width * .05) : Radius.zero,
-          bottomLeft: bottomLeft ? Radius.circular(width * .05) : Radius.zero,
-          bottomRight: bottomRight ? Radius.circular(width * .05) : Radius.zero,
-        ),
-        child: Stack(
-          children: [
-            Image.asset(image, height: height * 0.106),
-            Positioned(
-              bottom: 2,
-              left: width * 0.02,
-              child: AppTextPoppins(
-                  text: name,
-                  fontSize: AppSizer.fontSize12,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500),
-            )
-          ],
-        ),
+//   Widget _placeCard(String image, String name, double height, double width,
+//       {bool topLeft = false,
+//       bool topRight = false,
+//       bool bottomLeft = false,
+//       bool bottomRight = false}) {
+//     return Expanded(
+//       child: ClipRRect(
+//         borderRadius: BorderRadius.only(
+//           topLeft: topLeft ? Radius.circular(width * .05) : Radius.zero,
+//           topRight: topRight ? Radius.circular(width * .05) : Radius.zero,
+//           bottomLeft: bottomLeft ? Radius.circular(width * .05) : Radius.zero,
+//           bottomRight: bottomRight ? Radius.circular(width * .05) : Radius.zero,
+//         ),
+//         child: Stack(
+//           children: [
+//             Image.asset(image, height: height * 0.106),
+//             Positioned(
+//               bottom: 2,
+//               left: width * 0.02,
+//               child: AppTextPoppins(
+//                   text: name,
+//                   fontSize: AppSizer.fontSize12,
+//                   color: Colors.white,
+//                   fontWeight: FontWeight.w500),
+//             )
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+}
+
+class TopPickCard extends StatelessWidget {
+  final String name;
+  final String imageUrl;
+  final int? bookingCount;
+
+  const TopPickCard({
+    super.key,
+    required this.name,
+    required this.imageUrl,
+    this.bookingCount,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      elevation: 3,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(12)),
+              child: Image.network(
+                imageUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Center(child: Icon(Icons.image_not_supported)),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name,
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.bold)),
+                // if (bookingCount > 0)
+                //   Text(
+                //     "$bookingCount bookings",
+                //     style: TextStyle(
+                //       fontSize: 13,
+                //       color: Colors.grey[600],
+                //     ),
+                //   ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

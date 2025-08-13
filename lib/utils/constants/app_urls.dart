@@ -56,6 +56,8 @@ class AppUrls {
   static Uri resetPassword = setUrls("/api/auth/reset-password");
   static Uri logout = setUrls("/api/auth/logout");
   static Uri cancelOrder = setUrls("/user/booking/");
+  static Uri getAllCities = setUrls("/user/tour/cities");
+  static Uri topPicks = setUrls("/user/tour/top-picks");
 
   static cancelBookedOrder(String id) {
     cancelOrder = setUrls("/user/booking/$id");

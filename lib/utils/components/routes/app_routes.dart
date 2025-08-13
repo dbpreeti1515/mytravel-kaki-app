@@ -114,7 +114,8 @@ class AppRouter {
       name: RouteConstants.tripContactInfo,
       path: AppRoutes.tripContactInfo,
       pageBuilder: (context, state) {
-        GetBookingcartData bookingCart = state.extra as GetBookingcartData? ?? GetBookingcartData();
+        GetBookingcartData bookingCart =
+            state.extra as GetBookingcartData? ?? GetBookingcartData();
         return _buildTransitionPage(
             context, state, TripContactInfoScreen(bookingCart: bookingCart));
       },
@@ -192,9 +193,8 @@ class AppRouter {
         path: AppRoutes.pdf_view_screen,
         pageBuilder: (context, state) {
           String tripId = state.extra as String? ?? '';
-          return _buildTransitionPage(context, state, PdfViewScreen(tripId: tripId));
+          return _buildTransitionPage(
+              context, state, PdfViewScreen(tripId: tripId));
         }),
-
-
   ]);
 }
