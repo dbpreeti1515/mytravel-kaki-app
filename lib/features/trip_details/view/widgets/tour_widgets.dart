@@ -240,6 +240,7 @@ Widget buildPopularTourList(
                     price: discoverTour.price!.toDouble(),
                     width: double.infinity,
                     height: 250,
+                    id: discoverTour.id,
                   );
                 },
               ),
@@ -294,6 +295,7 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
           price: discoverTour.price!.toDouble(),
           width: double.infinity,
           height: 250,
+          id: discoverTour.id,
         );
       },
     ),

@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
 
-
 import '../../../../data/datasources/local/user_prefrence.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_urls.dart';
@@ -23,15 +22,14 @@ class TripController extends GetxController {
   final DashboardRepo dashboardRepo = DashboardRepo();
   final UserPreferences prefs = UserPreferences();
   Rx<TourDetailModel> tourDetail = Rx<TourDetailModel>(TourDetailModel());
-  Rx<GetBookingcartData> bookingCart = Rx<GetBookingcartData>(GetBookingcartData());
+  Rx<GetBookingcartData> bookingCart =
+      Rx<GetBookingcartData>(GetBookingcartData());
 
   RxBool isDetailFetched = false.obs;
   RxString selectedSlotId = "".obs;
 
-  RxString  tripId = "".obs;
-  RxString  pdfUrl = "".obs;
-
-
+  RxString tripId = "".obs;
+  RxString pdfUrl = "".obs;
 
   // RxBool isPopularTourLoading = false.obs;
   // RxBool isDiscoverTourLoading = false.obs;
@@ -48,7 +46,7 @@ class TripController extends GetxController {
   Future<void> getTourDetails() async {
     try {
       isDetailFetched.value = true;
-      final token = await prefs.getToken();
+      // final token = await prefs.getToken();
       // print("---------------------token $token");
 
       AppUrls.setTourDetails(tripId.value);
@@ -59,6 +57,9 @@ class TripController extends GetxController {
       if (value['status']) {
         if (value['data'] != null) {
           tourDetail.value = TourDetailModel.fromJson(value['data']);
+          print('Type of data: ${value['data'].runtimeType}');
+          print('Value of data: ${value['data']}');
+
           // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
           // log("----------${value['data']}");
           // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
@@ -76,33 +77,15 @@ class TripController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
-      );
-      log("❌ Exception in getPopularTours: $e $stackTrace");
+      // Fluttertoast.showToast(
+      //   msg: "Something went wrong: $e",
+      //   toastLength: Toast.LENGTH_LONG,
+      //   gravity: ToastGravity.BOTTOM,
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: AppColors.white,
+      // );
+      log("❌ Exception in getTourDetails: $e $stackTrace");
     } finally {
-      // tourDetail.value.availableSlot = [
-      //   // AvailableSlot(
-      //   //     id: "68762fff8af63fa17703c78f",
-      //   //     date: "Fri, Aug 1",
-      //   //     totalSlots: 50,
-      //   //     price: 1500,
-      //   //     discountedPrice: 1200,
-      //   //     reportingTime: "09:00 AM",
-      //   //     departureTime: "10:00 AM"),
-      //   // AvailableSlot(
-      //   //     id: "68762fff8af63fa17703c78e",
-      //   //     date: "Fri, Aug 1",
-      //   //     totalSlots: 50,
-      //   //     price: 1500,
-      //   //     discountedPrice: 1200,
-      //   //     reportingTime: "09:00 AM",
-      //   //     departureTime: "10:00 AM"),
-      // ];
       // log("-------------����������������������������������----------");
       isDetailFetched.value = false;
     }
@@ -111,7 +94,7 @@ class TripController extends GetxController {
   Future<void> getPdfUrl(String ttripId) async {
     try {
       isDetailFetched.value = true;
-      final token = await prefs.getToken();
+      await prefs.getToken();
       // print("---------------------token $token");
 
       AppUrls.setTourPdfId(ttripId);
@@ -153,23 +136,23 @@ class TripController extends GetxController {
   }
 
   Future<void> addAndUpdateCart(String ttripId, BuildContext context) async {
-
     try {
       context.loaderOverlay.show();
-      if(selectedSlotId.isEmpty){
+      if (selectedSlotId.isEmpty) {
         print("---------------------selectedSlotId: ${selectedSlotId}");
-        Fluttertoast.showToast(msg: "Please select a slot",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.redColor,);
+        Fluttertoast.showToast(
+          msg: "Please select a slot",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+        );
         return;
       }
-
 
       final body = {
         "tourId": tripId.value,
         "availableDateId": selectedSlotId.value,
-        "guests" : []
+        "guests": []
       };
 
       final value = await dashboardRepo.addAndUpdateCart(body);
@@ -177,16 +160,18 @@ class TripController extends GetxController {
 
       if (value['status']) {
         if (value['data'] != null) {
-
           bookingCart.value = GetBookingcartData.fromJson(value['data']);
 
-          if(bookingCart.value.title != null){
-          context.push(AppRoutes.tripContactInfo, extra : bookingCart.value as GetBookingcartData);}
-          else{
-            Fluttertoast.showToast(msg: "Something went wrong",
-                toastLength: Toast.LENGTH_SHORT,
-                gravity: ToastGravity.BOTTOM,
-                backgroundColor: AppColors.redColor,);
+          if (bookingCart.value.title != null) {
+            context.push(AppRoutes.tripContactInfo,
+                extra: bookingCart.value as GetBookingcartData);
+          } else {
+            Fluttertoast.showToast(
+              msg: "Something went wrong",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.BOTTOM,
+              backgroundColor: AppColors.redColor,
+            );
           }
           // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
           // log("----------bookingCart.value  : ${bookingCart.value.toString() }  ${bookingCart.value.title }");
@@ -194,7 +179,8 @@ class TripController extends GetxController {
         } else {
           // log("----------Popular Tours success, but data is null or not a List");
           Fluttertoast.showToast(
-            msg: value['message'] ?? "Popular Tours success, but data is null or not a List",
+            msg: value['message'] ??
+                "Popular Tours success, but data is null or not a List",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
             backgroundColor: AppColors.redColor,
@@ -225,7 +211,6 @@ class TripController extends GetxController {
       context.loaderOverlay.hide();
     }
   }
-
 
   // Future<void> getTourPdf() async {
   //   try {
