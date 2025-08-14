@@ -108,5 +108,19 @@ class DashboardRepo {
       rethrow;
     }
   }
-    
+
+  //filterallToure
+
+  Future<MapSD> allFilterToure(Map<String, String> queryParams) async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.filterallToure,
+          method: HttpMethod.get,
+          queryParams: queryParams,
+          useToken: true);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 }
