@@ -132,7 +132,7 @@ class CacheImage extends StatelessWidget {
             : emptyWidget ??
                 Image(
                   fit: fit,
-                  image: AssetImage(emptyImage ?? AppImages.onboarding1),
+                  image: AssetImage(emptyImage ?? AppImages.dummyPlaceOne),
                   height: height,
                 ),
       ),

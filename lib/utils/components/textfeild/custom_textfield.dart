@@ -12,18 +12,19 @@ class CustomTextField extends StatelessWidget {
       required this.controller,
       this.keyboardType,
       this.validator,
+        this.borderColor,
       this.hintText});
   final String label;
   final String? hintText;
   final TextEditingController controller;
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
-
+  final Color? borderColor;
   final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
-    // final double height = MediaQuery.of(context).size.height;
+    final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,7 +34,7 @@ class CustomTextField extends StatelessWidget {
           fontWeight: FontWeight.w500,
           fontSize: width * 0.036,
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: height * 0.001),
         AppTextField(
           isBorder: true,
           controller: controller,
@@ -42,6 +43,7 @@ class CustomTextField extends StatelessWidget {
           keyboardType: keyboardType ?? TextInputType.text,
           validator: validator ?? Validator.nullValidator,
           textSize: AppSizer.fontSize14,
+          borderColor: borderColor,
           // contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           //border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
         ),

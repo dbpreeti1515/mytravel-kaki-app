@@ -124,8 +124,7 @@ class CreateProfileController extends GetxController {
       "gender": genderController.valueSelected.value,
       "nationality": nationalityController.valueSelected.value,
       "address": addressController.text.trim(),
-      "passportNumber":
-          hasPassport ? passportController.text.trim() : "000000000",
+      "passportNumber": hasPassport ? passportController.text.trim() : "000000000",
       "icNumber": hasIC ? icPassController.text.trim() : "000000000",
       "travelExperienceCategories": selectedPreferences,
     };
@@ -134,7 +133,7 @@ class CreateProfileController extends GetxController {
       final result = await authRepo.createProfile(body);
       final createProfileModel = CreateProfileModel.fromJson(result);
       Fluttertoast.showToast(
-        msg: createProfileModel.message ?? 'Profile created"',
+        msg: createProfileModel.message ?? 'Profile created',
         backgroundColor: AppColors.green,
         textColor: Colors.white,
       );

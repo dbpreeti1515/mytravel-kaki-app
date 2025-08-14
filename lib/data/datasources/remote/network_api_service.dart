@@ -388,7 +388,7 @@ class NetworkApiServices {
         request = multipartRequest;
       } else {
         print('📤 Preparing JSON Request...');
-        print("abhi------ $uri");
+        print("URL------ $uri");
         final httpRequest = http.Request(method.name, uri)
           ..headers.addAll(requestHeaders);
 

@@ -16,7 +16,7 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class BasicInfoScreen extends StatelessWidget {
   final CreateProfileController controller = Get.put(CreateProfileController());
-  final formKey = GlobalKey<FormState>();
+  late var formKey = GlobalKey<FormState>();
 
   BasicInfoScreen({super.key});
   @override
@@ -38,8 +38,7 @@ class BasicInfoScreen extends StatelessWidget {
                 onTap: () {
                   context.pop();
                 },
-                child:
-                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
           ),
           // Sign Up text positioned outside the white container
           Positioned(
@@ -89,11 +88,11 @@ class BasicInfoScreen extends StatelessWidget {
                         color: Colors.black,
                         fontWeight: FontWeight.w600,
                       ),
+                      SizedBox(height: height * 0.01),
                       AppTextPoppins(
-                          text:
-                              'Share your essential information so we can customize your travel recommendations!',
+                          text: 'Share your essential information so we can customize your travel recommendations!',
                           fontSize: AppSizer.fontSize12,
-                          color: Colors.black45),
+                          color: Colors.black54),
                       SizedBox(height: 30),
                       // Email Field
                       CustomTextField(
@@ -101,9 +100,10 @@ class BasicInfoScreen extends StatelessWidget {
                         label: 'Name',
                         controller: controller.nameController,
                         validator: Validator.validateName,
+                        borderColor: AppColors.grey,
                       ),
                       SizedBox(
-                        height: AppRes.height * 0.04,
+                        height: AppRes.height * 0.03,
                       ), // Email Field
                       CustomTextField(
                         hintText: 'Enter your age',
@@ -111,9 +111,10 @@ class BasicInfoScreen extends StatelessWidget {
                         controller: controller.ageController,
                         validator: Validator.nullValidator,
                         keyboardType: TextInputType.number,
+                        borderColor: AppColors.grey,
                       ),
                       SizedBox(
-                        height: AppRes.height * 0.04,
+                        height: AppRes.height * 0.03,
                       ),
                       CustomExpandedDropdown(
                         validator: Validator.nullValidator,
@@ -126,16 +127,18 @@ class BasicInfoScreen extends StatelessWidget {
                       ),
 
                       SizedBox(
-                        height: AppRes.height * 0.1,
+                        height: AppRes.height * 0.15,
                       ),
                       // Generate OTP Button
                       CustomeButton(
                         text: 'Next',
                         colour: AppColors.primary,
                         onPressed: () {
+                          print('pressed');
+                          print("name: ${controller.nameController.text} || dropdown: ${controller.genderController.valueSelected.value} || age ${controller.ageController.text}");
                           if (formKey.currentState!.validate()) {
-                            context.pushNamed(
-                                RouteConstants.customTravelDetailScreen);
+                            print("Continue pressed");
+                            context.pushNamed(RouteConstants.customTravelDetailScreen);
                           }
                           // Call OTP generation logic
                         },

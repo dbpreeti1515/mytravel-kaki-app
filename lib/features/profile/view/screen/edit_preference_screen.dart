@@ -80,7 +80,7 @@ class EditPreferenceScreen extends StatelessWidget {
                               ),
                               SizedBox(height: height * 0.015),
                               AppTextInter(
-                                text: preference['title']!,
+                                text: preference['title']!.capitalizeFirst ?? '',
                                 color: Colors.black,
                                 fontSize: AppSizer.fontSize12,
                                 fontWeight: FontWeight.w500,

@@ -4,12 +4,16 @@ import 'package:get/state_manager.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/home/models/dashboard_model.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import '../../notification/services/notification_services.dart';
 import '../repo/dashboard_repo.dart';
 
 class HomeController extends GetxController {
   //--------------------------------------dep---------------------------------------
   final DashboardRepo dashboardRepo = DashboardRepo();
   final UserPreferences prefs = UserPreferences();
+
+  final notificationServices = NotificationService();
+
   RxList<CategoryNameModel> categoryModel = RxList();
   RxList<PopularTourModel> popularTours = RxList<PopularTourModel>();
   RxList<PopularTourModel> discoverTour = RxList<PopularTourModel>();
@@ -22,6 +26,10 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
+    log("[DEBUG] Requesting notification permissions...");
+    notificationServices.requestPermission();
+
     getCategory();
     getPopularTours();
     getToursDiscover();
