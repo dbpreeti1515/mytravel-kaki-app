@@ -25,6 +25,11 @@ class TripController extends GetxController {
   Rx<GetBookingcartData> bookingCart =
       Rx<GetBookingcartData>(GetBookingcartData());
 
+  final PageController imageViewController = PageController();
+  RxInt currentPage = 0.obs;
+  RxInt selectedIndex = 0.obs;
+  late PageController pageController;
+
   RxBool isDetailFetched = false.obs;
   RxString selectedSlotId = "".obs;
 
@@ -36,12 +41,30 @@ class TripController extends GetxController {
 
   // -- init -- //
 
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   // getTourDetails();
-  //   // getTourPdf();
-  // }
+  @override
+  void onInit() {
+    super.onInit();
+    pageController = PageController(initialPage: selectedIndex.value);
+    // getTourDetails();
+    // getTourPdf();
+  }
+
+  @override
+  void onClose() {
+    pageController.dispose();
+    imageViewController.dispose();
+    super.dispose();
+  }
+
+  void onTabTapped(int index) {
+    selectedIndex.value = index;
+    // Animate the page view to the selected tab
+    pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
 
   Future<void> getTourDetails(BuildContext context) async {
     context.loaderOverlay.show();

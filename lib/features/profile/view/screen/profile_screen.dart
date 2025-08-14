@@ -20,6 +20,7 @@ import '../../../../utils/constants/app_svgs.dart';
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
   final EditProfileController controller = Get.put(EditProfileController());
+  final ProfileController profileController = Get.put(ProfileController());
   final NotificationScreenController notificationScreenController =
       Get.put(NotificationScreenController());
 

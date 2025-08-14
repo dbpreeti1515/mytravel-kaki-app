@@ -1,8 +1,13 @@
 import 'dart:developer';
 
+import 'package:get/get.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:my_travel_kaki_app/features/home/repo/dashboard_repo.dart';
+import 'package:my_travel_kaki_app/features/trip_details/controller/trip_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/get_booking_cart_model.dart';
 import 'package:my_travel_kaki_app/features/trip_details/repo/booking_cart_repo.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -10,11 +15,15 @@ import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import '../../booking_history/models/booking_detail_model.dart';
 
 class TripContactController extends GetxController {
+  final tripController = Get.find<TripController>();
   final BookingCartRepo bookingCartRepo = BookingCartRepo();
+  final DashboardRepo dashboardRepo = DashboardRepo();
   RxBool isDetailFetched = false.obs;
 
   RxBool isLoading = true.obs;
   Rx<GetBookingcart?> bookingCart = Rx<GetBookingcart?>(null);
+  Rx<GetBookingcartData> updatedBookingCart =
+  Rx<GetBookingcartData>(GetBookingcartData());
 
   ///guest add remove
   RxList<Guest> guests = <Guest>[].obs;  // Observable list to store guest data
@@ -75,6 +84,78 @@ class TripContactController extends GetxController {
       log(" Exception in getPopularTours: $e $stackTrace");
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<void> addGuestAndUpdateCart(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+
+      final body = {
+        "tourId": tripController.tripId.value,
+        "availableDateId": tripController.selectedSlotId.value,
+        "guests": guests.map((guest) => guest.toJson()).toList(),
+      };
+
+      final value = await dashboardRepo.addAndUpdateCart(body);
+      print("---------------------value: ${value['status']}");
+
+      if (value['status']) {
+        if (value['data'] != null) {
+          updatedBookingCart.value = GetBookingcartData.fromJson(value['data']);
+
+          if (updatedBookingCart.value.title != null) {
+            // context.push(AppRoutes.tripContactInfo, extra: bookingCart.value);
+            Fluttertoast.showToast(
+              msg: "Guest added successfully",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.BOTTOM,
+              backgroundColor: AppColors.redColor,
+            );
+          } else {
+            Fluttertoast.showToast(
+              msg: "Something went wrong",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.BOTTOM,
+              backgroundColor: AppColors.redColor,
+            );
+          }
+          // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
+          // log("----------bookingCart.value  : ${bookingCart.value.toString() }  ${bookingCart.value.title }");
+          // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
+        } else {
+          // log("----------Popular Tours success, but data is null or not a List");
+          Fluttertoast.showToast(
+            msg: value['message'] ??
+                "Popular Tours success, but data is null or not a List",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+            backgroundColor: AppColors.redColor,
+            textColor: AppColors.white,
+          );
+        }
+      } else {
+        Fluttertoast.showToast(
+          msg: value['message'] ?? "Failed to fetch pdf url",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
+        );
+      }
+    } catch (e, stackTrace) {
+      // ❌ Error
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
+      log("❌ Exception in getPopularTours: $e $stackTrace");
+    } finally {
+      print("--------------------------FINALLY RUNNN ");
+      context.loaderOverlay.hide();
     }
   }
 }
