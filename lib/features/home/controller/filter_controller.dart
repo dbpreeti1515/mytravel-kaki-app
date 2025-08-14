@@ -20,6 +20,7 @@ class FilterTripController extends GetxController {
       selectedPreferences.add(preference); // Add to selected preferences
     }
   }
+
   // Toggle selection of preferences
   void togglepricesPref(String preference) {
     if (selectedPricesPref.contains(preference)) {
