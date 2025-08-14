@@ -74,4 +74,17 @@ class DashboardRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> checkOutCart(String? cartId, MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: Uri.parse("${AppUrls.addAndUpdateCart}$cartId"),
+        method: HttpMethod.post,
+        body: body,
+        useToken: true, // ✅ You're manually passing the token
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

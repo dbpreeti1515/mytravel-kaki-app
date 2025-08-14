@@ -5,20 +5,24 @@ import 'package:flutter/cupertino.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/home/repo/dashboard_repo.dart';
+import 'package:my_travel_kaki_app/features/navigation/controller/bottom_nav_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/get_booking_cart_model.dart';
 import 'package:my_travel_kaki_app/features/trip_details/repo/booking_cart_repo.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 
 import '../../booking_history/models/booking_detail_model.dart';
 
 class TripContactController extends GetxController {
   final tripController = Get.find<TripController>();
+  final navController = Get.find<NavigationMenuController>();
   final BookingCartRepo bookingCartRepo = BookingCartRepo();
   final DashboardRepo dashboardRepo = DashboardRepo();
-  RxBool isDetailFetched = false.obs;
+  RxBool isGuestUpdated = false.obs;
 
   RxBool isLoading = true.obs;
   Rx<GetBookingcart?> bookingCart = Rx<GetBookingcart?>(null);
@@ -91,6 +95,24 @@ class TripContactController extends GetxController {
     try {
       context.loaderOverlay.show();
 
+      bool isAnyGuestDetailEmpty = false;
+      for (final guest in guests) {
+        if (guest.name == null || guest.name!.isEmpty || guest.passportNumber == null || guest.passportNumber!.isEmpty || guest.age == null || guest.age == 0) {
+          isAnyGuestDetailEmpty = true;
+          break;
+        }
+      }
+
+      if (isAnyGuestDetailEmpty) {
+        Fluttertoast.showToast(
+          msg: "Please fill all guest details",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+        );
+        return;
+      }
+
       final body = {
         "tourId": tripController.tripId.value,
         "availableDateId": tripController.selectedSlotId.value,
@@ -103,6 +125,7 @@ class TripContactController extends GetxController {
       if (value['status']) {
         if (value['data'] != null) {
           updatedBookingCart.value = GetBookingcartData.fromJson(value['data']);
+          isGuestUpdated.value = true;
 
           if (updatedBookingCart.value.title != null) {
             // context.push(AppRoutes.tripContactInfo, extra: bookingCart.value);
@@ -110,7 +133,7 @@ class TripContactController extends GetxController {
               msg: "Guest added successfully",
               toastLength: Toast.LENGTH_SHORT,
               gravity: ToastGravity.BOTTOM,
-              backgroundColor: AppColors.redColor,
+              backgroundColor: AppColors.greenColor,
             );
           } else {
             Fluttertoast.showToast(
@@ -155,6 +178,48 @@ class TripContactController extends GetxController {
       log("❌ Exception in getPopularTours: $e $stackTrace");
     } finally {
       print("--------------------------FINALLY RUNNN ");
+      context.loaderOverlay.hide();
+    }
+  }
+
+  Future<void> checkOutCart(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+
+      final body = {
+        "paymentStatus": "completed",
+        "paymentTransactionId": "CHIP-12345AB678n90XYZ"
+      };
+
+      final value = await dashboardRepo.checkOutCart(updatedBookingCart.value.sId, body);
+
+      if (value['status']) {
+
+        print("----------🌟🌟🌟🌟🌟🌟🌟🌟🌟${value['data']}");
+
+        Fluttertoast.showToast(
+          msg: "Trip Booked Successfully",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.greenColor,
+          textColor: AppColors.white,
+        );
+
+        context.goNamed(RouteConstants.bottomNavBar);
+      }
+
+    } catch (e, stackTrace) {
+      // ❌ Error
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
+      log("❌ Exception in checkOutCart: $e $stackTrace");
+
+    } finally {
       context.loaderOverlay.hide();
     }
   }
