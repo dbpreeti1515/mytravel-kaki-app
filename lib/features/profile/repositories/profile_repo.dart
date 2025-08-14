@@ -80,4 +80,16 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> updatePreferences(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.updateProfile,
+          method: HttpMethod.put,
+          useToken: true,
+          body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

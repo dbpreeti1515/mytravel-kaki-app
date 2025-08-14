@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
-import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/models/common_models/cms_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/delete_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/update_profile_model.dart';
@@ -18,7 +17,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 class EditProfileController extends GetxController {
   // ---------------------- State ---------------------
 
-  final userData = Rxn<UserProfileData>();
+  final userProfile = Rxn<UserProfileData>();
 
   RxBool isLoading = false.obs;
   final selectedNationality = ''.obs;
@@ -59,6 +58,7 @@ class EditProfileController extends GetxController {
 
       if (userData.status == true && userData.data != null) {
         final profile = userData.data!;
+        userProfile.value = userData.data!;
         nameController.text = profile.name ?? '';
         emailController.text = profile.email ?? '';
         addressController.text = profile.address ?? '';
@@ -108,8 +108,6 @@ class EditProfileController extends GetxController {
       final updateProfileModel = UpdateProfileModel.fromJson(value);
 
       if (updateProfileModel.status == true) {
-        Get.find<ProfileController>().fetchUserProfile();
-
         Fluttertoast.showToast(
           msg: updateProfileModel.message ?? 'Profile updated successfully!',
           backgroundColor: AppColors.green,

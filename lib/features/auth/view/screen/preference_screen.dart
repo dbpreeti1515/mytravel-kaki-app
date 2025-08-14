@@ -127,15 +127,6 @@ class PreferenceScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    // final preferences = [
-    //   {"title": "Nature", "icon": AppSvgs.nature},
-    //   {"title": "Adventure", "icon": AppSvgs.adventure},
-    //   {"title": "Culture", "icon": AppSvgs.culture},
-    //   {"title": "Sightseeing", "icon": AppSvgs.sightseeing},
-    //   {"title": "Luxury", "icon": AppSvgs.luxury},
-    //   {"title": "Religious", "icon": AppSvgs.religious}
-    // ];
-
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
