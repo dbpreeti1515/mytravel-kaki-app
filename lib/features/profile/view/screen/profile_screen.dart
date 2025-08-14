@@ -46,8 +46,6 @@ class ProfileScreen extends StatelessWidget {
             // context.goNamed(RouteConstants.editPreference);
           }),
       ProfileItemModel(
-          icon: AppSvgs.cardIcon, label: "Saved Cards", onTap: () {}),
-      ProfileItemModel(
           icon: AppSvgs.notificationOutlineIcon,
           label: "Notifications",
           onTap: () {
