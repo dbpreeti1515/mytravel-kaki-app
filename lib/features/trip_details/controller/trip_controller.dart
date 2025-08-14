@@ -56,6 +56,18 @@ class TripController extends GetxController {
     super.dispose();
   }
 
+  @override
+  void onReady() {
+    super.onReady();
+    selectedSlotId.value = "";
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    selectedSlotId.value = "";
+  }
+
   void onTabTapped(int index) {
     selectedIndex.value = index;
     // Animate the page view to the selected tab

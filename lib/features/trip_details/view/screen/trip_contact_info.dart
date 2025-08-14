@@ -40,6 +40,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
     final height = MediaQuery.of(context).size.height;
 
     final user = profileController.userData.value;
+    controller.isGuestUpdated.value = false;
 
     // controller.getTourDetails("123");
 
@@ -118,91 +119,114 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                   SizedBox(
                     height: height * 0.01,
                   ),
-                  AppTextPoppins(
-                    text: "Contact Details",
-                    fontSize: AppSizer.fontSize16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.black,
-                    textAlign: TextAlign.start,
-                  ),
-                  SizedBox(
-                    height: height * 0.01,
-                  ),
-                  SizedBox(
-                    height: height * 0.01,
-                  ),
 
-                  Container(
-                    margin: EdgeInsets.only(bottom: height * 0.015),
-                    padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.04, vertical: height * 0.015),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 6,
-                            offset: Offset(0, 3))
-                      ],
-                    ),
-                    child: Column(
+                  Obx(
+                    () => !controller.isGuestUpdated.value
+                        ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        buildInputField(context, "Name",
-                            TextEditingController(text: user?.name ?? "")),
-                        SizedBox(height: height * 0.015),
-                        buildInputField(
-                            context,
-                            "Email",
-                            TextEditingController(
-                                text: user?.email ?? ""),),
-                        SizedBox(height: height * 0.015),
-                        buildInputField(context, "Passport Number",
-                            TextEditingController(text: user?.passportNumber ?? ""),
-                            keyboardType: TextInputType.number),
-                        SizedBox(height: height * 0.015),
-                      ],
-                    ),
-                  ),
+                        AppTextPoppins(
+                          text: "Contact Details",
+                          fontSize: AppSizer.fontSize16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.black,
+                          textAlign: TextAlign.start,
+                        ),
+                        SizedBox(
+                          height: height * 0.01,
+                        ),
+                        SizedBox(
+                          height: height * 0.01,
+                        ),
 
-                  SizedBox(
-                    height: height * 0.01,
-                  ),
-                  AppTextPoppins(
-                    text: "Guest",
-                    fontSize: AppSizer.fontSize16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.black,
-                    textAlign: TextAlign.start,
-                  ),
+                        Container(
+                          margin: EdgeInsets.only(bottom: height * 0.015),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: width * 0.04, vertical: height * 0.015),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: Colors.black12,
+                                  blurRadius: 6,
+                                  offset: Offset(0, 3))
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              buildInputField(context, "Name",
+                                  TextEditingController(text: user?.name ?? "")),
+                              SizedBox(height: height * 0.015),
+                              buildInputField(
+                                context,
+                                "Email",
+                                TextEditingController(
+                                    text: user?.email ?? ""),),
+                              SizedBox(height: height * 0.015),
+                              buildInputField(context, "Passport Number",
+                                  TextEditingController(text: user?.passportNumber ?? ""),
+                                  keyboardType: TextInputType.number),
+                              SizedBox(height: height * 0.015),
+                            ],
+                          ),
+                        ),
 
-                  SizedBox(
-                    height: height * 0.01,
-                  ),
+                        SizedBox(
+                          height: height * 0.01,
+                        ),
+                        AppTextPoppins(
+                          text: "Guest",
+                          fontSize: AppSizer.fontSize16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.black,
+                          textAlign: TextAlign.start,
+                        ),
 
-                  Obx(() {
-                    return SingleChildScrollView(
-                      padding: EdgeInsets.all(width * 0.015),
-                      child: Column(
-                        children: [
-                          // Existing contact form for the main contact info
-                          // You can put this part in your current body
+                        SizedBox(
+                          height: height * 0.01,
+                        ),
 
-                          // Add Guest Section
-                          for (int i = 0; i < controller.guests.length; i++)
-                            GuestForm(
-                              index: i,
-                              guest: controller.guests[i],
-                              onRemove: () => controller.removeGuest(i),
-                              onUpdate: (name, password, age) {
-                                controller.updateGuest(i, name, password, age);
-                              },
+                        Obx(() {
+                          return SingleChildScrollView(
+                            padding: EdgeInsets.all(width * 0.015),
+                            child: Column(
+                              children: [
+                                // Existing contact form for the main contact info
+                                // You can put this part in your current body
+
+                                // Add Guest Section
+                                for (int i = 0; i < controller.guests.length; i++)
+                                  GuestForm(
+                                    index: i,
+                                    guest: controller.guests[i],
+                                    onRemove: () => controller.removeGuest(i),
+                                    onUpdate: (name, password, age) {
+                                      controller.updateGuest(i, name, password, age);
+                                    },
+                                  ),
+                              ],
                             ),
-                        ],
-                      ),
-                    );
-                  }),
+                          );
+                        }),
+
+                        SizedBox(
+                          height: height * 0.01,
+                        ),
+
+                        CustomeButton(
+                          text: "Add Guest",
+                          onPressed: controller.addGuest,
+                          colour: Colors.white,
+                          borderWidth: 1,
+                          textColour: Colors.black87,
+                          borderColor: AppColors.primary,
+                        ),
+                      ],
+                    )
+                        : SizedBox(),
+                  ),
 
                   // ExpandableGuestCard(
                   //   index: 0,
@@ -211,38 +235,38 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                   //
 
                   SizedBox(
-                    height: height * 0.01,
-                  ),
-
-                  CustomeButton(
-                    text: "Add Guest",
-                    onPressed: controller.addGuest,
-                    colour: Colors.white,
-                    borderWidth: 1,
-                    textColour: Colors.black87,
-                    borderColor: AppColors.primary,
-                  ),
-                  SizedBox(
                     height: height * 0.02,
                   ),
-                  CustomeButton(
-                    text: "Next",
-                    onPressed: () {
-                      controller.addGuestAndUpdateCart(context);
-                      controller.guests.forEach((guest) {
-                        print(
-                            'Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');
-                      });
-                    },
-                  ),
-                  SizedBox(
-                    height: height * 0.08,
-                  ),
+                  // SizedBox(
+                  //   height: height * 0.08,
+                  // ),
                 ],
               ),
             ),
           );
         }),
+      ),
+
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.only(bottom: height * 0.02, left: width * 0.04, right: width * 0.04),
+          child: Obx(
+            () => CustomeButton(
+              text: !controller.isGuestUpdated.value ? "Next" : "Confirm And Pay",
+              onPressed: () {
+                if(!controller.isGuestUpdated.value){
+                  controller.addGuestAndUpdateCart(context);
+                  controller.guests.forEach((guest) {
+                    print(
+                        'Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');
+                  });
+                } else {
+                  controller.checkOutCart(context);
+                }
+              },
+            ),
+          ),
+        ),
       ),
     );
   }

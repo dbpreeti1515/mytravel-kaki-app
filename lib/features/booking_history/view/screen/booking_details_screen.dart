@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
+import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -87,11 +88,11 @@ class BookingDetailsScreen extends StatelessWidget {
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.white,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withAlpha((0.1 * 255).round()),
+                    color: AppColors.black.withAlpha((0.1 * 255).round()),
                     blurRadius: 6,
                     offset: Offset(0, 3),
                   ),
@@ -181,64 +182,76 @@ class BookingDetailsScreen extends StatelessWidget {
                 : SizedBox.shrink(),
 
             SizedBox(height: h * 0.03),
-            Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: w * 0.04,
-                    vertical: h * 0.015,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.orange.shade50,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      topRight: Radius.circular(12),
+            // Guests Details Section
+            if ((booking.guests ?? []).isNotEmpty) ...[
+              Column(
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: w * 0.04,
+                      vertical: h * 0.015,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.orange.shade50,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        AppTextPoppins(
+                          text: "Guests Details",
+                          fontSize: w * 0.04,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.primary,
+                        ),
+                      ],
                     ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppTextPoppins(
-                        text: "Guests Details",
-                        fontSize: w * 0.04,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.primary,
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  margin: EdgeInsets.only(bottom: h * 0.015),
-                  padding: EdgeInsets.symmetric(
-                      horizontal: w * 0.04, vertical: h * 0.015),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
+                  Container(
+                    margin: EdgeInsets.only(bottom: h * 0.015),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: w * 0.04, vertical: h * 0.015),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
                           color: Colors.black12,
                           blurRadius: 6,
-                          offset: Offset(0, 3))
-                    ],
+                          offset: Offset(0, 3),
+                        )
+                      ],
+                    ),
+                    child: Column(
+                      children: List.generate(
+                        booking.guests!.length, // guests length
+                        (index) => ExpandableGuestCard(
+                          index: index,
+                          guest: booking.guests![index], // Pass guest data
+                        ),
+                      ),
+                    ),
                   ),
-                  child: Column(
-                    children: [
-                      ...List.generate(
-                          3, (index) => ExpandableGuestCard(index: index)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            booking.cancelledOn!.isEmpty
+                ],
+              ),
+            ],
+            controller.bookedList.any((b) => b['id'] == booking.id) &&
+                    (booking.cancelledOn?.isEmpty ?? true)
                 ? InkWell(
                     onTap: () {
-                      BookingScreenBottomsheet.showCencelOrderBottom(context,
-                          controller: controller.cancelOrderController,
-                          proceedTap: () {
-                        controller.cancelBookedOrder(
-                            context, controller.selectedId.value);
-                      });
+                      BookingScreenBottomsheet.showCancelOrderBottom(
+                        context,
+                        controller: controller.cancelOrderController,
+                        proceedTap: () {
+                          controller.cancelBookedOrder(
+                            context,
+                            controller.selectedId.value,
+                          );
+                        },
+                      );
                     },
                     child: AppTextInter(
                       text: 'Cancel Booking',
@@ -247,7 +260,7 @@ class BookingDetailsScreen extends StatelessWidget {
                       textDecoration: TextDecoration.underline,
                     ),
                   )
-                : SizedBox.shrink(),
+                : const SizedBox.shrink(),
 
             SizedBox(
               height: h * .05,
@@ -290,6 +303,7 @@ Widget bookingDetailRow(
 Widget buildInputField(
     BuildContext context, String label, TextEditingController? controller,
     {TextInputType keyboardType = TextInputType.text,
+    String? filledvalue,
     bool isReadOnly = true,
     Function(String)? onChanged}) {
   final w = MediaQuery.of(context).size.width;
@@ -320,107 +334,124 @@ Widget buildInputField(
 // ExpandableGuestCard widget
 class ExpandableGuestCard extends StatelessWidget {
   final int index;
-  bool isRemove;
+  final bool isRemove;
+  final Guest guest; // ✅ Pass guest data directly
+
   final BookingHistoryController controller =
       Get.put(BookingHistoryController());
 
-  ExpandableGuestCard({super.key, required this.index, this.isRemove = false});
+  ExpandableGuestCard({
+    super.key,
+    required this.index,
+    required this.guest, // ✅ required guest parameter
+    this.isRemove = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
 
-    return Obx(() {
-      bool isExpanded = controller.isExpandedList[index];
-
-      return Column(
+    return Container(
+      margin: EdgeInsets.only(bottom: h * 0.015),
+      padding: EdgeInsets.symmetric(horizontal: w * 0.04, vertical: h * 0.015),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withAlpha((.15 * 255).round()),
+            blurRadius: 6,
+            offset: const Offset(0, 3),
+          )
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            margin: EdgeInsets.only(bottom: h * 0.015),
-            padding:
-                EdgeInsets.symmetric(horizontal: w * 0.04, vertical: h * 0.015),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          // Header row
+          Obx(() {
+            final isExpanded = controller.isExpandedList[index];
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Header row
-                Row(
+                AppTextPoppins(
+                  text: "Traveler ${index + 1}",
+                  fontSize: w * 0.04,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.black,
+                ),
+                InkWell(
+                  onTap: () => controller.toggleExpansion(index),
+                  child: Icon(
+                    isExpanded
+                        ? Icons.keyboard_arrow_up
+                        : Icons.keyboard_arrow_down,
+                    size: w * 0.07,
+                    color: AppColors.black,
+                  ),
+                ),
+              ],
+            );
+          }),
+
+          // Collapsed or Expanded details
+          Obx(() {
+            final isExpanded = controller.isExpandedList[index];
+
+            if (!isExpanded) {
+              return Padding(
+                padding: EdgeInsets.only(top: h * 0.01),
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    AppTextPoppins(
-                      text: "Traveler ${index + 1}",
-                      fontSize: w * 0.04,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.black,
-                    ),
-                    InkWell(
-                      onTap: () => controller.toggleExpansion(index),
-                      child: Icon(
-                        isExpanded
-                            ? Icons.keyboard_arrow_up
-                            : Icons.keyboard_arrow_down,
-                        size: w * 0.07,
+                    Expanded(
+                      child: AppTextInter(
+                        text: guest.name ?? 'N/A',
+                        fontSize: AppSizer.fontSize14,
                         color: AppColors.black,
+                        fontWeight: FontWeight.w500,
                       ),
+                    ),
+                    AppTextInter(
+                      text: "Age: ${guest.age ?? 'N/A'}",
+                      fontSize: AppSizer.fontSize14,
+                      color: AppColors.black,
+                      fontWeight: FontWeight.w500,
                     ),
                   ],
                 ),
-                SizedBox(height: h * 0.01),
-                if (isExpanded)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      buildInputField(
-                          context, "Name", controller.nameControllers[index]),
-                      SizedBox(height: h * 0.015),
-                      buildInputField(context, "Passport number",
-                          controller.passportControllers[index]),
-                      SizedBox(height: h * 0.015),
-                      buildInputField(
-                          context, "Age", controller.ageControllers[index],
-                          keyboardType: TextInputType.number),
-                      SizedBox(height: h * 0.015),
-                      Align(
-                          alignment: Alignment.bottomRight,
-                          child: AppTextPoppins(
-                            text: "Remove",
-                            color: AppColors.errorColor,
-                            fontSize: AppSizer.fontSize12,
-                          )),
-                    ],
-                  )
-                else
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppTextPoppins(
-                        text: controller.nameControllers[index].text,
-                        fontSize: w * 0.04,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.black,
-                      ),
-                      AppTextPoppins(
-                        text: controller.ageControllers[index].text,
-                        fontSize: w * 0.04,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.black,
-                      ),
-                    ],
-                  ),
+              );
+            }
+
+            return Column(
+              children: [
+                SizedBox(height: h * 0.015),
+                buildInputField(
+                  context,
+                  "Name",
+                  TextEditingController(text: guest.name ?? ''),
+                ),
+                SizedBox(height: h * 0.015),
+                buildInputField(
+                  context,
+                  "Passport number",
+                  TextEditingController(text: guest.passportNumber ?? ''),
+                ),
+                SizedBox(height: h * 0.015),
+                buildInputField(
+                  context,
+                  "Age",
+                  TextEditingController(text: guest.age?.toString() ?? ''),
+                  keyboardType: TextInputType.number,
+                ),
+                SizedBox(height: h * 0.015),
               ],
-            ),
-          ),
+            );
+          }),
         ],
-      );
-    });
+      ),
+    );
   }
 }
 

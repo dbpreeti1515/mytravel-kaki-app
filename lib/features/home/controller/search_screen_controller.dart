@@ -15,20 +15,20 @@ class SearchScreenController extends GetxController {
   RxList<TopPicksData> topPicks = <TopPicksData>[].obs;
   RxBool isLoadingTopPicks = false.obs;
   final DashboardRepo dashboardRepo = DashboardRepo();
+  var hideIntroAndTopPicks = false.obs;
+
+  final showCalendar = false.obs;
+  final selectedDate = Rxn<DateTime>();
+  final showTopPicks = true.obs; // default: show images
 
   @override
   void onInit() {
-    fetchTopPicks();
     super.onInit();
-
-    searchController.clear();
-    filteredDestinations.clear();
+    fetchTopPicks();
 
     searchFocusNode.addListener(() {
       isSearchActive.value = searchFocusNode.hasFocus;
-      if (searchFocusNode.hasFocus) {
-        getSearchCities();
-      }
+      if (searchFocusNode.hasFocus) getSearchCities();
     });
 
     searchController.addListener(() {
@@ -46,33 +46,25 @@ class SearchScreenController extends GetxController {
 
   Future<void> getSearchCities() async {
     try {
-      if (destinations.isEmpty) {
-        Get.context?.loaderOverlay.show();
-      }
+      if (destinations.isEmpty) Get.context?.loaderOverlay.show();
 
       final response = await dashboardRepo.getCities(searchController.text);
-      final value = GetAllCitiesModel.fromJson(response);
+      final data = GetAllCitiesModel.fromJson(response);
 
-      final List<String> cityNames = value.data
+      final cityNames = data.data
               ?.map((city) => city.name ?? '')
               .where((name) => name.isNotEmpty)
               .toList() ??
           [];
 
-      if (cityNames.isEmpty && searchController.text.isNotEmpty) {
-        filteredDestinations.assignAll(destinations);
-      } else {
-        destinations.assignAll(cityNames);
-        filteredDestinations.assignAll(cityNames);
-      }
+      destinations.assignAll(cityNames);
+      filteredDestinations.assignAll(cityNames);
     } catch (e) {
-      print("Error fetching cities: $e");
+      debugPrint("Error fetching cities: $e");
     } finally {
       Get.context?.loaderOverlay.hide();
     }
   }
-
-  // for showing top Picks
 
   Future<void> fetchTopPicks() async {
     try {
@@ -84,13 +76,12 @@ class SearchScreenController extends GetxController {
         topPicks.assignAll(data.data!);
       }
     } catch (e) {
-      print("Error fetching top picks: $e");
+      debugPrint("Error fetching top picks: $e");
     } finally {
       isLoadingTopPicks.value = false;
     }
   }
 
-  /// Clear search manually (e.g., clear button)
   void clearSearch() {
     searchController.clear();
     filteredDestinations.assignAll(destinations);
@@ -98,9 +89,13 @@ class SearchScreenController extends GetxController {
     searchFocusNode.unfocus();
   }
 
+  void loadExperiencesForDate(DateTime date) {
+    debugPrint("Loading experiences for $date");
+    showTopPicks.value = false; // hide top picks after date selection
+  }
+
   @override
   void onClose() {
-    // ❌ Do NOT clear here — keeps selected city when navigating back
     searchController.dispose();
     searchFocusNode.dispose();
     super.onClose();
