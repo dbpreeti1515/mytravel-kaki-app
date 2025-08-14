@@ -79,7 +79,9 @@ class GetBookingcartData {
     sId = json['_id'];
     travelCategory = json['travelCategory'];
     numberOfUsersRated = json['numberOfUsersRated'];
-    averageRating = json['averageRating'];
+    averageRating = json['averageRating'] is int
+        ? json['averageRating']
+        : (json['averageRating'] as double).toInt();
     images = json['images'];
     title = json['title'];
     city = json['city'];
