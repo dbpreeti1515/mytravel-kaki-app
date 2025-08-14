@@ -176,34 +176,28 @@ class SearchScreen extends StatelessWidget {
                       if (controller.topPicks.isEmpty) {
                         return const Center(child: Text("No top picks found."));
                       }
-                      // Wrap GridView in SizedBox and shrinkWrap
-                      return SizedBox(
-                        height: 300, // Adjust height as needed
-                        child: GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(12),
-                          itemCount: controller.topPicks.length,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            // crossAxisSpacing: 10,
-                            // mainAxisSpacing: 10,
-                            // childAspectRatio: 0.85,
-                          ),
-                          itemBuilder: (context, index) {
-                            final pick = controller.topPicks[index];
-                            return TopPickCard(
-                              name: pick.name ?? '',
-                              imageUrl: pick.image ?? '',
-                              bookingCount: pick.bookingCount ?? 0,
+                      return Padding(
+                        padding: EdgeInsets.all(width * .03),
+                        child: Wrap(
+                          spacing: width * .02,
+                          runSpacing: width * .02,
+                          children: controller.topPicks.map((pick) {
+                            return SizedBox(
+                              width:
+                                  (width - width * .05 * 2 - width * .02 * 2) /
+                                      3,
+                              height: height * 0.12,
+                              child: TopPickCard(
+                                name: pick.name ?? '',
+                                imageUrl: pick.image ?? '',
+                                bookingCount: pick.bookingCount ?? 0,
+                              ),
                             );
-                          },
+                          }).toList(),
                         ),
                       );
                     }),
                     SizedBox(height: AppRes.height * 0.02),
-
                     Card(
                       elevation: 1,
                       child: Padding(
@@ -277,30 +271,30 @@ class SearchScreen extends StatelessWidget {
 //       bool topRight = false,
 //       bool bottomLeft = false,
 //       bool bottomRight = false}) {
-//     return Expanded(
-//       child: ClipRRect(
-//         borderRadius: BorderRadius.only(
-//           topLeft: topLeft ? Radius.circular(width * .05) : Radius.zero,
-//           topRight: topRight ? Radius.circular(width * .05) : Radius.zero,
-//           bottomLeft: bottomLeft ? Radius.circular(width * .05) : Radius.zero,
-//           bottomRight: bottomRight ? Radius.circular(width * .05) : Radius.zero,
-//         ),
-//         child: Stack(
-//           children: [
-//             Image.asset(image, height: height * 0.106),
-//             Positioned(
-//               bottom: 2,
-//               left: width * 0.02,
-//               child: AppTextPoppins(
-//                   text: name,
-//                   fontSize: AppSizer.fontSize12,
-//                   color: Colors.white,
-//                   fontWeight: FontWeight.w500),
-//             )
-//           ],
-//         ),
-//       ),
-//     );
+  // return Expanded(
+  //   child: ClipRRect(
+  //     borderRadius: BorderRadius.only(
+  //       topLeft: topLeft ? Radius.circular(width * .05) : Radius.zero,
+  //       topRight: topRight ? Radius.circular(width * .05) : Radius.zero,
+  //       bottomLeft: bottomLeft ? Radius.circular(width * .05) : Radius.zero,
+  //       bottomRight: bottomRight ? Radius.circular(width * .05) : Radius.zero,
+  //     ),
+  // child: Stack(
+  //   children: [
+  //     Image.asset(image, height: height * 0.106),
+  // Positioned(
+  //   bottom: 2,
+  //   left: width * 0.02,
+  //   child: AppTextPoppins(
+  //       text: name,
+  //       fontSize: AppSizer.fontSize12,
+  //       color: Colors.white,
+  //       fontWeight: FontWeight.w500),
+  // )
+  // ],
+  // ),
+  //   ),
+  // );
 //   }
 }
 
@@ -318,43 +312,22 @@ class TopPickCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      elevation: 3,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    var mq = MediaQuery.of(context).size;
+    return Container(
+      decoration: BoxDecoration(
+          border: Border.all(width: mq.width * .0005, color: AppColors.black)),
+      child: Stack(
         children: [
-          Expanded(
-            child: ClipRRect(
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(12)),
-              child: Image.network(
-                imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    const Center(child: Icon(Icons.image_not_supported)),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name,
-                    style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold)),
-                // if (bookingCount > 0)
-                //   Text(
-                //     "$bookingCount bookings",
-                //     style: TextStyle(
-                //       fontSize: 13,
-                //       color: Colors.grey[600],
-                //     ),
-                //   ),
-              ],
-            ),
-          ),
+          Image.network(imageUrl, height: mq.height * 0.106),
+          Positioned(
+            bottom: 2,
+            left: mq.width * 0.02,
+            child: AppTextPoppins(
+                text: name,
+                fontSize: AppSizer.fontSize12,
+                color: AppColors.black.withAlpha((.5 * 255).round()),
+                fontWeight: FontWeight.w600),
+          )
         ],
       ),
     );
