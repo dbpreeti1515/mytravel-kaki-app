@@ -75,6 +75,19 @@ class DashboardRepo {
     }
   }
 
+  Future<MapSD> checkOutCart(String? cartId, MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: Uri.parse("${AppUrls.addAndUpdateCart}$cartId"),
+        method: HttpMethod.post,
+        body: body,
+        useToken: true, // ✅ You're manually passing the token
+      );
+      } catch (e) {
+      rethrow;
+    }
+  }
+  
   Future<MapSD> getCities(String query) async {
     try {
       return await services.sendHttpRequest(
@@ -91,10 +104,11 @@ class DashboardRepo {
     try {
       return await services.sendHttpRequest0(
           url: AppUrls.topPicks, method: HttpMethod.get, useToken: true);
-    } catch (e) {
+      } catch (e) {
       rethrow;
     }
   }
+
   //filterallToure
 
   Future<MapSD> allFilterToure(Map<String, String> queryParams) async {
@@ -108,4 +122,5 @@ class DashboardRepo {
       rethrow;
     }
   }
+
 }

@@ -133,7 +133,7 @@ class ProfileBottomSheets {
                 children: [
                   Expanded(
                     child: AppButton(
-                      text: 'Cencel',
+                      text: 'Cancel',
                       onTap: () {
                         context.pop();
                       },

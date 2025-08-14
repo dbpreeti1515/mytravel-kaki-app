@@ -17,7 +17,7 @@ class BookingRepo {
     }
   }
 
-// for getting cencel orders
+// for getting Cancel orders
   Future<MapSD> getCancelOrders() async {
     try {
       return await services.sendHttpRequest0(

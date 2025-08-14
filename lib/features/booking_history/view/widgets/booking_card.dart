@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -6,7 +7,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 
 class BookingCard extends StatelessWidget {
-  final Map<String, String> booking;
+  final Map<String, dynamic> booking;
   final int selectedTab;
 
   const BookingCard(
@@ -159,8 +160,8 @@ class BookingCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.star,
-                              size: w * 0.045, color: AppColors.ornageColor),
+                          SvgPicture.asset(AppSvgs.rateIcon),
+                          SizedBox(width: w * 0.02),
                           AppTextPoppins(
                             text: "Rate Us",
                             fontSize: w * 0.035,
@@ -169,23 +170,19 @@ class BookingCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(width: w * 0.02),
-
-                      Row(
-                        children: [
-                          Icon(Icons.star,
-                              size: w * 0.045, color: AppColors.ornageColor),
-                          Icon(Icons.star,
-                              size: w * 0.045, color: AppColors.ornageColor),
-                          Icon(Icons.star,
-                              size: w * 0.045, color: AppColors.ornageColor),
-                          Icon(Icons.star,
-                              size: w * 0.045, color: AppColors.ornageColor),
-                          Icon(Icons.star,
-                              size: w * 0.045, color: AppColors.ornageColor),
-                        ],
+                      RatingBarIndicator(
+                        rating: booking['userRatingValue'] ?? 0,
+                        itemBuilder: (context, _) => SvgPicture.asset(
+                          AppSvgs.ratingIconStar,
+                          colorFilter: ColorFilter.mode(
+                              AppColors.ratingIcon, BlendMode.srcIn),
+                        ),
+                        itemSize: w * 0.05,
+                        itemCount: 5,
+                        itemPadding: EdgeInsets.all(w * .002),
+                        unratedColor:
+                            AppColors.grey.withAlpha((.3 * 255).round()),
                       ),
-                      // Add Rating widget here if required
                     ],
                   ),
                 ],

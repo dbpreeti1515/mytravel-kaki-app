@@ -9,7 +9,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 
 class BookingScreenBottomsheet {
-  static void showCencelOrderBottom(BuildContext context,
+  static void showCancelOrderBottom(BuildContext context,
       {required TextEditingController controller,
       required Function() proceedTap}) {
     var mq = MediaQuery.of(context).size;
