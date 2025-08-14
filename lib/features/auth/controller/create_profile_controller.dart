@@ -47,11 +47,6 @@ class CreateProfileController extends GetxController {
       "icon": AppSvgs.culture
     },
     {
-      "title": PreferenceEnum.sightseeing.name,
-      "id": "6870e30d21132b4d152a9f34",
-      "icon": AppSvgs.sightseeing
-    },
-    {
       "title": PreferenceEnum.luxury.name,
       "id": "6889c248761ac2ba362ae6c4",
       "icon": AppSvgs.luxury
