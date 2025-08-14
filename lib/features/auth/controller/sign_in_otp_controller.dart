@@ -37,19 +37,26 @@ class SignInOtpController extends GetxController {
       "email": email,
       "otp": otpController.text,
     };
+
+    print("------------Function is here");
     try {
       final value = await authRepo.otpVerify(body);
-
       final verifyOtpModel = VerifyOtpModel.fromJson(value);
       final userData = verifyOtpModel.data;
+
+      print("------------Function is in try block");
+
       if (verifyOtpModel.status == true && userData != null) {
+        print("------------IF CONDITION IS TRUE --- verifyOtpModel.status == true && userData != null");
         // ✅ Success
-        log("Otp Verification Success");
-        log("User Email: ${userData.email}");
-        log("Data: ${verifyOtpModel.data?.toJson()}");
+        print("Otp Verification Success");
+        print("User Email: ${userData.email}");
+        print("Data: ${verifyOtpModel.data?.toJson()}");
+
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
         await prefs.setIsLoggedIn(true);
+
         if (userData.isFormComplete == true) {
           context.goNamed(RouteConstants.bottomNavBar);
         } else {
@@ -60,6 +67,7 @@ class SignInOtpController extends GetxController {
 
         clearControllers();
       } else {
+        ("------------Function is in else condition ");
         Fluttertoast.showToast(
           msg: verifyOtpModel.message ?? "Invalid OTP",
           toastLength: Toast.LENGTH_SHORT,
@@ -77,7 +85,7 @@ class SignInOtpController extends GetxController {
       //   backgroundColor: AppColors.redColor,
       //   textColor: AppColors.white,
       // );
-      log("❌ Exception in signin: $e $stackTrace");
+      print("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();
     }

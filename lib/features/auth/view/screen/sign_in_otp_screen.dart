@@ -12,6 +12,8 @@ import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
+import '../../../../utils/components/routes/routes_const.dart';
+
 class SignInOtpScreen extends StatelessWidget {
   final String email;
   const SignInOtpScreen({super.key, required this.email});
@@ -36,7 +38,7 @@ class SignInOtpScreen extends StatelessWidget {
             left: width * 0.07,
             child: GestureDetector(
                 onTap: () {
-                  context.pop();
+                  context.go(AppRoutes.signInScreen);
                 },
                 child: SvgPicture.asset(AppSvgs.back_icon,
                     colorFilter:
@@ -91,10 +93,11 @@ class SignInOtpScreen extends StatelessWidget {
                     ),
                     AppTextPoppins(
                       text:
-                          'We sent your code to youremail@gmial.com, go ahead and enter it below.',
+                          'We sent your code to $email, go ahead and enter it below.',
                       fontSize: AppSizer.fontSize14,
                       color: Colors.black45,
                       fontWeight: FontWeight.w500,
+                      maxLines: 4,
                     ),
                     SizedBox(height: 30),
                     // OTP Field with Pinput

@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -35,9 +36,13 @@ class SignupController extends GetxController {
   Future<void> signUpUser(BuildContext context) async {
     context.loaderOverlay.show();
 
+    final String token = await FirebaseMessaging.instance.getToken() ?? '';
+
+    log("-------------------------Device Token: $token  \n  email ${emailController.text}");
+
     final body = {
       "email": emailController.text.trim(),
-      "deviceToken": "x",
+      "deviceToken": token,
     };
 
     try {

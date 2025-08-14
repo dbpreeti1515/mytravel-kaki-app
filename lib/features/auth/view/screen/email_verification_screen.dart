@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/email_verification_screen_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:pinput/pinput.dart'; // Import the Pinput package
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -37,7 +38,7 @@ class EmailVerificationScreen extends StatelessWidget {
             left: width * 0.07,
             child: GestureDetector(
                 onTap: () {
-                  context.pop();
+                  context.go(AppRoutes.signInScreen);
                 },
                 child:
                     SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),

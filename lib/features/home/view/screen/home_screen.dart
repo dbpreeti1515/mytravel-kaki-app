@@ -143,9 +143,13 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: height * 0.02),
 
                     /// Horizontal Scroll Section
-                    Obx(() => controller.isPopularTourLoading.value
-                        ? buildPopularTourShimmer(height, width, controller)
-                        : buildPopularTourList(height, width, controller)),
+                    Obx(() {
+                      return controller.isPopularTourLoading.value
+                          ? buildPopularTourShimmer(height, width, controller)
+                          : controller.popularTours.isEmpty
+                              ? buildEmptyTour(width, height)
+                              : buildPopularTourList(height, width, controller);
+                    }),
 
                     SizedBox(height: height * 0.03),
 

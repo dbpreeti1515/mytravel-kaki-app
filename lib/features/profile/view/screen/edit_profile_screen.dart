@@ -91,8 +91,7 @@ class EditProfileScreen extends StatelessWidget {
                 AppButton(
                   text: 'Save',
                   onTap: () {
-                    print(
-                        "name---------------  ${controller.nameController.text}");
+                    print("name---------------  ${controller.nameController.text}");
                     controller.profileUpdate(context);
                   },
                   buttonColor: AppColors.primary,

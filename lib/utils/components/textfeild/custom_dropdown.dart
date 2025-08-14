@@ -39,14 +39,21 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
       validator: widget.validator,
       builder: (FormFieldState<String> field) {
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            AppTextPoppins(
+              text: widget.title ?? "",
+              fontWeight: FontWeight.w500,
+              fontSize: AppSizer.width * 0.036,
+            ),
+            const SizedBox(height: 6),
             Obx(() => AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeInOut,
                   decoration: BoxDecoration(
                     color: AppColors.white,
                     borderRadius: BorderRadius.circular(mq.width * .035),
-                    border: Border.all(color: AppColors.textGrey),
+                    border: Border.all(color: AppColors.grey),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -63,8 +70,7 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               AppTextPoppins(
-                                text: widget
-                                        .controller.valueSelected.value.isEmpty
+                                text: widget.controller.valueSelected.value.isEmpty
                                     ? widget.hintText
                                     : widget.controller.valueSelected.value,
                                 color: AppColors.black,

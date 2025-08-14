@@ -6,9 +6,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../../utils/components/image/app_cache_image.dart';
 import '../../../../utils/components/text/app_text.dart';
+import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../home/controller/home_controller.dart';
@@ -89,7 +92,7 @@ Widget buildCategoryList(double width, HomeController controller) {
               return Row(
                 children: [
                   Container(
-                    height: AppRes.height * 0.04,
+                    height: AppRes.height * 0.045,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
                       color: item.activate ?? false
@@ -298,6 +301,56 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
           id: discoverTour.id,
         );
       },
+    ),
+  );
+}
+
+Widget buildEmptyTour(double height, double width) {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+    child: Container(
+      width: width,
+      height: height * 0.6,
+      margin: const EdgeInsets.only(bottom: 18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withAlpha((0.05 * 255).round()),
+            blurRadius: 12,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// Image
+          ClipRRect(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+            child: Image.asset(  AppImages.dummyPlaceOne,
+              width: width,
+              height: 160,
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppTextPoppins(
+                  text: "OOPS! No Tours Found",
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }

@@ -41,7 +41,11 @@ class EmailVerificationScreenController extends GetxController {
       final value = await authRepo.otpVerify(body);
       final verifyOtpModel = VerifyOtpModel.fromJson(value);
       final userData = verifyOtpModel.data;
+
+      log("------------Function is here");
+
       if (verifyOtpModel.status == true && userData != null) {
+        log("------------IF CONDITION IS TRUE --- verifyOtpModel.status == true && userData != null");
         // ✅ Success
         log("Otp Verification Success");
         log("User Email: ${userData.email}");
@@ -56,9 +60,9 @@ class EmailVerificationScreenController extends GetxController {
         } else {
           context.pushNamed(RouteConstants.basicInfoScreen);
         }
-
         clearControllers();
       } else {
+        log("------------Function is in else condition ");
         Fluttertoast.showToast(
           msg: verifyOtpModel.message ?? "Invalid OTP",
           toastLength: Toast.LENGTH_SHORT,
@@ -69,13 +73,6 @@ class EmailVerificationScreenController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $stackTrace",
-      //   toastLength: Toast.LENGTH_LONG,
-      //   gravity: ToastGravity.BOTTOM,
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: AppColors.white,
-      // );
       log("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();

@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/storage_utility.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/app_routes.dart';
@@ -7,6 +8,25 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 
+import 'features/notification/services/notification_services.dart';
+
+// Notification
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  final notificationService = NotificationService();
+  notificationService.showNotification(message.data);
+  print("Background Message: ${message.data}");
+  final context = navigatorKey.currentContext;
+  if (context != null) {
+    // context.push(AppRoutes.NOTIFICATION_SCREEN);
+  }
+}
+
+
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
@@ -14,7 +34,14 @@ void main() async {
   } catch (e) {
     print('🔥 Firebase init error: $e');
   }
+
   await AppLocalStorage.init('myBucket');
+
+  // Initializing notifications
+  final notificationService = NotificationService();
+  await notificationService.initialize();
+  notificationService.getToken();
+
   runApp(const MyApp());
 }
 
@@ -59,6 +86,7 @@ class MyApp extends StatelessWidget {
           routeInformationParser: AppRouter.router.routeInformationParser,
           routerDelegate: AppRouter.router.routerDelegate,
           routeInformationProvider: AppRouter.router.routeInformationProvider,
+          key: navigatorKey,  // For deep linking
 
           //----------------------------------------------Set Up---------------------------
           title: 'MyTravelKaki',
