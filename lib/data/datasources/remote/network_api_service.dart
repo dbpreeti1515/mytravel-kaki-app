@@ -350,8 +350,6 @@ class NetworkApiServices {
     if (headers == null && useToken) {
       requestHeaders =
           await UserPreferences().getHeader(); // from local storage
-
-
     }
 
     print('📦 Final Headers: $requestHeaders');
@@ -390,6 +388,7 @@ class NetworkApiServices {
         request = multipartRequest;
       } else {
         print('📤 Preparing JSON Request...');
+        print("abhi------ $uri");
         final httpRequest = http.Request(method.name, uri)
           ..headers.addAll(requestHeaders);
 

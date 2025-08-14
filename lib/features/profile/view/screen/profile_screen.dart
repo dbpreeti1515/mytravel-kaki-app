@@ -6,8 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/preference_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import '../../../../utils/components/text/app_text.dart';
@@ -21,6 +23,9 @@ class ProfileScreen extends StatelessWidget {
   final ProfileController profileController = Get.put(ProfileController());
   final NotificationScreenController notificationScreenController =
       Get.put(NotificationScreenController());
+
+  final PreferenceScreenController preferenceScreenController =
+      Get.put(PreferenceScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +42,9 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.filterIcon,
           label: "Travel Preferences",
           onTap: () {
-            context.pushNamed(RouteConstants.editPreference);
+            preferenceScreenController.getPreferences(context);
+            // context.goNamed(RouteConstants.editPreference);
           }),
-      ProfileItemModel(
-          icon: AppSvgs.cardIcon, label: "Saved Cards", onTap: () {}),
       ProfileItemModel(
           icon: AppSvgs.notificationOutlineIcon,
           label: "Notifications",
@@ -179,7 +183,7 @@ class ProfileHeader extends StatelessWidget {
         SizedBox(height: height * 0.02),
         Obx(() {
           final user = controller.userData.value;
-          final profileUrl = user?.profilePhoto;
+          // final profileUrl = user?.profilePhoto;
 
           return Stack(
             children: [
@@ -196,14 +200,28 @@ class ProfileHeader extends StatelessWidget {
                 child: CircleAvatar(
                   radius: 50,
                   backgroundColor: Colors.white,
-                  child: CircleAvatar(
-                    radius: 45,
-                    backgroundImage: controller.pickedImage != null
-                        ? FileImage(File(controller.profileImagePath.value))
-                        : (profileUrl != null && profileUrl.isNotEmpty
-                                ? NetworkImage(profileUrl)
-                                : AssetImage(AppImages.dummyImage))
-                            as ImageProvider<Object>?,
+                  child: ClipOval(
+                    child: controller.pickedImage != null
+                        ? Image.file(
+                            File(controller.profileImagePath.value),
+                            width: 90,
+                            height: 90,
+                            fit: BoxFit.cover,
+                          )
+                        : (user?.profilePhoto != null &&
+                                user!.profilePhoto!.isNotEmpty
+                            ? CacheImage(
+                                image: user.profilePhoto.toString(),
+                                width: 90,
+                                height: 90,
+                                fit: BoxFit.cover,
+                              )
+                            : Image.asset(
+                                AppImages.dummyImage,
+                                width: 90,
+                                height: 90,
+                                fit: BoxFit.cover,
+                              )),
                   ),
                 ),
               ),

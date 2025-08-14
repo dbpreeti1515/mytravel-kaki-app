@@ -5,6 +5,7 @@ import 'package:my_travel_kaki_app/features/booking_history/controller/booking_h
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_card.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 
 class BookingHistoryScreen extends StatelessWidget {
@@ -17,7 +18,7 @@ class BookingHistoryScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-    // Trigger API after widget builds (safe context usage)
+    // ✅ Fetch only Active Orders initially
     Future.microtask(() {
       controller.fetchActiveOrders(context);
     });
@@ -27,7 +28,7 @@ class BookingHistoryScreen extends StatelessWidget {
         title: Center(
           child: AppTextPoppins(
             text: AppText.bookingHistory,
-            fontSize: 18,
+            fontSize: AppSizer.fontSize18,
             fontWeight: FontWeight.w600,
             color: AppColors.black,
           ),
@@ -40,6 +41,8 @@ class BookingHistoryScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: height * 0.02),
+
+            // 🔹 Tabs
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -52,6 +55,8 @@ class BookingHistoryScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: height * 0.025),
+
+            // 🔹 Booking List
             Obx(() {
               final list = controller.currentList;
               if (list.isEmpty) {
@@ -70,22 +75,20 @@ class BookingHistoryScreen extends StatelessWidget {
 
               return Column(
                 children: list.map((booking) {
+                  final orderId = booking['id']?.toString() ?? '';
+                  final tourId = booking['tourId']?.toString() ?? '';
+
                   return GestureDetector(
                     onTap: () {
-                      final orderId = booking['id']; // 👈 Extract order ID
-                      final tourId = booking['tourId']; // 👈 Extract tour ID
-
-                      if (orderId != null &&
-                          orderId.isNotEmpty &&
-                          tourId != null &&
-                          tourId.isNotEmpty) {
+                      if (orderId.isNotEmpty && tourId.isNotEmpty) {
                         controller.fetchBookingDetails(
                             context, orderId, tourId);
-                        print(
-                            "------------------------------------------------------${tourId}");
                       } else {
                         Fluttertoast.showToast(
-                            msg: "Order ID or Tour ID not available.");
+                          msg: "Order ID or Tour ID not available.",
+                          backgroundColor: AppColors.redColor,
+                          textColor: Colors.white,
+                        );
                       }
                     },
                     child: BookingCard(
@@ -128,16 +131,13 @@ class BookingTabItem extends StatelessWidget {
         onTap: () {
           controller.changeTab(index);
 
-          if (index == 0 && controller.completedList.isEmpty) {
-            controller.fetchActiveOrders(context); // Active tab
-          }
-
-          if (index == 1 && controller.completedList.isEmpty) {
-            controller.fetchCompletedOrders(context); // Completed tab
-          }
-
-          if (index == 2 && controller.canceledList.isEmpty) {
-            controller.fetchCancelledOrders(context); // Canceled tab
+          // ✅ Correct API Calls for Tabs
+          if (index == 0 && controller.bookedList.isEmpty) {
+            controller.fetchActiveOrders(context);
+          } else if (index == 1 && controller.completedList.isEmpty) {
+            controller.fetchCompletedOrders(context);
+          } else if (index == 2 && controller.canceledList.isEmpty) {
+            controller.fetchCancelledOrders(context);
           }
         },
         child: Container(
@@ -146,18 +146,16 @@ class BookingTabItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: isSelected ? AppColors.primary : Colors.white,
             borderRadius: BorderRadius.circular(80),
-            border: Border.all(color: AppColors.textGrey.withOpacity(0.1)),
+            border: Border.all(
+                color: AppColors.textGrey.withAlpha((0.1 * 255).round())),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AppTextPoppins(
-                text: label,
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                color: isSelected ? Colors.white : Colors.black,
-              ),
-            ],
+          child: Center(
+            child: AppTextPoppins(
+              text: label,
+              fontSize: AppSizer.fontSize13,
+              fontWeight: FontWeight.w500,
+              color: isSelected ? AppColors.white : AppColors.black,
+            ),
           ),
         ),
       );

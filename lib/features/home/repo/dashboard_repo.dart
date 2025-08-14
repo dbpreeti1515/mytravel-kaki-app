@@ -68,7 +68,7 @@ class DashboardRepo {
         url: AppUrls.addAndUpdateCart,
         method: HttpMethod.post,
         body: body,
-        useToken: true, // ✅ You're manually passing the token
+        useToken: true,
       );
     } catch (e) {
       rethrow;
@@ -83,8 +83,30 @@ class DashboardRepo {
         body: body,
         useToken: true, // ✅ You're manually passing the token
       );
+      } catch (e) {
+      rethrow;
+    }
+  }
+  
+  Future<MapSD> getCities(String query) async {
+    try {
+      return await services.sendHttpRequest(
+          url: AppUrls.getAllCities,
+          method: HttpMethod.get,
+          queryParams: {"search": query},
+          includeHeaders: true);
     } catch (e) {
       rethrow;
     }
   }
+
+  Future<MapSD> getTopPicks() async {
+    try {
+      return await services.sendHttpRequest0(
+          url: AppUrls.topPicks, method: HttpMethod.get, useToken: true);
+      } catch (e) {
+      rethrow;
+    }
+  }
+    
 }

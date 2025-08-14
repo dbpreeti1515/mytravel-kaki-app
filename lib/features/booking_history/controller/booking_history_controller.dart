@@ -22,9 +22,11 @@ class BookingHistoryController extends GetxController {
   final selectedTab = 0.obs;
   var rating = 0.0.obs;
 
-  final bookedList = <Map<String, String>>[].obs;
-  final completedList = <Map<String, String>>[].obs;
-  final canceledList = <Map<String, String>>[].obs;
+  // ✅ Use dynamic so we can store Strings, doubles, ints, etc.
+  final bookedList = <Map<String, dynamic>>[].obs;
+  final completedList = <Map<String, dynamic>>[].obs;
+  final canceledList = <Map<String, dynamic>>[].obs;
+
   final bookingDetail = Rxn<BookingDetailsData>();
   final RxString selectedTourId = ''.obs;
   final RxString selectedId = ''.obs;
@@ -37,8 +39,6 @@ class BookingHistoryController extends GetxController {
   TextEditingController feedbackController = TextEditingController();
   TextEditingController cancelOrderController = TextEditingController();
 
-  // void selectRating(int rating) => selectedRating.value = rating;
-
   void toggleExpanded() => isExpanded.toggle();
 
   void toggleExpansion(int index) {
@@ -47,12 +47,12 @@ class BookingHistoryController extends GetxController {
 
   // ------------------- Guest Card -------------------
   final RxList<bool> isExpandedList = <bool>[true, false, false].obs;
-  final List<TextEditingController> nameControllers =
-      List.generate(3, (_) => TextEditingController(text: "Kevin Khoo"));
-  final List<TextEditingController> passportControllers =
-      List.generate(3, (_) => TextEditingController(text: "J89563356"));
-  final List<TextEditingController> ageControllers =
-      List.generate(3, (_) => TextEditingController(text: "27"));
+  // final List<TextEditingController> nameControllers =
+  //     List.generate(3, (_) => TextEditingController());
+  // final List<TextEditingController> passportControllers =
+  //     List.generate(3, (_) => TextEditingController());
+  // final List<TextEditingController> ageControllers =
+  //     List.generate(3, (_) => TextEditingController());
 
   void toggleGuestCardExpansion(int index) {
     isExpandedList[index] = !isExpandedList[index];
@@ -111,11 +111,6 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching bookings: $e");
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -162,11 +157,6 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching cancelled orders: $e");
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -195,7 +185,7 @@ class BookingHistoryController extends GetxController {
             'reviews': (order.numberOfUsersRated ?? 0).toString(),
             'date': '',
             'guests': '',
-            'policy': 'You rated this trip: ${order.userRating ?? '-'} ★',
+            'userRatingValue': (order.userRating ?? 0).toDouble(), // ✅ numeric
             'total': '\$0',
           };
         }).toList();
@@ -211,11 +201,6 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching completed orders: $e");
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -228,13 +213,12 @@ class BookingHistoryController extends GetxController {
       context.loaderOverlay.show();
       final response = await bookingRepo.getOrderDetail(orderId);
       final bookingData = BookingDetailsModel.fromJson(response);
-
+      context.pushNamed(RouteConstants.bookingDetails);
       if (bookingData.status == true && bookingData.data != null) {
         bookingDetail.value = bookingData.data;
         selectedTourId.value = tourId;
         selectedId.value = orderId;
 
-        /// 👇 Extract userReview if available
         final review = bookingData.data?.userReview;
         if (review != null) {
           existingRating = RxInt(review.rating ?? 0);
@@ -243,8 +227,6 @@ class BookingHistoryController extends GetxController {
           existingRating = null;
           existingReview = null;
         }
-
-        context.pushNamed(RouteConstants.bookingDetails);
       } else {
         Fluttertoast.showToast(
           msg: bookingData.message ?? 'Something went wrong',
@@ -252,14 +234,12 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching booking details: $e");
-      // Fluttertoast.showToast(msg: "Error: $e");
     } finally {
       context.loaderOverlay.hide();
     }
   }
 
-//-------------------for posting a rating and review--------------------
-
+  // ------------------- Post Rating & Review --------------------
   Future<void> postRatingAndReview(
       BuildContext context, String tourId, String orderId) async {
     final body = {
@@ -271,16 +251,15 @@ class BookingHistoryController extends GetxController {
     try {
       context.loaderOverlay.show();
 
-      // Submit the rating and review
       final response = await bookingRepo.reviewAndRating(body);
 
       if (response['status'] == true) {
-        // Review submitted successfully, now fetch updated booking details
-
-        // Show success message and reset UI state
         BookingScreenBottomsheet.submitReviewAndRating(context,
             onTap: () async {
           await fetchBookingDetails(context, orderId, tourId);
+          // fetchActiveOrders(context);
+          // fetchCompletedOrders(context);
+          // context.goNamed(RouteConstants.bottomNavBar, extra: {'index': 2});
           context.pop();
         });
 
@@ -306,7 +285,7 @@ class BookingHistoryController extends GetxController {
     }
   }
 
-// for cancel the order
+  // ------------------- Cancel Order --------------------
   Future<void> cancelBookedOrder(BuildContext context, String tourId) async {
     final body = {
       "reason": cancelOrderController.text.isEmpty
@@ -319,15 +298,11 @@ class BookingHistoryController extends GetxController {
 
       AppUrls.cancelBookedOrder(tourId);
       final response = await bookingRepo.cancelOrder(body);
-      print("-------------------------------${selectedId.value}");
 
       if (response['status'] == true) {
-        // Handle success
         fetchActiveOrders(context);
         context.goNamed(RouteConstants.bottomNavBar, extra: {'index': 2});
-        // BookingScreenBottomsheet.showAutoCloseBottomSheet(context);
       } else {
-        // Handle failure
         print("❌ Failed to cancel booking: ${response['message']}");
       }
     } catch (e) {
@@ -339,7 +314,7 @@ class BookingHistoryController extends GetxController {
   }
 
   // ------------------- Helpers --------------------
-  List<Map<String, String>> get currentList {
+  List<Map<String, dynamic>> get currentList {
     switch (selectedTab.value) {
       case 1:
         return completedList;
