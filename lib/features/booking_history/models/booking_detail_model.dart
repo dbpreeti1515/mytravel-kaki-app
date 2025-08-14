@@ -95,14 +95,14 @@ class Guest {
   Guest({this.name, this.passportNumber, this.age});
 
   Guest.fromJson(Map<String, dynamic> json) {
-    name = json['name'];
+    name = json['guestName'];
     passportNumber = json['passportNumber'];
     age = json['age'];
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'name': name,
+      'guestName': name,
       'passportNumber': passportNumber,
       'age': age,
     };

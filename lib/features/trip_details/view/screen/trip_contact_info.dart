@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_contact_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/get_booking_cart_model.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/contatc_info_card.dart';
@@ -23,6 +24,7 @@ class TripContactInfoScreen extends StatefulWidget {
 
 class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   final TripContactController controller = Get.put(TripContactController());
+  final profileController = Get.find<ProfileController>();
 
   @override
   void initState() {
@@ -36,6 +38,8 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+
+    final user = profileController.userData.value;
 
     // controller.getTourDetails("123");
 
@@ -146,16 +150,16 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         buildInputField(context, "Name",
-                            TextEditingController(text: "Kevin Khoo")),
+                            TextEditingController(text: user?.name ?? "")),
                         SizedBox(height: height * 0.015),
                         buildInputField(
                             context,
                             "Email",
                             TextEditingController(
-                                text: "kevin_khoo@gmail.com")),
+                                text: user?.email ?? ""),),
                         SizedBox(height: height * 0.015),
-                        buildInputField(context, "Password Number",
-                            TextEditingController(text: "J89563356"),
+                        buildInputField(context, "Passport Number",
+                            TextEditingController(text: user?.passportNumber ?? ""),
                             keyboardType: TextInputType.number),
                         SizedBox(height: height * 0.015),
                       ],
@@ -224,6 +228,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                   CustomeButton(
                     text: "Next",
                     onPressed: () {
+                      controller.addGuestAndUpdateCart(context);
                       controller.guests.forEach((guest) {
                         print(
                             'Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');

@@ -18,7 +18,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 class EditProfileController extends GetxController {
   // ---------------------- State ---------------------
 
-  final userData = Rxn<UserProfileData>();
+  final userProfile = Rxn<UserProfileData>();
 
   RxBool isLoading = false.obs;
   final selectedNationality = ''.obs;
@@ -59,6 +59,7 @@ class EditProfileController extends GetxController {
 
       if (userData.status == true && userData.data != null) {
         final profile = userData.data!;
+        userProfile.value = userData.data!;
         nameController.text = profile.name ?? '';
         emailController.text = profile.email ?? '';
         addressController.text = profile.address ?? '';

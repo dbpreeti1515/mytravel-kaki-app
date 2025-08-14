@@ -19,53 +19,21 @@ import '../../../../utils/components/shimmer/app_text_shimmer.dart';
 import '../../controller/trip_controller.dart';
 import '../widgets/ride_icon_line_text.dart';
 
-class TripDetailsScreen extends StatefulWidget {
+class TripDetailsScreen extends StatelessWidget {
   TripDetailsScreen({super.key, required this.tripId});
 
   final String tripId;
 
-  @override
-  State<TripDetailsScreen> createState() => _TripDetailsScreenState();
-}
-
-class _TripDetailsScreenState extends State<TripDetailsScreen> {
-  final PageController _imageViewController = PageController();
-  int _currentPage = 0;
-  int _selectedIndex = 0;
-  late PageController _pageController;
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController(initialPage: _selectedIndex);
-    tripController.tripId.value = widget.tripId;
-    tripController.getTourDetails(context);
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    _imageViewController.dispose();
-    super.dispose();
-  }
-
-  void _onTabTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-    // Animate the page view to the selected tab
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-  }
-
+  // @override
   TripController tripController = Get.put(TripController());
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+
+    tripController.tripId.value = tripId;
+    tripController.getTourDetails(context);
 
     // log("-------------------tripId : ${tripController.tripId.value} = ${widget.tripId}");
     return Scaffold(
@@ -91,11 +59,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                     height: 340,
                                     width: double.infinity,
                                     child: PageView.builder(
-                                      controller: _imageViewController,
+                                      controller: tripController.imageViewController,
                                       onPageChanged: (index) {
-                                        setState(() {
-                                          _currentPage = index;
-                                        });
+                                        tripController.currentPage.value = index;
                                       },
                                       itemCount: tripController
                                           .tourDetail.value.images!.length,
@@ -159,19 +125,21 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 children: List.generate(
                                   tripController
                                       .tourDetail.value.images!.length,
-                                  (index) => AnimatedContainer(
-                                    duration: const Duration(milliseconds: 300),
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 4),
-                                    width: _currentPage == index ? 12 : 8,
-                                    height: _currentPage == index ? 12 : 8,
-                                    decoration: BoxDecoration(
-                                      color: _currentPage == index
-                                          ? Colors.white
-                                          : Colors.grey[400],
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
+                                      (index) => Obx(
+                                        () => AnimatedContainer(
+                                          duration: const Duration(milliseconds: 300),
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 4),
+                                          width: tripController.currentPage.value == index ? 12 : 8,
+                                          height: tripController.currentPage.value == index ? 12 : 8,
+                                          decoration: BoxDecoration(
+                                            color: tripController.currentPage.value == index
+                                                ? Colors.white
+                                                : Colors.grey[400],
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                      ),
                                 ),
                               ),
                             ),
@@ -263,7 +231,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 fontFamily: 'Inter',
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
-                                color: const Color(0xFF727272),
+                                color: AppColors.textGrey1,
                                 height: 1.3,
                               ),
                             ),
@@ -294,9 +262,11 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(
                     horizontal: 20.0, vertical: 16.0),
-                child: CustomTabBar(
-                  selectedIndex: _selectedIndex,
-                  onTap: _onTabTapped,
+                child: Obx(
+                  () => CustomTabBar(
+                    selectedIndex: tripController.selectedIndex.value,
+                    onTap: tripController.onTabTapped,
+                  ),
                 ),
               ),
 
@@ -304,14 +274,12 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                   ? Column(
                       children: [
                         SizedBox(
-                          height: height * 2,
+                          height: height * 0.8,
                           child: PageView(
                             physics: NeverScrollableScrollPhysics(),
-                            controller: _pageController,
+                            controller: tripController.pageController,
                             onPageChanged: (index) {
-                              setState(() {
-                                _selectedIndex = index;
-                              });
+                              tripController.selectedIndex.value = index;
                             },
                             children: [
                               const AboutTabView(),
@@ -342,73 +310,75 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Obx(() {
-        return !tripController.isDetailFetched.value
-            ? Container(
-                padding: EdgeInsets.symmetric(
-                    horizontal: width * 0.04, vertical: height * 0.01),
-                height: height * 0.1,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            AppTextPoppins(
-                              text: "From ",
-                              fontSize: AppSizer.fontSize12,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.textGrey,
-                            ),
-                            AppTextPoppins(
-                              text:
-                                  "\$${tripController.tourDetail.value.price!}",
-                              fontSize: AppSizer.fontSize12,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.textGrey,
-                              textDecoration: TextDecoration.lineThrough,
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            AppTextPoppins(
-                              text:
-                                  "\$${tripController.tourDetail.value.discountedPrice!}",
-                              fontSize: AppSizer.fontSize16,
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            AppTextPoppins(
-                              text: " per person",
-                              fontSize: AppSizer.fontSize12,
-                              color: AppColors.textGrey,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    CustomeButton(
-                      text: "Book Now!",
-                      onPressed: () {
-                        tripController.addAndUpdateCart(widget.tripId, context);
-                        log("---------------------navigate to contact screen : ${widget.tripId}");
-                      },
-                      buttonWidth: 30,
-                      verticalPadding: 1,
-                      horizontalPadding: width * 0.1,
-                      borderRadius: width * 0.2,
-                    ),
-                  ],
-                ),
-              )
-            : SizedBox();
-      }),
+      bottomNavigationBar: SafeArea(
+        child: Obx(() {
+          return !tripController.isDetailFetched.value
+              ? Container(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.04, vertical: height * 0.01),
+                  height: height * 0.1,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              AppTextPoppins(
+                                text: "From ",
+                                fontSize: AppSizer.fontSize12,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.textGrey,
+                              ),
+                              AppTextPoppins(
+                                text:
+                                    "\$${tripController.tourDetail.value.price!}",
+                                fontSize: AppSizer.fontSize12,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.textGrey,
+                                textDecoration: TextDecoration.lineThrough,
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              AppTextPoppins(
+                                text:
+                                    "\$${tripController.tourDetail.value.discountedPrice!}",
+                                fontSize: AppSizer.fontSize16,
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              AppTextPoppins(
+                                text: " per person",
+                                fontSize: AppSizer.fontSize12,
+                                color: AppColors.textGrey,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      CustomeButton(
+                        text: "Book Now!",
+                        onPressed: () {
+                          tripController.addAndUpdateCart(tripId, context);
+                          log("---------------------navigate to contact screen : $tripId");
+                        },
+                        buttonWidth: 30,
+                        verticalPadding: 1,
+                        horizontalPadding: width * 0.1,
+                        borderRadius: width * 0.2,
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox();
+        }),
+      ),
     );
   }
 
@@ -523,12 +493,12 @@ class _AboutTabViewState extends State<AboutTabView> {
   final TextStyle headTextStyle = const TextStyle(
       fontWeight: FontWeight.w600,
       fontSize: 16,
-      color: Color(0xFF3F3F3F),
+      color: AppColors.shadeBlack,
       height: 24.0 / 16.0);
   final TextStyle subTextStyle = const TextStyle(
       fontWeight: FontWeight.w400,
       fontSize: 14,
-      color: Color(0xFF727272),
+      color: AppColors.textGrey1,
       height: 20.0 / 14.0);
 
   @override
@@ -613,7 +583,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                           Text(
                             'Language',
                             style: const TextStyle(
-                              color: Color(0xFF3F3F3F),
+                              color: AppColors.shadeBlack,
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
                             ),
@@ -641,7 +611,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                             fontWeight: FontWeight.w500,
                             fontSize: 18,
                             height: 24 / 18,
-                            color: Color(0xFF3F3F3F),
+                            color: AppColors.shadeBlack,
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -686,7 +656,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                       fontWeight: FontWeight.w400,
                                       fontSize: 14,
                                       height: 20 / 14,
-                                      color: Color(0xFF727272),
+                                      color: AppColors.textGrey1,
                                     ),
                                   ),
                                 ),
@@ -740,7 +710,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                       fontWeight: FontWeight.w400,
                                       fontSize: 14,
                                       height: 20 / 14,
-                                      color: Color(0xFF727272),
+                                      color: AppColors.textGrey1,
                                     ),
                                   ),
                                 ),
@@ -984,13 +954,13 @@ class ItineraryDayCard extends StatelessWidget {
                         style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF3F3F3F)),
+                            color: AppColors.shadeBlack),
                       ),
                       const SizedBox(width: 16),
                       Text(
                         title,
                         style: const TextStyle(
-                            fontSize: 16, color: Color(0xFF727272)),
+                            fontSize: 16, color: AppColors.textGrey1),
                       ),
                     ],
                   ),
@@ -999,7 +969,7 @@ class ItineraryDayCard extends StatelessWidget {
                         isExpanded.value = !isExpanded.value;
                       },
                       child: Icon(Icons.keyboard_arrow_down,
-                          color: Color(0xFF727272))),
+                          color: AppColors.textGrey1)),
                 ],
               ),
             )
@@ -1029,13 +999,13 @@ class ItineraryDayCard extends StatelessWidget {
                             style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF3F3F3F)),
+                                color: AppColors.shadeBlack),
                           ),
                           const SizedBox(width: 16),
                           Text(
                             title,
                             style: const TextStyle(
-                                fontSize: 16, color: Color(0xFF727272)),
+                                fontSize: 16, color: AppColors.textGrey1),
                           ),
                         ],
                       ),
@@ -1044,7 +1014,7 @@ class ItineraryDayCard extends StatelessWidget {
                           isExpanded.value = !isExpanded.value;
                         },
                         child: const Icon(Icons.keyboard_arrow_up,
-                            color: Color(0xFF727272)),
+                            color: AppColors.textGrey1),
                       ),
                     ],
                   ),
@@ -1108,7 +1078,7 @@ class ReviewsTabView extends StatelessWidget {
           style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF3F3F3F)),
+              color: AppColors.shadeBlack),
         ),
         const SizedBox(height: 16),
         // This is a "Details card"
@@ -1160,7 +1130,7 @@ class ReviewsTabView extends StatelessWidget {
                       numberOfUsersRated > 1
                           ? "Based on $numberOfUsersRated  Reviews"
                           : 'Based on $numberOfUsersRated  Review',
-                      style: TextStyle(color: Color(0xFF727272), fontSize: 12)),
+                      style: TextStyle(color: AppColors.textGrey1, fontSize: 12)),
                 ],
               ),
             ],
@@ -1222,10 +1192,10 @@ Widget _buildReviewCard(Review review) {
                         style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
-                            color: Color(0xFF3F3F3F))),
+                            color: AppColors.shadeBlack)),
                     Text(review.addedAt!,
                         style:
-                            TextStyle(color: Color(0xFF727272), fontSize: 12)),
+                            TextStyle(color: AppColors.textGrey1, fontSize: 12)),
                   ],
                 ),
               ],
@@ -1238,7 +1208,7 @@ Widget _buildReviewCard(Review review) {
                     style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
-                        color: Color(0xFF3F3F3F))),
+                        color: AppColors.shadeBlack)),
               ],
             )
           ],
@@ -1249,7 +1219,7 @@ Widget _buildReviewCard(Review review) {
           style: const TextStyle(
               fontWeight: FontWeight.w400,
               fontSize: 14,
-              color: Color(0xFF727272),
+              color: AppColors.textGrey1,
               height: 20.0 / 14.0),
         ),
       ],
@@ -1277,7 +1247,7 @@ class ExperienceInclusions extends StatelessWidget {
                 fontWeight: FontWeight.w500,
                 fontSize: 18,
                 height: 24 / 18,
-                color: Color(0xFF3F3F3F),
+                color: AppColors.shadeBlack,
               ),
             ),
             const SizedBox(height: 16),
@@ -1331,7 +1301,7 @@ class ExperienceInclusions extends StatelessWidget {
                           fontWeight: FontWeight.w400,
                           fontSize: 14,
                           height: 20 / 14,
-                          color: Color(0xFF727272),
+                          color: AppColors.textGrey1,
                         ),
                       ),
                     ),
@@ -1387,7 +1357,7 @@ class ExperienceInclusions extends StatelessWidget {
                           fontWeight: FontWeight.w400,
                           fontSize: 14,
                           height: 20 / 14,
-                          color: Color(0xFF727272),
+                          color: AppColors.textGrey1,
                         ),
                       ),
                     ),
