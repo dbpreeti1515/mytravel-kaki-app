@@ -1,21 +1,17 @@
 // ignore_for_file: invalid_use_of_protected_member
 
 import 'dart:developer';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
-
-import '../../../../utils/components/image/app_cache_image.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../home/controller/home_controller.dart';
-import '../../../home/widgets/travel_experience_card.dart';
+import '../../../home/view/widgets/travel_experience_card.dart';
 
 Widget buildCategoryShimmer(double width, HomeController controller) {
   return SizedBox(
@@ -329,7 +325,8 @@ Widget buildEmptyTour(double height, double width) {
           /// Image
           ClipRRect(
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-            child: Image.asset(  AppImages.dummyPlaceOne,
+            child: Image.asset(
+              AppImages.dummyPlaceOne,
               width: width,
               height: 160,
               fit: BoxFit.cover,

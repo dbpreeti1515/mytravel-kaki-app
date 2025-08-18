@@ -38,7 +38,9 @@ class BasicInfoScreen extends StatelessWidget {
                 onTap: () {
                   context.pop();
                 },
-                child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                child: SvgPicture.asset(AppSvgs.back_icon,
+                    colorFilter:
+                        ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
           ),
           // Sign Up text positioned outside the white container
           Positioned(
@@ -90,7 +92,8 @@ class BasicInfoScreen extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.01),
                       AppTextPoppins(
-                          text: 'Share your essential information so we can customize your travel recommendations!',
+                          text:
+                              'Share your essential information so we can customize your travel recommendations!',
                           fontSize: AppSizer.fontSize12,
                           color: Colors.black54),
                       SizedBox(height: 30),
@@ -135,10 +138,12 @@ class BasicInfoScreen extends StatelessWidget {
                         colour: AppColors.primary,
                         onPressed: () {
                           print('pressed');
-                          print("name: ${controller.nameController.text} || dropdown: ${controller.genderController.valueSelected.value} || age ${controller.ageController.text}");
+                          print(
+                              "name: ${controller.nameController.text} || dropdown: ${controller.genderController.valueSelected.value} || age ${controller.ageController.text}");
                           if (formKey.currentState!.validate()) {
                             print("Continue pressed");
-                            context.pushNamed(RouteConstants.customTravelDetailScreen);
+                            context.pushNamed(
+                                RouteConstants.customTravelDetailScreen);
                           }
                           // Call OTP generation logic
                         },

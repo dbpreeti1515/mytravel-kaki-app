@@ -59,9 +59,11 @@ class TripDetailsScreen extends StatelessWidget {
                                     height: 340,
                                     width: double.infinity,
                                     child: PageView.builder(
-                                      controller: tripController.imageViewController,
+                                      controller:
+                                          tripController.imageViewController,
                                       onPageChanged: (index) {
-                                        tripController.currentPage.value = index;
+                                        tripController.currentPage.value =
+                                            index;
                                       },
                                       itemCount: tripController
                                           .tourDetail.value.images!.length,
@@ -125,21 +127,31 @@ class TripDetailsScreen extends StatelessWidget {
                                 children: List.generate(
                                   tripController
                                       .tourDetail.value.images!.length,
-                                      (index) => Obx(
-                                        () => AnimatedContainer(
-                                          duration: const Duration(milliseconds: 300),
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 4),
-                                          width: tripController.currentPage.value == index ? 12 : 8,
-                                          height: tripController.currentPage.value == index ? 12 : 8,
-                                          decoration: BoxDecoration(
-                                            color: tripController.currentPage.value == index
+                                  (index) => Obx(
+                                    () => AnimatedContainer(
+                                      duration:
+                                          const Duration(milliseconds: 300),
+                                      margin: const EdgeInsets.symmetric(
+                                          horizontal: 4),
+                                      width: tripController.currentPage.value ==
+                                              index
+                                          ? 12
+                                          : 8,
+                                      height:
+                                          tripController.currentPage.value ==
+                                                  index
+                                              ? 12
+                                              : 8,
+                                      decoration: BoxDecoration(
+                                        color:
+                                            tripController.currentPage.value ==
+                                                    index
                                                 ? Colors.white
                                                 : Colors.grey[400],
-                                            shape: BoxShape.circle,
-                                          ),
-                                        ),
+                                        shape: BoxShape.circle,
                                       ),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -912,21 +924,6 @@ class ItineraryDayCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var isExpanded = false.obs;
-
-    // final textArriveDetails = itinerary.description ?? "Description not available";
-    //
-    // final textPickupDetails = "Picking you up at 7:00 ";
-    // final textBusDetails = "Hop-on-hop-off bus tour starts at 8:00";
-    // final textLocation = "Louvre Museum at 12:00";
-    // final textLocation2 = "Eiffel Tower visit at 17:00 ";
-    // final textLocation3 = "Seine River and its bridges at 19:00";
-    // final textPickupDetails2 = "Picking you up at 21:00 ";
-    // final textTips =
-    //     "Tips: Lunch and dinner are not included and will be at your own expense.";
-    // final textDinner = "Our suggestion for dinner at 21:30";
-    // // final pickupDetails3 = "Picking you up at 23:30 ";
-    // // final arriveDetails = "Arrive at the hotel at 12:00";
-
     print("-------------------${itinerary.activities?[0].icon}");
     return Obx(() {
       return !isExpanded.value
@@ -1033,20 +1030,6 @@ class ItineraryDayCard extends StatelessWidget {
                       return RideIconLineText(activity!);
                     },
                   ),
-
-                  // RideIconLineText(textPickupDetails, AppSvgs.ic_card_ride),
-                  // RideIconLineText(textBusDetails, AppSvgs.ic_train_ride),
-                  // RideIconLineTextImage(textLocation, AppSvgs.ic_location_trip,
-                  //     "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
-                  // RideIconLineTextImage(textLocation2, AppSvgs.ic_location_trip,
-                  //     "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
-                  // RideIconLineTextImage(textLocation3, AppSvgs.ic_location_trip,
-                  //     "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"),
-                  // RideIconLineText(textPickupDetails2, AppSvgs.ic_card_ride),
-                  // RideIconLineText(textTips, AppSvgs.ic_info),
-                  // RideIconLineText(textDinner, AppSvgs.ic_dinner),
-                  // RideIconLineText(textPickupDetails2, AppSvgs.ic_card_ride),
-                  // RideIconLineText(textArriveDetails, AppSvgs.ic_info),
                 ],
               ),
             );
@@ -1130,7 +1113,8 @@ class ReviewsTabView extends StatelessWidget {
                       numberOfUsersRated > 1
                           ? "Based on $numberOfUsersRated  Reviews"
                           : 'Based on $numberOfUsersRated  Review',
-                      style: TextStyle(color: AppColors.textGrey1, fontSize: 12)),
+                      style:
+                          TextStyle(color: AppColors.textGrey1, fontSize: 12)),
                 ],
               ),
             ],
@@ -1194,8 +1178,8 @@ Widget _buildReviewCard(Review review) {
                             fontSize: 16,
                             color: AppColors.shadeBlack)),
                     Text(review.addedAt!,
-                        style:
-                            TextStyle(color: AppColors.textGrey1, fontSize: 12)),
+                        style: TextStyle(
+                            color: AppColors.textGrey1, fontSize: 12)),
                   ],
                 ),
               ],

@@ -12,23 +12,23 @@ class FilterTourModel {
     if (json['data'] != null) {
       data = <FilterTourModelDetails>[];
       json['data'].forEach((v) {
-        data!.add(new FilterTourModelDetails.fromJson(v));
+        data!.add(FilterTourModelDetails.fromJson(v));
       });
     }
     pagination = json['pagination'] != null
-        ? new Pagination.fromJson(json['pagination'])
+        ? Pagination.fromJson(json['pagination'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    if (this.pagination != null) {
-      data['pagination'] = this.pagination!.toJson();
+    if (pagination != null) {
+      data['pagination'] = pagination!.toJson();
     }
     return data;
   }
@@ -78,17 +78,17 @@ class FilterTourModelDetails {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['images'] = this.images;
-    data['title'] = this.title;
-    data['travelCategory'] = this.travelCategory;
-    data['state'] = this.state;
-    data['city'] = this.city;
-    data['price'] = this.price;
-    data['discountedPrice'] = this.discountedPrice;
-    data['averageRating'] = this.averageRating;
-    data['numberOfUsersRated'] = this.numberOfUsersRated;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['images'] = images;
+    data['title'] = title;
+    data['travelCategory'] = travelCategory;
+    data['state'] = state;
+    data['city'] = city;
+    data['price'] = price;
+    data['discountedPrice'] = discountedPrice;
+    data['averageRating'] = averageRating;
+    data['numberOfUsersRated'] = numberOfUsersRated;
     return data;
   }
 }
@@ -107,10 +107,10 @@ class Pagination {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['currentPage'] = this.currentPage;
-    data['totalPages'] = this.totalPages;
-    data['totalTours'] = this.totalTours;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['currentPage'] = currentPage;
+    data['totalPages'] = totalPages;
+    data['totalTours'] = totalTours;
     return data;
   }
 }

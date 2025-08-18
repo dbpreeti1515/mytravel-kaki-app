@@ -25,8 +25,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   }
 }
 
-
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
@@ -86,7 +84,7 @@ class MyApp extends StatelessWidget {
           routeInformationParser: AppRouter.router.routeInformationParser,
           routerDelegate: AppRouter.router.routerDelegate,
           routeInformationProvider: AppRouter.router.routeInformationProvider,
-          key: navigatorKey,  // For deep linking
+          key: navigatorKey, // For deep linking
 
           //----------------------------------------------Set Up---------------------------
           title: 'MyTravelKaki',

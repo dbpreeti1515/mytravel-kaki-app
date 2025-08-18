@@ -4,9 +4,8 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/controller/filter_controller.dart';
 import 'package:my_travel_kaki_app/features/home/controller/search_screen_controller.dart';
-import 'package:my_travel_kaki_app/features/home/widgets/travel_experience_card.dart';
+import 'package:my_travel_kaki_app/features/home/view/widgets/available_experience_card.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
-import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -307,27 +306,35 @@ class SearchScreen extends StatelessWidget {
 
                           // Inline Calendar
                           if (controller.showCalendar.value)
-                            CalendarDatePicker(
-                              initialDate: controller.selectedDate.value ??
-                                  DateTime.now(),
-                              firstDate: DateTime.now(),
-                              lastDate: DateTime.now()
-                                  .add(const Duration(days: 365 * 5)),
-                              onDateChanged: (date) {
-                                controller.selectedDate.value = date;
-                                controller.showCalendar.value = false;
-                                controller.hideIntroAndTopPicks.value = true;
-
-                                /// Load experiences (your API call can be triggered here)
-                                controller.loadExperiencesForDate(date);
-                              },
-                            ),
+                            Obx(() => Theme(
+                                  data: Theme.of(context).copyWith(
+                                    colorScheme:
+                                        Theme.of(context).colorScheme.copyWith(
+                                              primary: AppColors.black,
+                                              onPrimary: AppColors.ornageColor,
+                                              secondary: AppColors.ornageColor,
+                                            ),
+                                  ),
+                                  child: CalendarDatePicker(
+                                    initialDate:
+                                        controller.selectedDate.value ??
+                                            DateTime.now(),
+                                    firstDate: DateTime.now(),
+                                    lastDate: DateTime.now()
+                                        .add(const Duration(days: 365 * 5)),
+                                    onDateChanged: (date) {
+                                      controller.selectedDate.value = date;
+                                      controller.showCalendar.value = false;
+                                      controller.hideIntroAndTopPicks.value =
+                                          true;
+                                      controller.loadExperiencesForDate(date);
+                                    },
+                                  ),
+                                ))
                         ],
                       );
                     }),
                     SizedBox(height: AppRes.height * 0.02),
-                    // here we can shows an list of na data
-
                     Padding(
                       padding: EdgeInsets.symmetric(
                           horizontal: width * 0.02, vertical: height * 0.02),
@@ -339,7 +346,7 @@ class SearchScreen extends StatelessWidget {
                             child: AppTextPoppins(
                                 text: 'Clear All',
                                 fontSize: AppSizer.fontSize14,
-                                color: Colors.black,
+                                color: AppColors.black,
                                 fontWeight: FontWeight.w500),
                           ),
                           CustomeButton(
@@ -372,48 +379,52 @@ class SearchScreen extends StatelessWidget {
                         return const Center(child: Text("No tours found"));
                       }
 
-                      return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                AppTextPoppins(
-                                  text: "Available Experiences",
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.w500,
+                      return Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              AppTextPoppins(
+                                text: "Available Experiences",
+                                fontSize: AppSizer.fontSize16,
+                                color: AppColors.black,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  context
+                                      .pushNamed(RouteConstants.showSearchTour);
+                                },
+                                child: AppTextPoppins(
+                                  text: "View all ",
+                                  fontSize: AppSizer.fontSize14,
+                                  color: AppColors.shadeBlack,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                AppTextPoppins(
-                                  text: "view all ",
-                                  fontSize: AppSizer.fontSize12,
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ],
-                            ),
-                            ListView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemCount: filterController.filteredTours.length,
-                              itemBuilder: (context, index) {
-                                final tour =
-                                    filterController.filteredTours[index];
-                                return TravelExperienceCard(
-                                  imagePath: tour.images ?? "",
-                                  category: tour.travelCategory ?? "",
-                                  rating: tour.averageRating ?? 0,
-                                  reviews: tour.numberOfUsersRated ?? 0,
-                                  title: tour.title ?? "",
-                                  location: tour.city ?? "",
-                                  duration: "",
-                                  price: tour.price?.toDouble() ?? 0,
-                                );
-                              },
-                            ),
-                          ],
-                        ),
+                              ),
+                            ],
+                          ),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: filterController.filteredTours.length,
+                            itemBuilder: (context, index) {
+                              final tour =
+                                  filterController.filteredTours[index];
+                              return AvailableExperienceCard(
+                                imagePath: tour.images ?? "",
+                                category: tour.travelCategory ?? "",
+                                rating: tour.averageRating ?? 0,
+                                reviews: tour.numberOfUsersRated ?? 0,
+                                title: tour.title ?? "",
+                                location: tour.city ?? "",
+                                duration: "",
+                                price: tour.price?.toDouble() ?? 0,
+                                id: tour.sId,
+                              );
+                            },
+                          ),
+                        ],
                       );
                     }),
                   ],
@@ -425,74 +436,7 @@ class SearchScreen extends StatelessWidget {
       ),
     );
   }
-
-//   Widget _placeCard(String image, String name, double height, double width,
-//       {bool topLeft = false,
-//       bool topRight = false,
-//       bool bottomLeft = false,
-//       bool bottomRight = false}) {
-  // return Expanded(
-  //   child: ClipRRect(
-  //     borderRadius: BorderRadius.only(
-  //       topLeft: topLeft ? Radius.circular(width * .05) : Radius.zero,
-  //       topRight: topRight ? Radius.circular(width * .05) : Radius.zero,
-  //       bottomLeft: bottomLeft ? Radius.circular(width * .05) : Radius.zero,
-  //       bottomRight: bottomRight ? Radius.circular(width * .05) : Radius.zero,
-  //     ),
-  // child: Stack(
-  //   children: [
-  //     Image.asset(image, height: height * 0.106),
-  // Positioned(
-  //   bottom: 2,
-  //   left: width * 0.02,
-  //   child: AppTextPoppins(
-  //       text: name,
-  //       fontSize: AppSizer.fontSize12,
-  //       color: Colors.white,
-  //       fontWeight: FontWeight.w500),
-  // )
-  // ],
-  // ),
-  //   ),
-  // );
-//   }
 }
-
-// class TopPickCard extends StatelessWidget {
-//   final String name;
-//   final String imageUrl;
-//   final int? bookingCount;
-
-//   const TopPickCard({
-//     super.key,
-//     required this.name,
-//     required this.imageUrl,
-//     this.bookingCount,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     var mq = MediaQuery.of(context).size;
-//     return Container(
-//       decoration: BoxDecoration(
-//           border: Border.all(width: mq.width * .0005, color: AppColors.black)),
-//       child: Stack(
-//         children: [
-//           Image.network(imageUrl, height: mq.height * 0.106),
-//           Positioned(
-//             bottom: 2,
-//             left: mq.width * 0.02,
-//             child: AppTextPoppins(
-//                 text: name,
-//                 fontSize: AppSizer.fontSize12,
-//                 color: AppColors.black.withAlpha((.5 * 255).round()),
-//                 fontWeight: FontWeight.w600),
-//           )
-//         ],
-//       ),
-//     );
-//   }
-// }
 
 Widget _placeCard(String? imageUrl, String? name, double height, double width,
     {bool topLeft = false,
@@ -559,176 +503,4 @@ Widget _shimmerCard(double height, double width,
       ),
     ),
   );
-}
-
-class TravelExperienceCard extends StatelessWidget {
-  final String imagePath;
-  final String category;
-  final double rating;
-  final int reviews;
-  final String title;
-  final String location;
-  final String duration;
-  final String? pickup;
-  final double price;
-  final double? width;
-  final double? height;
-  final double? imgHeight;
-  final String? id;
-
-  const TravelExperienceCard({
-    super.key,
-    required this.imagePath,
-    required this.category,
-    required this.rating,
-    required this.reviews,
-    required this.title,
-    required this.location,
-    required this.duration,
-    this.id,
-    this.pickup,
-    required this.price,
-    this.width,
-    this.height,
-    this.imgHeight,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final heightMedia = MediaQuery.sizeOf(context).height;
-    // final widthMedia = MediaQuery.sizeOf(context).width;
-    return GestureDetector(
-      onTap: () {
-        // print("-------------------tripId : $id");
-        // context.pushNamed(RouteConstants.tripDetailScreen, extra: id ?? "");
-      },
-      child: Container(
-        width: width,
-        // height: height,
-        margin: const EdgeInsets.only(bottom: 18),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.black.withAlpha((0.05 * 255).round()),
-              blurRadius: 12,
-              offset: const Offset(0, 8),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            /// Image
-            ClipRRect(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-              child: CacheImage(
-                  image: imagePath,
-                  isNetworkImage: true,
-                  width: width ?? AppSizer.width,
-                  height: imgHeight ?? 160,
-                  fit: BoxFit.cover,
-                  errorWidget: Image.network(
-                    "https://picsum.photos/id/237/200/300",
-                    width: width,
-                    height: imgHeight ?? 160,
-                    fit: BoxFit.cover,
-                  )),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  /// Category + Rating
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppTextPoppins(
-                        text: category,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.grey.shade700,
-                      ),
-                      Row(
-                        children: [
-                          SvgPicture.asset(AppSvgs.rateIcon, height: 16),
-                          const SizedBox(width: 4),
-                          AppTextPoppins(
-                            text: "$rating ",
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          AppTextPoppins(
-                            text: "($reviews)",
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: heightMedia * 0.01),
-
-                  /// Title
-                  AppTextPoppins(
-                    text: title,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    maxLines: 1,
-                  ),
-
-                  SizedBox(height: heightMedia * 0.01),
-
-                  /// Location + Duration
-                  AppTextInter(
-                    text: "$location • $duration",
-                    fontSize: heightMedia * 0.015,
-                    color: Colors.grey.shade700,
-                  ),
-
-                  if (pickup != null) ...[
-                    const SizedBox(height: 4),
-                    AppTextPoppins(
-                      text: pickup!,
-                      fontSize: 12,
-                      color: Colors.grey.shade700,
-                    ),
-                  ],
-
-                  const SizedBox(height: 6),
-
-                  // Price
-                  Row(
-                    children: [
-                      AppTextInter(
-                        text: "From ",
-                        fontSize: heightMedia * 0.016,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.grey.shade700,
-                      ),
-                      AppTextInter(
-                        text: "\$${price.toStringAsFixed(0)} ",
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      AppTextInter(
-                        text: "per person",
-                        fontSize: heightMedia * 0.016,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.grey.shade700,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
