@@ -82,7 +82,13 @@ class SignInScreenController extends GetxController {
         );
       }
     } catch (e) {
-      return;
+      Fluttertoast.showToast(
+        msg: e.toString(),
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
     }

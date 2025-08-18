@@ -79,13 +79,13 @@ class SignupController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   toastLength: Toast.LENGTH_LONG,
-      //   gravity: ToastGravity.BOTTOM,
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: AppColors.white,
-      // );
+      Fluttertoast.showToast(
+        msg: e.toString(),
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
       log("❌ Exception in signup: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();

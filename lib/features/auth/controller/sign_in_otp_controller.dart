@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
@@ -47,7 +46,8 @@ class SignInOtpController extends GetxController {
       print("------------Function is in try block");
 
       if (verifyOtpModel.status == true && userData != null) {
-        print("------------IF CONDITION IS TRUE --- verifyOtpModel.status == true && userData != null");
+        print(
+            "------------IF CONDITION IS TRUE --- verifyOtpModel.status == true && userData != null");
         // ✅ Success
         print("Otp Verification Success");
         print("User Email: ${userData.email}");

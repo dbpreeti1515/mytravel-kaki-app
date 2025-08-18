@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/home/view/screen/show_search_tour.dart';
 import 'package:my_travel_kaki_app/features/popular_experience/view/screen/popular_experience.dart';
 
 import 'package:my_travel_kaki_app/features/static/splash/view/splash_screen.dart';
@@ -179,6 +180,12 @@ class AppRouter {
       path: AppRoutes.privacyPolicy,
       pageBuilder: (context, state) =>
           _buildTransitionPage(context, state, PrivacyPolicyScreen()),
+    ),
+    GoRoute(
+      name: RouteConstants.showSearchTour,
+      path: AppRoutes.showSearchTour,
+      pageBuilder: (context, state) =>
+          _buildTransitionPage(context, state, ShowSearchTour()),
     ),
 
     ///rohit
