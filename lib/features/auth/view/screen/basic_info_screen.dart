@@ -14,38 +14,51 @@ import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
-class BasicInfoScreen extends StatelessWidget {
-  final CreateProfileController controller = Get.put(CreateProfileController());
-  late var formKey = GlobalKey<FormState>();
+class BasicInfoScreen extends StatefulWidget {
+  const BasicInfoScreen({super.key});
 
-  BasicInfoScreen({super.key});
+  @override
+  State<BasicInfoScreen> createState() => _BasicInfoScreenState();
+}
+
+class _BasicInfoScreenState extends State<BasicInfoScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final CreateProfileController controller = Get.put(CreateProfileController());
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
-          // Background Image (already provided)
-          Image.asset(AppImages.auth_bg,
-              fit: BoxFit.cover,
-              height: double.infinity,
-              width: double.infinity),
+          // Background Image
+          Image.asset(
+            AppImages.auth_bg,
+            fit: BoxFit.cover,
+            height: double.infinity,
+            width: double.infinity,
+          ),
+
+          /// back icon
           Positioned(
-            top: height * 0.08, // Adjust position
+            top: height * 0.08,
             left: width * 0.07,
             child: GestureDetector(
-                onTap: () {
-                  context.pop();
-                },
-                child: SvgPicture.asset(AppSvgs.back_icon,
-                    colorFilter:
-                        ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
+              onTap: () => context.pop(),
+              child: SvgPicture.asset(
+                AppSvgs.back_icon,
+                colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+              ),
+            ),
           ),
-          // Sign Up text positioned outside the white container
+
+          /// header text
           Positioned(
-            top: height * 0.17, // Adjust position
-            left: width * 0.07, // Adjust position from left
+            top: height * 0.17,
+            left: width * 0.07,
             child: AppTextPoppins(
               text: 'Create Your Account',
               fontSize: AppSizer.fontSize24,
@@ -54,36 +67,35 @@ class BasicInfoScreen extends StatelessWidget {
             ),
           ),
 
-          // White container at the bottom
+          /// bottom white container
           Positioned(
-            bottom: 0, // Position at the bottom of the screen
+            bottom: 0,
             left: 0,
             right: 0,
             child: Container(
               height: height * 0.75,
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.all(20),
+              decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(20),
                   topRight: Radius.circular(20),
-                ), // Rounded top corners
+                ),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black26,
                     blurRadius: 10,
-                    offset: Offset(0, -1), // Adjusting shadow to be on top
+                    offset: Offset(0, -1),
                   ),
                 ],
               ),
               child: SingleChildScrollView(
                 child: Form(
-                  key: formKey,
+                  key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Text below the title
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       AppTextPoppins(
                         text: 'Basic Information',
                         fontSize: AppSizer.fontSize16,
@@ -92,12 +104,14 @@ class BasicInfoScreen extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.01),
                       AppTextPoppins(
-                          text:
-                              'Share your essential information so we can customize your travel recommendations!',
-                          fontSize: AppSizer.fontSize12,
-                          color: Colors.black54),
-                      SizedBox(height: 30),
-                      // Email Field
+                        text:
+                            'Share your essential information so we can customize your travel recommendations!',
+                        fontSize: AppSizer.fontSize12,
+                        color: Colors.black54,
+                      ),
+                      const SizedBox(height: 30),
+
+                      /// Name Field
                       CustomTextField(
                         hintText: 'Enter your name',
                         label: 'Name',
@@ -105,9 +119,9 @@ class BasicInfoScreen extends StatelessWidget {
                         validator: Validator.validateName,
                         borderColor: AppColors.grey,
                       ),
-                      SizedBox(
-                        height: AppRes.height * 0.03,
-                      ), // Email Field
+                      SizedBox(height: AppRes.height * 0.03),
+
+                      /// Age Field
                       CustomTextField(
                         hintText: 'Enter your age',
                         label: 'Your Age',
@@ -116,9 +130,9 @@ class BasicInfoScreen extends StatelessWidget {
                         keyboardType: TextInputType.number,
                         borderColor: AppColors.grey,
                       ),
-                      SizedBox(
-                        height: AppRes.height * 0.03,
-                      ),
+                      SizedBox(height: AppRes.height * 0.03),
+
+                      /// Gender Dropdown
                       CustomExpandedDropdown(
                         validator: Validator.nullValidator,
                         title: 'Gender',
@@ -129,23 +143,22 @@ class BasicInfoScreen extends StatelessWidget {
                         hintText: 'Gender',
                       ),
 
-                      SizedBox(
-                        height: AppRes.height * 0.15,
-                      ),
-                      // Generate OTP Button
+                      SizedBox(height: AppRes.height * 0.15),
+
+                      /// Next Button
                       CustomeButton(
                         text: 'Next',
                         colour: AppColors.primary,
                         onPressed: () {
-                          print('pressed');
+                          print(controller.nameController.text);
+                          print(controller.ageController.text);
                           print(
-                              "name: ${controller.nameController.text} || dropdown: ${controller.genderController.valueSelected.value} || age ${controller.ageController.text}");
-                          if (formKey.currentState!.validate()) {
-                            print("Continue pressed");
-                            context.pushNamed(
-                                RouteConstants.customTravelDetailScreen);
+                              controller.genderController.valueSelected.value);
+                          if (!_formKey.currentState!.validate()) {
+                            return;
                           }
-                          // Call OTP generation logic
+                          context.pushNamed(
+                              RouteConstants.customTravelDetailScreen);
                         },
                       ),
                     ],

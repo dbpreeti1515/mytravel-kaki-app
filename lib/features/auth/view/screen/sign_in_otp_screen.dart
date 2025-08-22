@@ -12,8 +12,6 @@ import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
-import '../../../../utils/components/routes/routes_const.dart';
-
 class SignInOtpScreen extends StatelessWidget {
   final String email;
   const SignInOtpScreen({super.key, required this.email});
@@ -38,7 +36,7 @@ class SignInOtpScreen extends StatelessWidget {
             left: width * 0.07,
             child: GestureDetector(
                 onTap: () {
-                  context.go(AppRoutes.signInScreen);
+                  context.pop();
                 },
                 child: SvgPicture.asset(AppSvgs.back_icon,
                     colorFilter:

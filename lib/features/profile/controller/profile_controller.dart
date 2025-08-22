@@ -117,19 +117,8 @@ class ProfileController extends GetxController {
 
   @override
   Future<void> onInit() async {
-    if (onInitRun.value) return;
-
-    try {
-      isInitilized.value = false;
-      await fetchUserProfile();
-    } catch (e, s) {
-      print("ProfileController onInit error: $s");
-    } finally {
-      isInitilized.value = true;
-      onInitRun.value = true;
-      pickedImage = null;
-      super.onInit();
-    }
+    fetchUserProfile();
+    super.onInit();
   }
 
   @override

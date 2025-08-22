@@ -71,7 +71,7 @@ class SignInScreenController extends GetxController {
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
-        clearControllers();
+        // clearControllers();
       } else {
         Fluttertoast.showToast(
           msg: signInModel.message ?? "Sign In failed",

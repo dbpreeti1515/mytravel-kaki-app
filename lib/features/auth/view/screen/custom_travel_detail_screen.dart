@@ -14,38 +14,47 @@ import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
-class CustomTravelDetailScreen extends StatelessWidget {
-  final CreateProfileController controller = Get.put(CreateProfileController());
-  final formKey = GlobalKey<FormState>();
+class CustomTravelDetailScreen extends StatefulWidget {
+  const CustomTravelDetailScreen({super.key});
 
-  CustomTravelDetailScreen({super.key});
+  @override
+  State<CustomTravelDetailScreen> createState() =>
+      _CustomTravelDetailScreenState();
+}
+
+class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
+  final CreateProfileController controller = Get.put(CreateProfileController());
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+
     return Scaffold(
-      // resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
-          Image.asset(AppImages.auth_bg,
-              fit: BoxFit.cover,
-              height: double.infinity,
-              width: double.infinity),
+          Image.asset(
+            AppImages.auth_bg,
+            fit: BoxFit.cover,
+            height: double.infinity,
+            width: double.infinity,
+          ),
           Positioned(
-            top: height * 0.08, // Adjust position
+            top: height * 0.08,
             left: width * 0.07,
             child: GestureDetector(
-                onTap: () {
-                  context.pop();
-                },
-                child: SvgPicture.asset(AppSvgs.back_icon,
-                    colorFilter:
-                        ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
+              onTap: () => context.pop(),
+              child: SvgPicture.asset(
+                AppSvgs.back_icon,
+                colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+              ),
+            ),
           ),
-          // Sign Up text positioned outside the white container
           Positioned(
-            top: height * 0.17, // Adjust position
-            left: width * 0.07, // Adjust position from left
+            top: height * 0.17,
+            left: width * 0.07,
             child: AppTextPoppins(
               text: 'Create Your Account',
               fontSize: AppSizer.fontSize24,
@@ -53,26 +62,24 @@ class CustomTravelDetailScreen extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-
-          // White container at the bottom
           Positioned(
-            bottom: 0, // Position at the bottom of the screen
+            bottom: 0,
             left: 0,
             right: 0,
             child: Container(
               height: height * 0.75,
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(20),
                   topRight: Radius.circular(20),
-                ), // Rounded top corners
+                ),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black26,
                     blurRadius: 10,
-                    offset: Offset(0, -1), // Adjusting shadow to be on top
+                    offset: const Offset(0, -1),
                   ),
                 ],
               ),
@@ -82,8 +89,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Text below the title
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       AppTextPoppins(
                         text: 'Customize Your Travel Details',
                         fontSize: AppSizer.fontSize16,
@@ -97,7 +103,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                         color: Colors.black45,
                         fontWeight: FontWeight.w500,
                       ),
-                      SizedBox(height: 30),
+                      const SizedBox(height: 30),
                       CustomExpandedDropdown(
                         validator: Validator.nullValidator,
                         title: 'Nationality',
@@ -112,10 +118,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                           controller.icPassController.clear();
                         },
                       ),
-                      SizedBox(
-                        height: AppRes.height * 0.031,
-                      ),
-                      // Email Field
+                      SizedBox(height: AppRes.height * 0.031),
                       Obx(() {
                         final isMalaysia =
                             controller.selectedNationality.value == 'Malaysia';
@@ -132,9 +135,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                               : controller.passportController,
                         );
                       }),
-                      SizedBox(
-                        height: AppRes.height * 0.04,
-                      ), // Email Field
+                      SizedBox(height: AppRes.height * 0.04),
                       CustomTextField(
                         validator: Validator.nullValidator,
                         hintText: 'Enter your full address',
@@ -142,11 +143,7 @@ class CustomTravelDetailScreen extends StatelessWidget {
                         controller: controller.addressController,
                         maxLines: 2,
                       ),
-                      SizedBox(
-                        height: width * .1,
-                      ), // Email Field
-
-                      // Generate OTP Button
+                      SizedBox(height: width * .1),
                       CustomeButton(
                         text: 'Next',
                         colour: AppColors.primary,
@@ -154,8 +151,6 @@ class CustomTravelDetailScreen extends StatelessWidget {
                           if (formKey.currentState!.validate()) {
                             context.pushNamed(RouteConstants.preferenceScreen);
                           }
-                          // controller.setEmail(passportController.text);
-                          // Call OTP generation logic
                         },
                       ),
                     ],

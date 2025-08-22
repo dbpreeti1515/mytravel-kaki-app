@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/email_verification_screen_controller.dart';
-import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:pinput/pinput.dart'; // Import the Pinput package
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -14,14 +13,12 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class EmailVerificationScreen extends StatelessWidget {
   final String email;
-
-  final EmailVerificationScreenController controller =
-      Get.put(EmailVerificationScreenController());
-
-  EmailVerificationScreen({super.key, required this.email});
+  const EmailVerificationScreen({super.key, required this.email});
 
   @override
   Widget build(BuildContext context) {
+    final EmailVerificationScreenController controller =
+        Get.put(EmailVerificationScreenController());
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
@@ -38,10 +35,11 @@ class EmailVerificationScreen extends StatelessWidget {
             left: width * 0.07,
             child: GestureDetector(
                 onTap: () {
-                  context.go(AppRoutes.signInScreen);
+                  context.pop();
                 },
-                child:
-                    SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
+                child: SvgPicture.asset(AppSvgs.back_icon,
+                    colorFilter:
+                        ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
           ),
           // Sign Up text positioned outside the white container
           Positioned(
@@ -92,7 +90,7 @@ class EmailVerificationScreen extends StatelessWidget {
                     ),
                     AppTextPoppins(
                         text:
-                            'We sent your code to youremail@gmial.com, go ahead and enter it below.',
+                            'We sent your code to $email go ahead and enter it below.',
                         fontSize: AppSizer.fontSize12,
                         color: Colors.black45),
                     SizedBox(height: 30),

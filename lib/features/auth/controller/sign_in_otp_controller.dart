@@ -78,13 +78,13 @@ class SignInOtpController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   toastLength: Toast.LENGTH_LONG,
-      //   gravity: ToastGravity.BOTTOM,
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: AppColors.white,
-      // );
+      Fluttertoast.showToast(
+        msg: e.toString(),
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
       print("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();

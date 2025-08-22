@@ -73,6 +73,13 @@ class EmailVerificationScreenController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
+      Fluttertoast.showToast(
+        msg: e.toString(),
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
       log("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();

@@ -43,14 +43,12 @@ class ProfileScreen extends StatelessWidget {
           label: "Travel Preferences",
           onTap: () {
             preferenceScreenController.getPreferences(context);
-            // context.goNamed(RouteConstants.editPreference);
           }),
       ProfileItemModel(
           icon: AppSvgs.notificationOutlineIcon,
           label: "Notifications",
           onTap: () {
             notificationScreenController.fetchNotifications(context);
-            // context.pushNamed(RouteConstants.notification);
           }),
       ProfileItemModel(
           icon: AppSvgs.likeIcon,
@@ -63,14 +61,12 @@ class ProfileScreen extends StatelessWidget {
           label: "Terms and Conditions",
           onTap: () {
             controller.termAndCondition(context);
-            // context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,
           label: "Privacy Policy",
           onTap: () {
             controller.privacyPolicy(context);
-            // context.pushNamed(RouteConstants.privacyPolicy);
           }),
       ProfileItemModel(
           icon: AppSvgs.logout_icon,
@@ -78,7 +74,6 @@ class ProfileScreen extends StatelessWidget {
           label: "Logout",
           onTap: () {
             controller.logOutAccount(context);
-            // context.goNamed(RouteConstants.signInScreen);
           }),
       ProfileItemModel(
           icon: AppSvgs.delete_icon,

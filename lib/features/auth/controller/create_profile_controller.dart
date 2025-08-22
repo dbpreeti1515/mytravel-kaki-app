@@ -90,7 +90,6 @@ class CreateProfileController extends GetxController {
   void clearControllers() {
     nameController.clear();
     ageController.clear();
-
     addressController.clear();
     genderController.closeDropdown();
     nationalityController.closeDropdown();
@@ -124,7 +123,8 @@ class CreateProfileController extends GetxController {
       "gender": genderController.valueSelected.value,
       "nationality": nationalityController.valueSelected.value,
       "address": addressController.text.trim(),
-      "passportNumber": hasPassport ? passportController.text.trim() : "000000000",
+      "passportNumber":
+          hasPassport ? passportController.text.trim() : "000000000",
       "icNumber": hasIC ? icPassController.text.trim() : "000000000",
       "travelExperienceCategories": selectedPreferences,
     };
@@ -135,15 +135,17 @@ class CreateProfileController extends GetxController {
       Fluttertoast.showToast(
         msg: createProfileModel.message ?? 'Profile created',
         backgroundColor: AppColors.green,
-        textColor: Colors.white,
+        textColor: AppColors.white,
       );
-      context.goNamed(RouteConstants.bottomNavBar);
+      if (context.mounted) {
+        context.goNamed(RouteConstants.bottomNavBar);
+      }
     } catch (e) {
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
+      Fluttertoast.showToast(
+        msg: e.toString(),
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
       print(e.toString());
     } finally {
       context.loaderOverlay.hide();
