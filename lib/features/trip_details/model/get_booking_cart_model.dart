@@ -73,7 +73,7 @@ class GetBookingcartData {
     if (json['guests'] != null) {
       guests = <Guests>[];
       json['guests'].forEach((v) {
-        guests!.add(new Guests.fromJson(v));
+        guests!.add(Guests.fromJson(v));
       });
     }
     sId = json['_id'];

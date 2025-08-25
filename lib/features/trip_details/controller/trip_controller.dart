@@ -69,13 +69,15 @@ class TripController extends GetxController {
   }
 
   void onTabTapped(int index) {
+    pageController.jumpToPage(index);
     selectedIndex.value = index;
-    // Animate the page view to the selected tab
-    pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
+    // selectedIndex.value = index;
+    // // Animate the page view to the selected tab
+    // pageController.animateToPage(
+    //   index,
+    //   duration: const Duration(milliseconds: 300),
+    //   curve: Curves.easeInOut,
+    // );
   }
 
   Future<void> getTourDetails(BuildContext context) async {

@@ -294,7 +294,7 @@ class TripDetailsScreen extends StatelessWidget {
                               tripController.selectedIndex.value = index;
                             },
                             children: [
-                              const AboutTabView(),
+                              AboutTabView(),
                               ItineraryTabView(),
                               ReviewsTabView(),
                             ],
@@ -435,8 +435,11 @@ class CustomTabBar extends StatelessWidget {
     );
   }
 
-  Widget _buildTabItem(
-      {required int index, required IconData icon, required String text}) {
+  Widget _buildTabItem({
+    required int index,
+    required IconData icon,
+    required String text,
+  }) {
     final bool isSelected = selectedIndex == index;
 
     // Active tab decoration
@@ -454,12 +457,18 @@ class CustomTabBar extends StatelessWidget {
     );
 
     // Active text style
-    final activeTextStyle = const TextStyle(
-        fontWeight: FontWeight.w500, fontSize: 14, color: Colors.white);
+    const activeTextStyle = TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: 14,
+      color: Colors.white,
+    );
 
     // Inactive text style
-    final inactiveTextStyle = const TextStyle(
-        fontWeight: FontWeight.w500, fontSize: 14, color: Color(0xFF1F2937));
+    const inactiveTextStyle = TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: 14,
+      color: Color(0xFF1F2937),
+    );
 
     return SizedBox(
       width: AppSizer.width * 0.25,
@@ -472,12 +481,16 @@ class CustomTabBar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon,
-                  size: 18,
-                  color: isSelected ? Colors.white : inactiveTextStyle.color),
+              Icon(
+                icon,
+                size: 18,
+                color: isSelected ? Colors.white : inactiveTextStyle.color,
+              ),
               const SizedBox(width: 8),
-              Text(text,
-                  style: isSelected ? activeTextStyle : inactiveTextStyle),
+              Text(
+                text,
+                style: isSelected ? activeTextStyle : inactiveTextStyle,
+              ),
             ],
           ),
         ),
@@ -1022,7 +1035,7 @@ class ItineraryDayCard extends StatelessWidget {
                   ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: itinerary.activities?.length! ?? 0,
+                    itemCount: itinerary.activities?.length ?? 0,
                     separatorBuilder: (context, index) =>
                         const SizedBox(height: 0),
                     itemBuilder: (context, index) {
@@ -1046,11 +1059,9 @@ class ReviewsTabView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final numberOfUsersRated =
-        tripController.tourDetail.value?.numberOfUsersRated ?? 0;
-    double averageRating = double.parse(tripController
-            .tourDetail.value!.averageRating!
-            .toStringAsFixed(2)) ??
-        0;
+        tripController.tourDetail.value.numberOfUsersRated ?? 0;
+    double averageRating = double.parse(
+        tripController.tourDetail.value.averageRating!.toStringAsFixed(2));
 
     return ListView(
       physics: NeverScrollableScrollPhysics(),

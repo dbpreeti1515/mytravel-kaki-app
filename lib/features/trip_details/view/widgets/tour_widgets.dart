@@ -282,7 +282,10 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
       itemBuilder: (context, index) {
         final discoverTour = controller.discoverTour[index];
         return TravelExperienceCard(
-          imagePath: discoverTour.images!,
+          imagePath:
+              (discoverTour.images != null && discoverTour.images!.isNotEmpty)
+                  ? discoverTour.images!.first
+                  : "https://via.placeholder.com/300x200.png?text=No+Image",
           category: discoverTour.travelCategory!,
           rating: discoverTour.averageRating!,
           reviews: discoverTour.numberOfUsersRated!,

@@ -107,93 +107,6 @@ class ContatcInfoCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: h * 0.01),
-
-          // Container(
-          //   width: double.infinity,
-          //   padding: EdgeInsets.symmetric(
-          //     horizontal: w * 0.04,
-          //     vertical: h * 0.014,
-          //   ),
-          //   decoration: BoxDecoration(
-          //     color: AppColors.containerLightOrange,
-          //     borderRadius: const BorderRadius.only(
-          //       bottomLeft: Radius.circular(16),
-          //       bottomRight: Radius.circular(16),
-          //     ),
-          //   ),
-          //   // child: Row(
-          //   //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   //   children: [
-          //   //     AppTextPoppins(
-          //   //       text: "Cancelled On",
-          //   //       fontSize: w * 0.035,
-          //   //       color: AppColors.cancledColor,
-          //   //       fontWeight: FontWeight.w600,
-          //   //     ),
-          //   //     AppTextPoppins(
-          //   //       text: booking['canceledOn'] ?? '',
-          //   //       fontSize: w * 0.035,
-          //   //       color: AppColors.black,
-          //   //       fontWeight: FontWeight.w500,
-          //   //     ),
-          //   //   ],
-          //   // ),
-          // ),
-          // else if (selectedTab == 1)
-          //   Container(
-          //     width: double.infinity,
-          //     padding: EdgeInsets.symmetric(
-          //       horizontal: w * 0.04,
-          //       vertical: h * 0.012,
-          //     ),
-          //     decoration: BoxDecoration(
-          //       color: AppColors.white,
-          //       borderRadius: const BorderRadius.only(
-          //         bottomLeft: Radius.circular(16),
-          //         bottomRight: Radius.circular(16),
-          //       ),
-          //     ),
-          //     child: Column(
-          //       children: [
-          //         Divider(color: AppColors.containerLightOrange),
-          //         Row(
-          //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //           children: [
-          //             Row(
-          //               children: [
-          //                 Icon(Icons.star,
-          //                     size: w * 0.045, color: AppColors.ornageColor),
-          //                 AppTextPoppins(
-          //                   text: "Rate Us",
-          //                   fontSize: w * 0.035,
-          //                   fontWeight: FontWeight.w600,
-          //                   color: AppColors.ornageColor,
-          //                 ),
-          //               ],
-          //             ),
-          //             SizedBox(width: w * 0.02),
-
-          //             Row(
-          //               children: [
-          //                 Icon(Icons.star,
-          //                     size: w * 0.045, color: AppColors.ornageColor),
-          //                 Icon(Icons.star,
-          //                     size: w * 0.045, color: AppColors.ornageColor),
-          //                 Icon(Icons.star,
-          //                     size: w * 0.045, color: AppColors.ornageColor),
-          //                 Icon(Icons.star,
-          //                     size: w * 0.045, color: AppColors.ornageColor),
-          //                 Icon(Icons.star,
-          //                     size: w * 0.045, color: AppColors.ornageColor),
-          //               ],
-          //             ),
-          //             // Add Rating widget here if required
-          //           ],
-          //         ),
-          //       ],
-          //     ),
-          //   )
-          // else
           Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(
@@ -314,7 +227,7 @@ class ContatcInfoCard extends StatelessWidget {
                           ],
                         ),
                         AppTextPoppins(
-                          text: booking['total'] ?? '',
+                          text: "\$ ${booking['total'] ?? ''}",
                           fontSize: w * 0.035,
                           fontWeight: FontWeight.w600,
                         ),

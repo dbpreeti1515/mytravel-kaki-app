@@ -1,24 +1,48 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
+import 'package:my_travel_kaki_app/features/booking_history/view/screen/booking_details_screen.dart';
+import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
-import '../../../utils/components/text/app_text.dart';
-import '../../booking_history/models/booking_detail_model.dart';
-import '../../booking_history/view/screen/booking_details_screen.dart';
-
-
-
-class GuestForm extends StatelessWidget {
+class GuestForm extends StatefulWidget {
   final int index;
   final Guest guest;
   final Function onRemove;
   final Function(String, String, int) onUpdate;
 
-  GuestForm({
+  const GuestForm({
+    super.key,
     required this.index,
     required this.guest,
     required this.onRemove,
     required this.onUpdate,
   });
+
+  @override
+  State<GuestForm> createState() => _GuestFormState();
+}
+
+class _GuestFormState extends State<GuestForm> {
+  late TextEditingController nameController;
+  late TextEditingController passportController;
+  late TextEditingController ageController;
+
+  @override
+  void initState() {
+    super.initState();
+    nameController = TextEditingController(text: widget.guest.name);
+    passportController =
+        TextEditingController(text: widget.guest.passportNumber);
+    ageController =
+        TextEditingController(text: widget.guest.age?.toString() ?? "");
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    passportController.dispose();
+    ageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,47 +53,55 @@ class GuestForm extends StatelessWidget {
       margin: EdgeInsets.only(bottom: height * 0.015),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.04, vertical: height * 0.015),
+        padding: EdgeInsets.symmetric(
+            horizontal: width * 0.04, vertical: height * 0.015),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                AppTextPoppins(text : 'Traveler ${index + 1}', fontSize: width * 0.04, fontWeight: FontWeight.w600),
+                AppTextPoppins(
+                    text: 'Traveler ${widget.index + 1}',
+                    fontSize: width * 0.04,
+                    fontWeight: FontWeight.w600),
                 IconButton(
-                  icon: Icon(Icons.remove_circle_outline, color: Colors.red),
-                  onPressed: () => onRemove(),
+                  icon: const Icon(Icons.remove_circle_outline,
+                      color: Colors.red),
+                  onPressed: () => widget.onRemove(),
                 ),
               ],
             ),
-            // Name Field
-            buildInputField(context, "Name",
-                TextEditingController(text: guest.name),
+            buildInputField(
+              context,
+              "Name",
+              nameController,
               onChanged: (value) {
-                onUpdate(value, guest.passportNumber!, guest.age!);
+                widget.onUpdate(value, passportController.text,
+                    int.tryParse(ageController.text) ?? 0);
               },
-              isReadOnly: false,
             ),
-            SizedBox(height : height*0.02),
-            // Password Field
-            buildInputField(context, "Password Number",
-              TextEditingController(text: guest.passportNumber),
+            SizedBox(height: height * 0.02),
+            buildInputField(
+              context,
+              "Passport Number",
+              passportController,
               keyboardType: TextInputType.number,
               onChanged: (value) {
-                onUpdate(guest.name!, '$value', guest.age!);
+                widget.onUpdate(nameController.text, value,
+                    int.tryParse(ageController.text) ?? 0);
               },
-              isReadOnly: false,
             ),
-            SizedBox(height : height*0.02),
-            // Age Field
-            buildInputField(context, "Age",
-              TextEditingController(text: guest.age.toString()),
+            SizedBox(height: height * 0.02),
+            buildInputField(
+              context,
+              "Age",
+              ageController,
               keyboardType: TextInputType.number,
               onChanged: (value) {
-                onUpdate(guest.name!, guest.passportNumber!, int.parse(value));
+                widget.onUpdate(nameController.text, passportController.text,
+                    int.tryParse(value) ?? 0);
               },
-              isReadOnly: false,
             ),
           ],
         ),

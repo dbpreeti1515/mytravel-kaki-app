@@ -304,7 +304,7 @@ Widget buildInputField(
     BuildContext context, String label, TextEditingController? controller,
     {TextInputType keyboardType = TextInputType.text,
     String? filledvalue,
-    bool isReadOnly = true,
+    bool isReadOnly = false,
     Function(String)? onChanged}) {
   final w = MediaQuery.of(context).size.width;
   return Column(
@@ -335,8 +335,7 @@ Widget buildInputField(
 class ExpandableGuestCard extends StatelessWidget {
   final int index;
   final bool isRemove;
-  final Guest guest; // ✅ Pass guest data directly
-
+  final Guest guest;
   final BookingHistoryController controller =
       Get.put(BookingHistoryController());
 
@@ -427,24 +426,17 @@ class ExpandableGuestCard extends StatelessWidget {
             return Column(
               children: [
                 SizedBox(height: h * 0.015),
-                buildInputField(
-                  context,
-                  "Name",
-                  TextEditingController(text: guest.name ?? ''),
-                ),
+                buildInputField(context, "Name",
+                    TextEditingController(text: guest.name ?? ''),
+                    isReadOnly: true),
                 SizedBox(height: h * 0.015),
-                buildInputField(
-                  context,
-                  "Passport number",
-                  TextEditingController(text: guest.passportNumber ?? ''),
-                ),
+                buildInputField(context, "Passport number",
+                    TextEditingController(text: guest.passportNumber ?? ''),
+                    isReadOnly: true),
                 SizedBox(height: h * 0.015),
-                buildInputField(
-                  context,
-                  "Age",
-                  TextEditingController(text: guest.age?.toString() ?? ''),
-                  keyboardType: TextInputType.number,
-                ),
+                buildInputField(context, "Age",
+                    TextEditingController(text: guest.age?.toString() ?? ''),
+                    keyboardType: TextInputType.number, isReadOnly: true),
                 SizedBox(height: h * 0.015),
               ],
             );

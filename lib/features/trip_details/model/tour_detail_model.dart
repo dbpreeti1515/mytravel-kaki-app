@@ -104,12 +104,14 @@ class TourDetailModel {
 }
 
 class Review {
+  String? image;
   String? reviewerName;
   double? rating;
   String? message;
   String? addedAt;
 
   Review({
+    this.image,
     this.reviewerName,
     this.rating,
     this.message,
@@ -118,6 +120,7 @@ class Review {
 
   factory Review.fromJson(Map<String, dynamic> json) {
     return Review(
+      image: json['image'] as String?,
       reviewerName: json['reviewerName'] as String?,
       rating: (json['rating'] as num?)?.toDouble(),
       message: json['message'] as String?,
@@ -127,6 +130,7 @@ class Review {
 
   Map<String, dynamic> toJson() {
     return {
+      'image': image,
       'reviewerName': reviewerName,
       'rating': rating,
       'message': message,
@@ -179,15 +183,19 @@ class Itinerary {
 }
 
 class Activity {
+  String? time;
   String? label;
   String? icon;
+  String? description;
   List<String>? images;
   bool? ticketIncluded;
   String? note;
 
   Activity({
+    this.time,
     this.label,
     this.icon,
+    this.description,
     this.images,
     this.ticketIncluded,
     this.note,
@@ -195,8 +203,10 @@ class Activity {
 
   factory Activity.fromJson(Map<String, dynamic> json) {
     return Activity(
+      time: json['time'] as String?,
       label: json['label'] as String?,
       icon: json['icon'] as String?,
+      description: json['description'] as String?,
       images:
           (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
       ticketIncluded: json['ticketIncluded'] as bool?,
@@ -206,8 +216,10 @@ class Activity {
 
   Map<String, dynamic> toJson() {
     return {
+      'time': time,
       'label': label,
       'icon': icon,
+      'description': description,
       'images': images,
       'ticketIncluded': ticketIncluded,
       'note': note,
