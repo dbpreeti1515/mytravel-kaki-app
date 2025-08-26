@@ -12,7 +12,6 @@ import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/image/app_cache_image.dart';
 import '../../../../utils/components/shimmer/app_text_shimmer.dart';
@@ -201,7 +200,7 @@ class TripDetailsScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
-                                      '${tripController.tourDetail.value.averageRating!.toStringAsFixed(2)} (${tripController.tourDetail.value?.numberOfUsersRated ?? 0})',
+                                      '${tripController.tourDetail.value.averageRating!.toStringAsFixed(2)} (${tripController.tourDetail.value.numberOfUsersRated ?? 0})',
                                       style: TextStyle(
                                         fontFamily: 'Inter',
                                         fontSize: 12,
@@ -1137,12 +1136,12 @@ class ReviewsTabView extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (context, index) {
             return _buildReviewCard(
-                tripController.tourDetail.value!.reviews![index]);
+                tripController.tourDetail.value.reviews![index]);
           },
           separatorBuilder: (context, index) {
             return const SizedBox(height: 16);
           },
-          itemCount: tripController.tourDetail.value!.reviews!.length,
+          itemCount: tripController.tourDetail.value.reviews!.length,
         ),
       ],
     );

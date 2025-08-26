@@ -12,7 +12,6 @@ import 'package:my_travel_kaki_app/features/auth/view/screen/sign_in_otp_screen.
 import 'package:my_travel_kaki_app/features/auth/view/screen/signin_screen.dart';
 import 'package:my_travel_kaki_app/features/auth/view/screen/signup_screen.dart';
 import 'package:my_travel_kaki_app/features/auth/view/screen/preference_screen.dart';
-import 'package:my_travel_kaki_app/features/trip_details/model/get_booking_cart_model.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/pdf_view_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_details_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_contact_info.dart';
@@ -115,10 +114,13 @@ class AppRouter {
       name: RouteConstants.tripContactInfo,
       path: AppRoutes.tripContactInfo,
       pageBuilder: (context, state) {
-        GetBookingcartData bookingCart =
-            state.extra as GetBookingcartData? ?? GetBookingcartData();
+        // GetBookingcartData bookingCart =
+        //     state.extra as GetBookingcartData? ?? GetBookingcartData();
         return _buildTransitionPage(
-            context, state, TripContactInfoScreen(bookingCart: bookingCart));
+            // context, state, TripContactInfoScreen(bookingCart: bookingCart));
+            context,
+            state,
+            TripContactInfoScreen());
       },
     ),
     GoRoute(

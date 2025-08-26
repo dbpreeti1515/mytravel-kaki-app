@@ -3,7 +3,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/active_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
@@ -97,7 +96,7 @@ class BookingHistoryController extends GetxController {
             'guests':
                 '${order.adults ?? 0} Adults${(order.children ?? 0) > 0 ? ' and ${order.children} Child' : ''}',
             'policy': order.freeCancellationMessage ?? '',
-            'total': '\$0',
+            'totalAmount': order.totalAmount.toString(),
           };
         }).toList();
 

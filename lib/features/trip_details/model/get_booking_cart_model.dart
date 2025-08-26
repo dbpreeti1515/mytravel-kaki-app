@@ -13,9 +13,9 @@ class GetBookingcart {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -100,29 +100,29 @@ class GetBookingcartData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.guests != null) {
-      data['guests'] = this.guests!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (guests != null) {
+      data['guests'] = guests!.map((v) => v.toJson()).toList();
     }
-    data['_id'] = this.sId;
-    data['travelCategory'] = this.travelCategory;
-    data['numberOfUsersRated'] = this.numberOfUsersRated;
-    data['averageRating'] = this.averageRating;
-    data['images'] = this.images;
-    data['title'] = this.title;
-    data['city'] = this.city;
-    data['state'] = this.state;
-    data['totalDurationDays'] = this.totalDurationDays;
-    data['totalDurationNights'] = this.totalDurationNights;
-    data['tourId'] = this.tourId;
-    data['dateRange'] = this.dateRange;
-    data['total'] = this.total;
-    data['subtotal'] = this.subtotal;
-    data['discountAmount'] = this.discountAmount;
-    data['adults'] = this.adults;
-    data['children'] = this.children;
-    data['freeCancellationMessage'] = this.freeCancellationMessage;
-    data['couponCode'] = this.couponCode;
+    data['_id'] = sId;
+    data['travelCategory'] = travelCategory;
+    data['numberOfUsersRated'] = numberOfUsersRated;
+    data['averageRating'] = averageRating;
+    data['images'] = images;
+    data['title'] = title;
+    data['city'] = city;
+    data['state'] = state;
+    data['totalDurationDays'] = totalDurationDays;
+    data['totalDurationNights'] = totalDurationNights;
+    data['tourId'] = tourId;
+    data['dateRange'] = dateRange;
+    data['total'] = total;
+    data['subtotal'] = subtotal;
+    data['discountAmount'] = discountAmount;
+    data['adults'] = adults;
+    data['children'] = children;
+    data['freeCancellationMessage'] = freeCancellationMessage;
+    data['couponCode'] = couponCode;
     return data;
   }
 }
@@ -141,10 +141,10 @@ class Guests {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['guestName'] = this.guestName;
-    data['passportNumber'] = this.passportNumber;
-    data['age'] = this.age;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['guestName'] = guestName;
+    data['passportNumber'] = passportNumber;
+    data['age'] = age;
     return data;
   }
 }

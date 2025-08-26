@@ -3,8 +3,6 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/home/repo/dashboard_repo.dart';
@@ -26,15 +24,21 @@ class TripContactController extends GetxController {
 
   RxBool isLoading = true.obs;
   Rx<GetBookingcart?> bookingCart = Rx<GetBookingcart?>(null);
-  Rx<GetBookingcartData> updatedBookingCart =
-  Rx<GetBookingcartData>(GetBookingcartData());
+  // Rx<GetBookingcartData> updatedBookingCart =
+  //     Rx<GetBookingcartData>(GetBookingcartData());
 
   ///guest add remove
-  RxList<Guest> guests = <Guest>[].obs;  // Observable list to store guest data
+  RxList<Guest> guests = <Guest>[].obs; // Observable list to store guest data
 
   // Method to add a new guest (with empty values initially)
   void addGuest() {
-    guests.add(Guest(name: '', passportNumber: '', age: 0));  // Add guest with empty fields
+    guests.add(Guest(
+        name: '', passportNumber: '', age: 0)); // Add guest with empty fields
+  }
+
+  void resetGuests() {
+    guests.clear(); // removes all old guests
+    isGuestUpdated.value = false; // reset flag
   }
 
   // Method to remove a guest by index
@@ -48,8 +52,6 @@ class TripContactController extends GetxController {
     guests[index].passportNumber = password;
     guests[index].age = age;
   }
-
-
 
   Future<void> getTourDetails(String tripId) async {
     try {
@@ -97,7 +99,12 @@ class TripContactController extends GetxController {
 
       bool isAnyGuestDetailEmpty = false;
       for (final guest in guests) {
-        if (guest.name == null || guest.name!.isEmpty || guest.passportNumber == null || guest.passportNumber!.isEmpty || guest.age == null || guest.age == 0) {
+        if (guest.name == null ||
+            guest.name!.isEmpty ||
+            guest.passportNumber == null ||
+            guest.passportNumber!.isEmpty ||
+            guest.age == null ||
+            guest.age == 0) {
           isAnyGuestDetailEmpty = true;
           break;
         }
@@ -124,10 +131,17 @@ class TripContactController extends GetxController {
 
       if (value['status']) {
         if (value['data'] != null) {
-          updatedBookingCart.value = GetBookingcartData.fromJson(value['data']);
+          tripController.bookingCart.value =
+              GetBookingcartData.fromJson(value['data']);
+          tripController.bookingCart.refresh();
           isGuestUpdated.value = true;
 
-          if (updatedBookingCart.value.title != null) {
+          // updatedBookingCart.value = GetBookingcartData.fromJson(value['data']);
+          // isGuestUpdated.value = true;
+          // updatedBookingCart
+          //     .refresh(); // forces refresh if the same instance is reused
+
+          if (tripController.bookingCart.value.title != null) {
             // context.push(AppRoutes.tripContactInfo, extra: bookingCart.value);
             Fluttertoast.showToast(
               msg: "Guest added successfully",
@@ -191,10 +205,10 @@ class TripContactController extends GetxController {
         "paymentTransactionId": "CHIP-12345AB678n90XYZ"
       };
 
-      final value = await dashboardRepo.checkOutCart(updatedBookingCart.value.sId, body);
+      final value = await dashboardRepo.checkOutCart(
+          tripController.bookingCart.value.sId, body);
 
       if (value['status']) {
-
         print("----------🌟🌟🌟🌟🌟🌟🌟🌟🌟${value['data']}");
 
         Fluttertoast.showToast(
@@ -204,10 +218,9 @@ class TripContactController extends GetxController {
           backgroundColor: AppColors.greenColor,
           textColor: AppColors.white,
         );
-
+        resetGuests();
         context.goNamed(RouteConstants.bottomNavBar);
       }
-
     } catch (e, stackTrace) {
       // ❌ Error
       Fluttertoast.showToast(
@@ -218,7 +231,6 @@ class TripContactController extends GetxController {
         textColor: AppColors.white,
       );
       log("❌ Exception in checkOutCart: $e $stackTrace");
-
     } finally {
       context.loaderOverlay.hide();
     }

@@ -309,7 +309,7 @@ class BookingCard extends StatelessWidget {
                             ],
                           ),
                           AppTextPoppins(
-                            text: booking['total'] ?? '',
+                            text: '\$ ${booking['totalAmount']}',
                             fontSize: w * 0.035,
                             fontWeight: FontWeight.w600,
                           ),

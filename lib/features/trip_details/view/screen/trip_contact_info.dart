@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_contact_controller.dart';
-import 'package:my_travel_kaki_app/features/trip_details/model/get_booking_cart_model.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/contatc_info_card.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:shimmer/shimmer.dart';
@@ -15,8 +14,7 @@ import '../../model/guest_model.dart';
 
 class TripContactInfoScreen extends StatefulWidget {
   final String tripId = "";
-  final GetBookingcartData bookingCart;
-  const TripContactInfoScreen({super.key, required this.bookingCart});
+  const TripContactInfoScreen({super.key});
 
   @override
   State<TripContactInfoScreen> createState() => _TripContactInfoScreenState();
@@ -41,15 +39,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
 
     final user = profileController.userData.value;
     controller.isGuestUpdated.value = false;
-
-    // controller.getTourDetails("123");
-
-    // print("trip id ${widget.bookingCart.toString()}");
-    // print("booking cart guests ${widget.bookingCart.guests}");
-    // print("booking cart title ${widget.bookingCart.city}");
-    // print("booking cart available dates ${widget.bookingCart.state}");
-    // print("booking cart total ${widget.bookingCart.totalDurationDays}");
-    // print("booking cart total ${widget.bookingCart.totalDurationNights}");
 
     return Scaffold(
       appBar: AppBar(
@@ -78,46 +67,32 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ContatcInfoCard(
-                    booking: {
-                      "category":
-                          widget.bookingCart.travelCategory ?? "Unknown",
-                      "title": widget.bookingCart.title!.trim(),
-                      "location":
-                          "${widget.bookingCart.city}, ${widget.bookingCart.state}",
-                      "duration":
-                          ", ${widget.bookingCart.totalDurationDays} Day , ${widget.bookingCart.totalDurationNights} Night",
-                      "imageUrl": "${widget.bookingCart.images}",
-                      "date": widget.bookingCart.dateRange ?? "Unknown",
-                      "guests":
-                          "${widget.bookingCart.adults ?? 0} adults, ${widget.bookingCart.children ?? 0} children",
-                      "rating":
-                          "${double.parse(widget.bookingCart.averageRating!.toStringAsFixed(2))}",
-                      "reviews": "${widget.bookingCart.numberOfUsersRated}",
-                      "policy": "${widget.bookingCart.freeCancellationMessage}",
-                      "total": "${widget.bookingCart.total}",
-                    },
-                  ),
-                  // Column(
-                  //   children: controller.currentList
-                  //       .map((booking) => GestureDetector(
-                  //             onTap: () {
-                  //               context
-                  //                   .pushNamed(RouteConstants.bookingDetails);
-                  //               print(
-                  //                   "--------------------bookingdetails-------screen navigate-------");
-                  //             },
-                  //             child: BookingCard(
-                  //               booking: booking,
-                  //               selectedTab: controller.selectedTab.value,
-                  //             ),
-                  //           ))
-                  //       .toList(),
-                  // ),
+                  Obx(() {
+                    final cart = controller.tripController.bookingCart.value;
+
+                    return ContatcInfoCard(
+                      booking: {
+                        "category": cart.travelCategory ?? "Unknown",
+                        "title": cart.title?.trim() ?? "",
+                        "location": "${cart.city ?? ''}, ${cart.state ?? ''}",
+                        "duration":
+                            "${cart.totalDurationDays ?? 0} Day, ${cart.totalDurationNights ?? 0} Night",
+                        "imageUrl": cart.images?.isNotEmpty == true
+                            ? cart.images![0]
+                            : "",
+                        "date": cart.dateRange ?? "Unknown",
+                        "guests":
+                            "${cart.adults ?? 0} adults, ${cart.children ?? 0} children",
+                        "rating": (cart.averageRating ?? 0).toStringAsFixed(2),
+                        "reviews": "${cart.numberOfUsersRated ?? 0}",
+                        "policy": cart.freeCancellationMessage ?? "",
+                        "total": "${cart.total ?? 0}",
+                      },
+                    );
+                  }),
                   SizedBox(
                     height: height * 0.01,
                   ),
-
                   Obx(
                     () => !controller.isGuestUpdated.value
                         ? Column(
@@ -230,7 +205,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                           )
                         : SizedBox(),
                   ),
-
                   SizedBox(
                     height: height * 0.02,
                   ),
