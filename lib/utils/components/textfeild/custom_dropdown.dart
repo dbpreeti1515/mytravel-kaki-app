@@ -36,16 +36,21 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
     return FormField<String>(
+      // ✅ give it the current selected value
+      initialValue: widget.controller.valueSelected.value.isEmpty
+          ? null
+          : widget.controller.valueSelected.value,
       validator: widget.validator,
       builder: (FormFieldState<String> field) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppTextPoppins(
-              text: widget.title ?? "",
-              fontWeight: FontWeight.w500,
-              fontSize: AppSizer.width * 0.036,
-            ),
+            if (widget.title != null && widget.title!.isNotEmpty)
+              AppTextPoppins(
+                text: widget.title!,
+                fontWeight: FontWeight.w500,
+                fontSize: AppSizer.width * 0.036,
+              ),
             const SizedBox(height: 6),
             Obx(() => InkWell(
                   onTap: widget.controller.toggleDropdown,
@@ -55,12 +60,15 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(mq.width * .035),
-                      border: Border.all(color: AppColors.grey),
+                      border: Border.all(
+                        color: field.hasError
+                            ? Colors.red // ✅ red border if invalid
+                            : AppColors.grey,
+                      ),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Top dropdown field
                         Container(
                           padding: EdgeInsets.symmetric(
                             vertical: mq.width * .035,
@@ -104,7 +112,8 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                                 final option = widget.listOfItems[index];
                                 return InkWell(
                                   onTap: () {
-                                    field.didChange(option);
+                                    field.didChange(
+                                        option); // ✅ update FormField state
                                     widget.controller.selectOption(option);
                                     widget.controller.toggleDropdown();
                                     widget.onChanged?.call(option);
@@ -137,6 +146,14 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                     ),
                   ),
                 )),
+            if (field.hasError) // ✅ show error message
+              Padding(
+                padding: const EdgeInsets.only(top: 5, left: 5),
+                child: Text(
+                  field.errorText ?? '',
+                  style: TextStyle(color: AppColors.cancledColor, fontSize: 12),
+                ),
+              ),
           ],
         );
       },

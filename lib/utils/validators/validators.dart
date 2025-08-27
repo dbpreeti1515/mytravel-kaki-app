@@ -99,13 +99,23 @@ class Validator {
   }
 
   // VALIDATE NAME -- No Special Characters Allowed, No Numbers Allowed, Min 2 Characters
+  // static String? validateName(String? value) {
+  //   if (value == null || value.isEmpty) {
+  //     return "Name is required";
+  //   } else if (value.length < 4 || value.length > 20) {
+  //     return "Name must be between 4 and 20 characters long";
+  //   } else if (!RegExp(r'^[a-zA-Z][a-zA-Z ]+$').hasMatch(value)) {
+  //     return "Unvalid Name";
+  //   }
+  //   return null;
+  // }
   static String? validateName(String? value) {
     if (value == null || value.isEmpty) {
       return "Name is required";
     } else if (value.length < 4 || value.length > 20) {
       return "Name must be between 4 and 20 characters long";
-    } else if (!RegExp(r'^[a-zA-Z][a-zA-Z ]+$').hasMatch(value)) {
-      return "Unvalid Name";
+    } else if (!RegExp(r'^[a-zA-Z ]+$').hasMatch(value)) {
+      return "Name must contain only letters and spaces";
     }
     return null;
   }

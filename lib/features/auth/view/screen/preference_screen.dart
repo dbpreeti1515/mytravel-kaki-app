@@ -1,110 +1,6 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_svg/flutter_svg.dart';
-// import 'package:get/get.dart';
-// import 'package:go_router/go_router.dart';
-// import 'package:my_travel_kaki_app/utils/components/textfeild/app_textfeild.dart';
-// import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
-// import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
-// import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
-// import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-// import '../../../../utils/components/buttons/custom_button.dart';
-// import '../../../../utils/components/textfeild/custom_textfield.dart';
-// import '../../../../utils/constants/routers.dart';
-// import '../../controller/signup_controller.dart';
-// import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
-//
-// class PreferenceScreen extends StatelessWidget {
-//   final SignupController controller = Get.put(SignupController());
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final width = MediaQuery.of(context).size.width;
-//     final height = MediaQuery.of(context).size.height;
-//     return Scaffold(
-//       body: Stack(
-//         children: [
-//
-//           Image.asset(AppImages.auth_bg, fit: BoxFit.cover, height: double.infinity, width: double.infinity),
-//           Positioned(
-//             top: height * 0.08, // Adjust position
-//             left: width * 0.07,
-//             child : GestureDetector(
-//                 onTap: (){
-//                   context.pop();
-//                 },child: SvgPicture.asset(AppSvgs.back_icon, color: Colors.white)),
-//           ),
-//
-//           Positioned(
-//             top: height * 0.17, // Adjust position
-//             left: width * 0.07, // Adjust position from left
-//             child: AppTextPoppins(
-//               text: 'Travel Preferences',
-//               fontSize: AppSizer.fontSize24,
-//               fontWeight: FontWeight.w600,
-//               color: Colors.white,
-//             ),
-//           ),
-//
-//
-//           Positioned(
-//             bottom: 0, // Position at the bottom of the screen
-//             left: 0,
-//             right: 0,
-//             child: Container(
-//               height: height * 0.75,
-//               padding: EdgeInsets.all(20),
-//               decoration: BoxDecoration(
-//                 color: Colors.white,
-//                 borderRadius: BorderRadius.only(
-//                   topLeft: Radius.circular(20),
-//                   topRight: Radius.circular(20),
-//                 ), // Rounded top corners
-//                 boxShadow: [
-//                   BoxShadow(
-//                     color: Colors.black26,
-//                     blurRadius: 10,
-//                     offset: Offset(0, -1), // Adjusting shadow to be on top
-//                   ),
-//                 ],
-//               ),
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//
-//                   SizedBox(height: 10),
-//                   AppTextPoppins(
-//                     text: 'Let’s Personalize Your Travel Experience!',
-//                     fontSize: AppSizer.fontSize16, color: Colors.black
-//                     , fontWeight: FontWeight.w600,
-//                   ),
-//                   AppTextPoppins(
-//                     text: 'Share your preferences, and we’ll tailor your trips to fit your style!',
-//                     fontSize: AppSizer.fontSize14, color: Colors.black45
-//                     , fontWeight: FontWeight.w500,
-//                   ),
-//                   SizedBox(height: 30),
-//
-//
-//                   CustomeButton(
-//                     text: 'Continue',
-//                     colour: AppColors.primary,
-//                     onPressed: () {
-//                       context.pushNamed(AppRouter.bottomNavBar);
-//
-//                     },
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -237,7 +133,9 @@ class PreferenceScreen extends StatelessWidget {
                                   ),
                                   SizedBox(height: height * 0.015),
                                   AppTextInter(
-                                    text: preference['title']!.capitalizeFirst ?? '',
+                                    text:
+                                        preference['title']!.capitalizeFirst ??
+                                            '',
                                     color: Colors.black,
                                     fontSize: AppSizer.fontSize12,
                                     fontWeight: FontWeight.w500,
@@ -256,15 +154,18 @@ class PreferenceScreen extends StatelessWidget {
                     text: 'Continue',
                     colour: AppColors.primary,
                     onPressed: () {
-                      // print(controller.nameController.text);
-                      // print(controller.addressController.text);
-                      // print(controller.ageController.text);
-                      // print(controller.genderController.valueSelected.value);
-                      // print(controller
-                      //     .nationalityDropdownController.valueSelected.value);
-                      // print(controller.selectedPreferences);
-                      controller.createUserProfile(context);
-                      // context.pushNamed(RouteConstants.bottomNavBar);
+                      () {
+                        if (controller.selectedPreferences.isEmpty) {
+                          Fluttertoast.showToast(
+                            msg: "Please select at least one preference",
+                            backgroundColor: AppColors.cancledColor
+                                .withAlpha((0.8 * 255).round()),
+                            textColor: AppColors.white,
+                          );
+                        } else {
+                          controller.createUserProfile(context);
+                        }
+                      };
                     },
                   ),
                 ],

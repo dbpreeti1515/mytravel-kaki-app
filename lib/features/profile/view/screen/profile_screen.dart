@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
-import 'package:my_travel_kaki_app/features/profile/controller/preference_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
@@ -24,8 +23,8 @@ class ProfileScreen extends StatelessWidget {
   final NotificationScreenController notificationScreenController =
       Get.put(NotificationScreenController());
 
-  final PreferenceScreenController preferenceScreenController =
-      Get.put(PreferenceScreenController());
+  // final PreferenceScreenController preferenceScreenController =
+  //     Get.put(PreferenceScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -36,13 +35,14 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.profileUnselected,
           label: "Personal Info",
           onTap: () {
-            controller.getUserData(context);
+            context.pushNamed(RouteConstants.editProfile);
           }),
       ProfileItemModel(
           icon: AppSvgs.filterIcon,
           label: "Travel Preferences",
           onTap: () {
-            preferenceScreenController.getPreferences(context);
+            // preferenceScreenController.getPreferences(context);
+            context.pushNamed(RouteConstants.editPreference);
           }),
       ProfileItemModel(
           icon: AppSvgs.notificationOutlineIcon,
@@ -73,7 +73,14 @@ class ProfileScreen extends StatelessWidget {
           isLogoutDelete: true,
           label: "Logout",
           onTap: () {
-            controller.logOutAccount(context);
+            ProfileBottomSheets.showDeleteAccountBottomSheet(context,
+                submitTap: () {
+              controller.logOutAccount(context);
+            },
+                title: 'Account Logout!',
+                message: 'Are you sure you want to Logout your profile? ',
+                alertNote:
+                    'You can log back in anytime to continue where you left off.');
           }),
       ProfileItemModel(
           icon: AppSvgs.delete_icon,
@@ -83,7 +90,11 @@ class ProfileScreen extends StatelessWidget {
             ProfileBottomSheets.showDeleteAccountBottomSheet(context,
                 submitTap: () {
               controller.deleteAccount(context);
-            });
+            },
+                title: 'Account Delete !',
+                message: 'Are you sure you want to delete your profile? ',
+                alertNote:
+                    'This action is irreversible and will permanently remove all your data from our platform.');
           }),
     ];
     return Scaffold(
@@ -178,8 +189,6 @@ class ProfileHeader extends StatelessWidget {
         SizedBox(height: height * 0.02),
         Obx(() {
           final user = controller.userData.value;
-          // final profileUrl = user?.profilePhoto;
-
           return Stack(
             children: [
               Container(
