@@ -106,7 +106,7 @@ class ProfileController extends GetxController {
       }
     } catch (e) {
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );

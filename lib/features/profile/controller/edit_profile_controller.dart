@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
+import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/models/common_models/cms_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/delete_profile_model.dart';
@@ -17,6 +18,7 @@ import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
 class EditProfileController extends GetxController {
+  final HomeController homeController = Get.find<HomeController>();
   final ProfileController currentUserController = Get.find<ProfileController>();
   // ---------------------- State ---------------------
 
@@ -156,9 +158,10 @@ class EditProfileController extends GetxController {
           textColor: Colors.white,
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print("************************${e.toString()} ${stackTrace.toString()}");
       // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
+      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
       //   backgroundColor: AppColors.redColor,
       //   textColor: Colors.white,
       // );
@@ -168,7 +171,6 @@ class EditProfileController extends GetxController {
   }
 
   // ---------------------- Update Preferences ---------------------
-
   Future<void> updatePreferences(BuildContext context) async {
     context.loaderOverlay.show();
     final profile = currentUserController.userData.value;
@@ -194,6 +196,7 @@ class EditProfileController extends GetxController {
           textColor: AppColors.white,
         );
         await currentUserController.fetchUserProfile();
+        await homeController.getCategory();
         context.pop();
       } else {
         Fluttertoast.showToast(
@@ -203,11 +206,16 @@ class EditProfileController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      Fluttertoast.showToast(
-        msg: stackTrace.toString(),
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      print("************************${e.toString()} ${stackTrace.toString()}");
+
+      // Fluttertoast.showToast(
+      //   msg: e
+      //       .toString()
+      //       .replaceAll("Error During Communication", 'replace')
+      //       .trim(),
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -232,11 +240,13 @@ class EditProfileController extends GetxController {
         // );
       }
     } catch (e, stackTrace) {
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $stackTrace",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      print("************************${e.toString()} ${stackTrace.toString()}");
+
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -260,11 +270,12 @@ class EditProfileController extends GetxController {
         // );
       }
     } catch (e, stackTrace) {
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $stackTrace",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      print("************************${e.toString()} ${stackTrace.toString()}");
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }

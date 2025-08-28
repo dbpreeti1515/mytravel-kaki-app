@@ -71,24 +71,17 @@ class SignInScreenController extends GetxController {
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
-        // clearControllers();
-      } else {
+      }
+    } catch (e) {
+      if (context.mounted) {
         Fluttertoast.showToast(
-          msg: signInModel.message ?? "Sign In failed",
-          toastLength: Toast.LENGTH_SHORT,
+          msg: e.toString().replaceAll("Error During Communication", '').trim(),
+          toastLength: Toast.LENGTH_LONG,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: AppColors.redColor,
           textColor: AppColors.white,
         );
       }
-    } catch (e) {
-      Fluttertoast.showToast(
-        msg: e.toString(),
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
-      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -173,7 +166,7 @@ class SignInScreenController extends GetxController {
       log("❌ Exception during Google Sign In",
           error: e, stackTrace: stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: ${stackTrace.toString()}",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

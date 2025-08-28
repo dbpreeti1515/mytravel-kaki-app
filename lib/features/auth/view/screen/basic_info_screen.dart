@@ -126,7 +126,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         hintText: 'Enter your age',
                         label: 'Your Age',
                         controller: controller.ageController,
-                        validator: Validator.nullValidator,
+                        validator: Validator.validateAge,
                         keyboardType: TextInputType.number,
                         borderColor: AppColors.grey,
                       ),

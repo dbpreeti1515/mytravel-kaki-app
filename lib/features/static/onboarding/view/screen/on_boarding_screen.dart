@@ -61,7 +61,9 @@ class OnboardingScreenView extends StatelessWidget {
                     child: AppTextInter(
                       text: isLastPage ? '' : "Skip",
                       fontSize: AppSizer.fontSize13,
-                      color: isFirstPage ? AppColors.black : AppColors.white,
+                      color: isFirstPage
+                          ? AppColors.greenColor
+                          : AppColors.mTKWhite,
                       fontWeight: FontWeight.w500,
                     )));
           }),
@@ -115,11 +117,15 @@ class OnboardingScreenView extends StatelessWidget {
                                 },
                                 child: Row(
                                   children: [
-                                    AppTextPoppins(text: "Next"),
+                                    AppTextPoppins(
+                                      text: "Next",
+                                      fontSize: AppSizer.fontSize18,
+                                      color: AppColors.greenColor,
+                                    ),
                                     SizedBox(width: width * 0.02),
                                     Icon(
                                       Icons.arrow_forward_ios_sharp,
-                                      size: width * 0.03,
+                                      size: AppSizer.fontSize18,
                                     ),
                                   ],
                                 ),

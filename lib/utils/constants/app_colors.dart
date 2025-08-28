@@ -9,6 +9,7 @@ class AppColors {
   static const ornageColor = Color(0xFFE19935);
   static const greenColor = Color(0xFF1D4030);
   static const ratingIcon = Color(0xFFE19935);
+  static const mTKWhite = Color(0xFFE8ECEA);
 
   // -- Primary Colors
   static const primary = Color(0xFFDA7F03);

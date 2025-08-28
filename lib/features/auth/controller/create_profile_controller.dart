@@ -142,7 +142,7 @@ class CreateProfileController extends GetxController {
       }
     } catch (e) {
       Fluttertoast.showToast(
-        msg: e.toString(),
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );

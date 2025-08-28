@@ -74,7 +74,7 @@ class EmailVerificationScreenController extends GetxController {
     } catch (e, stackTrace) {
       // ❌ Error
       Fluttertoast.showToast(
-        msg: e.toString(),
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

@@ -68,21 +68,32 @@ class TravelExperienceCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Image
-            ClipRRect(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-              child: CacheImage(
-                  image: imagePath,
-                  isNetworkImage: true,
-                  width: width ?? AppSizer.width,
-                  height: imgHeight ?? 160,
-                  fit: BoxFit.cover,
-                  errorWidget: Image.network(
-                    "https://picsum.photos/id/237/200/300",
-                    width: width,
-                    height: imgHeight ?? 160,
-                    fit: BoxFit.cover,
-                  )),
-            ),
+            (imagePath.endsWith(".svg"))
+                ? ClipRRect(
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(16)),
+                    child: SvgPicture.asset(
+                      imagePath,
+                      width: width ?? AppSizer.width,
+                      height: imgHeight ?? 160,
+                      fit: BoxFit.scaleDown,
+                    ))
+                : ClipRRect(
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(16)),
+                    child: CacheImage(
+                        image: imagePath,
+                        isNetworkImage: true,
+                        width: width ?? AppSizer.width,
+                        height: imgHeight ?? 160,
+                        fit: BoxFit.cover,
+                        errorWidget: Image.network(
+                          "https://picsum.photos/id/237/200/300",
+                          width: width,
+                          height: imgHeight ?? 160,
+                          fit: BoxFit.cover,
+                        )),
+                  ),
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),

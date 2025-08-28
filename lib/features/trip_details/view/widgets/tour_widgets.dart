@@ -202,7 +202,10 @@ Widget buildPopularTourList(
                 itemBuilder: (_, index) {
                   final popularTours = controller.popularTours[index];
                   return TravelExperienceCard(
-                    imagePath: popularTours.images!,
+                    imagePath: (popularTours.images != null &&
+                            popularTours.images!.isNotEmpty)
+                        ? popularTours.images!
+                        : AppSvgs.logoIcon,
                     category: popularTours.travelCategory!,
                     rating: popularTours.averageRating!,
                     reviews: popularTours.numberOfUsersRated!,
@@ -227,7 +230,10 @@ Widget buildPopularTourList(
                 itemBuilder: (context, index) {
                   final discoverTour = controller.popularTours[index];
                   return TravelExperienceCard(
-                    imagePath: discoverTour.images!,
+                    imagePath: (discoverTour.images != null &&
+                            discoverTour.images!.isNotEmpty)
+                        ? discoverTour.images!
+                        : AppSvgs.logoIcon,
                     category: discoverTour.travelCategory!,
                     rating: discoverTour.averageRating!,
                     reviews: discoverTour.numberOfUsersRated!,
@@ -285,7 +291,7 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
           imagePath:
               (discoverTour.images != null && discoverTour.images!.isNotEmpty)
                   ? discoverTour.images!.first
-                  : "https://via.placeholder.com/300x200.png?text=No+Image",
+                  : AppSvgs.logoIcon,
           category: discoverTour.travelCategory!,
           rating: discoverTour.averageRating!,
           reviews: discoverTour.numberOfUsersRated!,

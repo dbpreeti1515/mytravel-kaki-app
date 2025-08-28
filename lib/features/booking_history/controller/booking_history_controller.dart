@@ -256,9 +256,6 @@ class BookingHistoryController extends GetxController {
         BookingScreenBottomsheet.submitReviewAndRating(context,
             onTap: () async {
           await fetchBookingDetails(context, orderId, tourId);
-          // fetchActiveOrders(context);
-          // fetchCompletedOrders(context);
-          // context.goNamed(RouteConstants.bottomNavBar, extra: {'index': 2});
           context.pop();
         });
 

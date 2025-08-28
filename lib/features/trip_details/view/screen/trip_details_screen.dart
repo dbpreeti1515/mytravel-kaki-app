@@ -4,6 +4,7 @@ import 'dart:developer';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
@@ -12,6 +13,7 @@ import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/image/app_cache_image.dart';
 import '../../../../utils/components/shimmer/app_text_shimmer.dart';
@@ -53,7 +55,14 @@ class TripDetailsScreen extends StatelessWidget {
                             ),
                             child: tripController
                                     .tourDetail.value.images!.isEmpty
-                                ? const SizedBox.shrink()
+                                ? SizedBox(
+                                    height: 340,
+                                    width: double.infinity,
+                                    child: SvgPicture.asset(
+                                      AppSvgs.logoIcon,
+                                      fit: BoxFit.scaleDown,
+                                    ),
+                                  )
                                 : SizedBox(
                                     height: 340,
                                     width: double.infinity,

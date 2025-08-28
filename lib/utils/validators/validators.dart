@@ -110,14 +110,16 @@ class Validator {
   //   return null;
   // }
   static String? validateName(String? value) {
-    if (value == null || value.isEmpty) {
-      return "Name is required";
-    } else if (value.length < 4 || value.length > 20) {
-      return "Name must be between 4 and 20 characters long";
-    } else if (!RegExp(r'^[a-zA-Z ]+$').hasMatch(value)) {
-      return "Name must contain only letters and spaces";
+    if (value == null || value.trim().isEmpty) {
+      return "Please enter name";
     }
-    return null;
+    // ✅ allow only single spaces between words
+    else if (!RegExp(r'^[A-Za-z,.\-]+(?: [A-Za-z,.\-]+)*$')
+        .hasMatch(value.trim())) {
+      return "Please enter valid name";
+    } else {
+      return null;
+    }
   }
 
   // VALIDATE CAR SEATS NUMBER
@@ -165,6 +167,26 @@ class Validator {
     }
     if (value.length != 4) {
       return 'Please enter valid 4-digit OTP';
+    }
+    return null;
+  }
+
+  static String? validateAge(String? value) {
+    if (value == null || value.isEmpty) {
+      return "Age is required";
+    }
+
+    final age = int.tryParse(value);
+    if (age == null) {
+      return "Please enter a valid number";
+    }
+
+    if (age <= 0) {
+      return "Age must be greater than 0";
+    }
+
+    if (age > 120) {
+      return "Please enter a realistic age";
     }
     return null;
   }
