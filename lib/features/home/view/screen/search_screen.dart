@@ -342,7 +342,10 @@ class SearchScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           GestureDetector(
-                            onTap: controller.clearSearch,
+                            onTap: () {
+                              controller.clearSearch();
+                              controller.selectedDate.value = null;
+                            },
                             child: AppTextPoppins(
                                 text: 'Clear All',
                                 fontSize: AppSizer.fontSize14,

@@ -72,6 +72,20 @@ class FilterTripController extends GetxController {
     },
   ];
 
+// ----------------------------Helper Function------------------------
+  void clearFilters() {
+    // Clear text fields
+    searchController.searchController.clear();
+    minController.clear();
+    maxController.clear();
+    rangeValues.value = RangeValues(0, 8500);
+    searchController.selectedDate.value = null;
+    selectedPreferences.clear();
+    selectedRatePref.clear();
+    selectedPricesPref.clear();
+    filteredTours.clear();
+  }
+
 // ----------------------------Variables-------------------------------
   var email = ''.obs;
   RxBool isLoading = false.obs;
@@ -86,32 +100,6 @@ class FilterTripController extends GetxController {
   final TextEditingController maxController = TextEditingController();
 
   final Rx<RangeValues> rangeValues = RangeValues(0, 8500).obs;
-
-  // Future<void> getFilteredTours(Map<String, String> queryParams) async {
-  //   try {
-  //     isLoading.value = true;
-  //     Map<String, String> queryParams = {
-  //       "state": searchController.searchController.text,
-  //       "date": searchController.selectedDate.value?.toIso8601String() ?? "",
-  //     };
-
-  //     final MapSD response = await repo.allFilterToure(queryParams);
-
-  //     if (response['status'] == true && response['data'] != null) {
-  //       filteredTours.value = response['data']
-  //           .map<FilterTourModelDetails>(
-  //               (e) => FilterTourModelDetails.fromJson(e))
-  //           .toList();
-  //     } else {
-  //       filteredTours.clear();
-  //     }
-  //   } catch (e) {
-  //     print("Error fetching tours: $e");
-  //     filteredTours.clear();
-  //   } finally {
-  //     isLoading.value = false;
-  //   }
-  // }
 
   Future<void> getFilteredTours(Map<String, String> queryParams) async {
     try {
@@ -158,6 +146,7 @@ class FilterTripController extends GetxController {
 
       // Call repo
       final MapSD response = await repo.allFilterToure(queryParams);
+      print("***************************$queryParams");
 
       if (response['status'] == true && response['data'] != null) {
         filteredTours.value = response['data']

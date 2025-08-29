@@ -329,11 +329,14 @@ class FilterTripScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            AppTextPoppins(
-                text: 'Clear All',
-                fontSize: AppSizer.fontSize14,
-                color: Colors.black,
-                fontWeight: FontWeight.w500),
+            InkWell(
+              onTap: () => controller.clearFilters(),
+              child: AppTextPoppins(
+                  text: 'Clear All',
+                  fontSize: AppSizer.fontSize14,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w500),
+            ),
             CustomeButton(
               text: "Tours Found",
               onPressed: () {
