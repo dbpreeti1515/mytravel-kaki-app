@@ -332,6 +332,20 @@ class TripDetailsScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Obx(() {
+          // Ensure tripController.tourDetail.value is the correct object holding the slots
+          final selectedSlot =
+              tripController.tourDetail.value.availableSlot?.firstWhere(
+            (slot) => slot.id == tripController.selectedSlotId.value,
+            orElse: () => tripController.tourDetail.value.availableSlot!.first,
+          );
+
+          // Determine the price to show
+          final priceToShow = selectedSlot != null
+              ? (selectedSlot.price ?? selectedSlot.price ?? 0)
+              : 0;
+          final discountShow =
+              selectedSlot != null ? (selectedSlot.discountedPrice ?? 0) : 0;
+
           return !tripController.isDetailFetched.value
               ? Container(
                   padding: EdgeInsets.symmetric(
@@ -344,30 +358,31 @@ class TripDetailsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
+                          priceToShow > 0
+                              ? Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    AppTextPoppins(
+                                      text: "From ",
+                                      fontSize: AppSizer.fontSize12,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.textGrey,
+                                    ),
+                                    AppTextPoppins(
+                                      text: "\$$discountShow",
+                                      fontSize: AppSizer.fontSize12,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.textGrey,
+                                      textDecoration:
+                                          TextDecoration.lineThrough,
+                                    ),
+                                  ],
+                                )
+                              : SizedBox(height: width * 0.05),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               AppTextPoppins(
-                                text: "From ",
-                                fontSize: AppSizer.fontSize12,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textGrey,
-                              ),
-                              AppTextPoppins(
-                                text:
-                                    "\$${tripController.tourDetail.value.price!}",
-                                fontSize: AppSizer.fontSize12,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textGrey,
-                                textDecoration: TextDecoration.lineThrough,
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              AppTextPoppins(
-                                text:
-                                    "\$${tripController.tourDetail.value.discountedPrice!}",
+                                text: "\$$priceToShow",
                                 fontSize: AppSizer.fontSize16,
                                 color: AppColors.primary,
                                 fontWeight: FontWeight.w600,
@@ -541,12 +556,6 @@ class _AboutTabViewState extends State<AboutTabView> {
         tripController.tourDetail.value.about ?? 'Description UnAvailable';
     final shortText =
         longText.length > 100 ? '${longText.substring(0, 70)}...' : longText;
-
-    // final date = tripController.tourDetail.value.availableSlot;
-    // final time = '11:00 AM - 1:00 PM';
-    // final description = 'Book For a Private group';
-    // final originalPrice = '\$1,200';
-    // final discountedPrice = '\$1,050';
 
     return Obx(() {
       final detail = tripController.tourDetail.value;
@@ -762,9 +771,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                                   padding: EdgeInsets.only(right: width * 0.03),
                                   scrollDirection: Axis.horizontal,
                                   itemCount: detail.availableSlot!.length,
-                                  separatorBuilder: (_, __) => SizedBox(
-                                    width: width * 0.02,
-                                  ),
+                                  separatorBuilder: (_, __) =>
+                                      SizedBox(width: width * 0.02),
                                   itemBuilder: (_, index) {
                                     final availableSlot =
                                         detail.availableSlot![index];
@@ -776,7 +784,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                     final originalPrice =
                                         '${availableSlot.price ?? 0}';
                                     final discountedPrice =
-                                        '${availableSlot.discountedPrice ?? 0}';
+                                        availableSlot.discountedPrice ?? 0.0;
 
                                     return GestureDetector(
                                       onTap: () {
@@ -834,26 +842,31 @@ class _AboutTabViewState extends State<AboutTabView> {
                                               const SizedBox(height: 12),
                                               Row(
                                                 children: [
-                                                  AppTextPoppins(
-                                                    text: 'From ',
-                                                    fontSize:
-                                                        AppSizer.fontSize12,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: Colors.black54,
-                                                  ),
+                                                  if (discountedPrice > 0)
+                                                    AppTextPoppins(
+                                                      text: 'From ',
+                                                      fontSize:
+                                                          AppSizer.fontSize12,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: Colors.black54,
+                                                    ),
+                                                  // Conditionally display discounted price if greater than 0
+                                                  if (discountedPrice > 0)
+                                                    AppTextPoppins(
+                                                      text: '$discountedPrice',
+                                                      fontSize:
+                                                          AppSizer.fontSize14,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      textDecoration:
+                                                          TextDecoration
+                                                              .lineThrough,
+                                                      color: Colors.grey,
+                                                    ),
+                                                  // const SizedBox(width: 8),
                                                   AppTextPoppins(
                                                     text: originalPrice,
-                                                    fontSize:
-                                                        AppSizer.fontSize14,
-                                                    fontWeight: FontWeight.w400,
-                                                    textDecoration:
-                                                        TextDecoration
-                                                            .lineThrough,
-                                                    color: Colors.grey,
-                                                  ),
-                                                  const SizedBox(width: 8),
-                                                  AppTextPoppins(
-                                                    text: discountedPrice,
                                                     fontSize:
                                                         AppSizer.fontSize12,
                                                     fontWeight: FontWeight.w600,

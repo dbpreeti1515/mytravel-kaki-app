@@ -202,13 +202,6 @@ class TripController extends GetxController {
 
           if (bookingCart.value.title != null) {
             context.push(AppRoutes.tripContactInfo, extra: bookingCart.value);
-          } else {
-            Fluttertoast.showToast(
-              msg: "Something went wrong",
-              toastLength: Toast.LENGTH_SHORT,
-              gravity: ToastGravity.BOTTOM,
-              backgroundColor: AppColors.redColor,
-            );
           }
           // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
           // log("----------bookingCart.value  : ${bookingCart.value.toString() }  ${bookingCart.value.title }");
@@ -236,7 +229,7 @@ class TripController extends GetxController {
     } catch (e, stackTrace) {
       // ❌ Error
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

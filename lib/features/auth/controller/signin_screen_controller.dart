@@ -34,7 +34,8 @@ class SignInScreenController extends GetxController {
 
   //---------------------------------------Api Call-----------------------------------------
 
-  Future<void> signInUser(BuildContext context) async {
+  Future<void> signInUser(BuildContext context,
+      {bool shouldNavigate = true}) async {
     context.loaderOverlay.show();
 
     final String token = await FirebaseMessaging.instance.getToken() ?? '';
@@ -58,8 +59,8 @@ class SignInScreenController extends GetxController {
         log("User Email: ${userData.email}");
         log("Data: ${signInModel.data?.toJson()}");
 
-        // Navigate
-        if (context.mounted) {
+        // Navigate conditionally
+        if (shouldNavigate && context.mounted) {
           context.pushNamed(RouteConstants.signInOtpScreen,
               extra: emailController.text);
         }

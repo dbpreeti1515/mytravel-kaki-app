@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/sign_in_otp_controller.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/signin_screen_controller.dart';
 import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 import 'package:pinput/pinput.dart'; // Import the Pinput package
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -19,6 +20,8 @@ class SignInOtpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final SignInOtpController controller = Get.put(SignInOtpController());
+    final SignInScreenController signIncontroller =
+        Get.put(SignInScreenController());
 
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
@@ -141,9 +144,6 @@ class SignInOtpScreen extends StatelessWidget {
                       text: 'Verify OTP',
                       colour: AppColors.primary,
                       onPressed: () {
-                        // if (controller.formKey.currentState!.validate()) {
-                        //   return;
-                        // }
                         controller.verifyOtp(context, email);
                         // context.pushNamed(RouteConstants.bottomNavBar);
                       },
@@ -159,7 +159,8 @@ class SignInOtpScreen extends StatelessWidget {
                         ),
                         GestureDetector(
                           onTap: () {
-                            // Resend OTP logic here
+                            signIncontroller.signInUser(context,
+                                shouldNavigate: false);
                           },
                           child: AppTextInter(
                             text: ' Resend ',

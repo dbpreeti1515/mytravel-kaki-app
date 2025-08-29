@@ -12,6 +12,7 @@ import 'package:my_travel_kaki_app/features/auth/view/screen/sign_in_otp_screen.
 import 'package:my_travel_kaki_app/features/auth/view/screen/signin_screen.dart';
 import 'package:my_travel_kaki_app/features/auth/view/screen/signup_screen.dart';
 import 'package:my_travel_kaki_app/features/auth/view/screen/preference_screen.dart';
+import 'package:my_travel_kaki_app/features/trip_details/view/screen/check_out_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/pdf_view_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_details_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_contact_info.dart';
@@ -196,6 +197,12 @@ class AppRouter {
       path: AppRoutes.popular_experience,
       pageBuilder: (context, state) =>
           _buildTransitionPage(context, state, PopularExperience()),
+    ),
+    GoRoute(
+      name: RouteConstants.checkOutScreen,
+      path: AppRoutes.checkOutScreen,
+      pageBuilder: (context, state) =>
+          _buildTransitionPage(context, state, CheckOutScreen()),
     ),
     GoRoute(
         name: RouteConstants.pdf_view_screen,

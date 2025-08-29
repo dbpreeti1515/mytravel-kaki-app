@@ -3,7 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/email_verification_screen_controller.dart';
-import 'package:pinput/pinput.dart'; // Import the Pinput package
+import 'package:my_travel_kaki_app/features/auth/controller/signin_screen_controller.dart';
+import 'package:pinput/pinput.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
@@ -19,6 +20,8 @@ class EmailVerificationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final EmailVerificationScreenController controller =
         Get.put(EmailVerificationScreenController());
+    final SignInScreenController signUpScreenController =
+        Get.put(SignInScreenController());
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
@@ -157,6 +160,8 @@ class EmailVerificationScreen extends StatelessWidget {
                         GestureDetector(
                           onTap: () {
                             // Resend OTP logic here
+                            signUpScreenController.signInUser(context,
+                                shouldNavigate: false);
                           },
                           child: AppTextInter(
                             text: ' Resend ',

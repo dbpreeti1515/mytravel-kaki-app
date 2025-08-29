@@ -134,12 +134,7 @@ class TripContactController extends GetxController {
           tripController.bookingCart.value =
               GetBookingcartData.fromJson(value['data']);
           tripController.bookingCart.refresh();
-          isGuestUpdated.value = true;
-
-          // updatedBookingCart.value = GetBookingcartData.fromJson(value['data']);
-          // isGuestUpdated.value = true;
-          // updatedBookingCart
-          //     .refresh(); // forces refresh if the same instance is reused
+          context.pushNamed(RouteConstants.checkOutScreen);
 
           if (tripController.bookingCart.value.title != null) {
             // context.push(AppRoutes.tripContactInfo, extra: bookingCart.value);

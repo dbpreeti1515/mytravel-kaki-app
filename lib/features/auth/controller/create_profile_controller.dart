@@ -132,13 +132,16 @@ class CreateProfileController extends GetxController {
     try {
       final result = await authRepo.createProfile(body);
       final createProfileModel = CreateProfileModel.fromJson(result);
-      Fluttertoast.showToast(
-        msg: createProfileModel.message ?? 'Profile created',
-        backgroundColor: AppColors.green,
-        textColor: AppColors.white,
-      );
-      if (context.mounted) {
-        context.goNamed(RouteConstants.bottomNavBar);
+      if (createProfileModel.status == true) {
+        await prefs.setIsLoggedIn(true);
+        Fluttertoast.showToast(
+          msg: createProfileModel.message ?? 'Profile created',
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+        );
+        if (context.mounted) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        }
       }
     } catch (e) {
       Fluttertoast.showToast(
