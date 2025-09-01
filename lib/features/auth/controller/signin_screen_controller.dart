@@ -140,7 +140,7 @@ class SignInScreenController extends GetxController {
         log("📦 Data: ${userData.toJson()}");
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
-        await prefs.setIsLoggedIn(true);
+        // await prefs.setIsLoggedIn(true);
         print('-----------------------------------------${userData.sId}');
         print(userData.token);
 
@@ -154,6 +154,7 @@ class SignInScreenController extends GetxController {
 
         // Navigate to bottom nav screen
         if (userData.isFormComplete == true) {
+          await prefs.setIsLoggedIn(true);
           context.goNamed(RouteConstants.bottomNavBar);
         } else {
           context.pushNamed(RouteConstants.basicInfoScreen);

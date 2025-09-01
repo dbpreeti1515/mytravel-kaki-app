@@ -127,7 +127,7 @@ class HomeController extends GetxController {
     } catch (e, stackTrace) {
       print(stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,
@@ -161,7 +161,7 @@ class HomeController extends GetxController {
     } catch (e, stackTrace) {
       print(stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

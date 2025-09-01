@@ -291,19 +291,20 @@ class EditProfileController extends GetxController {
 
       if (model.status == true) {
         prefs.removeIsLoggedIn();
+        Get.deleteAll();
+        await prefs.setIsLoggedIn(false);
+        await prefs.clearAll();
         Fluttertoast.showToast(
           msg: model.message ?? 'Account deleted successfully!.',
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
-        Get.deleteAll();
-        await prefs.setIsLoggedIn(false);
-        await prefs.clearAll();
         context.goNamed(RouteConstants.signUpScreen);
       }
     } catch (e, stackTrace) {
+      print('************************${stackTrace.toString()}');
       Fluttertoast.showToast(
-        msg: "Something went wrong: $stackTrace",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: Colors.white,
       );
@@ -333,7 +334,7 @@ class EditProfileController extends GetxController {
       }
     } catch (e) {
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: Colors.white,
       );

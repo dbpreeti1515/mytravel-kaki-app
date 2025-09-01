@@ -33,37 +33,13 @@ class ProfileController extends GetxController {
     } catch (e) {
       print("Error fetching profile: $e");
       Fluttertoast.showToast(
-        msg: "Failed to fetch user profile.",
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
     }
   }
 
-  // Pick image
-//   Future<void> pickImage(BuildContext context, ImageSource imageSource) async {
-//     try {
-//       final picked = await ImagePicker().pickImage(source: imageSource);
-//       if (picked != null) {
-//         pickedImage = File(picked.path);
-//         await updateProfilePicture(context);
-//       } else {
-//         Fluttertoast.showToast(
-//           msg: "No image selected.",
-//           backgroundColor: AppColors.redColor,
-//           textColor: AppColors.white,
-//         );
-//       }
-//     } catch (e) {
-//       print("Error picking image: $e");
-//       Fluttertoast.showToast(
-//         msg: "Failed to pick image.",
-//         backgroundColor: AppColors.redColor,
-//         textColor: AppColors.white,
-//       );
-//     }
-//   }
-// //
   Future<void> pickImages(BuildContext context, ImageSource imageSource) async {
     pickedImage = await ImagePicker().pickImage(source: imageSource);
 
@@ -99,7 +75,7 @@ class ProfileController extends GetxController {
         );
       } else {
         Fluttertoast.showToast(
-          msg: "Failed to update profile picture",
+          msg: request["message"] ?? "Failed to update profile picture",
           backgroundColor: AppColors.redColor,
           textColor: AppColors.white,
         );

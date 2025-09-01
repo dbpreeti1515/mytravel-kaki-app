@@ -328,6 +328,7 @@ class SearchScreen extends StatelessWidget {
                                       controller.hideIntroAndTopPicks.value =
                                           true;
                                       controller.loadExperiencesForDate(date);
+                                      filterController.getFilteredTours({});
                                     },
                                   ),
                                 ))
@@ -356,8 +357,6 @@ class SearchScreen extends StatelessWidget {
                             text: "Search",
                             onPressed: () {
                               filterController.getFilteredTours({});
-                              // context
-                              //     .pushNamed(RouteConstants.filterTripScreen);
                             },
                             textSize: AppSizer.fontSize14,
                             borderColor: AppColors.primary,

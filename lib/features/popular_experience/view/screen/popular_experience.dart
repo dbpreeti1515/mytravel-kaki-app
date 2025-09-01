@@ -37,26 +37,15 @@ class PopularExperience extends StatelessWidget {
                 ),
               ),
               SizedBox(height: height * 0.04),
-              // TravelExperienceCard(
-              //   imagePath: AppImages.dummyRafting,
-              //   category: 'Water Activity',
-              //   rating: 4.5,
-              //   reviews: 780,
-              //   title: 'Guided Kayaking Tour',
-              //   location: 'New Zealand',
-              //   duration: '6 Hours',
-              //   pickup: 'Pickup Available',
-              //   price: 30,
-              //   width: double.infinity,
-              //   height: 250,
-              // ),
 
               /// Vertical Cards
               Obx(() => controller.isPopularTourLoading.value
                   ? buildPopularTourShimmer(width, height, controller,
                       isHorizontalScroll: false)
-                  : buildPopularTourList(width, height, controller,
-                      isHorizontalScroll: false)),
+                  : controller.popularTours.isEmpty
+                      ? buildEmptyTour(height, width)
+                      : buildPopularTourList(width, height, controller,
+                          isHorizontalScroll: false)),
             ],
           ),
         ));

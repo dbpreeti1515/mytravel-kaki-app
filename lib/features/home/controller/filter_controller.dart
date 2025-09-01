@@ -105,13 +105,12 @@ class FilterTripController extends GetxController {
     try {
       isLoading.value = true;
 
-      // Build query params dynamically
-      final Map<String, String> queryParams = {};
+      print("******************** Query Parameters: $queryParams");
 
       // Add state if available
       final state = searchController.searchController.text.trim();
       if (state.isNotEmpty) {
-        queryParams['state'] = state;
+        queryParams['search'] = state;
       }
 
       // Add date if available
@@ -128,7 +127,7 @@ class FilterTripController extends GetxController {
         queryParams['maxPrice'] = maxController.text;
       }
 
-      // Add selected preferences (multiple ids as comma separated)
+      // Add selected preferences
       if (selectedPreferences.isNotEmpty) {
         queryParams['preferences'] = selectedPreferences.join(',');
       }
@@ -138,15 +137,14 @@ class FilterTripController extends GetxController {
         queryParams['rating'] = selectedRatePref.join(',');
       }
 
-      // Add sorting option (price low/high, most reviewed)
+      // Add sorting option
       if (selectedPricesPref.isNotEmpty) {
-        queryParams['sort'] =
-            selectedPricesPref.first; // assuming one at a time
+        queryParams['sort'] = selectedPricesPref.first;
       }
 
       // Call repo
       final MapSD response = await repo.allFilterToure(queryParams);
-      print("***************************$queryParams");
+      print("*************************** Final Params: $queryParams");
 
       if (response['status'] == true && response['data'] != null) {
         filteredTours.value = response['data']

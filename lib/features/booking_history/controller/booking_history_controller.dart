@@ -46,12 +46,10 @@ class BookingHistoryController extends GetxController {
 
   // ------------------- Guest Card -------------------
   final RxList<bool> isExpandedList = <bool>[true, false, false].obs;
-  // final List<TextEditingController> nameControllers =
-  //     List.generate(3, (_) => TextEditingController());
-  // final List<TextEditingController> passportControllers =
-  //     List.generate(3, (_) => TextEditingController());
-  // final List<TextEditingController> ageControllers =
-  //     List.generate(3, (_) => TextEditingController());
+  // ------------------- Helpers --------------------
+  bool isBookingCompleted(String bookingId) {
+    return completedList.any((b) => b['id'] == bookingId);
+  }
 
   void toggleGuestCardExpansion(int index) {
     isExpandedList[index] = !isExpandedList[index];
@@ -110,6 +108,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching bookings: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -156,6 +159,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching cancelled orders: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -200,6 +208,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching completed orders: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -272,7 +285,7 @@ class BookingHistoryController extends GetxController {
     } catch (e) {
       print("❌ Exception in postRatingAndReview: $e");
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: Colors.red,
         textColor: Colors.white,
       );

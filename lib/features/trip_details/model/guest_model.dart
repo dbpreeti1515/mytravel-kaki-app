@@ -7,7 +7,7 @@ class GuestForm extends StatefulWidget {
   final int index;
   final Guest guest;
   final Function onRemove;
-  final Function(String, String, int) onUpdate;
+  final Function(String, String, int?) onUpdate;
 
   const GuestForm({
     super.key,
@@ -32,8 +32,11 @@ class _GuestFormState extends State<GuestForm> {
     nameController = TextEditingController(text: widget.guest.name);
     passportController =
         TextEditingController(text: widget.guest.passportNumber);
-    ageController =
-        TextEditingController(text: widget.guest.age?.toString() ?? "");
+    ageController = TextEditingController(
+      text: widget.guest.age != null && widget.guest.age != 0
+          ? widget.guest.age.toString()
+          : "",
+    );
   }
 
   @override
@@ -99,8 +102,11 @@ class _GuestFormState extends State<GuestForm> {
               ageController,
               keyboardType: TextInputType.number,
               onChanged: (value) {
-                widget.onUpdate(nameController.text, passportController.text,
-                    int.tryParse(value) ?? 0);
+                widget.onUpdate(
+                  nameController.text,
+                  passportController.text,
+                  value.isEmpty ? null : int.tryParse(value),
+                );
               },
             ),
           ],
