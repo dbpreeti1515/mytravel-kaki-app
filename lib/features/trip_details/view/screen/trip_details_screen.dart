@@ -561,18 +561,18 @@ class _AboutTabViewState extends State<AboutTabView> {
       final detail = tripController.tourDetail.value;
 
       return !tripController.isDetailFetched.value
-          ? ListView(
-              physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              children: [
-                Column(
+          ? SingleChildScrollView(
+              physics: NeverScrollableScrollPhysics(),
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Trip Highlights Card
                     Container(
                       padding: const EdgeInsets.all(16.0),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.white,
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
                             color: const Color(0xFFD1D3DB), width: 1),
@@ -581,7 +581,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Trip Highlights', style: headTextStyle),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 2),
                           AnimatedSize(
                             duration: const Duration(milliseconds: 300),
                             curve: Curves.fastOutSlowIn,
@@ -618,7 +618,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                     ),
 
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 24.0),
+                      padding: const EdgeInsets.symmetric(vertical: 15.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -656,7 +656,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                             color: AppColors.shadeBlack,
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 10),
 
                         // Inclusions
                         Text(
@@ -669,7 +669,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                             color: Color(0xFF198F51),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 8),
                         ...(detail.inclusion ?? []).map(
                           (item) => Padding(
                             padding: const EdgeInsets.symmetric(vertical: 4),
@@ -689,7 +689,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                     color: Colors.white,
                                   ),
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: width * .008),
                                 Expanded(
                                   child: Text(
                                     item,
@@ -707,7 +707,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                           ),
                         ),
 
-                        const SizedBox(height: 16),
+                        SizedBox(height: width * .012),
 
                         // Exclusions
                         Text(
@@ -720,7 +720,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                             color: Color(0xFFE04435),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: width * .01),
                         ...(detail.exclusion ?? []).map(
                           (item) => Padding(
                             padding: const EdgeInsets.symmetric(vertical: 4),
@@ -762,6 +762,12 @@ class _AboutTabViewState extends State<AboutTabView> {
                         ),
 
                         const SizedBox(height: 8),
+                        AppTextPoppins(
+                          text: "Available Dates",
+                          color: AppColors.shelterBlack,
+                          fontSize: AppSizer.fontSize16,
+                          fontWeight: FontWeight.w500,
+                        ),
 
                         // Available Slots
                         (detail.availableSlot ?? []).isNotEmpty
@@ -771,6 +777,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                   padding: EdgeInsets.only(right: width * 0.03),
                                   scrollDirection: Axis.horizontal,
                                   itemCount: detail.availableSlot!.length,
+                                  shrinkWrap: true,
                                   separatorBuilder: (_, __) =>
                                       SizedBox(width: width * 0.02),
                                   itemBuilder: (_, index) {
@@ -793,10 +800,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                       },
                                       child: Obx(
                                         () => Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.65,
+                                          width: width * 0.65,
                                           margin: EdgeInsets.symmetric(
                                               horizontal: MediaQuery.of(context)
                                                       .size
@@ -851,7 +855,6 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                           FontWeight.w400,
                                                       color: Colors.black54,
                                                     ),
-                                                  // Conditionally display discounted price if greater than 0
                                                   if (discountedPrice > 0)
                                                     AppTextPoppins(
                                                       text: '$discountedPrice',
@@ -899,7 +902,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                     ),
                   ],
                 ),
-              ],
+              ),
             )
           : const SizedBox();
     });

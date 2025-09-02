@@ -156,6 +156,27 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                         color: AppColors.black,
                         textAlign: TextAlign.start,
                       ),
+                      Container(
+                        alignment: Alignment.center,
+                        padding: EdgeInsets.all(width * 0.02),
+                        width: width * 0.9,
+                        decoration: BoxDecoration(
+                            color:
+                                AppColors.grey.withAlpha((0.2 * 255).round()),
+                            border: Border.all(
+                                width: width * 0.001, color: AppColors.grey),
+                            borderRadius: BorderRadius.circular(width * .025)),
+                        child: Expanded(
+                          child: AppTextPoppins(
+                            text:
+                                "Note : Children aged 11 years or below are eligible for a 40% discount (only 60% of the fee is payable).",
+                            fontSize: AppSizer.fontSize12,
+                            color: AppColors.black,
+                            textAlign: TextAlign.start,
+                            maxLines: 3,
+                          ),
+                        ),
+                      ),
                       SizedBox(
                         height: height * 0.01,
                       ),

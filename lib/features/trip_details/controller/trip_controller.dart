@@ -1,16 +1,13 @@
 import 'dart:developer';
-
 import 'package:flutter/cupertino.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
-
 import '../../../../data/datasources/local/user_prefrence.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_urls.dart';
-
 import '../../../utils/components/routes/routes_const.dart';
 import '../../home/repo/dashboard_repo.dart';
 import '../model/get_booking_cart_model.dart';

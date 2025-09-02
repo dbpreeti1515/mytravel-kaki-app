@@ -75,7 +75,7 @@ class HomeController extends GetxController {
     } catch (e, stackTrace) {
       print(stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,
@@ -171,44 +171,4 @@ class HomeController extends GetxController {
       isDiscoverTourLoading.value = false;
     }
   }
-
-  // Future<void> getToursDiscover() async {
-  //   try {
-  //     isDiscoverTourLoading.value = true;
-  //     final value = await dashboardRepo.getTourDiscover();
-
-  //     if (value['status'] == true) {
-  //       final data = value['data'];
-
-  //       if (data is List) {
-  //         discoverTour.value =
-  //             data.map((item) => PopularTourModel.fromJson(item)).toList();
-  //       } else if (data is Map<String, dynamic>) {
-  //         discoverTour.value = [PopularTourModel.fromJson(data)];
-  //       } else {
-  //         Fluttertoast.showToast(
-  //             msg: "Unexpected data format for discover tours");
-  //       }
-  //     } else {
-  //       Fluttertoast.showToast(
-  //         msg: value['message'] ?? "Failed to fetch discover tours",
-  //         toastLength: Toast.LENGTH_SHORT,
-  //         gravity: ToastGravity.BOTTOM,
-  //         backgroundColor: AppColors.redColor,
-  //         textColor: AppColors.white,
-  //       );
-  //     }
-  //   } catch (e, stackTrace) {
-  //     print(stackTrace);
-  //     Fluttertoast.showToast(
-  //       msg: "Something went wrong: $e ",
-  //       toastLength: Toast.LENGTH_LONG,
-  //       gravity: ToastGravity.BOTTOM,
-  //       backgroundColor: AppColors.redColor,
-  //       textColor: AppColors.white,
-  //     );
-  //   } finally {
-  //     isDiscoverTourLoading.value = false;
-  //   }
-  // }
 }

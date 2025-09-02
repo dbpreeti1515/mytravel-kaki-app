@@ -50,6 +50,10 @@ class ContatcInfoCard extends StatelessWidget {
                       width: w * 0.25,
                       height: h * 0.11,
                       fit: BoxFit.cover,
+                      errorWidget: SvgPicture.asset(
+                        AppSvgs.logoIcon,
+                        fit: BoxFit.scaleDown,
+                      ),
                     ),
                   ),
                 ),

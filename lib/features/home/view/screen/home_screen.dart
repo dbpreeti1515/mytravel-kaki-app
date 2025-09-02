@@ -21,17 +21,17 @@ class HomeScreen extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await Future.wait([
-            controller.getCategory(),
-            controller.getToursDiscover(),
-            controller.getPopularTours(),
-          ]);
-        },
-        child: SafeArea(
+    return RefreshIndicator(
+      onRefresh: () async {
+        await Future.wait([
+          controller.getCategory(),
+          controller.getToursDiscover(),
+          controller.getPopularTours(),
+        ]);
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
