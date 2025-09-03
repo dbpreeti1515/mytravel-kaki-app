@@ -297,9 +297,7 @@ class BookingHistoryController extends GetxController {
   // ------------------- Cancel Order --------------------
   Future<void> cancelBookedOrder(BuildContext context, String tourId) async {
     final body = {
-      "reason": cancelOrderController.text.isEmpty
-          ? 'Not'
-          : cancelOrderController.text,
+      "reason": cancelOrderController.text,
     };
 
     try {
@@ -310,12 +308,22 @@ class BookingHistoryController extends GetxController {
 
       if (response['status'] == true) {
         fetchActiveOrders(context);
-        context.goNamed(RouteConstants.bottomNavBar, extra: {'index': 2});
+        context.pop();
       } else {
         print("❌ Failed to cancel booking: ${response['message']}");
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Failed to cancel booking.",
+          backgroundColor: Colors.red,
+          textColor: Colors.white,
+        );
       }
     } catch (e) {
       print("❌ Exception in cancelBookedOrder: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
       cancelOrderController.clear();

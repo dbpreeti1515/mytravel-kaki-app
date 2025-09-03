@@ -174,15 +174,13 @@ class EditProfileController extends GetxController {
   Future<void> updatePreferences(BuildContext context) async {
     context.loaderOverlay.show();
     final profile = currentUserController.userData.value;
-    final bool isMalaysia = profile?.nationality?.toLowerCase() == "malaysia";
 
     final body = {
       "name": profile?.name ?? '',
       "email": profile?.email ?? '',
       "address": profile?.address ?? '',
       "nationality": profile?.nationality ?? '',
-      "passportNumber":
-          isMalaysia ? profile?.icNumber ?? '' : profile?.passportNumber ?? '',
+      "passportNumber": profile?.passportNumber ?? '',
       "travelExperienceCategories": selectedPreferenceIds
     };
     try {
