@@ -68,22 +68,63 @@ class TripController extends GetxController {
   void onTabTapped(int index) {
     pageController.jumpToPage(index);
     selectedIndex.value = index;
-    // selectedIndex.value = index;
-    // // Animate the page view to the selected tab
-    // pageController.animateToPage(
-    //   index,
-    //   duration: const Duration(milliseconds: 300),
-    //   curve: Curves.easeInOut,
-    // );
   }
 
+  // Future<void> getTourDetails(BuildContext context) async {
+  //   context.loaderOverlay.show();
+  //   try {
+  //     isDetailFetched.value = true;
+  //     // final token = await prefs.getToken();
+  //     // print("---------------------token $token");
+
+  //     AppUrls.setTourDetails(tripId.value);
+
+  //     final value = await dashboardRepo.getTourDetails();
+
+  //     if (value['status']) {
+  //       if (value['data'] != null) {
+  //         tourDetail.value = TourDetailModel.fromJson(value['data']);
+  //         print('Type of data: ${value['data'].runtimeType}');
+  //         print('Value of data: ${value['data']}');
+
+  //         // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
+  //         // log("----------${value['data']}");
+  //         // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
+  //       } else {
+  //         // log("----------Popular Tours success, but data is null or not a List");
+  //       }
+  //     } else {
+  //       Fluttertoast.showToast(
+  //         msg: value['message'] ?? "Failed to fetch popular tours",
+  //         toastLength: Toast.LENGTH_SHORT,
+  //         gravity: ToastGravity.BOTTOM,
+  //         backgroundColor: AppColors.redColor,
+  //         textColor: AppColors.white,
+  //       );
+  //     }
+  //   } catch (e, stackTrace) {
+  //     // ❌ Error
+  //     // Fluttertoast.showToast(
+  //     //   msg: "Something went wrong: $e",
+  //     //   toastLength: Toast.LENGTH_LONG,
+  //     //   gravity: ToastGravity.BOTTOM,
+  //     //   backgroundColor: AppColors.redColor,
+  //     //   textColor: AppColors.white,
+  //     // );
+  //     log("❌ Exception in getTourDetails: $e $stackTrace");
+  //   } finally {
+  //     // log("-------------����������������������������������----------");
+  //     isDetailFetched.value = false;
+  //     context.loaderOverlay.hide();
+  //   }
+  // }
   Future<void> getTourDetails(BuildContext context) async {
     context.loaderOverlay.show();
     try {
-      isDetailFetched.value = true;
-      // final token = await prefs.getToken();
-      // print("---------------------token $token");
+      // 🔥 Reset slot selection whenever new tour details are fetched
+      selectedSlotId.value = "";
 
+      isDetailFetched.value = true;
       AppUrls.setTourDetails(tripId.value);
 
       final value = await dashboardRepo.getTourDetails();
@@ -93,16 +134,10 @@ class TripController extends GetxController {
           tourDetail.value = TourDetailModel.fromJson(value['data']);
           print('Type of data: ${value['data'].runtimeType}');
           print('Value of data: ${value['data']}');
-
-          // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-          // log("----------${value['data']}");
-          // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-        } else {
-          // log("----------Popular Tours success, but data is null or not a List");
         }
       } else {
         Fluttertoast.showToast(
-          msg: value['message'] ?? "Failed to fetch popular tours",
+          msg: value['message'] ?? "Failed to fetch tour details",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: AppColors.redColor,
@@ -110,17 +145,8 @@ class TripController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      // ❌ Error
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   toastLength: Toast.LENGTH_LONG,
-      //   gravity: ToastGravity.BOTTOM,
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: AppColors.white,
-      // );
       log("❌ Exception in getTourDetails: $e $stackTrace");
     } finally {
-      // log("-------------����������������������������������----------");
       isDetailFetched.value = false;
       context.loaderOverlay.hide();
     }
@@ -238,68 +264,4 @@ class TripController extends GetxController {
       context.loaderOverlay.hide();
     }
   }
-
-  // Future<void> getTourPdf() async {
-  //   try {
-  //     isDetailFetched.value = true;
-  //     final token = await prefs.getToken();
-  //     // print("---------------------token $token");
-  //
-  //     AppUrls.setTourPdf("6891b75bd471d2b83a434006");
-  //
-  //     final value = await dashboardRepo.getTourPdf();
-  //     print("---------------------value: ${value}");
-  //
-  //     if (value['status']) {
-  //       if (value['data'] != null) {
-  //         // tourDetail.value = TourDetailModel.fromJson(value['data']);
-  //         // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-  //         // log("----------Title : ${tourDetail.value.availableSlot}");
-  //         // log("----------${tourDetail.value}");
-  //         // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-  //       } else {
-  //         // log("----------Popular Tours success, but data is null or not a List");
-  //       }
-  //     } else {
-  //       Fluttertoast.showToast(
-  //         msg: value['message'] ?? "Failed to fetch popular tours",
-  //         toastLength: Toast.LENGTH_SHORT,
-  //         gravity: ToastGravity.BOTTOM,
-  //         backgroundColor: AppColors.redColor,
-  //         textColor: AppColors.white,
-  //       );
-  //     }
-  //   } catch (e, stackTrace) {
-  //     // ❌ Error
-  //     Fluttertoast.showToast(
-  //       msg: "Something went wrong: $e",
-  //       toastLength: Toast.LENGTH_LONG,
-  //       gravity: ToastGravity.BOTTOM,
-  //       backgroundColor: AppColors.redColor,
-  //       textColor: AppColors.white,
-  //     );
-  //     log("❌ Exception in getPopularTours: $e $stackTrace");
-  //   } finally {
-  //     tourDetail.value.availableSlot = [
-  //       AvailableSlot(
-  //           id: "68762fff8af63fa17703c78e",
-  //           date: "Fri, Aug 1",
-  //           totalSlots: 50,
-  //           price: 1500,
-  //           discountedPrice: 1200,
-  //           reportingTime: "09:00 AM",
-  //           departureTime: "10:00 AM"),
-  //       AvailableSlot(
-  //           id: "68762fff8af63fa17703c78e",
-  //           date: "Fri, Aug 1",
-  //           totalSlots: 50,
-  //           price: 1500,
-  //           discountedPrice: 1200,
-  //           reportingTime: "09:00 AM",
-  //           departureTime: "10:00 AM"),
-  //     ];
-  //     log("-------------����������������������������������----------");
-  //     isDetailFetched.value = false;
-  //   }
-  // }
 }
