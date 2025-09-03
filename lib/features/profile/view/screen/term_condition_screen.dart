@@ -19,9 +19,9 @@ class TermsAndConditionsScreen extends StatelessWidget {
             title: 'Terms & Conditions',
           )),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
         child: Obx(() => SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(4),
               child: Html(
                 data: controller.cmsTermAndConditionHtmlData.value,
               ),

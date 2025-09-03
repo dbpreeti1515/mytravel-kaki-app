@@ -87,11 +87,11 @@ class TravelExperienceCard extends StatelessWidget {
                         width: width ?? AppSizer.width,
                         height: imgHeight ?? 160,
                         fit: BoxFit.cover,
-                        errorWidget: Image.network(
-                          "https://picsum.photos/id/237/200/300",
+                        errorWidget: SvgPicture.asset(
+                          AppSvgs.logoIcon,
                           width: width,
                           height: imgHeight ?? 160,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.scaleDown,
                         )),
                   ),
 

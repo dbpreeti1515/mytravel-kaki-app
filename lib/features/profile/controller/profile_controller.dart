@@ -45,7 +45,20 @@ class ProfileController extends GetxController {
 
     if (pickedImage != null) {
       profileImagePath.value = pickedImage!.path;
-      updateProfilePicture(context);
+      int sizeInBytes = await pickedImage!.length();
+      double sizeInMb = sizeInBytes / (1024 * 1024);
+      print("Picked image size: ${sizeInMb.toStringAsFixed(2)} MB");
+      if (sizeInMb > 2) {
+        Fluttertoast.showToast(
+          msg:
+              "Image size is greater than 2 MB. Please choose a smaller image.",
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
+        );
+      } else {
+        // ✅ Call API if size <= 2 MB
+        updateProfilePicture(context);
+      }
     }
   }
 
@@ -80,7 +93,9 @@ class ProfileController extends GetxController {
           textColor: AppColors.white,
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print(
+          "---------------------------- Stack Trace: ${stackTrace.toString()}");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,

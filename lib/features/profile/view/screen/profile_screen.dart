@@ -49,6 +49,7 @@ class ProfileScreen extends StatelessWidget {
           label: "Notifications",
           onTap: () {
             notificationScreenController.fetchNotifications(context);
+            // context.pushNamed(RouteConstants.notification);
           }),
       ProfileItemModel(
           icon: AppSvgs.likeIcon,
@@ -61,6 +62,7 @@ class ProfileScreen extends StatelessWidget {
           label: "Terms and Conditions",
           onTap: () {
             controller.termAndCondition(context);
+            // context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,

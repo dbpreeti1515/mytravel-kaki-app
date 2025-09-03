@@ -70,11 +70,11 @@ class AvailableExperienceCard extends StatelessWidget {
                 width: mq.width * .25,
                 height: mq.width * .25,
                 fit: BoxFit.cover,
-                errorWidget: Image.network(
-                  "https://picsum.photos/id/237/200/300",
+                errorWidget: SvgPicture.asset(
+                  AppSvgs.logoIcon,
                   width: mq.width * .25,
                   height: mq.width * .25,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.scaleDown,
                 ),
               ),
             ),
