@@ -351,7 +351,7 @@ class EditProfileController extends GetxController {
 
       if (response['status'] == true) {
         Fluttertoast.showToast(
-          msg: response['message'] ?? 'Logout successfully!.',
+          msg: response['message'] ?? 'Support message sent successfully',
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
