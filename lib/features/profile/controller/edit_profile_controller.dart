@@ -11,6 +11,7 @@ import 'package:my_travel_kaki_app/features/profile/models/common_models/cms_mod
 import 'package:my_travel_kaki_app/features/profile/models/delete_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/update_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/repositories/profile_repo.dart';
+import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -118,6 +119,7 @@ class EditProfileController extends GetxController {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController passportController = TextEditingController();
   final TextEditingController icPassController = TextEditingController();
+  final TextEditingController messegeController = TextEditingController();
 
   // ---------------------- Dependencies ---------------------
   final ProfileRepo profileRepo = ProfileRepo();
@@ -328,6 +330,40 @@ class EditProfileController extends GetxController {
         );
         Get.deleteAll();
         context.goNamed(RouteConstants.signInScreen);
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+// for Help and Support
+  Future<void> submitHelpAndSupport(BuildContext context) async {
+    context.loaderOverlay.show();
+    try {
+      final body = {"message": messegeController.text.trim()};
+      final response = await profileRepo.helpAndSupport(body);
+
+      if (response['status'] == true) {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Logout successfully!.',
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+        );
+        ProfileBottomSheets.helpAndSupportDialog(
+          context,
+          onTap: () {
+            context.goNamed(
+              RouteConstants.bottomNavBar,
+            );
+          },
+        );
+        messegeController.clear();
       }
     } catch (e) {
       Fluttertoast.showToast(

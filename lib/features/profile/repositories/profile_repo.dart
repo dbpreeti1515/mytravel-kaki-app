@@ -92,4 +92,19 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> helpAndSupport(
+    MapSS body,
+  ) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.helpNSupport,
+        method: HttpMethod.post,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

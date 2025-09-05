@@ -44,6 +44,7 @@ class AppUrls {
   static Uri privacyPolicy = setUrls("/user/cms/privacy-policy");
   static Uri termAndCondition = setUrls("/user/cms/terms-and-conditions");
   static Uri notification = setUrls("/user/notification");
+  static Uri helpNSupport = setUrls("/user/profile/support");
 
   //----- My Bookings
   static Uri activeOrders = setUrls("/user/booking/active");
