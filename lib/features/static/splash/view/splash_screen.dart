@@ -60,6 +60,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:my_travel_kaki_app/features/static/splash/controllers/splash_screen_controller.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -82,15 +83,27 @@ class _SplashScreenViewState extends State<SplashScreen> {
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
+        statusBarColor: AppColors.splashBg,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
       ),
     );
 
     return Scaffold(
-      backgroundColor: Color(0xffFFF7E6),
-      body: Center(child: Lottie.asset("assets/json/kaki_json.json")),
+      backgroundColor: AppColors.splashBg,
+      body: Center(
+        child: ClipRect(
+          child: Align(
+            alignment: Alignment.center,
+            heightFactor: 0.9,
+            widthFactor: 1.0,
+            child: Lottie.asset(
+              "assets/json/kaki_json.json",
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -189,12 +189,11 @@ class EditProfileController extends GetxController {
       final updateProfileModel = UpdateProfileModel.fromJson(value);
       if (updateProfileModel.status == true) {
         Fluttertoast.showToast(
-          msg:
-              updateProfileModel.message ?? 'Preferences updated successfully!',
+          msg: 'Preferences updated successfully!',
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
-        await currentUserController.fetchUserProfile();
+        // await currentUserController.fetchUserProfile();
         await homeController.getCategory();
         context.pop();
       } else {

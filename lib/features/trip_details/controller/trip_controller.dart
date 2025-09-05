@@ -121,10 +121,13 @@ class TripController extends GetxController {
   Future<void> getTourDetails(BuildContext context) async {
     context.loaderOverlay.show();
     try {
-      // 🔥 Reset slot selection whenever new tour details are fetched
-      selectedSlotId.value = "";
-
       isDetailFetched.value = true;
+
+      // ✅ Reset slotId only when tripId changes
+      if (tourDetail.value.id != tripId.value) {
+        selectedSlotId.value = "";
+      }
+
       AppUrls.setTourDetails(tripId.value);
 
       final value = await dashboardRepo.getTourDetails();

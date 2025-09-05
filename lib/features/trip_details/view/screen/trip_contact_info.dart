@@ -166,15 +166,13 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                             border: Border.all(
                                 width: width * 0.001, color: AppColors.grey),
                             borderRadius: BorderRadius.circular(width * .025)),
-                        child: Expanded(
-                          child: AppTextPoppins(
-                            text:
-                                "Note : Children aged 11 years or below are eligible for a 40% discount (only 60% of the fee is payable).",
-                            fontSize: AppSizer.fontSize12,
-                            color: AppColors.black,
-                            textAlign: TextAlign.start,
-                            maxLines: 3,
-                          ),
+                        child: AppTextPoppins(
+                          text:
+                              "Note : Children aged 11 years or below are eligible for a 40% discount (only 60% of the fee is payable).",
+                          fontSize: AppSizer.fontSize12,
+                          color: AppColors.black,
+                          textAlign: TextAlign.start,
+                          maxLines: 3,
                         ),
                       ),
                       SizedBox(

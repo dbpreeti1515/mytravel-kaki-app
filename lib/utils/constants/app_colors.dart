@@ -15,6 +15,7 @@ class AppColors {
   static const primary = Color(0xFFDA7F03);
   static const appScaffold = Color(0xFFFFFEFD);
   static const containerFill = Color(0xFFFFFBF4);
+  static const splashBg = Color(0xFFFFF7E6);
 
   static const yellow = Color(0xFFFEC92D);
   static const darkYellow = Color(0xFFE6A00D);

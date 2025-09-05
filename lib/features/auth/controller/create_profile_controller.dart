@@ -108,8 +108,6 @@ class CreateProfileController extends GetxController {
   final AuthRepo authRepo = AuthRepo();
   final UserPreferences prefs = UserPreferences();
 
-  // -----------------------------------for Generate a token----------------------
-
   // ------------------- Api Calling---------------------
   Future<void> createUserProfile(BuildContext context) async {
     context.loaderOverlay.show();
