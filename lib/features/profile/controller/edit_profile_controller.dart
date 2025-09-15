@@ -5,32 +5,110 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
+import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/models/common_models/cms_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/delete_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/update_profile_model.dart';
-import 'package:my_travel_kaki_app/features/profile/models/user_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/repositories/profile_repo.dart';
+import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
 class EditProfileController extends GetxController {
+  final HomeController homeController = Get.find<HomeController>();
+  final ProfileController currentUserController = Get.find<ProfileController>();
   // ---------------------- State ---------------------
-
-  final userProfile = Rxn<UserProfileData>();
 
   RxBool isLoading = false.obs;
   final selectedNationality = ''.obs;
   RxString cmsPrivacyHtmlData = ''.obs;
   RxString cmsTermAndConditionHtmlData = ''.obs;
+  RxList<String> selectedPreferenceIds = <String>[].obs;
 
   final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
+
+  List<Map<String, String>> preferences = [
+    {
+      "title": PreferenceEnum.nature.name,
+      "id": "6870e30d21132b4d152a9f31",
+      "icon": AppSvgs.nature
+    },
+    {
+      "title": PreferenceEnum.adventure.name,
+      "id": "6870e48521132b4d152a9f34",
+      "icon": AppSvgs.adventure
+    },
+    {
+      "title": PreferenceEnum.culture.name,
+      "id": "6889c163761ac2ba362ae6c2",
+      "icon": AppSvgs.culture
+    },
+    {
+      "title": PreferenceEnum.luxury.name,
+      "id": "6889c248761ac2ba362ae6c4",
+      "icon": AppSvgs.luxury
+    },
+    {
+      "title": PreferenceEnum.religious.name,
+      "id": "6889c22c761ac2ba362ae6c3",
+      "icon": AppSvgs.religious
+    }
+  ];
+
+// --------------------------Helper Functions --------------------------
+
+  @override
+  void onInit() {
+    super.onInit();
+    setUserProfileData();
+    ever(currentUserController.userData, (user) {
+      if (user != null && user.name != null) {
+        nameController.text = user.name ?? "";
+        emailController.text = user.email ?? "";
+        addressController.text = user.address ?? "";
+        selectedPreferenceIds.value = user.travelExperienceCategories ?? [];
+        passportController.text = user.passportNumber ?? "";
+        icPassController.text = user.icNumber ?? '';
+        selectedNationality.value = user.nationality ?? '';
+        nationallityController.selectOption(user.nationality ?? '');
+      }
+    });
+  }
 
   void selectNationality(String option) {
     selectedNationality.value = option;
     nationallityController.selectOption(option);
     icPassController.clear();
     passportController.clear();
+  }
+
+  void togglePreference(String id) {
+    if (selectedPreferenceIds.contains(id)) {
+      selectedPreferenceIds.remove(id);
+    } else {
+      selectedPreferenceIds.add(id);
+    }
+  }
+
+  void setUserProfileData() {
+    final profile = currentUserController.userData.value;
+
+    if (profile != null) {
+      nameController.text = profile.name ?? '';
+      emailController.text = profile.email ?? '';
+      addressController.text = profile.address ?? '';
+      final bool isMalaysia = profile.nationality?.toLowerCase() == "malaysia";
+      passportController.text =
+          isMalaysia ? profile.icNumber ?? '' : profile.passportNumber ?? '';
+      selectedPreferenceIds.value = profile.travelExperienceCategories ?? [];
+      icPassController.text = profile.icNumber ?? '';
+      selectedNationality.value = profile.nationality ?? '';
+      nationallityController.selectOption(profile.nationality ?? '');
+    }
   }
 
   // ---------------------- Controllers ---------------------
@@ -41,58 +119,17 @@ class EditProfileController extends GetxController {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController passportController = TextEditingController();
   final TextEditingController icPassController = TextEditingController();
+  final TextEditingController messegeController = TextEditingController();
 
   // ---------------------- Dependencies ---------------------
   final ProfileRepo profileRepo = ProfileRepo();
   final AuthRepo authRepo = AuthRepo();
   final UserPreferences prefs = UserPreferences();
 
-  // ---------------------- Get User Data ---------------------
-  Future<void> getUserData(BuildContext context) async {
-    try {
-      context.loaderOverlay.show();
-      final response = await profileRepo.getUserProfile();
-      final userData = UserProfileModel.fromJson(response);
-      final isMalaysia =
-          nationallityController.valueSelected.value == 'Malaysia';
-
-      if (userData.status == true && userData.data != null) {
-        final profile = userData.data!;
-        userProfile.value = userData.data!;
-        nameController.text = profile.name ?? '';
-        emailController.text = profile.email ?? '';
-        addressController.text = profile.address ?? '';
-        passportController.text =
-            isMalaysia ? profile.icNumber ?? '' : profile.passportNumber ?? '';
-        icPassController.text = profile.icNumber ?? '';
-
-        selectedNationality.value = profile.nationality ?? '';
-        nationallityController.selectOption(profile.nationality ?? '');
-
-        context.pushNamed(RouteConstants.editProfile);
-      } else {
-        Fluttertoast.showToast(
-          msg: userData.message ?? 'Failed to fetch profile.',
-          backgroundColor: AppColors.redColor,
-          textColor: Colors.white,
-        );
-      }
-    } catch (e, stackTrace) {
-      print("Error fetching user profile: $e $stackTrace");
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $stackTrace",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
-    } finally {
-      context.loaderOverlay.hide();
-    }
-  }
-
   // ---------------------- Update Profile ---------------------
   Future<void> profileUpdate(BuildContext context) async {
     context.loaderOverlay.show();
-    final isMalaysia = nationallityController.valueSelected.value == 'Malesia';
+    final isMalaysia = nationallityController.valueSelected.value == 'Malaysia';
     final body = {
       "name": nameController.text.trim(),
       "email": emailController.text.trim(),
@@ -113,6 +150,8 @@ class EditProfileController extends GetxController {
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
+        await currentUserController.fetchUserProfile();
+
         context.pop();
       } else {
         Fluttertoast.showToast(
@@ -121,9 +160,59 @@ class EditProfileController extends GetxController {
           textColor: Colors.white,
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print("************************${e.toString()} ${stackTrace.toString()}");
       // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
+      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  // ---------------------- Update Preferences ---------------------
+  Future<void> updatePreferences(BuildContext context) async {
+    context.loaderOverlay.show();
+    final profile = currentUserController.userData.value;
+
+    final body = {
+      "name": profile?.name ?? '',
+      "email": profile?.email ?? '',
+      "address": profile?.address ?? '',
+      "nationality": profile?.nationality ?? '',
+      "passportNumber": profile?.passportNumber ?? '',
+      "travelExperienceCategories": selectedPreferenceIds
+    };
+    try {
+      final value = await profileRepo.updatePreferences(body);
+      print(body);
+      final updateProfileModel = UpdateProfileModel.fromJson(value);
+      if (updateProfileModel.status == true) {
+        Fluttertoast.showToast(
+          msg: 'Preferences updated successfully!',
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+        );
+        // await currentUserController.fetchUserProfile();
+        await homeController.getCategory();
+        context.pop();
+      } else {
+        Fluttertoast.showToast(
+          msg: updateProfileModel.message ?? 'Failed to update profile.',
+          backgroundColor: AppColors.redColor,
+          textColor: Colors.white,
+        );
+      }
+    } catch (e, stackTrace) {
+      print("************************${e.toString()} ${stackTrace.toString()}");
+
+      // Fluttertoast.showToast(
+      //   msg: e
+      //       .toString()
+      //       .replaceAll("Error During Communication", 'replace')
+      //       .trim(),
       //   backgroundColor: AppColors.redColor,
       //   textColor: Colors.white,
       // );
@@ -151,11 +240,13 @@ class EditProfileController extends GetxController {
         // );
       }
     } catch (e, stackTrace) {
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $stackTrace",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      print("************************${e.toString()} ${stackTrace.toString()}");
+
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -179,11 +270,12 @@ class EditProfileController extends GetxController {
         // );
       }
     } catch (e, stackTrace) {
-      Fluttertoast.showToast(
-        msg: "Something went wrong: $stackTrace",
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
-      );
+      print("************************${e.toString()} ${stackTrace.toString()}");
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: Colors.white,
+      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -198,19 +290,20 @@ class EditProfileController extends GetxController {
 
       if (model.status == true) {
         prefs.removeIsLoggedIn();
+        Get.deleteAll();
+        await prefs.setIsLoggedIn(false);
+        await prefs.clearAll();
         Fluttertoast.showToast(
           msg: model.message ?? 'Account deleted successfully!.',
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
-        Get.deleteAll();
-        await prefs.setIsLoggedIn(false);
-        await prefs.clearAll();
         context.goNamed(RouteConstants.signUpScreen);
       }
     } catch (e, stackTrace) {
+      print('************************${stackTrace.toString()}');
       Fluttertoast.showToast(
-        msg: "Something went wrong: $stackTrace",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: Colors.white,
       );
@@ -240,7 +333,41 @@ class EditProfileController extends GetxController {
       }
     } catch (e) {
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+// for Help and Support
+  Future<void> submitHelpAndSupport(BuildContext context) async {
+    context.loaderOverlay.show();
+    try {
+      final body = {"message": messegeController.text.trim()};
+      final response = await profileRepo.helpAndSupport(body);
+
+      if (response['status'] == true) {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Support message sent successfully',
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+        );
+        ProfileBottomSheets.helpAndSupportDialog(
+          context,
+          onTap: () {
+            context.goNamed(
+              RouteConstants.bottomNavBar,
+            );
+          },
+        );
+        messegeController.clear();
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: Colors.white,
       );

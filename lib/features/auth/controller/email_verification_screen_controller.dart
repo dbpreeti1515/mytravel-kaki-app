@@ -52,13 +52,12 @@ class EmailVerificationScreenController extends GetxController {
         log("Data: ${verifyOtpModel.data?.toJson()}");
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
-        await prefs.setIsLoggedIn(true);
 
         // // Navigate
         if (userData.isFormComplete == true) {
           context.goNamed(RouteConstants.bottomNavBar);
         } else {
-          context.pushNamed(RouteConstants.basicInfoScreen);
+          context.goNamed(RouteConstants.basicInfoScreen);
         }
         clearControllers();
       } else {
@@ -73,6 +72,13 @@ class EmailVerificationScreenController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
       log("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();

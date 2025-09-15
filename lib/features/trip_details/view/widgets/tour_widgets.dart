@@ -202,12 +202,15 @@ Widget buildPopularTourList(
                 itemBuilder: (_, index) {
                   final popularTours = controller.popularTours[index];
                   return TravelExperienceCard(
-                    imagePath: popularTours.images!,
-                    category: popularTours.travelCategory!,
-                    rating: popularTours.averageRating!,
-                    reviews: popularTours.numberOfUsersRated!,
+                    imagePath: (popularTours.images != null &&
+                            popularTours.images!.isNotEmpty)
+                        ? popularTours.images!
+                        : AppSvgs.logoIcon,
+                    category: popularTours.travelCategory ?? '',
+                    rating: popularTours.averageRating ?? 0.0,
+                    reviews: popularTours.numberOfUsersRated ?? 0,
                     title: popularTours.title!,
-                    location: popularTours.city!,
+                    location: popularTours.city ?? '',
                     duration: popularTours.totalDurationDays! < 2
                         ? '${popularTours.totalDurationDays!} Day'
                         : '${popularTours.totalDurationDays!} Days',
@@ -227,12 +230,15 @@ Widget buildPopularTourList(
                 itemBuilder: (context, index) {
                   final discoverTour = controller.popularTours[index];
                   return TravelExperienceCard(
-                    imagePath: discoverTour.images!,
-                    category: discoverTour.travelCategory!,
-                    rating: discoverTour.averageRating!,
-                    reviews: discoverTour.numberOfUsersRated!,
+                    imagePath: (discoverTour.images != null &&
+                            discoverTour.images!.isNotEmpty)
+                        ? discoverTour.images!
+                        : AppSvgs.logoIcon,
+                    category: discoverTour.travelCategory ?? '',
+                    rating: discoverTour.averageRating ?? 0.0,
+                    reviews: discoverTour.numberOfUsersRated ?? 0,
                     title: discoverTour.title!,
-                    location: discoverTour.city!,
+                    location: discoverTour.city ?? '',
                     duration: discoverTour.totalDurationDays! < 2
                         ? '${discoverTour.totalDurationDays!} Day'
                         : '${discoverTour.totalDurationDays!} Days',
@@ -282,7 +288,10 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
       itemBuilder: (context, index) {
         final discoverTour = controller.discoverTour[index];
         return TravelExperienceCard(
-          imagePath: discoverTour.images!,
+          imagePath:
+              (discoverTour.images != null && discoverTour.images!.isNotEmpty)
+                  ? discoverTour.images!.first
+                  : AppSvgs.logoIcon,
           category: discoverTour.travelCategory!,
           rating: discoverTour.averageRating!,
           reviews: discoverTour.numberOfUsersRated!,

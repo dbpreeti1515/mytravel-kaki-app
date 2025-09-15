@@ -90,7 +90,6 @@ class CreateProfileController extends GetxController {
   void clearControllers() {
     nameController.clear();
     ageController.clear();
-
     addressController.clear();
     genderController.closeDropdown();
     nationalityController.closeDropdown();
@@ -109,8 +108,6 @@ class CreateProfileController extends GetxController {
   final AuthRepo authRepo = AuthRepo();
   final UserPreferences prefs = UserPreferences();
 
-  // -----------------------------------for Generate a token----------------------
-
   // ------------------- Api Calling---------------------
   Future<void> createUserProfile(BuildContext context) async {
     context.loaderOverlay.show();
@@ -124,7 +121,8 @@ class CreateProfileController extends GetxController {
       "gender": genderController.valueSelected.value,
       "nationality": nationalityController.valueSelected.value,
       "address": addressController.text.trim(),
-      "passportNumber": hasPassport ? passportController.text.trim() : "000000000",
+      "passportNumber":
+          hasPassport ? passportController.text.trim() : "000000000",
       "icNumber": hasIC ? icPassController.text.trim() : "000000000",
       "travelExperienceCategories": selectedPreferences,
     };
@@ -132,18 +130,23 @@ class CreateProfileController extends GetxController {
     try {
       final result = await authRepo.createProfile(body);
       final createProfileModel = CreateProfileModel.fromJson(result);
-      Fluttertoast.showToast(
-        msg: createProfileModel.message ?? 'Profile created',
-        backgroundColor: AppColors.green,
-        textColor: Colors.white,
-      );
-      context.goNamed(RouteConstants.bottomNavBar);
+      if (createProfileModel.status == true) {
+        await prefs.setIsLoggedIn(true);
+        Fluttertoast.showToast(
+          msg: createProfileModel.message ?? 'Profile created',
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+        );
+        if (context.mounted) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        }
+      }
     } catch (e) {
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
       print(e.toString());
     } finally {
       context.loaderOverlay.hide();

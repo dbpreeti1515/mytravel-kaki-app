@@ -88,7 +88,10 @@ class ProfileBottomSheets {
 
 // delete account bottom sheet
   static void showDeleteAccountBottomSheet(BuildContext context,
-      {required Function() submitTap}) {
+      {required Function() submitTap,
+      required String title,
+      required String message,
+      required String alertNote}) {
     var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
@@ -105,22 +108,21 @@ class ProfileBottomSheets {
             children: [
               SizedBox(height: mq.width * .035),
               AppTextInter(
-                text: 'Account Delete !',
+                text: title,
                 fontSize: AppSizer.fontSize20,
                 color: AppColors.fontBlack,
                 fontWeight: FontWeight.w500,
               ),
               SizedBox(height: mq.width * .05),
               AppTextInter(
-                text: 'Are you sure you want to delete your profile? ',
+                text: message,
                 fontSize: AppSizer.fontSize16,
                 color: AppColors.shelterBlack,
                 fontWeight: FontWeight.w500,
               ),
               SizedBox(height: mq.width * .02),
               AppTextInter(
-                text:
-                    'This action is irreversible and will permanently remove all your data from our platform.',
+                text: alertNote,
                 fontSize: AppSizer.fontSize15,
                 color: AppColors.shelterGrey,
                 fontWeight: FontWeight.w500,

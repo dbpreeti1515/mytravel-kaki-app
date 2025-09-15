@@ -3,6 +3,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/home/models/dashboard_model.dart';
+import 'package:my_travel_kaki_app/features/home/models/discover_tour_model.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import '../../notification/services/notification_services.dart';
 import '../repo/dashboard_repo.dart';
@@ -16,7 +17,8 @@ class HomeController extends GetxController {
 
   RxList<CategoryNameModel> categoryModel = RxList();
   RxList<PopularTourModel> popularTours = RxList<PopularTourModel>();
-  RxList<PopularTourModel> discoverTour = RxList<PopularTourModel>();
+  // RxList<DiscoverTourData> discoverTour = RxList<DiscoverTourData>();
+  var discoverTour = <DiscoverTourData>[].obs;
 
   RxBool isCategoryLoading = false.obs;
   RxBool isPopularTourLoading = false.obs;
@@ -73,7 +75,7 @@ class HomeController extends GetxController {
     } catch (e, stackTrace) {
       print(stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,
@@ -125,7 +127,7 @@ class HomeController extends GetxController {
     } catch (e, stackTrace) {
       print(stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,
@@ -137,26 +139,19 @@ class HomeController extends GetxController {
   }
 
   // -- get discover tours -- //
+
   Future<void> getToursDiscover() async {
     try {
       isDiscoverTourLoading.value = true;
+
       final value = await dashboardRepo.getTourDiscover();
+      final data = DiscoverTourModel.fromJson(value);
 
-      if (value['status'] == true) {
-        final data = value['data'];
-
-        if (data is List) {
-          discoverTour.value =
-              data.map((item) => PopularTourModel.fromJson(item)).toList();
-        } else if (data is Map<String, dynamic>) {
-          discoverTour.value = [PopularTourModel.fromJson(data)];
-        } else {
-          Fluttertoast.showToast(
-              msg: "Unexpected data format for discover tours");
-        }
+      if (data.status == true && data.data != null) {
+        discoverTour.value = data.data!; // Assign parsed list directly
       } else {
         Fluttertoast.showToast(
-          msg: value['message'] ?? "Failed to fetch discover tours",
+          msg: data.message ?? "Failed to fetch discover tours",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: AppColors.redColor,
@@ -166,7 +161,7 @@ class HomeController extends GetxController {
     } catch (e, stackTrace) {
       print(stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e ",
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

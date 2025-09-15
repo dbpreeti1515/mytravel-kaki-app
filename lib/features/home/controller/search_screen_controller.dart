@@ -91,7 +91,7 @@ class SearchScreenController extends GetxController {
 
   void loadExperiencesForDate(DateTime date) {
     debugPrint("Loading experiences for $date");
-    showTopPicks.value = false; // hide top picks after date selection
+    showTopPicks.value = false;
   }
 
   @override

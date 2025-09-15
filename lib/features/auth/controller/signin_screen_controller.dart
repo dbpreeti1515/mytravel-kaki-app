@@ -34,7 +34,8 @@ class SignInScreenController extends GetxController {
 
   //---------------------------------------Api Call-----------------------------------------
 
-  Future<void> signInUser(BuildContext context) async {
+  Future<void> signInUser(BuildContext context,
+      {bool shouldNavigate = true}) async {
     context.loaderOverlay.show();
 
     final String token = await FirebaseMessaging.instance.getToken() ?? '';
@@ -58,8 +59,8 @@ class SignInScreenController extends GetxController {
         log("User Email: ${userData.email}");
         log("Data: ${signInModel.data?.toJson()}");
 
-        // Navigate
-        if (context.mounted) {
+        // Navigate conditionally
+        if (shouldNavigate && context.mounted) {
           context.pushNamed(RouteConstants.signInOtpScreen,
               extra: emailController.text);
         }
@@ -71,24 +72,17 @@ class SignInScreenController extends GetxController {
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
         );
-        clearControllers();
-      } else {
+      }
+    } catch (e) {
+      if (context.mounted) {
         Fluttertoast.showToast(
-          msg: signInModel.message ?? "Sign In failed",
-          toastLength: Toast.LENGTH_SHORT,
+          msg: e.toString().replaceAll("Error During Communication", '').trim(),
+          toastLength: Toast.LENGTH_LONG,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: AppColors.redColor,
           textColor: AppColors.white,
         );
       }
-    } catch (e) {
-      Fluttertoast.showToast(
-        msg: e.toString(),
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
-      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -146,7 +140,7 @@ class SignInScreenController extends GetxController {
         log("📦 Data: ${userData.toJson()}");
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
-        await prefs.setIsLoggedIn(true);
+        // await prefs.setIsLoggedIn(true);
         print('-----------------------------------------${userData.sId}');
         print(userData.token);
 
@@ -160,6 +154,7 @@ class SignInScreenController extends GetxController {
 
         // Navigate to bottom nav screen
         if (userData.isFormComplete == true) {
+          await prefs.setIsLoggedIn(true);
           context.goNamed(RouteConstants.bottomNavBar);
         } else {
           context.pushNamed(RouteConstants.basicInfoScreen);
@@ -173,7 +168,7 @@ class SignInScreenController extends GetxController {
       log("❌ Exception during Google Sign In",
           error: e, stackTrace: stackTrace);
       Fluttertoast.showToast(
-        msg: "Something went wrong: ${stackTrace.toString()}",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

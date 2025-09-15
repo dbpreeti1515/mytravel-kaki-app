@@ -55,9 +55,9 @@ class SignInOtpController extends GetxController {
 
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
-        await prefs.setIsLoggedIn(true);
 
         if (userData.isFormComplete == true) {
+          await prefs.setIsLoggedIn(true);
           context.goNamed(RouteConstants.bottomNavBar);
         } else {
           context.pushNamed(RouteConstants.basicInfoScreen);
@@ -78,13 +78,13 @@ class SignInOtpController extends GetxController {
       }
     } catch (e, stackTrace) {
       // ❌ Error
-      // Fluttertoast.showToast(
-      //   msg: "Something went wrong: $e",
-      //   toastLength: Toast.LENGTH_LONG,
-      //   gravity: ToastGravity.BOTTOM,
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: AppColors.white,
-      // );
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.redColor,
+        textColor: AppColors.white,
+      );
       print("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();

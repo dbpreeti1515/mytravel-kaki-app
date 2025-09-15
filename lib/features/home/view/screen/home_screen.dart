@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_svgs.dart';
@@ -13,19 +14,26 @@ class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
 
   final HomeController controller = Get.put(HomeController());
+  final ProfileController currentUser = Get.put(ProfileController());
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Column(
-          children: [
-            /// Static Top Part
-            Column(
+    return RefreshIndicator(
+      onRefresh: () async {
+        await Future.wait([
+          controller.getCategory(),
+          controller.getToursDiscover(),
+          controller.getPopularTours(),
+        ]);
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: height * 0.025),
@@ -45,19 +53,24 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w400,
                             color: Colors.black,
                           ),
-                          const AppTextPoppins(
-                            text: 'Kevin Khoo',
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFFFF9900),
-                          ),
+                          Obx(() {
+                            final user = currentUser.userData.value;
+                            return AppTextPoppins(
+                              text: user?.name ?? '',
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFFFF9900),
+                              maxLines: 1,
+                            );
+                          }),
                         ],
                       ),
                       InkWell(
-                          onTap: () {
-                            context.pushNamed(RouteConstants.notification);
-                          },
-                          child: SvgPicture.asset(AppSvgs.notificationIcon)),
+                        onTap: () {
+                          context.pushNamed(RouteConstants.notification);
+                        },
+                        child: SvgPicture.asset(AppSvgs.notificationIcon),
+                      ),
                     ],
                   ),
                 ),
@@ -100,97 +113,85 @@ class HomeScreen extends StatelessWidget {
                 Obx(() => controller.isCategoryLoading.value
                     ? buildCategoryShimmer(width, controller)
                     : buildCategoryList(width, controller)),
+
+                const SizedBox(height: 16),
+
+                /// Popular Experiences Header
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppTextPoppins(
+                        text: "Popular Experiences",
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          context.pushNamed(RouteConstants.popular_experience);
+                        },
+                        child: AppTextPoppins(
+                          text: "See More",
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFFFF9900),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                SizedBox(height: height * 0.02),
+
+                /// Popular Experiences List
+                Obx(() {
+                  return controller.isPopularTourLoading.value
+                      ? buildPopularTourShimmer(height, width, controller)
+                      : controller.popularTours.isEmpty
+                          ? buildEmptyTour(width, height)
+                          : buildPopularTourList(height, width, controller);
+                }),
+
+                SizedBox(height: height * 0.03),
+
+                /// Newly Discover Header
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppTextPoppins(
+                        text: "Newly Discover",
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Get.put(NavigationMenuController()).onItemTapped(1);
+                        },
+                        child: AppTextPoppins(
+                          text: "See More",
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFFFF9900),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                SizedBox(height: height * 0.02),
+
+                /// Discover Tour List
+                Obx(() => controller.isDiscoverTourLoading.value
+                    ? buildDiscoverTourShimmer(width, controller)
+                    : buildDiscoverTourList(width, controller)),
+
+                SizedBox(height: height * 0.05), // Bottom padding
               ],
             ),
-
-            const SizedBox(height: 16),
-
-            /// Scrollable Cards
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: height * 0.03),
-
-                    /// Popular Experiences Header
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AppTextPoppins(
-                            text: "Popular Experiences",
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              context
-                                  .pushNamed(RouteConstants.popular_experience);
-                            },
-                            child: AppTextPoppins(
-                              text: "See More",
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFFFF9900),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    SizedBox(height: height * 0.02),
-
-                    /// Horizontal Scroll Section
-                    Obx(() {
-                      return controller.isPopularTourLoading.value
-                          ? buildPopularTourShimmer(height, width, controller)
-                          : controller.popularTours.isEmpty
-                              ? buildEmptyTour(width, height)
-                              : buildPopularTourList(height, width, controller);
-                    }),
-
-                    SizedBox(height: height * 0.03),
-
-                    /// Discover New Experience Header
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AppTextPoppins(
-                            text: "Newly Discover",
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Get.put(NavigationMenuController())
-                                  .onItemTapped(1);
-                            },
-                            child: AppTextPoppins(
-                              text: "See More",
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFFFF9900),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    SizedBox(height: height * 0.02),
-
-                    /// Vertical Cards
-                    Obx(() => controller.isDiscoverTourLoading.value
-                        ? buildDiscoverTourShimmer(width, controller)
-                        : buildDiscoverTourList(width, controller)),
-                  ],
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

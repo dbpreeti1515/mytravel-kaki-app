@@ -33,43 +33,32 @@ class ProfileController extends GetxController {
     } catch (e) {
       print("Error fetching profile: $e");
       Fluttertoast.showToast(
-        msg: "Failed to fetch user profile.",
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
     }
   }
 
-  // Pick image
-//   Future<void> pickImage(BuildContext context, ImageSource imageSource) async {
-//     try {
-//       final picked = await ImagePicker().pickImage(source: imageSource);
-//       if (picked != null) {
-//         pickedImage = File(picked.path);
-//         await updateProfilePicture(context);
-//       } else {
-//         Fluttertoast.showToast(
-//           msg: "No image selected.",
-//           backgroundColor: AppColors.redColor,
-//           textColor: AppColors.white,
-//         );
-//       }
-//     } catch (e) {
-//       print("Error picking image: $e");
-//       Fluttertoast.showToast(
-//         msg: "Failed to pick image.",
-//         backgroundColor: AppColors.redColor,
-//         textColor: AppColors.white,
-//       );
-//     }
-//   }
-// //
   Future<void> pickImages(BuildContext context, ImageSource imageSource) async {
     pickedImage = await ImagePicker().pickImage(source: imageSource);
 
     if (pickedImage != null) {
       profileImagePath.value = pickedImage!.path;
-      updateProfilePicture(context);
+      int sizeInBytes = await pickedImage!.length();
+      double sizeInMb = sizeInBytes / (1024 * 1024);
+      print("Picked image size: ${sizeInMb.toStringAsFixed(2)} MB");
+      if (sizeInMb > 2) {
+        Fluttertoast.showToast(
+          msg:
+              "Image size is greater than 2 MB. Please choose a smaller image.",
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
+        );
+      } else {
+        // ✅ Call API if size <= 2 MB
+        updateProfilePicture(context);
+      }
     }
   }
 
@@ -99,14 +88,16 @@ class ProfileController extends GetxController {
         );
       } else {
         Fluttertoast.showToast(
-          msg: "Failed to update profile picture",
+          msg: request["message"] ?? "Failed to update profile picture",
           backgroundColor: AppColors.redColor,
           textColor: AppColors.white,
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print(
+          "---------------------------- Stack Trace: ${stackTrace.toString()}");
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
@@ -117,19 +108,8 @@ class ProfileController extends GetxController {
 
   @override
   Future<void> onInit() async {
-    if (onInitRun.value) return;
-
-    try {
-      isInitilized.value = false;
-      await fetchUserProfile();
-    } catch (e, s) {
-      print("ProfileController onInit error: $s");
-    } finally {
-      isInitilized.value = true;
-      onInitRun.value = true;
-      pickedImage = null;
-      super.onInit();
-    }
+    fetchUserProfile();
+    super.onInit();
   }
 
   @override

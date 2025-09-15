@@ -4,6 +4,8 @@ import 'dart:developer';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
@@ -37,361 +39,404 @@ class TripDetailsScreen extends StatelessWidget {
 
     // log("-------------------tripId : ${tripController.tripId.value} = ${widget.tripId}");
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              /// Image slider with buttons
-              Obx(
-                () => !tripController.isDetailFetched.value
-                    ? Stack(
-                        children: [
-                          ClipRRect(
-                            borderRadius: const BorderRadius.only(
-                              bottomLeft: Radius.circular(24),
-                              bottomRight: Radius.circular(24),
-                            ),
-                            child: tripController
-                                    .tourDetail.value.images!.isEmpty
-                                ? const SizedBox.shrink()
-                                : SizedBox(
-                                    height: 340,
-                                    width: double.infinity,
-                                    child: PageView.builder(
-                                      controller:
-                                          tripController.imageViewController,
-                                      onPageChanged: (index) {
-                                        tripController.currentPage.value =
-                                            index;
-                                      },
-                                      itemCount: tripController
-                                          .tourDetail.value.images!.length,
-                                      itemBuilder: (context, index) {
-                                        return Stack(
-                                          fit: StackFit.expand,
-                                          children: [
-                                            CacheImage(
-                                              image: tripController.tourDetail
-                                                  .value.images![index],
-                                              isNetworkImage: true,
-                                              fit: BoxFit.cover,
-                                            ),
-                                            Container(
-                                              decoration: const BoxDecoration(
-                                                gradient: LinearGradient(
-                                                  begin: Alignment.bottomCenter,
-                                                  end: Alignment.topCenter,
-                                                  colors: [
-                                                    Color.fromRGBO(
-                                                        32, 39, 71, 0.391),
-                                                    Color.fromRGBO(
-                                                        252, 243, 246, 0.1105),
-                                                  ],
-                                                  stops: [0.0995, 1.0604],
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                /// Image slider with buttons
+                Obx(
+                  () => !tripController.isDetailFetched.value
+                      ? Stack(
+                          children: [
+                            ClipRRect(
+                              borderRadius: const BorderRadius.only(
+                                bottomLeft: Radius.circular(24),
+                                bottomRight: Radius.circular(24),
+                              ),
+                              child: tripController
+                                      .tourDetail.value.images!.isEmpty
+                                  ? SizedBox(
+                                      height: 340,
+                                      width: double.infinity,
+                                      child: SvgPicture.asset(
+                                        AppSvgs.logoIcon,
+                                        fit: BoxFit.scaleDown,
+                                      ),
+                                    )
+                                  : SizedBox(
+                                      height: 340,
+                                      width: double.infinity,
+                                      child: PageView.builder(
+                                        controller:
+                                            tripController.imageViewController,
+                                        onPageChanged: (index) {
+                                          tripController.currentPage.value =
+                                              index;
+                                        },
+                                        itemCount: tripController
+                                            .tourDetail.value.images!.length,
+                                        itemBuilder: (context, index) {
+                                          return Stack(
+                                            fit: StackFit.expand,
+                                            children: [
+                                              CacheImage(
+                                                image: tripController.tourDetail
+                                                    .value.images![index],
+                                                isNetworkImage: true,
+                                                fit: BoxFit.cover,
+                                                errorWidget: SvgPicture.asset(
+                                                  AppSvgs.logoIcon,
+                                                  fit: BoxFit.scaleDown,
                                                 ),
                                               ),
-                                            ),
-                                          ],
-                                        );
-                                      },
+                                              Container(
+                                                decoration: const BoxDecoration(
+                                                  gradient: LinearGradient(
+                                                    begin:
+                                                        Alignment.bottomCenter,
+                                                    end: Alignment.topCenter,
+                                                    colors: [
+                                                      Color.fromRGBO(
+                                                          32, 39, 71, 0.391),
+                                                      Color.fromRGBO(252, 243,
+                                                          246, 0.1105),
+                                                    ],
+                                                    stops: [0.0995, 1.0604],
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      ),
                                     ),
-                                  ),
-                          ),
-                          Positioned(
-                            top: 16,
-                            left: 16,
-                            right: 16,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                _circularIconButton(Icons.arrow_back, () {
-                                  Navigator.of(context).pop();
-                                }),
-                                _circularIconButton(
-                                    Icons.file_download_outlined, () {
-                                  context.push(AppRoutes.pdf_view_screen,
-                                      extra:
-                                          tripController.tourDetail.value.id);
-                                }),
-                              ],
                             ),
-                          ),
-                          Positioned(
-                            bottom: 16,
-                            left: 0,
-                            right: 0,
-                            child: Center(
+                            Positioned(
+                              top: 16,
+                              left: 16,
+                              right: 16,
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: List.generate(
-                                  tripController
-                                      .tourDetail.value.images!.length,
-                                  (index) => Obx(
-                                    () => AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 300),
-                                      margin: const EdgeInsets.symmetric(
-                                          horizontal: 4),
-                                      width: tripController.currentPage.value ==
-                                              index
-                                          ? 12
-                                          : 8,
-                                      height:
-                                          tripController.currentPage.value ==
-                                                  index
-                                              ? 12
-                                              : 8,
-                                      decoration: BoxDecoration(
-                                        color:
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  _circularIconButton(Icons.arrow_back, () {
+                                    Navigator.of(context).pop();
+                                  }),
+                                  _circularIconButton(
+                                      Icons.file_download_outlined, () {
+                                    context.push(AppRoutes.pdf_view_screen,
+                                        extra:
+                                            tripController.tourDetail.value.id);
+                                  }),
+                                ],
+                              ),
+                            ),
+                            Positioned(
+                              bottom: 16,
+                              left: 0,
+                              right: 0,
+                              child: Center(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: List.generate(
+                                    tripController
+                                        .tourDetail.value.images!.length,
+                                    (index) => Obx(
+                                      () => AnimatedContainer(
+                                        duration:
+                                            const Duration(milliseconds: 300),
+                                        margin: const EdgeInsets.symmetric(
+                                            horizontal: 4),
+                                        width:
                                             tripController.currentPage.value ==
                                                     index
-                                                ? Colors.white
-                                                : Colors.grey[400],
-                                        shape: BoxShape.circle,
+                                                ? 12
+                                                : 8,
+                                        height:
+                                            tripController.currentPage.value ==
+                                                    index
+                                                ? 12
+                                                : 8,
+                                        decoration: BoxDecoration(
+                                          color: tripController
+                                                      .currentPage.value ==
+                                                  index
+                                              ? Colors.white
+                                              : Colors.grey[400],
+                                          shape: BoxShape.circle,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
+                          ],
+                        )
+                      : Shimmer.fromColors(
+                          baseColor: Colors.grey[300]!,
+                          highlightColor: Colors.grey[100]!,
+                          child: Container(
+                            height: 340,
+                            width: double.infinity,
+                            color: Colors.white,
                           ),
-                        ],
+                        ),
+                ),
+
+                // Details Section
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                  child: Obx(
+                    () => !tripController.isDetailFetched.value
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Agency + Rating Row
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    tripController
+                                        .tourDetail.value.travelCategory!,
+                                    style: TextStyle(
+                                      fontFamily: 'Inter',
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: const Color(0xFF515151),
+                                      letterSpacing: 0.02,
+                                    ),
+                                  ),
+                                  Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.star,
+                                        color: Color(0xFFDDB832),
+                                        size: 14,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        '${tripController.tourDetail.value.averageRating!.toStringAsFixed(2)} (${tripController.tourDetail.value.numberOfUsersRated ?? 0})',
+                                        style: TextStyle(
+                                          fontFamily: 'Inter',
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: const Color(0xFF515151),
+                                          letterSpacing: 0.02,
+                                        ),
+                                      )
+                                    ],
+                                  )
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                tripController.tourDetail.value.title!,
+                                style: TextStyle(
+                                  fontFamily: 'Poppins',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF121212),
+                                  height: 1.5,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${tripController.tourDetail.value.totalDurationDays ?? 0} Days and ${tripController.tourDetail.value.totalDurationNights ?? 0} Nights',
+                                style: TextStyle(
+                                  fontFamily: 'Inter',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: const Color(0xFF686868),
+                                  height: 1.4,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${tripController.tourDetail.value.city}, ${tripController.tourDetail.value.state}',
+                                style: TextStyle(
+                                  fontFamily: 'Inter',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textGrey1,
+                                  height: 1.3,
+                                ),
+                              ),
+                            ],
+                          )
+                        : Align(
+                            alignment: Alignment.bottomLeft,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                showShimmerOnText(width: width * 0.2),
+                                const SizedBox(height: 8),
+                                showShimmerOnText(width: width * 0.4),
+                                SizedBox(
+                                  height: 8,
+                                ),
+                                showShimmerOnText(width: width * 0.25),
+                                SizedBox(height: 8),
+                              ],
+                            ),
+                          ),
+                  ),
+                ),
+
+                ///
+                // 1. CUSTOM TAB BAR
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20.0, vertical: 16.0),
+                  child: Obx(
+                    () => CustomTabBar(
+                      selectedIndex: tripController.selectedIndex.value,
+                      onTap: tripController.onTabTapped,
+                    ),
+                  ),
+                ),
+
+                Obx(() => !tripController.isDetailFetched.value
+                    ? SizedBox(
+                        height: height * 0.9,
+                        child: PageView(
+                          physics: NeverScrollableScrollPhysics(),
+                          controller: tripController.pageController,
+                          onPageChanged: (index) {
+                            tripController.selectedIndex.value = index;
+                          },
+                          children: [
+                            AboutTabView(),
+                            ItineraryTabView(),
+                            ReviewsTabView(),
+                          ],
+                        ),
                       )
                     : Shimmer.fromColors(
                         baseColor: Colors.grey[300]!,
                         highlightColor: Colors.grey[100]!,
                         child: Container(
-                          height: 340,
-                          width: double.infinity,
-                          color: Colors.white,
-                        ),
-                      ),
-              ),
-
-              // Details Section
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                child: Obx(
-                  () => !tripController.isDetailFetched.value
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Agency + Rating Row
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  tripController
-                                      .tourDetail.value.travelCategory!,
-                                  style: TextStyle(
-                                    fontFamily: 'Inter',
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: const Color(0xFF515151),
-                                    letterSpacing: 0.02,
-                                  ),
-                                ),
-                                Row(
-                                  children: [
-                                    const Icon(
-                                      Icons.star,
-                                      color: Color(0xFFDDB832),
-                                      size: 14,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      '${tripController.tourDetail.value.averageRating!.toStringAsFixed(2)} (${tripController.tourDetail.value?.numberOfUsersRated ?? 0})',
-                                      style: TextStyle(
-                                        fontFamily: 'Inter',
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: const Color(0xFF515151),
-                                        letterSpacing: 0.02,
-                                      ),
-                                    )
-                                  ],
-                                )
-                              ],
+                          height: height * 0.15,
+                          width: width * 0.95,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              tripController.tourDetail.value.title!,
-                              style: TextStyle(
-                                fontFamily: 'Poppins',
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF121212),
-                                height: 1.5,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${tripController.tourDetail.value.totalDurationDays ?? 0} Days and ${tripController.tourDetail.value.totalDurationNights ?? 0} Nights',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF686868),
-                                height: 1.4,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${tripController.tourDetail.value.city}, ${tripController.tourDetail.value.state}',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textGrey1,
-                                height: 1.3,
-                              ),
-                            ),
-                          ],
-                        )
-                      : Align(
-                          alignment: Alignment.bottomLeft,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              showShimmerOnText(width: width * 0.2),
-                              const SizedBox(height: 8),
-                              showShimmerOnText(width: width * 0.4),
-                              SizedBox(
-                                height: 8,
-                              ),
-                              showShimmerOnText(width: width * 0.25),
-                              SizedBox(height: 8),
-                            ],
                           ),
                         ),
-                ),
-              ),
-
-              ///
-              // 1. CUSTOM TAB BAR
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 20.0, vertical: 16.0),
-                child: Obx(
-                  () => CustomTabBar(
-                    selectedIndex: tripController.selectedIndex.value,
-                    onTap: tripController.onTabTapped,
-                  ),
-                ),
-              ),
-
-              Obx(() => !tripController.isDetailFetched.value
-                  ? Column(
-                      children: [
-                        SizedBox(
-                          height: height * 0.8,
-                          child: PageView(
-                            physics: NeverScrollableScrollPhysics(),
-                            controller: tripController.pageController,
-                            onPageChanged: (index) {
-                              tripController.selectedIndex.value = index;
-                            },
-                            children: [
-                              const AboutTabView(),
-                              ItineraryTabView(),
-                              ReviewsTabView(),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )
-                  : Shimmer.fromColors(
-                      baseColor: Colors.grey[300]!,
-                      highlightColor: Colors.grey[100]!,
-                      child: Container(
-                        height: height * 0.15,
-                        width: width * 0.95,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(10),
-                          ),
-                        ),
-                      ),
-                    )),
-
-              // 2. PAGE VIEW FOR TAB CONTENT
-            ],
+                      )),
+              ],
+            ),
           ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Obx(() {
-          return !tripController.isDetailFetched.value
-              ? Container(
-                  padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.04, vertical: height * 0.01),
-                  height: height * 0.1,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              AppTextPoppins(
-                                text: "From ",
-                                fontSize: AppSizer.fontSize12,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textGrey,
-                              ),
-                              AppTextPoppins(
-                                text:
-                                    "\$${tripController.tourDetail.value.price!}",
-                                fontSize: AppSizer.fontSize12,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textGrey,
-                                textDecoration: TextDecoration.lineThrough,
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              AppTextPoppins(
-                                text:
-                                    "\$${tripController.tourDetail.value.discountedPrice!}",
-                                fontSize: AppSizer.fontSize16,
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              AppTextPoppins(
-                                text: " per person",
-                                fontSize: AppSizer.fontSize12,
-                                color: AppColors.textGrey,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      CustomeButton(
-                        text: "Book Now!",
-                        onPressed: () {
-                          tripController.addAndUpdateCart(tripId, context);
-                          log("---------------------navigate to contact screen : $tripId");
-                        },
-                        buttonWidth: 30,
-                        verticalPadding: 1,
-                        horizontalPadding: width * 0.1,
-                        borderRadius: width * 0.2,
-                      ),
-                    ],
-                  ),
-                )
-              : SizedBox();
-        }),
-      ),
-    );
+        bottomNavigationBar: SafeArea(
+          child: Obx(() {
+            final slots = tripController.tourDetail.value.availableSlot ?? [];
+            AvailableSlot? selectedSlot;
+
+            if (slots.isNotEmpty) {
+              if (tripController.selectedSlotId.value.isNotEmpty) {
+                selectedSlot = slots.firstWhere(
+                  (slot) => slot.id == tripController.selectedSlotId.value,
+                  orElse: () => slots.first,
+                );
+              } else {
+                selectedSlot = slots.first;
+              }
+            } else {
+              selectedSlot = null;
+            }
+
+            final priceToShow = selectedSlot?.price ?? 0;
+            final discountShow = selectedSlot?.discountedPrice ?? 0;
+
+            return !tripController.isDetailFetched.value
+                ? Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.04,
+                      vertical: height * 0.01,
+                    ),
+                    height: height * 0.1,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Price Section
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            if (priceToShow > 0 && discountShow > 0)
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  AppTextPoppins(
+                                    text: "From ",
+                                    fontSize: AppSizer.fontSize12,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.textGrey,
+                                  ),
+                                  AppTextPoppins(
+                                    text: "\$$discountShow",
+                                    fontSize: AppSizer.fontSize12,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.textGrey,
+                                    textDecoration: TextDecoration.lineThrough,
+                                  ),
+                                ],
+                              )
+                            else
+                              SizedBox(height: width * 0.05),
+                            Row(
+                              children: [
+                                AppTextPoppins(
+                                  text: "\$$priceToShow",
+                                  fontSize: AppSizer.fontSize16,
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                AppTextPoppins(
+                                  text: " per person",
+                                  fontSize: AppSizer.fontSize12,
+                                  color: AppColors.textGrey,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+
+                        // Book Now Button
+                        CustomeButton(
+                          text: "Book Now!",
+                          onPressed: () {
+                            if (tripController.selectedSlotId.value.isEmpty) {
+                              Fluttertoast.showToast(
+                                msg: "Please select a slot before booking",
+                                backgroundColor: AppColors.redColor,
+                                textColor: AppColors.white,
+                              );
+                              return;
+                            }
+                            print(
+                                "****************************${tripController.selectedSlotId.value}");
+                            tripController.addAndUpdateCart(tripId, context);
+                            log("---------------------navigate to contact screen : $tripId");
+                          },
+                          buttonWidth: 30,
+                          verticalPadding: 1,
+                          horizontalPadding: width * 0.1,
+                          borderRadius: width * 0.2,
+                        ),
+                      ],
+                    ),
+                  )
+                : SizedBox();
+          }),
+        ));
   }
 
   Widget _circularIconButton(IconData icon, VoidCallback onTap) {
@@ -435,8 +480,11 @@ class CustomTabBar extends StatelessWidget {
     );
   }
 
-  Widget _buildTabItem(
-      {required int index, required IconData icon, required String text}) {
+  Widget _buildTabItem({
+    required int index,
+    required IconData icon,
+    required String text,
+  }) {
     final bool isSelected = selectedIndex == index;
 
     // Active tab decoration
@@ -454,12 +502,18 @@ class CustomTabBar extends StatelessWidget {
     );
 
     // Active text style
-    final activeTextStyle = const TextStyle(
-        fontWeight: FontWeight.w500, fontSize: 14, color: Colors.white);
+    const activeTextStyle = TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: 14,
+      color: Colors.white,
+    );
 
     // Inactive text style
-    final inactiveTextStyle = const TextStyle(
-        fontWeight: FontWeight.w500, fontSize: 14, color: Color(0xFF1F2937));
+    const inactiveTextStyle = TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: 14,
+      color: Color(0xFF1F2937),
+    );
 
     return SizedBox(
       width: AppSizer.width * 0.25,
@@ -472,12 +526,16 @@ class CustomTabBar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon,
-                  size: 18,
-                  color: isSelected ? Colors.white : inactiveTextStyle.color),
+              Icon(
+                icon,
+                size: 18,
+                color: isSelected ? Colors.white : inactiveTextStyle.color,
+              ),
               const SizedBox(width: 8),
-              Text(text,
-                  style: isSelected ? activeTextStyle : inactiveTextStyle),
+              Text(
+                text,
+                style: isSelected ? activeTextStyle : inactiveTextStyle,
+              ),
             ],
           ),
         ),
@@ -521,298 +579,293 @@ class _AboutTabViewState extends State<AboutTabView> {
     final shortText =
         longText.length > 100 ? '${longText.substring(0, 70)}...' : longText;
 
-    // final date = tripController.tourDetail.value.availableSlot;
-    // final time = '11:00 AM - 1:00 PM';
-    // final description = 'Book For a Private group';
-    // final originalPrice = '\$1,200';
-    // final discountedPrice = '\$1,050';
-
     return Obx(() {
       final detail = tripController.tourDetail.value;
 
       return !tripController.isDetailFetched.value
-          ? ListView(
-              physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Trip Highlights Card
-                    Container(
-                      padding: const EdgeInsets.all(16.0),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(16.0),
-                        border: Border.all(
-                            color: const Color(0xFFD1D3DB), width: 1),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Trip Highlights', style: headTextStyle),
-                          const SizedBox(height: 8),
-                          AnimatedSize(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.fastOutSlowIn,
-                            child: RichText(
-                              text: TextSpan(
-                                style: subTextStyle,
-                                children: [
-                                  TextSpan(
-                                    text: _isExpanded ? longText : shortText,
-                                  ),
-                                  longText.length > 100
-                                      ? TextSpan(
-                                          text: _isExpanded
-                                              ? ' Read Less...'
-                                              : ' Read More...',
-                                          style: subTextStyle.copyWith(
-                                            color: AppColors.primary,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                          recognizer: TapGestureRecognizer()
-                                            ..onTap = () {
-                                              setState(() {
-                                                _isExpanded = !_isExpanded;
-                                              });
-                                            },
-                                        )
-                                      : const TextSpan(),
-                                ],
-                              ),
+          ? Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Trip Highlights Card
+                  Container(
+                    padding: const EdgeInsets.all(16.0),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(16.0),
+                      border:
+                          Border.all(color: const Color(0xFFD1D3DB), width: 1),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Trip Highlights', style: headTextStyle),
+                        const SizedBox(height: 2),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.fastOutSlowIn,
+                          child: RichText(
+                            text: TextSpan(
+                              style: subTextStyle,
+                              children: [
+                                TextSpan(
+                                  text: _isExpanded ? longText : shortText,
+                                ),
+                                longText.length > 100
+                                    ? TextSpan(
+                                        text: _isExpanded
+                                            ? ' Read Less...'
+                                            : ' Read More...',
+                                        style: subTextStyle.copyWith(
+                                          color: AppColors.primary,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        recognizer: TapGestureRecognizer()
+                                          ..onTap = () {
+                                            setState(() {
+                                              _isExpanded = !_isExpanded;
+                                            });
+                                          },
+                                      )
+                                    : const TextSpan(),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
+                  ),
 
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 24.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Language',
-                            style: const TextStyle(
-                              color: AppColors.shadeBlack,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            detail.languages?.join(', ') ?? '',
-                            style: const TextStyle(
-                                fontSize: 14,
-                                color: Color(0xFFDA7F03),
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Inclusions & Exclusions
-                    Column(
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 15.0),
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "What's Included In This Experience?",
+                          'Language',
                           style: const TextStyle(
-                            fontFamily: 'Poppins',
-                            fontWeight: FontWeight.w500,
-                            fontSize: 18,
-                            height: 24 / 18,
                             color: AppColors.shadeBlack,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(height: 16),
-
-                        // Inclusions
-                        Text(
-                          "Inclusions",
-                          style: const TextStyle(
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                            height: 24 / 16,
-                            color: Color(0xFF198F51),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        ...(detail.inclusion ?? []).map(
-                          (item) => Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: 14,
-                                  height: 14,
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFF198F51),
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                  child: const Icon(
-                                    Icons.check,
-                                    size: 12,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    item,
-                                    style: const TextStyle(
-                                      fontFamily: 'Inter',
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 14,
-                                      height: 20 / 14,
-                                      color: AppColors.textGrey1,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Exclusions
-                        Text(
-                          "Exclusions",
-                          style: const TextStyle(
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                            height: 24 / 16,
-                            color: Color(0xFFE04435),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        ...(detail.exclusion ?? []).map(
-                          (item) => Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: 14,
-                                  height: 14,
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: Color(0xFFE04435),
-                                      width: 0.88,
-                                    ),
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                  child: const Icon(
-                                    Icons.close,
-                                    size: 12,
-                                    color: Color(0xFFE04435),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    item,
-                                    style: const TextStyle(
-                                      fontFamily: 'Inter',
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 14,
-                                      height: 20 / 14,
-                                      color: AppColors.textGrey1,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-
                         const SizedBox(height: 8),
+                        Text(
+                          detail.languages?.join(', ') ?? '',
+                          style: const TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFFDA7F03),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      ],
+                    ),
+                  ),
 
-                        // Available Slots
-                        (detail.availableSlot ?? []).isNotEmpty
-                            ? SizedBox(
-                                height: AppSizer.height * 0.17,
-                                child: ListView.separated(
-                                  padding: EdgeInsets.only(right: width * 0.03),
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: detail.availableSlot!.length,
-                                  separatorBuilder: (_, __) => SizedBox(
-                                    width: width * 0.02,
+                  // Inclusions & Exclusions
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "What's Included In This Experience?",
+                        style: const TextStyle(
+                          fontFamily: 'Poppins',
+                          fontWeight: FontWeight.w500,
+                          fontSize: 18,
+                          height: 24 / 18,
+                          color: AppColors.shadeBlack,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+
+                      // Inclusions
+                      Text(
+                        "Inclusions",
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          height: 24 / 16,
+                          color: Color(0xFF198F51),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      ...(detail.inclusion ?? []).map(
+                        (item) => Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 14,
+                                height: 14,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFF198F51),
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                                child: const Icon(
+                                  Icons.check,
+                                  size: 12,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(width: width * .008),
+                              Expanded(
+                                child: Text(
+                                  item,
+                                  style: const TextStyle(
+                                    fontFamily: 'Inter',
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 14,
+                                    height: 20 / 14,
+                                    color: AppColors.textGrey1,
                                   ),
-                                  itemBuilder: (_, index) {
-                                    final availableSlot =
-                                        detail.availableSlot![index];
-                                    final date = availableSlot.date ?? 'N/A';
-                                    final time =
-                                        '${availableSlot.reportingTime ?? 'N/A'} - ${availableSlot.departureTime ?? 'N/A'}';
-                                    final description =
-                                        'Slot available: ${availableSlot.totalSlots ?? 'N/A'}';
-                                    final originalPrice =
-                                        '${availableSlot.price ?? 0}';
-                                    final discountedPrice =
-                                        '${availableSlot.discountedPrice ?? 0}';
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
 
-                                    return GestureDetector(
-                                      onTap: () {
-                                        tripController.selectedSlotId.value =
-                                            availableSlot.id ?? '';
-                                      },
-                                      child: Obx(
-                                        () => Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.65,
-                                          margin: EdgeInsets.symmetric(
-                                              horizontal: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
-                                                  0.01),
-                                          padding: const EdgeInsets.all(16.0),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            border: Border.all(
-                                              color: availableSlot.id ==
-                                                      tripController
-                                                          .selectedSlotId.value
-                                                  ? AppColors.primary
-                                                  : AppColors
-                                                      .containerLightGreyBorder,
-                                            ),
+                      SizedBox(height: width * .012),
+
+                      // Exclusions
+                      Text(
+                        "Exclusions",
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          height: 24 / 16,
+                          color: Color(0xFFE04435),
+                        ),
+                      ),
+                      SizedBox(height: width * .01),
+                      ...(detail.exclusion ?? []).map(
+                        (item) => Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 14,
+                                height: 14,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: Color(0xFFE04435),
+                                    width: 0.88,
+                                  ),
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                                child: const Icon(
+                                  Icons.close,
+                                  size: 12,
+                                  color: Color(0xFFE04435),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  item,
+                                  style: const TextStyle(
+                                    fontFamily: 'Inter',
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 14,
+                                    height: 20 / 14,
+                                    color: AppColors.textGrey1,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+                      AppTextPoppins(
+                        text: "Available Dates",
+                        color: AppColors.shelterBlack,
+                        fontSize: AppSizer.fontSize16,
+                        fontWeight: FontWeight.w500,
+                      ),
+
+                      // Available Slots
+                      (detail.availableSlot ?? []).isNotEmpty
+                          ? SizedBox(
+                              height: AppSizer.height * 0.17,
+                              child: ListView.separated(
+                                padding: EdgeInsets.only(right: width * 0.03),
+                                scrollDirection: Axis.horizontal,
+                                itemCount: detail.availableSlot!.length,
+                                shrinkWrap: true,
+                                separatorBuilder: (_, __) =>
+                                    SizedBox(width: width * 0.02),
+                                itemBuilder: (_, index) {
+                                  final availableSlot =
+                                      detail.availableSlot![index];
+                                  final date = availableSlot.date ?? 'N/A';
+                                  final time =
+                                      '${availableSlot.reportingTime ?? 'N/A'} - ${availableSlot.departureTime ?? 'N/A'}';
+                                  final description =
+                                      'Slot available: ${availableSlot.totalSlots ?? 'N/A'}';
+                                  final originalPrice =
+                                      '${availableSlot.price ?? 0}';
+                                  final discountedPrice =
+                                      availableSlot.discountedPrice ?? 0.0;
+                                  return GestureDetector(
+                                    onTap: () {
+                                      tripController.selectedSlotId.value =
+                                          availableSlot.id ?? '';
+                                    },
+                                    child: Obx(
+                                      () => Container(
+                                        width: width * 0.65,
+                                        margin: EdgeInsets.symmetric(
+                                            horizontal: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.01),
+                                        padding: const EdgeInsets.all(16.0),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(15),
+                                          border: Border.all(
+                                            color: availableSlot.id ==
+                                                    tripController
+                                                        .selectedSlotId.value
+                                                ? AppColors.primary
+                                                : AppColors
+                                                    .containerLightGreyBorder,
                                           ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              AppTextPoppins(
-                                                text: date,
-                                                fontSize: AppSizer.fontSize14,
-                                                fontWeight: FontWeight.w600,
-                                                color: AppColors.primary,
-                                              ),
-                                              const SizedBox(height: 2),
-                                              AppTextPoppins(
-                                                text: time,
-                                                fontSize: AppSizer.fontSize12,
-                                                color: Colors.black87,
-                                              ),
-                                              const SizedBox(height: 2),
-                                              AppTextPoppins(
-                                                text: description,
-                                                fontSize: AppSizer.fontSize12,
-                                                fontWeight: FontWeight.w400,
-                                                color: Colors.black54,
-                                              ),
-                                              const SizedBox(height: 12),
-                                              Row(
-                                                children: [
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            AppTextPoppins(
+                                              text: date,
+                                              fontSize: AppSizer.fontSize14,
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.primary,
+                                            ),
+                                            const SizedBox(height: 2),
+                                            AppTextPoppins(
+                                              text: time,
+                                              fontSize: AppSizer.fontSize12,
+                                              color: Colors.black87,
+                                            ),
+                                            const SizedBox(height: 2),
+                                            AppTextPoppins(
+                                              text: description,
+                                              fontSize: AppSizer.fontSize12,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.black54,
+                                            ),
+                                            const SizedBox(height: 12),
+                                            Row(
+                                              children: [
+                                                if (discountedPrice > 0)
                                                   AppTextPoppins(
                                                     text: 'From ',
                                                     fontSize:
@@ -820,8 +873,9 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                     fontWeight: FontWeight.w400,
                                                     color: Colors.black54,
                                                   ),
+                                                if (discountedPrice > 0)
                                                   AppTextPoppins(
-                                                    text: originalPrice,
+                                                    text: '$discountedPrice',
                                                     fontSize:
                                                         AppSizer.fontSize14,
                                                     fontWeight: FontWeight.w400,
@@ -830,42 +884,39 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                             .lineThrough,
                                                     color: Colors.grey,
                                                   ),
-                                                  const SizedBox(width: 8),
-                                                  AppTextPoppins(
-                                                    text: discountedPrice,
-                                                    fontSize:
-                                                        AppSizer.fontSize12,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: AppColors.primary,
-                                                  ),
-                                                  const SizedBox(width: 4),
-                                                  AppTextPoppins(
-                                                    text: 'per person',
-                                                    fontSize:
-                                                        AppSizer.fontSize12,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: Colors.black54,
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
+                                                const SizedBox(width: 8),
+                                                AppTextPoppins(
+                                                  text: originalPrice,
+                                                  fontSize: AppSizer.fontSize12,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: AppColors.primary,
+                                                ),
+                                                const SizedBox(width: 4),
+                                                AppTextPoppins(
+                                                  text: 'per person',
+                                                  fontSize: AppSizer.fontSize12,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: Colors.black54,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                    );
-                                  },
-                                ),
-                              )
-                            : const SizedBox(
-                                child: Center(
-                                  child: Text("No Slots Available"),
-                                ),
+                                    ),
+                                  );
+                                },
                               ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
+                            )
+                          : const SizedBox(
+                              child: Center(
+                                child: Text("No Slots Available"),
+                              ),
+                            ),
+                    ],
+                  ),
+                ],
+              ),
             )
           : const SizedBox();
     });
@@ -1022,7 +1073,7 @@ class ItineraryDayCard extends StatelessWidget {
                   ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: itinerary.activities?.length! ?? 0,
+                    itemCount: itinerary.activities?.length ?? 0,
                     separatorBuilder: (context, index) =>
                         const SizedBox(height: 0),
                     itemBuilder: (context, index) {
@@ -1046,11 +1097,9 @@ class ReviewsTabView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final numberOfUsersRated =
-        tripController.tourDetail.value?.numberOfUsersRated ?? 0;
-    double averageRating = double.parse(tripController
-            .tourDetail.value!.averageRating!
-            .toStringAsFixed(2)) ??
-        0;
+        tripController.tourDetail.value.numberOfUsersRated ?? 0;
+    double averageRating = double.parse(
+        tripController.tourDetail.value.averageRating!.toStringAsFixed(2));
 
     return ListView(
       physics: NeverScrollableScrollPhysics(),
@@ -1126,12 +1175,12 @@ class ReviewsTabView extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (context, index) {
             return _buildReviewCard(
-                tripController.tourDetail.value!.reviews![index]);
+                tripController.tourDetail.value.reviews![index]);
           },
           separatorBuilder: (context, index) {
             return const SizedBox(height: 16);
           },
-          itemCount: tripController.tourDetail.value!.reviews!.length,
+          itemCount: tripController.tourDetail.value.reviews!.length,
         ),
       ],
     );

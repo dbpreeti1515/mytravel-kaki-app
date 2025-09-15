@@ -94,7 +94,8 @@ class SigninScreen extends StatelessWidget {
                             if (!formKey.currentState!.validate()) {
                               return;
                             }
-                            controller.signInUser(context);
+                            controller.signInUser(context,
+                                shouldNavigate: true);
                             // context.pushNamed(
                             //   RouteConstants.signInOtpScreen,
                             // );

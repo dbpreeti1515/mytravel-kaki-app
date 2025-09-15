@@ -38,6 +38,7 @@ class ActiveOrderData {
   int? numberOfUsersRated;
   double? averageRating;
   String? dateRange;
+  int? totalAmount; // ✅ Added
   String? freeCancellationMessage;
   int? adults;
   int? children;
@@ -53,6 +54,7 @@ class ActiveOrderData {
     this.numberOfUsersRated,
     this.averageRating,
     this.dateRange,
+    this.totalAmount,
     this.freeCancellationMessage,
     this.adults,
     this.children,
@@ -69,6 +71,7 @@ class ActiveOrderData {
     numberOfUsersRated = (json['numberOfUsersRated'] as num?)?.toInt();
     averageRating = (json['averageRating'] as num?)?.toDouble();
     dateRange = json['dateRange'];
+    totalAmount = (json['totalAmount'] as num?)?.toInt(); // ✅ Mapping
     freeCancellationMessage = json['freeCancellationMessage'];
     adults = (json['adults'] as num?)?.toInt();
     children = (json['children'] as num?)?.toInt();
@@ -86,6 +89,7 @@ class ActiveOrderData {
     data['numberOfUsersRated'] = numberOfUsersRated;
     data['averageRating'] = averageRating;
     data['dateRange'] = dateRange;
+    data['totalAmount'] = totalAmount; // ✅ Added
     data['freeCancellationMessage'] = freeCancellationMessage;
     data['adults'] = adults;
     data['children'] = children;

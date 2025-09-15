@@ -3,7 +3,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/active_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
@@ -47,12 +46,10 @@ class BookingHistoryController extends GetxController {
 
   // ------------------- Guest Card -------------------
   final RxList<bool> isExpandedList = <bool>[true, false, false].obs;
-  // final List<TextEditingController> nameControllers =
-  //     List.generate(3, (_) => TextEditingController());
-  // final List<TextEditingController> passportControllers =
-  //     List.generate(3, (_) => TextEditingController());
-  // final List<TextEditingController> ageControllers =
-  //     List.generate(3, (_) => TextEditingController());
+  // ------------------- Helpers --------------------
+  bool isBookingCompleted(String bookingId) {
+    return completedList.any((b) => b['id'] == bookingId);
+  }
 
   void toggleGuestCardExpansion(int index) {
     isExpandedList[index] = !isExpandedList[index];
@@ -97,7 +94,7 @@ class BookingHistoryController extends GetxController {
             'guests':
                 '${order.adults ?? 0} Adults${(order.children ?? 0) > 0 ? ' and ${order.children} Child' : ''}',
             'policy': order.freeCancellationMessage ?? '',
-            'total': '\$0',
+            'totalAmount': order.totalAmount.toString(),
           };
         }).toList();
 
@@ -111,6 +108,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching bookings: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -157,6 +159,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching cancelled orders: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -201,6 +208,11 @@ class BookingHistoryController extends GetxController {
       }
     } catch (e) {
       print("❌ Error fetching completed orders: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
+        backgroundColor: AppColors.redColor,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -257,9 +269,6 @@ class BookingHistoryController extends GetxController {
         BookingScreenBottomsheet.submitReviewAndRating(context,
             onTap: () async {
           await fetchBookingDetails(context, orderId, tourId);
-          // fetchActiveOrders(context);
-          // fetchCompletedOrders(context);
-          // context.goNamed(RouteConstants.bottomNavBar, extra: {'index': 2});
           context.pop();
         });
 
@@ -276,7 +285,7 @@ class BookingHistoryController extends GetxController {
     } catch (e) {
       print("❌ Exception in postRatingAndReview: $e");
       Fluttertoast.showToast(
-        msg: "Something went wrong: $e",
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: Colors.red,
         textColor: Colors.white,
       );
@@ -288,9 +297,7 @@ class BookingHistoryController extends GetxController {
   // ------------------- Cancel Order --------------------
   Future<void> cancelBookedOrder(BuildContext context, String tourId) async {
     final body = {
-      "reason": cancelOrderController.text.isEmpty
-          ? 'Not'
-          : cancelOrderController.text,
+      "reason": cancelOrderController.text,
     };
 
     try {
@@ -301,12 +308,22 @@ class BookingHistoryController extends GetxController {
 
       if (response['status'] == true) {
         fetchActiveOrders(context);
-        context.goNamed(RouteConstants.bottomNavBar, extra: {'index': 2});
+        context.pop();
       } else {
         print("❌ Failed to cancel booking: ${response['message']}");
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Failed to cancel booking.",
+          backgroundColor: Colors.red,
+          textColor: Colors.white,
+        );
       }
     } catch (e) {
       print("❌ Exception in cancelBookedOrder: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+      );
     } finally {
       context.loaderOverlay.hide();
       cancelOrderController.clear();

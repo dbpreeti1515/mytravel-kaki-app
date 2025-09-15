@@ -57,17 +57,19 @@ class SignupController extends GetxController {
         log("Data: ${signUpModel.data?.toJson()}");
 
         // Navigate
-        context.goNamed(RouteConstants.emailVerificationScreen,
-            extra: emailController.text);
+        if (context.mounted) {
+          context.pushNamed(RouteConstants.emailVerificationScreen,
+              extra: emailController.text);
+        }
 
         Fluttertoast.showToast(
           msg: signUpModel.message ?? "OTP sent to your email",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: Colors.green,
-          textColor: Colors.white,
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
         );
-        clearControllers();
+        // clearControllers();
       } else {
         Fluttertoast.showToast(
           msg: signUpModel.message ?? "Sign up failed",
@@ -80,7 +82,7 @@ class SignupController extends GetxController {
     } catch (e, stackTrace) {
       // ❌ Error
       Fluttertoast.showToast(
-        msg: e.toString(),
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,
@@ -90,12 +92,5 @@ class SignupController extends GetxController {
     } finally {
       context.loaderOverlay.hide();
     }
-  }
-
-  //---------------------------------------dispose-----------------------------------------
-  @override
-  void onClose() {
-    emailController.dispose();
-    super.onClose();
   }
 }

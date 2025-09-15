@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/home/controller/filter_controller.dart';
 import 'package:my_travel_kaki_app/features/home/view/widgets/travel_experience_card.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 
 class ShowSearchTour extends StatelessWidget {
   const ShowSearchTour({super.key});
@@ -18,7 +16,6 @@ class ShowSearchTour extends StatelessWidget {
     var mq = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
-        actionsPadding: EdgeInsets.only(right: mq.width * .05),
         shadowColor: AppColors.black,
         elevation: .2,
         centerTitle: true,
@@ -28,13 +25,11 @@ class ShowSearchTour extends StatelessWidget {
           color: AppColors.shelterBlack,
           fontWeight: FontWeight.w600,
         ),
-        actions: [SvgPicture.asset(AppSvgs.filterIcon)],
       ),
       body: Padding(
         padding: EdgeInsets.all(mq.width * .05),
         child: ListView.builder(
           shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
           itemCount: filterController.filteredTours.length,
           itemBuilder: (context, index) {
             final tour = filterController.filteredTours[index];

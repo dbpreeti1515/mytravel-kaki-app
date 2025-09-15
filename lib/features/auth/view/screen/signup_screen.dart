@@ -16,14 +16,15 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class SignUpScreen extends StatelessWidget {
   final SignupController controller = Get.put(SignupController());
-  final SignInScreenController socialController =
-      Get.put(SignInScreenController());
+
   final formKey = GlobalKey<FormState>();
 
   SignUpScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final SignInScreenController socialController =
+        Get.put(SignInScreenController());
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Scaffold(

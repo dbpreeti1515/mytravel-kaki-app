@@ -19,9 +19,9 @@ class TermsAndConditionsScreen extends StatelessWidget {
             title: 'Terms & Conditions',
           )),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
         child: Obx(() => SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(4),
               child: Html(
                 data: controller.cmsTermAndConditionHtmlData.value,
               ),
@@ -30,26 +30,4 @@ class TermsAndConditionsScreen extends StatelessWidget {
     );
   }
 
-  // Widget sectionTitle(String text) {
-  //   return Text(
-  //     text,
-  //     style: TextStyle(
-  //       fontWeight: FontWeight.bold,
-  //       fontSize: 16,
-  //     ),
-  //   );
-  // }
-
-  // Widget sectionBody(String text) {
-  //   return Padding(
-  //     padding: const EdgeInsets.only(top: 8),
-  //     child: Text(
-  //       text,
-  //       style: TextStyle(
-  //         fontSize: 14,
-  //         height: 1.6,
-  //       ),
-  //     ),
-  //   );
-  // }
 }

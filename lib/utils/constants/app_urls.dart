@@ -1,5 +1,7 @@
 class AppUrls {
-  static final String _baseUrl = "https://kaki-server.onrender.com";
+  static final String _baseUrl = "https://api.mytravelkaki.com";
+  // static final String _baseUrl = "https://kaki-server.onrender.com";
+  // static final String _baseUrl = "http://47.250.92.242:3000";
   static final String deepLinkVideo = "";
 
   static Uri setUrls(String uri) {
@@ -22,7 +24,7 @@ class AppUrls {
       "https://maps.googleapis.com/maps/api/distancematrix/json";
 
   // "https://maps.googleapis.com/maps/api/distancematrix/json?destinations=40.659569,-73.933783&origins=40.6655101,-73.89188969999998&key=YOUR_API_KEY_HERE";
-  static const String kPLACES_API_KEY =
+  static const String kplacesApiKey =
       'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
   //  'AIzaSyCx-cGRGxdiU0cYI0q5TdWvATXEsIXUYFY';
 
@@ -43,6 +45,7 @@ class AppUrls {
   static Uri privacyPolicy = setUrls("/user/cms/privacy-policy");
   static Uri termAndCondition = setUrls("/user/cms/terms-and-conditions");
   static Uri notification = setUrls("/user/notification");
+  static Uri helpNSupport = setUrls("/user/profile/support");
 
   //----- My Bookings
   static Uri activeOrders = setUrls("/user/booking/active");
