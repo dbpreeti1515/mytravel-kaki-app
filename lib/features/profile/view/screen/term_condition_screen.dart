@@ -30,26 +30,4 @@ class TermsAndConditionsScreen extends StatelessWidget {
     );
   }
 
-  // Widget sectionTitle(String text) {
-  //   return Text(
-  //     text,
-  //     style: TextStyle(
-  //       fontWeight: FontWeight.bold,
-  //       fontSize: 16,
-  //     ),
-  //   );
-  // }
-
-  // Widget sectionBody(String text) {
-  //   return Padding(
-  //     padding: const EdgeInsets.only(top: 8),
-  //     child: Text(
-  //       text,
-  //       style: TextStyle(
-  //         fontSize: 14,
-  //         height: 1.6,
-  //       ),
-  //     ),
-  //   );
-  // }
 }

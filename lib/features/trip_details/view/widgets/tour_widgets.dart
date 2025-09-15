@@ -206,11 +206,11 @@ Widget buildPopularTourList(
                             popularTours.images!.isNotEmpty)
                         ? popularTours.images!
                         : AppSvgs.logoIcon,
-                    category: popularTours.travelCategory!,
-                    rating: popularTours.averageRating!,
-                    reviews: popularTours.numberOfUsersRated!,
+                    category: popularTours.travelCategory ?? '',
+                    rating: popularTours.averageRating ?? 0.0,
+                    reviews: popularTours.numberOfUsersRated ?? 0,
                     title: popularTours.title!,
-                    location: popularTours.city!,
+                    location: popularTours.city ?? '',
                     duration: popularTours.totalDurationDays! < 2
                         ? '${popularTours.totalDurationDays!} Day'
                         : '${popularTours.totalDurationDays!} Days',
@@ -234,11 +234,11 @@ Widget buildPopularTourList(
                             discoverTour.images!.isNotEmpty)
                         ? discoverTour.images!
                         : AppSvgs.logoIcon,
-                    category: discoverTour.travelCategory!,
-                    rating: discoverTour.averageRating!,
-                    reviews: discoverTour.numberOfUsersRated!,
+                    category: discoverTour.travelCategory ?? '',
+                    rating: discoverTour.averageRating ?? 0.0,
+                    reviews: discoverTour.numberOfUsersRated ?? 0,
                     title: discoverTour.title!,
-                    location: discoverTour.city!,
+                    location: discoverTour.city ?? '',
                     duration: discoverTour.totalDurationDays! < 2
                         ? '${discoverTour.totalDurationDays!} Day'
                         : '${discoverTour.totalDurationDays!} Days',

@@ -146,7 +146,7 @@ class AppRouter {
       name: RouteConstants.bottomNavBar,
       path: AppRoutes.bottomNavBar,
       pageBuilder: (context, state) =>
-          _buildTransitionPage(context, state, const BottomNavBar()),
+          _buildTransitionPage(context, state, BottomNavBar()),
     ),
     GoRoute(
       name: RouteConstants.notification,
