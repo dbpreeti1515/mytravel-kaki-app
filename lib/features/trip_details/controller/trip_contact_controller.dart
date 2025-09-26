@@ -20,10 +20,14 @@ class TripContactController extends GetxController {
   final navController = Get.find<NavigationMenuController>();
   final BookingCartRepo bookingCartRepo = BookingCartRepo();
   final DashboardRepo dashboardRepo = DashboardRepo();
+  final TextEditingController promoCodeController = TextEditingController();
   RxBool isGuestUpdated = false.obs;
 
   RxBool isLoading = true.obs;
   Rx<GetBookingcart?> bookingCart = Rx<GetBookingcart?>(null);
+  Rx<GetBookingcartData?> promoBookingCart = Rx<GetBookingcartData?>(null);
+
+  RxString cartId = "".obs;
   // Rx<GetBookingcartData> updatedBookingCart =
   //     Rx<GetBookingcartData>(GetBookingcartData());
 
@@ -166,7 +170,7 @@ class TripContactController extends GetxController {
           tripController.bookingCart.value =
               GetBookingcartData.fromJson(value['data']);
           tripController.bookingCart.refresh();
-
+          cartId.value = tripController.bookingCart.value.sId ?? "";
           context.pushNamed(RouteConstants.checkOutScreen);
 
           Fluttertoast.showToast(
@@ -210,6 +214,46 @@ class TripContactController extends GetxController {
     }
   }
 
+// For apply promo code
+  Future<void> applyPromoCode(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      final body = {"couponCode": promoCodeController.text.trim()};
+
+      final response = await dashboardRepo.applyPromoCode(
+        body,
+        id: cartId.value,
+      );
+
+      if (response["status"] == true && response["data"] != null) {
+        final updatedCart = GetBookingcartData.fromJson(response["data"]);
+
+        promoBookingCart.value = updatedCart;
+
+        Fluttertoast.showToast(
+          msg: response["message"] ?? "Coupon applied successfully",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.greenColor,
+          textColor: AppColors.white,
+        );
+      } else {
+        Fluttertoast.showToast(
+          msg: response["message"] ?? "Failed to apply promo code",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
+        );
+      }
+    } catch (e) {
+      log("applyPromoCode error: $e");
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  // For check out cart
   Future<void> checkOutCart(BuildContext context) async {
     try {
       context.loaderOverlay.show();

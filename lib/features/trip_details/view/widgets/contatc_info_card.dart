@@ -211,14 +211,14 @@ class ContatcInfoCard extends StatelessWidget {
                                       color: AppColors.black,
                                     ),
                                   ),
-                                  TextSpan(
-                                    text: " (USD)",
-                                    style: TextStyle(
-                                      fontSize: w * 0.031,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.textGrey,
-                                    ),
-                                  ),
+                                  // TextSpan(
+                                  //   text: " (USD)",
+                                  //   style: TextStyle(
+                                  //     fontSize: w * 0.031,
+                                  //     fontWeight: FontWeight.w400,
+                                  //     color: AppColors.textGrey,
+                                  //   ),
+                                  // ),
                                 ],
                               ),
                             ),
@@ -231,7 +231,7 @@ class ContatcInfoCard extends StatelessWidget {
                           ],
                         ),
                         AppTextPoppins(
-                          text: "\$ ${booking['total'] ?? ''}",
+                          text: "RM ${booking['total'] ?? ''}",
                           fontSize: w * 0.035,
                           fontWeight: FontWeight.w600,
                         ),

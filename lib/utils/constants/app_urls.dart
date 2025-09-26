@@ -74,6 +74,8 @@ class AppUrls {
   static Uri getTourPdf = setUrls("/user/tour/download/");
   static Uri addAndUpdateCart = setUrls("/user/cart/");
 
+  static Uri applyPromoCode = setUrls("/user/coupon/");
+
 //--------------------rohit ----
   // setter function to set get Tour Details uri from parameter
   static setTourDetails(String id) {
@@ -83,6 +85,7 @@ class AppUrls {
   static setTourPdfId(String id) {
     getTourPdf = setUrls("/user/tour/download/$id");
   }
+
 
 //-----------ashu----------------------
   static Uri getBookingCart = setUrls("/user/cart");

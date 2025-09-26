@@ -47,6 +47,7 @@ class AppColors {
   static const textFieldBg = Color(0xFF131313);
   static const shelterBlack = Color(0xFF0A0A0A);
   static const shelterGrey = Color(0xFF727272);
+  static const textGreen = Color(0xFF10231A);
 
   static const containerLightGreyBorder = Color(0xFFEBEBEB);
 

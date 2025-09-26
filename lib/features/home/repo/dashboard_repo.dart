@@ -83,11 +83,11 @@ class DashboardRepo {
         body: body,
         useToken: true, // ✅ You're manually passing the token
       );
-      } catch (e) {
+    } catch (e) {
       rethrow;
     }
   }
-  
+
   Future<MapSD> getCities(String query) async {
     try {
       return await services.sendHttpRequest(
@@ -104,7 +104,7 @@ class DashboardRepo {
     try {
       return await services.sendHttpRequest0(
           url: AppUrls.topPicks, method: HttpMethod.get, useToken: true);
-      } catch (e) {
+    } catch (e) {
       rethrow;
     }
   }
@@ -123,4 +123,16 @@ class DashboardRepo {
     }
   }
 
+// For apply promo code
+  Future<MapSD> applyPromoCode(MapSS body, {required String id}) async {
+    try {
+      return await services.sendHttpRequest(
+        url: Uri.parse("${AppUrls.applyPromoCode}$id"),
+        method: HttpMethod.post,
+        body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

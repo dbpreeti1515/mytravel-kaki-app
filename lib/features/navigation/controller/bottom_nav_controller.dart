@@ -22,12 +22,12 @@ class NavigationMenuController extends GetxController {
       unselectedIcon: AppSvgs.homeUnselected,
     ),
     BottomBarItemModel(
-      title: "Discover",
+      title: "New",
       selectedIcon: AppSvgs.discoverSelected,
       unselectedIcon: AppSvgs.discoverUnselected,
     ),
     BottomBarItemModel(
-      title: "Booking History",
+      title: "Schedule",
       selectedIcon: AppSvgs.calendarSelected,
       unselectedIcon: AppSvgs.calendarUnselected,
     ),

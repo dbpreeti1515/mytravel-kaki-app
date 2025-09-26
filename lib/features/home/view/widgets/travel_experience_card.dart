@@ -169,7 +169,7 @@ class TravelExperienceCard extends StatelessWidget {
                         color: Colors.grey.shade700,
                       ),
                       AppTextInter(
-                        text: "\$${price.toStringAsFixed(0)} ",
+                        text: "RM ${price.toStringAsFixed(0)} ",
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),

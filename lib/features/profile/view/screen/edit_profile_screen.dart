@@ -92,7 +92,7 @@ class EditProfileScreen extends StatelessWidget {
                     );
                   }),
 
-                  SizedBox(height: height * 0.2),
+                  SizedBox(height: height * 0.15),
                   // SaveButton(),
                   AppButton(
                     text: 'Save',
