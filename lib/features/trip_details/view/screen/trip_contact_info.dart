@@ -220,7 +220,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                       ),
                     ],
                   ),
-                  
                 ],
               ),
             ),
