@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import '../../controller/bottom_nav_controller.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -14,7 +17,6 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
-    // final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(NavigationMenuController());
 
     return PopScope(
@@ -29,36 +31,39 @@ class BottomNavBar extends StatelessWidget {
           onPageChanged: controller.onPageChanged,
           children: controller.pages,
         ),
-        bottomNavigationBar: Container(
-          height: height * 0.09,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(30),
-              topRight: Radius.circular(30),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.08),
-                blurRadius: 20,
-                offset: const Offset(0, -2),
+        bottomNavigationBar: SafeArea(
+          child: Container(
+            height: height * 0.08,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(30),
+                topRight: Radius.circular(30),
               ),
-            ],
-          ),
-          child: BottomAppBar(
-            color: Colors.transparent,
-            elevation: 1,
-            shape: const CircularNotchedRectangle(),
-            notchMargin: 4,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: const [
-                BottomNavBarItem(index: 0),
-                BottomNavBarItem(index: 1),
-                BottomNavBarItem(index: 2),
-                BottomNavBarItem(index: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.08),
+                  blurRadius: 20,
+                  offset: const Offset(0, -2),
+                ),
               ],
+            ),
+            child: BottomAppBar(
+              color: Colors.transparent,
+              elevation: 1,
+              shape: const CircularNotchedRectangle(),
+              notchMargin: 4,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: const [
+                  BottomNavBarItem(index: 0),
+                  BottomNavBarItem(index: 1),
+                  BottomNavBarItem(index: 2),
+                  BottomNavBarItem(index: 3),
+                ],
+              ),
             ),
           ),
         ),
@@ -103,10 +108,22 @@ class BottomNavBarItem extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () => controller.onItemTapped(index),
-              child: SvgPicture.asset(
-                isSelected
-                    ? controller.bottomBarItems[index].selectedIcon
-                    : controller.bottomBarItems[index].unselectedIcon,
+              child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    isSelected
+                        ? controller.bottomBarItems[index].selectedIcon
+                        : controller.bottomBarItems[index].unselectedIcon,
+                  ),
+                  AppTextInter(
+                    text: controller.bottomBarItems[index].title,
+                    color: isSelected ? AppColors.primary : AppColors.black,
+                    fontSize: AppSizer.fontSize12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
               ),
             ),
           ],

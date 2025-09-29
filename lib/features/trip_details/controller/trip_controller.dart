@@ -69,55 +69,7 @@ class TripController extends GetxController {
     pageController.jumpToPage(index);
     selectedIndex.value = index;
   }
-
-  // Future<void> getTourDetails(BuildContext context) async {
-  //   context.loaderOverlay.show();
-  //   try {
-  //     isDetailFetched.value = true;
-  //     // final token = await prefs.getToken();
-  //     // print("---------------------token $token");
-
-  //     AppUrls.setTourDetails(tripId.value);
-
-  //     final value = await dashboardRepo.getTourDetails();
-
-  //     if (value['status']) {
-  //       if (value['data'] != null) {
-  //         tourDetail.value = TourDetailModel.fromJson(value['data']);
-  //         print('Type of data: ${value['data'].runtimeType}');
-  //         print('Value of data: ${value['data']}');
-
-  //         // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-  //         // log("----------${value['data']}");
-  //         // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-  //       } else {
-  //         // log("----------Popular Tours success, but data is null or not a List");
-  //       }
-  //     } else {
-  //       Fluttertoast.showToast(
-  //         msg: value['message'] ?? "Failed to fetch popular tours",
-  //         toastLength: Toast.LENGTH_SHORT,
-  //         gravity: ToastGravity.BOTTOM,
-  //         backgroundColor: AppColors.redColor,
-  //         textColor: AppColors.white,
-  //       );
-  //     }
-  //   } catch (e, stackTrace) {
-  //     // ❌ Error
-  //     // Fluttertoast.showToast(
-  //     //   msg: "Something went wrong: $e",
-  //     //   toastLength: Toast.LENGTH_LONG,
-  //     //   gravity: ToastGravity.BOTTOM,
-  //     //   backgroundColor: AppColors.redColor,
-  //     //   textColor: AppColors.white,
-  //     // );
-  //     log("❌ Exception in getTourDetails: $e $stackTrace");
-  //   } finally {
-  //     // log("-------------����������������������������������----------");
-  //     isDetailFetched.value = false;
-  //     context.loaderOverlay.hide();
-  //   }
-  // }
+// For get tour details
   Future<void> getTourDetails(BuildContext context) async {
     context.loaderOverlay.show();
     try {
@@ -155,6 +107,7 @@ class TripController extends GetxController {
     }
   }
 
+// For get pdf url
   Future<void> getPdfUrl(String ttripId) async {
     try {
       isDetailFetched.value = true;
@@ -199,6 +152,7 @@ class TripController extends GetxController {
     }
   }
 
+// For add and update cart
   Future<void> addAndUpdateCart(String ttripId, BuildContext context) async {
     try {
       context.loaderOverlay.show();

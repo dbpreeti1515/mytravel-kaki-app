@@ -9,7 +9,6 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
-import '../../../booking_history/view/screen/booking_details_screen.dart';
 import '../../model/guest_model.dart';
 
 class TripContactInfoScreen extends StatefulWidget {
@@ -99,16 +98,14 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                         color: AppColors.black,
                         textAlign: TextAlign.start,
                       ),
-                      SizedBox(
-                        height: height * 0.01,
-                      ),
+
                       SizedBox(
                         height: height * 0.01,
                       ),
                       Container(
                         margin: EdgeInsets.only(bottom: height * 0.015),
                         padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.04, vertical: height * 0.015),
+                            horizontal: width * 0.04, vertical: height * 0.03),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
@@ -121,28 +118,41 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: height * 0.002,
                           children: [
-                            buildInputField(
-                                context,
-                                "Name",
-                                isReadOnly: true,
-                                TextEditingController(text: user?.name ?? "")),
-                            SizedBox(height: height * 0.015),
-                            buildInputField(
-                              context,
-                              "Email",
-                              isReadOnly: true,
-                              TextEditingController(text: user?.email ?? ""),
-                            ),
-                            SizedBox(height: height * 0.015),
-                            buildInputField(
-                                context,
-                                "Passport Number",
-                                isReadOnly: true,
-                                TextEditingController(
-                                    text: user?.passportNumber ?? ""),
-                                keyboardType: TextInputType.number),
-                            SizedBox(height: height * 0.015),
+                            buildContactInfoCard(
+                                text: 'Name', value: user?.name ?? ''),
+                            buildContactInfoCard(
+                                text: 'Email', value: user?.email ?? ''),
+                            buildContactInfoCard(
+                                text: user?.nationality == 'Malaysia'
+                                    ? 'IC Number'
+                                    : 'Passport Number',
+                                value: user?.nationality == 'Malaysia'
+                                    ? user?.icNumber ?? ''
+                                    : user?.passportNumber ?? ''),
+
+                            // buildInputField(
+                            //     context,
+                            //     "Name",
+                            //     isReadOnly: true,
+                            //     TextEditingController(text: user?.name ?? "")),
+                            // SizedBox(height: height * 0.015),
+                            // buildInputField(
+                            //   context,
+                            //   "Email",
+                            //   isReadOnly: true,
+                            //   TextEditingController(text: user?.email ?? ""),
+                            // ),
+                            // SizedBox(height: height * 0.015),
+                            // buildInputField(
+                            //     context,
+                            //     "Passport Number",
+                            //     isReadOnly: true,
+                            //     TextEditingController(
+                            //         text: user?.passportNumber ?? ""),
+                            //     keyboardType: TextInputType.number),
+                            // SizedBox(height: height * 0.015),
                           ],
                         ),
                       ),
@@ -197,9 +207,9 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                           ),
                         );
                       }),
-                      SizedBox(
-                        height: height * 0.01,
-                      ),
+                      // SizedBox(
+                      //   height: height * 0.01,
+                      // ),
                       CustomeButton(
                         text: "Add Guest",
                         onPressed: controller.addGuest,
@@ -209,11 +219,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                         borderColor: AppColors.primary,
                       ),
                     ],
-                  ),
-                  // : SizedBox(),
-                  // ),
-                  SizedBox(
-                    height: height * 0.02,
                   ),
                 ],
               ),
@@ -305,5 +310,27 @@ Widget buildShimmerCard(double width, double height) {
         ],
       ),
     ),
+  );
+}
+
+Widget buildContactInfoCard({String? text, String? value}) {
+  return Row(
+    children: [
+      AppTextPoppins(
+        text: '$text : ',
+        fontSize: AppSizer.fontSize14,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textGreen,
+      ),
+      Expanded(
+        child: AppTextPoppins(
+          text: value ?? '',
+          fontSize: AppSizer.fontSize15,
+          fontWeight: FontWeight.w400,
+          color: AppColors.shelterBlack,
+          maxLines: 1,
+        ),
+      ),
+    ],
   );
 }

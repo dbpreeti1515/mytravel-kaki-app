@@ -380,7 +380,7 @@ class TripDetailsScreen extends StatelessWidget {
                                     color: AppColors.textGrey,
                                   ),
                                   AppTextPoppins(
-                                    text: "\$$discountShow",
+                                    text: "RM $discountShow",
                                     fontSize: AppSizer.fontSize12,
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.textGrey,
@@ -393,7 +393,7 @@ class TripDetailsScreen extends StatelessWidget {
                             Row(
                               children: [
                                 AppTextPoppins(
-                                  text: "\$$priceToShow",
+                                  text: "RM $priceToShow",
                                   fontSize: AppSizer.fontSize16,
                                   color: AppColors.primary,
                                   fontWeight: FontWeight.w600,

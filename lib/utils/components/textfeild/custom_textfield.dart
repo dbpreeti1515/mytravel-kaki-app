@@ -8,13 +8,13 @@ class CustomTextField extends StatelessWidget {
   const CustomTextField(
       {super.key,
       this.maxLines,
-      required this.label,
+      this.label,
       required this.controller,
       this.keyboardType,
       this.validator,
-        this.borderColor,
+      this.borderColor,
       this.hintText});
-  final String label;
+  final String? label;
   final String? hintText;
   final TextEditingController controller;
   final TextInputType? keyboardType;
@@ -29,11 +29,13 @@ class CustomTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppTextPoppins(
-          text: label,
-          fontWeight: FontWeight.w500,
-          fontSize: width * 0.036,
-        ),
+        label != null
+            ? AppTextPoppins(
+                text: label!,
+                fontWeight: FontWeight.w500,
+                fontSize: width * 0.036,
+              )
+            : SizedBox(),
         SizedBox(height: height * 0.001),
         AppTextField(
           isBorder: true,
