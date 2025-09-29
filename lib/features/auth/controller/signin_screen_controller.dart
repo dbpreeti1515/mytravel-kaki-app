@@ -69,8 +69,6 @@ class SignInScreenController extends GetxController {
           msg: signInModel.message ?? "OTP sent to your email",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
         );
       }
     } catch (e) {
@@ -148,8 +146,6 @@ class SignInScreenController extends GetxController {
           msg: socialLoginModel.message ?? "Login successful",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
         );
 
         // Navigate to bottom nav screen

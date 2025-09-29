@@ -83,8 +83,8 @@ class ProfileController extends GetxController {
         await fetchUserProfile();
         Fluttertoast.showToast(
           msg: "Profile picture updated successfully",
-          backgroundColor: AppColors.greenColor,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
       } else {
         Fluttertoast.showToast(

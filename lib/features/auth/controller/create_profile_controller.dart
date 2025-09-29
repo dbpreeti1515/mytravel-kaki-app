@@ -8,7 +8,6 @@ import 'package:my_travel_kaki_app/features/auth/models/create_profile_model.dar
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
@@ -134,8 +133,8 @@ class CreateProfileController extends GetxController {
         await prefs.setIsLoggedIn(true);
         Fluttertoast.showToast(
           msg: createProfileModel.message ?? 'Profile created',
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
         if (context.mounted) {
           context.goNamed(RouteConstants.bottomNavBar);
@@ -144,8 +143,8 @@ class CreateProfileController extends GetxController {
     } catch (e) {
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
       );
       print(e.toString());
     } finally {

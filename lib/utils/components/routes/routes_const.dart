@@ -41,6 +41,8 @@ class RouteConstants {
   static const popular_experience = 'popular_experience';
   static const pdf_view_screen = 'pdf_view_screen';
   static const checkOutScreen = 'check_out_screen';
+  static const paymentWebView = 'payment_webview';
+
 }
 
 class AppRoutes {
@@ -86,4 +88,5 @@ class AppRoutes {
   static const popular_experience = '/popular_experience';
   static const pdf_view_screen = '/pdf_view_screen';
   static const checkOutScreen = '/check_out_screen';
+  static const paymentWebView = '/payment_webview';
 }

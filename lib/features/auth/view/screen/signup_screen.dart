@@ -55,7 +55,7 @@ class SignUpScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(width * .035)),
+                    BorderRadius.vertical(top: Radius.circular(width * .04)),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black26,

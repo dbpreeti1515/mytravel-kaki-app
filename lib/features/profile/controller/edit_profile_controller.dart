@@ -135,9 +135,8 @@ class EditProfileController extends GetxController {
       "email": emailController.text.trim(),
       "address": addressController.text.trim(),
       "nationality": nationallityController.valueSelected.value,
-      "passportNumber": isMalaysia
-          ? icPassController.text.trim()
-          : passportController.text.trim(),
+      "passportNumber": isMalaysia ? "" : passportController.text.trim(),
+      "icNumber": isMalaysia ? icPassController.text.trim() : "",
     };
     try {
       final value = await profileRepo.updateProfile(body);
@@ -147,8 +146,8 @@ class EditProfileController extends GetxController {
       if (updateProfileModel.status == true) {
         Fluttertoast.showToast(
           msg: updateProfileModel.message ?? 'Profile updated successfully!',
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
         await currentUserController.fetchUserProfile();
 
@@ -176,13 +175,15 @@ class EditProfileController extends GetxController {
   Future<void> updatePreferences(BuildContext context) async {
     context.loaderOverlay.show();
     final profile = currentUserController.userData.value;
+    final isMalaysia = nationallityController.valueSelected.value == 'Malaysia';
 
     final body = {
       "name": profile?.name ?? '',
       "email": profile?.email ?? '',
       "address": profile?.address ?? '',
       "nationality": profile?.nationality ?? '',
-      "passportNumber": profile?.passportNumber ?? '',
+      "passportNumber": isMalaysia ? '' : profile?.passportNumber ?? '',
+      "icNumber": isMalaysia ? profile?.icNumber ?? '' : '',
       "travelExperienceCategories": selectedPreferenceIds
     };
     try {
@@ -192,8 +193,8 @@ class EditProfileController extends GetxController {
       if (updateProfileModel.status == true) {
         Fluttertoast.showToast(
           msg: 'Preferences updated successfully!',
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
         // await currentUserController.fetchUserProfile();
         await homeController.getCategory();
@@ -295,8 +296,8 @@ class EditProfileController extends GetxController {
         await prefs.clearAll();
         Fluttertoast.showToast(
           msg: model.message ?? 'Account deleted successfully!.',
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
         context.goNamed(RouteConstants.signUpScreen);
       }
@@ -325,8 +326,8 @@ class EditProfileController extends GetxController {
         prefs.removeUserData();
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Logout successfully!.',
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
         Get.deleteAll();
         context.goNamed(RouteConstants.signInScreen);
@@ -352,8 +353,8 @@ class EditProfileController extends GetxController {
       if (response['status'] == true) {
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Support message sent successfully',
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
         ProfileBottomSheets.helpAndSupportDialog(
           context,

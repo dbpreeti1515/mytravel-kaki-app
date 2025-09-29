@@ -31,156 +31,161 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          Image.asset(AppImages.auth_bg,
-              fit: BoxFit.cover,
-              height: double.infinity,
-              width: double.infinity),
-          Positioned(
-            top: height * 0.08,
-            left: width * 0.07,
-            child: GestureDetector(
-              onTap: () => Navigator.pop(context),
-              child: SvgPicture.asset(
-                AppSvgs.back_icon,
-                colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
-              ),
-            ),
-          ),
-          Positioned(
-            top: height * 0.17,
-            left: width * 0.07,
-            child: AppTextPoppins(
-              text: 'Travel Preferences',
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-            ),
-          ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              height: height * 0.75,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
+    return SafeArea(
+      bottom: true,
+      top: false,
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        body: Stack(
+          children: [
+            Image.asset(AppImages.auth_bg,
+                fit: BoxFit.cover,
+                height: double.infinity,
+                width: double.infinity),
+            Positioned(
+              top: height * 0.08,
+              left: width * 0.07,
+              child: GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: SvgPicture.asset(
+                  AppSvgs.back_icon,
+                  colorFilter:
+                      ColorFilter.mode(AppColors.white, BlendMode.srcIn),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 10,
-                    offset: const Offset(0, -1),
-                  ),
-                ],
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 10),
-                  AppTextPoppins(
-                    text: 'Let’s Personalize Your Travel Experience!',
-                    fontSize: AppSizer.fontSize16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600,
+            ),
+            Positioned(
+              top: height * 0.17,
+              left: width * 0.07,
+              child: AppTextPoppins(
+                text: 'Travel Preferences',
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                height: height * 0.7,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
                   ),
-                  AppTextPoppins(
-                    text:
-                        'Share your preferences, and we’ll tailor your trips to fit your style!',
-                    fontSize: AppSizer.fontSize12,
-                    color: Colors.black45,
-                  ),
-                  const SizedBox(height: 30),
-                  // Preferences List
-                  // Preferences List
-                  Expanded(
-                    child: GridView.builder(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: width * 0.02,
-                        mainAxisSpacing: width * 0.05,
-                      ),
-                      itemCount: controller.preferences.length,
-                      itemBuilder: (context, index) {
-                        final preference = controller.preferences[index];
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 10,
+                      offset: const Offset(0, -1),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 10),
+                    AppTextPoppins(
+                      text: 'Let’s Personalize Your Travel Experience!',
+                      fontSize: AppSizer.fontSize16,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    AppTextPoppins(
+                      text:
+                          'Share your preferences, and we’ll tailor your trips to fit your style!',
+                      fontSize: AppSizer.fontSize12,
+                      color: Colors.black45,
+                    ),
+                    const SizedBox(height: 30),
+                    // Preferences List
+                    // Preferences List
+                    Expanded(
+                      child: GridView.builder(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          crossAxisSpacing: width * 0.02,
+                          mainAxisSpacing: width * 0.05,
+                        ),
+                        itemCount: controller.preferences.length,
+                        itemBuilder: (context, index) {
+                          final preference = controller.preferences[index];
 
-                        // Wrap only the container that depends on isSelected
-                        return Obx(() {
-                          final isSelected =
-                              controller.isSelected(preference['title']!);
+                          // Wrap only the container that depends on isSelected
+                          return Obx(() {
+                            final isSelected =
+                                controller.isSelected(preference['title']!);
 
-                          return GestureDetector(
-                            onTap: () {
-                              controller.togglePreference(preference['title']!);
-                            },
-                            child: Container(
-                              padding: EdgeInsets.all(width * 0.03),
-                              decoration: BoxDecoration(
-                                color: isSelected
-                                    ? AppColors.containerFill
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(15),
-                                border: Border.all(
+                            return GestureDetector(
+                              onTap: () {
+                                controller
+                                    .togglePreference(preference['title']!);
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(width * 0.03),
+                                decoration: BoxDecoration(
                                   color: isSelected
-                                      ? AppColors.primary
-                                      : AppColors.containerLightGreyBorder,
-                                  width: 1,
+                                      ? AppColors.containerFill
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(15),
+                                  border: Border.all(
+                                    color: isSelected
+                                        ? AppColors.primary
+                                        : AppColors.containerLightGreyBorder,
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                      preference['icon']!,
+                                      height: height * 0.06,
+                                    ),
+                                    SizedBox(height: height * 0.015),
+                                    AppTextInter(
+                                      text: preference['title']!
+                                              .capitalizeFirst ??
+                                          '',
+                                      color: Colors.black,
+                                      fontSize: AppSizer.fontSize12,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ],
                                 ),
                               ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  SvgPicture.asset(
-                                    preference['icon']!,
-                                    height: height * 0.06,
-                                  ),
-                                  SizedBox(height: height * 0.015),
-                                  AppTextInter(
-                                    text:
-                                        preference['title']!.capitalizeFirst ??
-                                            '',
-                                    color: Colors.black,
-                                    fontSize: AppSizer.fontSize12,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ],
-                              ),
-                            ),
+                            );
+                          });
+                        },
+                      ),
+                    ),
+
+                    // Continue Button
+                    CustomeButton(
+                      text: 'Continue',
+                      colour: AppColors.primary,
+                      onPressed: () {
+                        if (controller.selectedPreferences.isEmpty) {
+                          Fluttertoast.showToast(
+                            msg: "Please select at least one preference",
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.BOTTOM,
                           );
-                        });
+                        } else {
+                          controller.createUserProfile(context);
+                        }
                       },
                     ),
-                  ),
-
-                  // Continue Button
-                  CustomeButton(
-                    text: 'Continue',
-                    colour: AppColors.primary,
-                    onPressed: () {
-                      if (controller.selectedPreferences.isEmpty) {
-                        Fluttertoast.showToast(
-                          msg: "Please select at least one preference",
-                          backgroundColor: AppColors.cancledColor
-                              .withAlpha((0.8 * 255).round()),
-                          textColor: AppColors.white,
-                        );
-                      } else {
-                        controller.createUserProfile(context);
-                      }
-                    },
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

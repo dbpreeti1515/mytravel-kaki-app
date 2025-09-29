@@ -50,7 +50,7 @@ class SignInOtpScreen extends StatelessWidget {
             top: height * 0.17, // Adjust position
             left: width * 0.07, // Adjust position from left
             child: AppTextPoppins(
-              text: 'Sign In',
+              text: 'Otp Verification',
               fontSize: AppSizer.fontSize24,
               fontWeight: FontWeight.w600,
               color: Colors.white,

@@ -13,6 +13,7 @@ import 'package:my_travel_kaki_app/features/auth/view/screen/signin_screen.dart'
 import 'package:my_travel_kaki_app/features/auth/view/screen/signup_screen.dart';
 import 'package:my_travel_kaki_app/features/auth/view/screen/preference_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/check_out_screen.dart';
+import 'package:my_travel_kaki_app/features/trip_details/view/screen/payment_webview.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/pdf_view_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_details_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_contact_info.dart';
@@ -212,5 +213,18 @@ class AppRouter {
           return _buildTransitionPage(
               context, state, PdfViewScreen(tripId: tripId));
         }),
+    GoRoute(
+      name: RouteConstants.paymentWebView,
+      path: AppRoutes.paymentWebView,
+      pageBuilder: (context, state) {
+        String checkoutUrl = state.extra as String? ?? '';
+        return _buildTransitionPage(
+            context,
+            state,
+            PaymentWebView(
+              checkoutUrl: checkoutUrl,
+            ));
+      },
+    ),
   ]);
 }

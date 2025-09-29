@@ -177,8 +177,6 @@ class TripContactController extends GetxController {
             msg: "Guest added successfully",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.greenColor,
-            textColor: AppColors.white,
           );
         } else {
           Fluttertoast.showToast(
@@ -234,16 +232,12 @@ class TripContactController extends GetxController {
           msg: response["message"] ?? "Coupon applied successfully",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.greenColor,
-          textColor: AppColors.white,
         );
       } else {
         Fluttertoast.showToast(
           msg: response["message"] ?? "Failed to apply promo code",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.redColor,
-          textColor: AppColors.white,
         );
       }
     } catch (e) {
@@ -253,31 +247,50 @@ class TripContactController extends GetxController {
     }
   }
 
+  // remove promo
+  Future<void> removePromoCode(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      final response = await dashboardRepo.removePromoCode(id: cartId.value);
+      if (response["status"] == true && response["data"] != null) {
+        final updatedCart = GetBookingcartData.fromJson(response["data"]);
+        promoBookingCart.value = updatedCart;
+        // Fluttertoast.showToast(
+        //   msg: response["message"] ?? "Promo code removed successfully",
+        //   toastLength: Toast.LENGTH_SHORT,
+        //   gravity: ToastGravity.BOTTOM,
+        //   backgroundColor: AppColors.greenColor,
+        //   textColor: AppColors.white,
+        // );
+      }
+    } catch (e) {
+      log("removePromoCode error: $e");
+    }
+  }
+
   // For check out cart
   Future<void> checkOutCart(BuildContext context) async {
     try {
       context.loaderOverlay.show();
 
-      final body = {
-        "paymentStatus": "completed",
-        "paymentTransactionId": "CHIP-12345AB678n90XYZ"
-      };
+      // final body = {
+      //   "paymentStatus": "completed",
+      //   "paymentTransactionId": "CHIP-12345AB678n90XYZ"
+      // };
 
-      final value = await dashboardRepo.checkOutCart(
-          tripController.bookingCart.value.sId, body);
+      final value = await dashboardRepo
+          .checkOutCart(cartId.value);
 
-      if (value['status']) {
-        print("----------🌟🌟🌟🌟🌟🌟🌟🌟🌟${value['data']}");
-
-        Fluttertoast.showToast(
-          msg: "Trip Booked Successfully",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.greenColor,
-          textColor: AppColors.white,
-        );
+      if (value['status'] == true && value['checkout_url'] != null) {
+        log("----------🌟🌟🌟🌟🌟🌟🌟🌟🌟${value['checkout_url']}");
+        // Fluttertoast.showToast(
+        //   msg: "Trip Booked Successfully",
+        //   toastLength: Toast.LENGTH_SHORT,
+        //   gravity: ToastGravity.BOTTOM,
+        // );
+        
         resetGuests();
-        context.goNamed(RouteConstants.bottomNavBar);
+        context.pushNamed(RouteConstants.paymentWebView , extra: value['checkout_url']);
       }
     } catch (e, stackTrace) {
       // ❌ Error

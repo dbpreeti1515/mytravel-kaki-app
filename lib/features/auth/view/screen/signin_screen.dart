@@ -51,7 +51,7 @@ class SigninScreen extends StatelessWidget {
               padding: EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(width * .04)),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black26,

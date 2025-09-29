@@ -9,7 +9,6 @@ import 'package:my_travel_kaki_app/features/booking_history/models/booking_detai
 import 'package:my_travel_kaki_app/features/booking_history/models/cancel_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/completed_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/repository/booking_repo.dart';
-import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -266,11 +265,16 @@ class BookingHistoryController extends GetxController {
       final response = await bookingRepo.reviewAndRating(body);
 
       if (response['status'] == true) {
-        BookingScreenBottomsheet.submitReviewAndRating(context,
-            onTap: () async {
-          await fetchBookingDetails(context, orderId, tourId);
-          context.pop();
-        });
+        if (context.mounted) {
+          fetchBookingDetails(context, orderId, tourId);
+        }
+        if (context.mounted) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        }
+        // BookingScreenBottomsheet.submitReviewAndRating(context,
+        //     onTap: () async {
+        // context.pop();
+        // });
 
         feedbackController.clear();
         rating.value = 0;
@@ -308,7 +312,12 @@ class BookingHistoryController extends GetxController {
 
       if (response['status'] == true) {
         fetchActiveOrders(context);
-        context.pop();
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Booking cancelled successfully.",
+          gravity: ToastGravity.BOTTOM,
+          toastLength: Toast.LENGTH_SHORT,
+        );
+        context.goNamed(RouteConstants.bottomNavBar);
       } else {
         print("❌ Failed to cancel booking: ${response['message']}");
         Fluttertoast.showToast(

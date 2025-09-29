@@ -31,135 +31,139 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          Image.asset(
-            AppImages.auth_bg,
-            fit: BoxFit.cover,
-            height: double.infinity,
-            width: double.infinity,
-          ),
-          Positioned(
-            top: height * 0.08,
-            left: width * 0.07,
-            child: GestureDetector(
-              onTap: () => context.pop(),
-              child: SvgPicture.asset(
-                AppSvgs.back_icon,
-                colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+    return SafeArea(
+      bottom: true,
+      top: false,
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        body: Stack(
+          children: [
+            Image.asset(
+              AppImages.auth_bg,
+              fit: BoxFit.cover,
+              height: double.infinity,
+              width: double.infinity,
+            ),
+            Positioned(
+              top: height * 0.08,
+              left: width * 0.07,
+              child: GestureDetector(
+                onTap: () => context.pop(),
+                child: SvgPicture.asset(
+                  AppSvgs.back_icon,
+                  colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                ),
               ),
             ),
-          ),
-          Positioned(
-            top: height * 0.17,
-            left: width * 0.07,
-            child: AppTextPoppins(
-              text: 'Create Your Account',
-              fontSize: AppSizer.fontSize24,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-            ),
-          ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              height: height * 0.75,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
+            Positioned(
+              top: height * 0.17,
+              left: width * 0.07,
+              child: AppTextPoppins(
+                text: 'Create Your Account',
+                fontSize: AppSizer.fontSize24,
+                fontWeight: FontWeight.w600,
                 color: Colors.white,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 10,
-                    offset: const Offset(0, -1),
-                  ),
-                ],
               ),
-              child: SingleChildScrollView(
-                child: Form(
-                  key: formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 10),
-                      AppTextPoppins(
-                        text: 'Customize Your Travel Details',
-                        fontSize: AppSizer.fontSize16,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      AppTextPoppins(
-                        text:
-                            'Enter your nationality, passport information, and other essential details to get started.',
-                        fontSize: AppSizer.fontSize14,
-                        color: Colors.black45,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      const SizedBox(height: 30),
-                      CustomExpandedDropdown(
-                        validator: Validator.nullValidator,
-                        title: 'Nationality',
-                        controller: controller.nationalityController,
-                        buttonWidth: width * .9,
-                        hintText: 'Select Country',
-                        buttonHeight: width * .12,
-                        listOfItems: controller.nationality,
-                        onChanged: (value) {
-                          controller.selectedNationality(value);
-                          controller.passportController.clear();
-                          controller.icPassController.clear();
-                        },
-                      ),
-                      SizedBox(height: AppRes.height * 0.031),
-                      Obx(() {
-                        final isMalaysia =
-                            controller.selectedNationality.value == 'Malaysia';
-                        return CustomTextField(
-                          validator: isMalaysia
-                              ? Validator.validateICNumber
-                              : Validator.validatePassportNumber,
-                          hintText: isMalaysia
-                              ? 'Enter your IC number'
-                              : 'Enter your passport number',
-                          label: isMalaysia ? 'IC Number' : 'Passport Number',
-                          controller: isMalaysia
-                              ? controller.icPassController
-                              : controller.passportController,
-                        );
-                      }),
-                      SizedBox(height: AppRes.height * 0.04),
-                      CustomTextField(
-                        validator: Validator.nullValidator,
-                        hintText: 'Enter your full address',
-                        label: 'Address',
-                        controller: controller.addressController,
-                        maxLines: 2,
-                      ),
-                      SizedBox(height: width * .1),
-                      CustomeButton(
-                        text: 'Next',
-                        colour: AppColors.primary,
-                        onPressed: () {
-                          if (formKey.currentState!.validate()) {
-                            context.pushNamed(RouteConstants.preferenceScreen);
-                          }
-                        },
-                      ),
-                    ],
+            ),
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                height: height * 0.7,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 10,
+                      offset: const Offset(0, -1),
+                    ),
+                  ],
+                ),
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 10),
+                        AppTextPoppins(
+                          text: 'Customize Your Travel Details',
+                          fontSize: AppSizer.fontSize16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        AppTextPoppins(
+                          text:
+                              'Enter your nationality, passport information, and other essential details to get started.',
+                          fontSize: AppSizer.fontSize14,
+                          color: Colors.black45,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        const SizedBox(height: 30),
+                        CustomExpandedDropdown(
+                          validator: Validator.nullValidator,
+                          title: 'Nationality',
+                          controller: controller.nationalityController,
+                          buttonWidth: width * .9,
+                          hintText: 'Select Country',
+                          buttonHeight: width * .12,
+                          listOfItems: controller.nationality,
+                          onChanged: (value) {
+                            controller.selectedNationality(value);
+                            controller.passportController.clear();
+                            controller.icPassController.clear();
+                          },
+                        ),
+                        SizedBox(height: AppRes.height * 0.031),
+                        Obx(() {
+                          final isMalaysia =
+                              controller.selectedNationality.value == 'Malaysia';
+                          return CustomTextField(
+                            validator: isMalaysia
+                                ? Validator.validateICNumber
+                                : Validator.validatePassportNumber,
+                            hintText: isMalaysia
+                                ? 'Enter your IC number'
+                                : 'Enter your passport number',
+                            label: isMalaysia ? 'IC Number' : 'Passport Number',
+                            controller: isMalaysia
+                                ? controller.icPassController
+                                : controller.passportController,
+                          );
+                        }),
+                        SizedBox(height: AppRes.height * 0.04),
+                        CustomTextField(
+                          validator: Validator.nullValidator,
+                          hintText: 'Enter your full address',
+                          label: 'Address',
+                          controller: controller.addressController,
+                          maxLines: 2,
+                        ),
+                        SizedBox(height: width * .1),
+                        CustomeButton(
+                          text: 'Next',
+                          colour: AppColors.primary,
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              context.pushNamed(RouteConstants.preferenceScreen);
+                            }
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

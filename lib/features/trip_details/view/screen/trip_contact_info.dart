@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_contact_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/contatc_info_card.dart';
@@ -50,7 +51,8 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
         centerTitle: true,
         leading: GestureDetector(
             onTap: () {
-              Navigator.pop(context);
+              context.pop();
+              controller.guests.clear();
             },
             child: Icon(Icons.arrow_back)),
         backgroundColor: AppColors.white,
@@ -131,7 +133,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                                 value: user?.nationality == 'Malaysia'
                                     ? user?.icNumber ?? ''
                                     : user?.passportNumber ?? ''),
-
                             // buildInputField(
                             //     context,
                             //     "Name",
@@ -217,6 +218,9 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                         borderWidth: 1,
                         textColour: Colors.black87,
                         borderColor: AppColors.primary,
+                      ),
+                      SizedBox(
+                        height: height * 0.01,
                       ),
                     ],
                   ),
