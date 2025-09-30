@@ -52,7 +52,7 @@ class EmailVerificationScreenController extends GetxController {
         log("Data: ${verifyOtpModel.data?.toJson()}");
         await prefs.setToken(userData.token!); 
         await prefs.setUserId(userData.sId!); 
-        await prefs.setIsFirstTimeFalse();
+        // await prefs.setIsFirstTimeFalse();
 
         // // Navigate
         if (userData.isFormComplete == true) {
