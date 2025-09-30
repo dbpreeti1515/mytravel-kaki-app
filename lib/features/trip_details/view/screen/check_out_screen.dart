@@ -55,7 +55,9 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
           ),
           centerTitle: true,
           leading: GestureDetector(
-              onTap: () => context.pop(), child: const Icon(Icons.arrow_back)),
+              onTap: (){
+                context.pop();
+              }, child: const Icon(Icons.arrow_back)),
           backgroundColor: AppColors.white,
           elevation: 0,
         ),

@@ -110,57 +110,57 @@ class BookingScreenBottomsheet {
   }
 
 // auto close bottomSheet
-  static void showAutoCloseBottomSheet(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-    showModalBottomSheet(
-      context: context,
-      isDismissible: false,
-      enableDrag: false,
-      shape: RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(mq.width * .07)),
-      ),
-      builder: (context) {
-        // Start the timer after the sheet is built
-        Future.delayed(Duration(seconds: 3), () {
-          context.pop();
-        });
+  // static void showAutoCloseBottomSheet(BuildContext context) {
+  //   var mq = MediaQuery.of(context).size;
+  //   showModalBottomSheet(
+  //     context: context,
+  //     isDismissible: false,
+  //     enableDrag: false,
+  //     shape: RoundedRectangleBorder(
+  //       borderRadius:
+  //           BorderRadius.vertical(top: Radius.circular(mq.width * .07)),
+  //     ),
+  //     builder: (context) {
+  //       // Start the timer after the sheet is built
+  //       Future.delayed(Duration(seconds: 3), () {
+  //         context.pop();
+  //       });
 
-        return SafeArea(
-          child: SizedBox(
-            width: double.infinity,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(height: mq.width * .05),
-                AppTextInter(
-                  text: 'Booking Cancelled Successfully!',
-                  fontSize: AppSizer.fontSize20,
-                  color: AppColors.fontBlack,
-                  fontWeight: FontWeight.w500,
-                ),
-                SizedBox(height: mq.width * .05),
-                AppTextInter(
-                  text: ' Your booking has been successfully cancelled.',
-                  fontSize: AppSizer.fontSize15,
-                  color: AppColors.shelterGrey,
-                  fontWeight: FontWeight.w500,
-                  maxLines: 1,
-                ),
-                AppTextInter(
-                  text: 'A confirmation email has been sent to you.',
-                  fontSize: AppSizer.fontSize15,
-                  color: AppColors.shelterBlack,
-                  fontWeight: FontWeight.w500,
-                ),
-                SizedBox(height: mq.width * .1),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+  //       return SafeArea(
+  //         child: SizedBox(
+  //           width: double.infinity,
+  //           child: Column(
+  //             mainAxisSize: MainAxisSize.min,
+  //             children: [
+  //               SizedBox(height: mq.width * .05),
+  //               AppTextInter(
+  //                 text: 'Booking Cancelled Successfully!',
+  //                 fontSize: AppSizer.fontSize20,
+  //                 color: AppColors.fontBlack,
+  //                 fontWeight: FontWeight.w500,
+  //               ),
+  //               SizedBox(height: mq.width * .05),
+  //               AppTextInter(
+  //                 text: ' Your booking has been successfully cancelled.',
+  //                 fontSize: AppSizer.fontSize15,
+  //                 color: AppColors.shelterGrey,
+  //                 fontWeight: FontWeight.w500,
+  //                 maxLines: 1,
+  //               ),
+  //               AppTextInter(
+  //                 text: 'A confirmation email has been sent to you.',
+  //                 fontSize: AppSizer.fontSize15,
+  //                 color: AppColors.shelterBlack,
+  //                 fontWeight: FontWeight.w500,
+  //               ),
+  //               SizedBox(height: mq.width * .1),
+  //             ],
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 
   static void showCancellationPolicy(BuildContext context) {
     var mq = MediaQuery.of(context).size;
@@ -210,7 +210,7 @@ class BookingScreenBottomsheet {
     var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
-      isDismissible: false,
+      isDismissible: true,
       shape: RoundedRectangleBorder(
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(mq.width * .07)),

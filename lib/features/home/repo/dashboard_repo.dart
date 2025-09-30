@@ -80,8 +80,7 @@ class DashboardRepo {
       return await services.sendHttpRequest0(
         url: Uri.parse("${AppUrls.checkOutCart}$cartId"),
         method: HttpMethod.post,
-        // body: body,
-        useToken: true, // ✅ You're manually passing the token
+        useToken: true,
       );
     } catch (e) {
       rethrow;
@@ -136,11 +135,12 @@ class DashboardRepo {
     }
   }
 
-    Future<MapSD> removePromoCode({required String id}) async {
+  Future<MapSD> removePromoCode({required String id}) async {
     try {
       return await services.sendHttpRequest(
         url: Uri.parse("${AppUrls.removePromoCode}$id"),
-        method: HttpMethod.delete,    
+        method: HttpMethod.delete,
+        showToastOnError: false, // Don't show toast when no coupon is applied
       );
     } catch (e) {
       rethrow;

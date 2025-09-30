@@ -51,7 +51,8 @@ class SigninScreen extends StatelessWidget {
               padding: EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(width * .04)),
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(width * .04)),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black26,
@@ -96,9 +97,6 @@ class SigninScreen extends StatelessWidget {
                             }
                             controller.signInUser(context,
                                 shouldNavigate: true);
-                            // context.pushNamed(
-                            //   RouteConstants.signInOtpScreen,
-                            // );
                           }),
                       SizedBox(height: width * .04),
                       Row(

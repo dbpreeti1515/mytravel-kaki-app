@@ -90,7 +90,8 @@ class TripController extends GetxController {
           print('Type of data: ${value['data'].runtimeType}');
           print('Value of data: ${value['data']}');
         }
-      } else {
+      } 
+      else {
         Fluttertoast.showToast(
           msg: value['message'] ?? "Failed to fetch tour details",
           toastLength: Toast.LENGTH_SHORT,

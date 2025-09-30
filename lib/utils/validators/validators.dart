@@ -64,8 +64,8 @@ class Validator {
 
     final cleanedValue = value.trim();
 
-    if (cleanedValue.length < 6) {
-      return 'Passport number must be at least 6 characters';
+    if (cleanedValue.length < 6 || cleanedValue.length > 9) {
+      return 'Passport number must be 6–9 characters.';
     }
 
     final regex = RegExp(r'^[A-Za-z0-9]+$');

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/utils/components/dialogues/messege_dialog.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class PaymentWebView extends StatefulWidget {
@@ -44,17 +46,33 @@ class _PaymentWebViewState extends State<PaymentWebView> {
   }
 
   void _handlePaymentResult(String status) {
-    Navigator.pop(context, status); // return result to previous screen
+    // Check if widget is still mounted before proceeding
+    if (!mounted) return;
 
     if (status == "success") {
-      Fluttertoast.showToast(msg: "Payment Successful ✅");
-      context.goNamed(RouteConstants.bottomNavBar);
+      // For success, show dialog first, then navigate when user taps button
+      MessegeDialog.congratulationsDialogue(context,
+          imageIcon: AppSvgs.congratulation,
+          title: "Congratulations!",
+          buttonText: "Return to Home",
+          message:
+              "Your booking has been confirmed successfully. Please check the Schedule section and your email for confirmation.",
+          onTap: () {
+        // Navigator.of(context).pop(); // Close dialog
+        if (mounted) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        }
+      });
     } else if (status == "fail") {
-      context.pop();
-      Fluttertoast.showToast(msg: "Payment Failed ❌");
+      if (mounted) {
+        Navigator.pop(context, status);
+        Fluttertoast.showToast(msg: "Payment Failed ❌");
+      }
     } else if (status == "cancel") {
-      context.pop();
-      Fluttertoast.showToast(msg: "Payment Cancelled ⚠️");
+      if (mounted) {
+        Navigator.pop(context, status);
+        Fluttertoast.showToast(msg: "Payment Cancelled ⚠️");
+      }
     }
   }
 

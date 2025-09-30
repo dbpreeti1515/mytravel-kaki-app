@@ -1,7 +1,6 @@
 // ignore_for_file: must_be_immutable
 
 import 'dart:developer';
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -50,9 +49,9 @@ class TripDetailsScreen extends StatelessWidget {
                       ? Stack(
                           children: [
                             ClipRRect(
-                              borderRadius: const BorderRadius.only(
-                                bottomLeft: Radius.circular(24),
-                                bottomRight: Radius.circular(24),
+                              borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(width * 0.03),
+                                bottomRight: Radius.circular(width * 0.03),
                               ),
                               child: tripController
                                       .tourDetail.value.images!.isEmpty
@@ -121,7 +120,7 @@ class TripDetailsScreen extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   _circularIconButton(Icons.arrow_back, () {
-                                    Navigator.of(context).pop();
+                                    context.pop();
                                   }),
                                   _circularIconButton(
                                       Icons.file_download_outlined, () {

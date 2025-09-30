@@ -354,4 +354,12 @@ class BookingHistoryController extends GetxController {
   void changeTab(int index) {
     selectedTab.value = index;
   }
+
+  // ------------------- Cleanup --------------------
+  @override
+  void onClose() {
+    feedbackController.dispose();
+    cancelOrderController.dispose();
+    super.onClose();
+  }
 }

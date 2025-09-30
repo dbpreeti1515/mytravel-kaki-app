@@ -324,6 +324,7 @@ class EditProfileController extends GetxController {
         prefs.removeIsLoggedIn();
         prefs.removeToken();
         prefs.removeUserData();
+        await prefs.setIsFirstTime(true);
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Logout successfully!.',
           toastLength: Toast.LENGTH_SHORT,
