@@ -324,15 +324,15 @@ class EditProfileController extends GetxController {
         prefs.removeIsLoggedIn();
         prefs.removeToken();
         prefs.removeUserData();
-        // await prefs.setIsFirstTime(true);
+        await prefs.setIsFirstTime(true);
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Logout successfully!.',
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
         Get.deleteAll();
-        // context.goNamed(RouteConstants.signInScreen);
-        context.goNamed(RouteConstants.onBoarding);
+        context.goNamed(RouteConstants.signInScreen);
+        // context.goNamed(RouteConstants.onBoarding);
       }
     } catch (e) {
       Fluttertoast.showToast(

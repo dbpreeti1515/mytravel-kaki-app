@@ -71,14 +71,14 @@ class SignUpScreen extends StatelessWidget {
                     children: [
                       SizedBox(height: width * .02),
                       AppTextPoppins(
-                        text: 'Ready to explore the world?',
+                        text: 'Your Malaysia Experience Starts Here',
                         fontSize: AppSizer.fontSize16,
                         color: Colors.black,
                         fontWeight: FontWeight.w600,
                       ),
                       AppTextPoppins(
                         text:
-                            'Sign up to plan and book your next trip with ease!',
+                            'Join us to explore, experience and make lasting memories!',
                         fontSize: AppSizer.fontSize12,
                         color: Colors.black45,
                         fontWeight: FontWeight.w500,
