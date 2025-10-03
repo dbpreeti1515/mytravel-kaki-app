@@ -10,6 +10,7 @@ class RouteConstants {
   static const signInScreen = 'signInScreen';
   static const signUpScreen = 'signUpScreen';
   static const preferenceScreen = 'preferenceScreen';
+  static const refundPolicy = 'refundPolicy';
 
   static const bottomNavBar = 'bottomNavBar';
 
@@ -57,6 +58,7 @@ class AppRoutes {
   static const signInScreen = '/signin_screen';
   static const signUpScreen = '/signup_screen';
   static const preferenceScreen = '/preference_screen';
+  static const refundPolicy = '/refund_policy';
 
   static const bottomNavBar = '/bottom_nav_bar';
 

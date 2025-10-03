@@ -43,8 +43,8 @@ class Validator {
     }
 
     // Must be exactly 10 characters
-    if (value.length != 10) {
-      return 'IC number must be exactly 10 characters';
+    if (value.length != 12) {
+      return 'IC number must be exactly 12 digits';
     }
 
     // Must be alphanumeric only

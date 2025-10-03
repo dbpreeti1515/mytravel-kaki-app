@@ -41,7 +41,9 @@ class DiscoverScreen extends StatelessWidget {
               /// Vertical Cards
               Obx(() => controller.isDiscoverTourLoading.value
                   ? buildDiscoverTourShimmer(width, controller)
-                  : buildDiscoverTourList(width, controller)),
+                  : controller.discoverTour.isNotEmpty
+                      ? buildDiscoverTourList(width, controller)
+                      : buildEmptyTour(height, width)),
             ],
           ),
         ));

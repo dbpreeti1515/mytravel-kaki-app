@@ -27,6 +27,7 @@ class EditProfileController extends GetxController {
   final selectedNationality = ''.obs;
   RxString cmsPrivacyHtmlData = ''.obs;
   RxString cmsTermAndConditionHtmlData = ''.obs;
+  RxString cmsRefundPolicyHtmlData = ''.obs;
   RxList<String> selectedPreferenceIds = <String>[].obs;
 
   final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
@@ -374,6 +375,24 @@ class EditProfileController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: Colors.white,
       );
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+// for Refund Policy
+  Future<void> refundPolicy(BuildContext context) async {
+    context.pushNamed(RouteConstants.refundPolicy);
+    context.loaderOverlay.show();
+
+    try {
+      final response = await profileRepo.getRefundPolicy();
+
+      if (response['status'] == true && response['data'] != null) {
+        cmsRefundPolicyHtmlData.value = response['data'];
+      }
+    } catch (e, stackTrace) {
+      print("************************${e.toString()} ${stackTrace.toString()}");
     } finally {
       context.loaderOverlay.hide();
     }

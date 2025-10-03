@@ -56,7 +56,7 @@ class AppSvgs {
   static const String natureIcon = 'assets/svgs/nature_icon.svg';
   static const String sightseeingIcon = 'assets/svgs/sightseeing_icon.svg';
   static const String religiousIcon = 'assets/svgs/religious_icon.svg';
-
+  static const String refundPolicy = 'assets/svgs/refund_policy.svg';
   static const String rateIconUnfill = 'assets/svgs/rating_star.svg';
 
   //---ashu---booking history----

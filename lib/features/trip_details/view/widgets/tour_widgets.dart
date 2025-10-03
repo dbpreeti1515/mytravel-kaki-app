@@ -315,8 +315,9 @@ Widget buildEmptyTour(double height, double width) {
     padding: EdgeInsets.symmetric(horizontal: width * 0.02),
     child: Container(
       width: width,
-      height: height * 0.6,
+      // height: height * 0.6,
       margin: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),

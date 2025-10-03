@@ -24,8 +24,7 @@ class AppUrls {
       "https://maps.googleapis.com/maps/api/distancematrix/json";
 
   // "https://maps.googleapis.com/maps/api/distancematrix/json?destinations=40.659569,-73.933783&origins=40.6655101,-73.89188969999998&key=YOUR_API_KEY_HERE";
-  static const String kplacesApiKey =
-      'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
+  static const String kplacesApiKey = 'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
   //  'AIzaSyCx-cGRGxdiU0cYI0q5TdWvATXEsIXUYFY';
 
   static const String distanceMatrixKey =
@@ -46,6 +45,7 @@ class AppUrls {
   static Uri termAndCondition = setUrls("/user/cms/terms-and-conditions");
   static Uri notification = setUrls("/user/notification");
   static Uri helpNSupport = setUrls("/user/profile/support");
+  static Uri refundPolicy = setUrls("/user/cms/refund-policy");
 
   //----- My Bookings
   static Uri activeOrders = setUrls("/user/booking/active");
@@ -87,7 +87,6 @@ class AppUrls {
   static setTourPdfId(String id) {
     getTourPdf = setUrls("/user/tour/download/$id");
   }
-
 
 //-----------ashu----------------------
   static Uri getBookingCart = setUrls("/user/cart");

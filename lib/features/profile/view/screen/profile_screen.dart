@@ -58,6 +58,12 @@ class ProfileScreen extends StatelessWidget {
             context.pushNamed(RouteConstants.helpSupport);
           }),
       ProfileItemModel(
+          icon: AppSvgs.refundPolicy,
+          label: "Refund Policy",
+          onTap: () {
+            controller.refundPolicy(context);
+          }),
+      ProfileItemModel(
           icon: AppSvgs.bookIcon,
           label: "Terms and Conditions",
           onTap: () {
@@ -144,6 +150,7 @@ class MenuTile extends StatelessWidget {
         child: ListTile(
           leading: SvgPicture.asset(
             item.icon,
+            height: width * 0.06,
           ),
           title: AppTextPoppins(
             text: item.label,
