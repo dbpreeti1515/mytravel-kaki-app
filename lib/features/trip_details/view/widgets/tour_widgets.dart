@@ -1,36 +1,52 @@
 // ignore_for_file: invalid_use_of_protected_member
-
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
-import '../../../../utils/constants/app_sizes.dart';
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../home/controller/home_controller.dart';
 import '../../../home/view/widgets/travel_experience_card.dart';
 
 Widget buildCategoryShimmer(double width, HomeController controller) {
   return SizedBox(
-    height: 40,
+    height: 85,
     child: ListView.separated(
-      padding: EdgeInsets.only(left: width * 0.05),
+      padding: EdgeInsets.symmetric(horizontal: width * 0.02),
       scrollDirection: Axis.horizontal,
-      itemCount: 5,
-      separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
+      itemCount: 6, // number of shimmer items
+      separatorBuilder: (_, __) => SizedBox(width: width * 0.015),
       itemBuilder: (_, index) {
         return Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,
-          child: Container(
-            width: 100,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Circular shimmer for category icon
+              Container(
+                height: 55,
+                width: 55,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+              ),
+              const SizedBox(height: 6),
+              // Rectangular shimmer for category text
+              Container(
+                height: 12,
+                width: 45,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+            ],
           ),
         );
       },
@@ -39,95 +55,110 @@ Widget buildCategoryShimmer(double width, HomeController controller) {
 }
 
 Widget buildCategoryList(double width, HomeController controller) {
+  final profileController = Get.find<EditProfileController>();
+
   return SizedBox(
-    height: 40,
+    height: 85,
     child: Obx(() {
-      controller.categoryModel.value;
+      final categories = controller.categoryModel.value;
+
       return ListView.separated(
-        padding: EdgeInsets.only(left: width * 0.05),
+        padding: EdgeInsets.symmetric(horizontal: width * 0.02),
         scrollDirection: Axis.horizontal,
-        itemCount: controller.categoryModel.value.length,
-        separatorBuilder: (_, __) => SizedBox(width: width * 0.03),
+        physics: const BouncingScrollPhysics(),
+        itemCount: categories.length,
+        separatorBuilder: (_, __) => SizedBox(width: width * 0.01),
         itemBuilder: (_, index) {
-          final item = controller.categoryModel.value[index];
+          final item = categories[index];
+
+          // Find matching preference by id
+          Map<String, String>? matchedPreference;
+          if (index != 0) {
+            matchedPreference = profileController.preferences.firstWhere(
+              (pref) => pref['id'] == item.id,
+              orElse: () => {},
+            );
+          }
+
           return GestureDetector(
             onTap: () {
-              log("-------------------cattt = ${controller.categoryModel.value[index].activate}");
-              // test cases manage for tapping ALL category chip
-              if (controller.categoryModel.value[index].name == "All") {
-                log("__________ index = 0 and  ${controller.categoryModel.value[0].activate}");
-                if (controller.categoryModel.value[0].activate == false) {
-                  for (int i = 1;
-                      i < controller.categoryModel.value.length;
-                      i++) {
-                    controller.categoryModel.value[i].activate = false;
+              if (item.name == "All") {
+                if (!(categories[0].activate ?? false)) {
+                  for (int i = 1; i < categories.length; i++) {
+                    categories[i].activate = false;
                   }
-                  controller.categoryModel.value[0].activate = true;
+                  categories[0].activate = true;
                 }
               } else {
-                controller.categoryModel.value[0].activate = false;
-
-                if (item.activate == null) {
-                  item.activate! == false;
-                }
-                //toggle item activate
-                item.name != 'All'
-                    ? item.activate = item.activate == false ? true : false
-                    : null;
+                categories[0].activate = false;
+                item.activate = !(item.activate ?? false);
               }
+
               controller.categoryModel.refresh();
               controller.getPopularTours();
-              log("------------");
-              for (final item in controller.categoryModel.value) {
-                log("id: ${item.id}, name: ${item.name}, activate: ${item.activate}");
-              }
-              log("------------");
             },
-            child: Obx(() {
-              controller.categoryModel.value;
-              return Row(
-                children: [
-                  Container(
-                    height: AppRes.height * 0.045,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: item.activate ?? false
-                          ? const Color(0xFFFF9900)
-                          : Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.grey.shade300),
-                    ),
-                    child: Row(
-                      children: [
-                        Image.network(item.image ?? "",
-                            height: 18,
-                            color: item.activate ?? false
-                                ? Colors.white
-                                : Colors.black,
-                            errorBuilder: (context, error, stackTrace) {
-                          return SvgPicture.asset(
-                            AppSvgs.allCategoryIcon,
-                            color: item.activate ?? false
-                                ? Colors.white
-                                : Colors.black,
-                            height: 18,
-                          );
-                        }),
-                        const SizedBox(width: 8),
-                        AppTextPoppins(
-                          text: item.name ?? "Unknown",
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: item.activate ?? false
-                              ? Colors.white
-                              : Colors.black,
-                        ),
-                      ],
-                    ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  height: 55,
+                  width: 55,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: item.activate ?? false
+                        ? const Color(0xFFFF9900)
+                        : Colors.white,
+                    border: Border.all(color: Colors.grey.shade300),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 3,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-                ],
-              );
-            }),
+                  padding: const EdgeInsets.all(10),
+                  child: ClipOval(
+                    child: index == 0
+                        ? SvgPicture.asset(
+                            AppSvgs.allCategoryIcon,
+                            fit: BoxFit.scaleDown,
+                            colorFilter: ColorFilter.mode(
+                              item.activate ?? false
+                                  ? Colors.white
+                                  : Colors.black,
+                              BlendMode.srcIn,
+                            ),
+                          )
+                        : SvgPicture.asset(
+                            matchedPreference?['icon'] ??
+                                AppSvgs.allCategoryIcon,
+                            fit: BoxFit.cover,
+                            colorFilter: ColorFilter.mode(
+                              item.activate ?? false
+                                  ? Colors.white
+                                  : Colors.black,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                SizedBox(
+                  width: 65,
+                  child: AppTextPoppins(
+                    text: item.name ?? "Unknown",
+                    fontSize: 11,
+                    textAlign: TextAlign.center,
+                    fontWeight: FontWeight.w500,
+                    color: item.activate ?? false
+                        ? const Color(0xFFFF9900)
+                        : Colors.black,
+                    maxLines: 1,
+                  ),
+                ),
+              ],
+            ),
           );
         },
       );
@@ -191,7 +222,7 @@ Widget buildPopularTourList(
   return controller.popularTours.isNotEmpty
       ? isHorizontalScroll
           ? SizedBox(
-              height: height * 0.4,
+              height: height * 0.34,
               child: ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 scrollDirection: Axis.horizontal,
@@ -215,7 +246,7 @@ Widget buildPopularTourList(
                         ? '${popularTours.totalDurationDays!} Day'
                         : '${popularTours.totalDurationDays!} Days',
                     price: popularTours.price!.toDouble(),
-                    width: width * 0.7,
+                    // width: width * 0.7,
                     id: popularTours.id!,
                   );
                 },
@@ -243,8 +274,6 @@ Widget buildPopularTourList(
                         ? '${discoverTour.totalDurationDays!} Day'
                         : '${discoverTour.totalDurationDays!} Days',
                     price: discoverTour.price!.toDouble(),
-                    width: double.infinity,
-                    height: 250,
                     id: discoverTour.id,
                   );
                 },
@@ -301,8 +330,6 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
               ? '${discoverTour.totalDurationDays!} Day'
               : '${discoverTour.totalDurationDays!} Days',
           price: discoverTour.price!.toDouble(),
-          width: double.infinity,
-          height: 250,
           id: discoverTour.id,
         );
       },

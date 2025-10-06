@@ -95,6 +95,16 @@ class EditProfileController extends GetxController {
     }
   }
 
+  void resetToSavedPreferences() {
+    final currentUser = currentUserController.userData.value;
+    if (currentUser != null && currentUser.travelExperienceCategories != null) {
+      selectedPreferenceIds.value =
+          List<String>.from(currentUser.travelExperienceCategories ?? []);
+    } else {
+      selectedPreferenceIds.clear();
+    }
+  }
+
   void setUserProfileData() {
     final profile = currentUserController.userData.value;
 
