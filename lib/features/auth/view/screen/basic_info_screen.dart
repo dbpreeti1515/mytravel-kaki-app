@@ -88,7 +88,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                       SizedBox(height: height * 0.01),
                       AppTextPoppins(
                         text:
-                            'Share your essential information so we can customize your travel recommendations!',
+                            'Share your essential information for us to curate your travel experience.',
                         fontSize: AppSizer.fontSize12,
                         color: Colors.black54,
                       ),

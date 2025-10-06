@@ -91,7 +91,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                     children: [
                       const SizedBox(height: 10),
                       AppTextPoppins(
-                        text: 'Customize Your Travel Details',
+                        text: 'Enter Your Travel Information',
                         fontSize: AppSizer.fontSize16,
                         color: Colors.black,
                         fontWeight: FontWeight.w600,

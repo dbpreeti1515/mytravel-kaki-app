@@ -93,7 +93,7 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                   ),
                   AppTextPoppins(
                     text:
-                        'Share your preferences, and we’ll tailor your trips to fit your style!',
+                        'Share your preferences, and we’ll tailor your experiences to fit your style!',
                     fontSize: AppSizer.fontSize12,
                     color: Colors.black45,
                   ),
