@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
+import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import '../../../../utils/components/text/app_text.dart';
@@ -15,6 +16,8 @@ class HomeScreen extends StatelessWidget {
 
   final HomeController controller = Get.put(HomeController());
   final ProfileController currentUser = Get.put(ProfileController());
+  final NotificationScreenController notificationScreenController =
+      Get.put(NotificationScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -55,19 +58,24 @@ class HomeScreen extends StatelessWidget {
                           ),
                           Obx(() {
                             final user = currentUser.userData.value;
-                            return AppTextPoppins(
-                              text: user?.name ?? '',
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFFFF9900),
-                              maxLines: 1,
+                            return SizedBox(
+                              width: width * 0.7,
+                              child: AppTextPoppins(
+                                text: user?.name ?? '',
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFFFF9900),
+                                maxLines: 1,
+                              ),
                             );
                           }),
                         ],
                       ),
                       InkWell(
                         onTap: () {
-                          context.pushNamed(RouteConstants.notification);
+                          // context.pushNamed(RouteConstants.notification);
+                          notificationScreenController
+                              .fetchNotifications(context);
                         },
                         child: SvgPicture.asset(AppSvgs.notificationIcon),
                       ),

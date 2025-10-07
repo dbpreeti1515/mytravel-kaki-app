@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -28,7 +30,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // controller.getTourDetails(widget.tripId);
+      log(widget.tripId);
     });
   }
 
@@ -36,7 +38,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final cart = controller.tripController.bookingCart.value;
     final user = profileController.userData.value;
     controller.isGuestUpdated.value = false;
 
@@ -60,6 +61,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
       ),
       body: SafeArea(
         child: Obx(() {
+          final cart = controller.tripController.bookingCart.value;
           controller.isLoading.value;
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.04),
@@ -133,27 +135,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                                 value: user?.nationality == 'Malaysia'
                                     ? user?.icNumber ?? ''
                                     : user?.passportNumber ?? ''),
-                            // buildInputField(
-                            //     context,
-                            //     "Name",
-                            //     isReadOnly: true,
-                            //     TextEditingController(text: user?.name ?? "")),
-                            // SizedBox(height: height * 0.015),
-                            // buildInputField(
-                            //   context,
-                            //   "Email",
-                            //   isReadOnly: true,
-                            //   TextEditingController(text: user?.email ?? ""),
-                            // ),
-                            // SizedBox(height: height * 0.015),
-                            // buildInputField(
-                            //     context,
-                            //     "Passport Number",
-                            //     isReadOnly: true,
-                            //     TextEditingController(
-                            //         text: user?.passportNumber ?? ""),
-                            //     keyboardType: TextInputType.number),
-                            // SizedBox(height: height * 0.015),
                           ],
                         ),
                       ),
@@ -237,7 +218,9 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
           child: CustomeButton(
             text: "Next",
             onPressed: () {
-              controller.addGuestAndUpdateCart(context);
+              controller.addGuestAndUpdateCart(
+                context,
+              );
               for (var guest in controller.guests) {
                 print(
                     'Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');

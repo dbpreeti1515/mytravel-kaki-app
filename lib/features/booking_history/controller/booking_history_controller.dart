@@ -50,6 +50,22 @@ class BookingHistoryController extends GetxController {
     return completedList.any((b) => b['id'] == bookingId);
   }
 
+  void updateBookingFeedbackInList(
+      String orderId, double ratingValue, String review) {
+    // Go through all lists
+    for (var list in [bookedList, completedList, canceledList]) {
+      final index = list.indexWhere((b) => b['id'] == orderId);
+      if (index != -1) {
+        list[index]['userRatingValue'] = ratingValue;
+        list[index]['userReview'] = review;
+
+        // Trigger reactive update
+        list[index] = Map<String, dynamic>.from(list[index]);
+        break;
+      }
+    }
+  }
+
   void toggleGuestCardExpansion(int index) {
     isExpandedList[index] = !isExpandedList[index];
   }
@@ -219,12 +235,17 @@ class BookingHistoryController extends GetxController {
 
   // ------------------- API: Booking Detail --------------------
   Future<void> fetchBookingDetails(
-      BuildContext context, String orderId, String tourId) async {
+    BuildContext context,
+    String orderId,
+    String tourId,
+  ) async {
+    if (!context.mounted) return;
+    context.loaderOverlay.show();
+
     try {
-      context.loaderOverlay.show();
       final response = await bookingRepo.getOrderDetail(orderId);
       final bookingData = BookingDetailsModel.fromJson(response);
-      context.pushNamed(RouteConstants.bookingDetails);
+
       if (bookingData.status == true && bookingData.data != null) {
         bookingDetail.value = bookingData.data;
         selectedTourId.value = tourId;
@@ -238,7 +259,16 @@ class BookingHistoryController extends GetxController {
           existingRating = null;
           existingReview = null;
         }
+
+        // ✅ Hide overlay *before* navigation
+        if (context.mounted) context.loaderOverlay.hide();
+
+        // ✅ Now it's safe to navigate
+        if (context.mounted) {
+          context.pushNamed(RouteConstants.bookingDetails);
+        }
       } else {
+        if (context.mounted) context.loaderOverlay.hide();
         Fluttertoast.showToast(
           msg: bookingData.message ?? 'Something went wrong',
         );
@@ -246,7 +276,8 @@ class BookingHistoryController extends GetxController {
     } catch (e) {
       print("❌ Error fetching booking details: $e");
     } finally {
-      context.loaderOverlay.hide();
+      // ✅ Double safety — only hide if still mounted
+      if (context.mounted) context.loaderOverlay.hide();
     }
   }
 
@@ -263,22 +294,23 @@ class BookingHistoryController extends GetxController {
       context.loaderOverlay.show();
 
       final response = await bookingRepo.reviewAndRating(body);
-
       if (response['status'] == true) {
+        // Update the reactive list immediately
+        updateBookingFeedbackInList(
+            orderId, rating.value, feedbackController.text.trim());
+
+        // Clear inputs
+        feedbackController.clear();
+        rating.value = 0;
+        isExpanded.value = false;
+
+        // Optionally refresh booking detail if needed
         if (context.mounted) {
           fetchBookingDetails(context, orderId, tourId);
         }
         if (context.mounted) {
           context.goNamed(RouteConstants.bottomNavBar);
         }
-        // BookingScreenBottomsheet.submitReviewAndRating(context,
-        //     onTap: () async {
-        // context.pop();
-        // });
-
-        feedbackController.clear();
-        rating.value = 0;
-        isExpanded.value = false;
       } else {
         Fluttertoast.showToast(
           msg: response['message'] ?? "Failed to submit review.",

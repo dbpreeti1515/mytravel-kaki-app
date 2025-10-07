@@ -11,7 +11,7 @@ class NotificationModel {
     if (json['data'] != null) {
       data = <NotificationData>[];
       json['data'].forEach((v) {
-        data!.add(new NotificationData.fromJson(v));
+        data!.add(NotificationData.fromJson(v));
       });
     }
   }
@@ -28,30 +28,51 @@ class NotificationModel {
 }
 
 class NotificationData {
-  String? sId;
+  String? id;
+  String? userId;
+  String? agentId;
+  String? bookingId;
   String? title;
   String? message;
-  Null userId;
+  bool? isRead;
   String? createdAt;
+  int? v;
 
-  NotificationData(
-      {this.sId, this.title, this.message, this.userId, this.createdAt});
+  NotificationData({
+    this.id,
+    this.userId,
+    this.agentId,
+    this.bookingId,
+    this.title,
+    this.message,
+    this.isRead,
+    this.createdAt,
+    this.v,
+  });
 
   NotificationData.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
+    id = json['_id'];
+    userId = json['userId'];
+    agentId = json['agentId'];
+    bookingId = json['bookingId'];
     title = json['title'];
     message = json['message'];
-    userId = json['userId'];
+    isRead = json['isRead'];
     createdAt = json['createdAt'];
+    v = json['__v'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
+    data['_id'] = id;
+    data['userId'] = userId;
+    data['agentId'] = agentId;
+    data['bookingId'] = bookingId;
     data['title'] = title;
     data['message'] = message;
-    data['userId'] = userId;
+    data['isRead'] = isRead;
     data['createdAt'] = createdAt;
+    data['__v'] = v;
     return data;
   }
 

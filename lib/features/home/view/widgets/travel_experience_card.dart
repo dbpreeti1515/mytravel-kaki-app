@@ -52,7 +52,7 @@ class TravelExperienceCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withOpacity(0.05),
+              color: AppColors.black.withAlpha((0.05 * 255).round()),
               blurRadius: 12,
               offset: const Offset(0, 8),
             ),
@@ -70,7 +70,7 @@ class TravelExperienceCard extends StatelessWidget {
                       imagePath,
                       width: cardWidth,
                       height: imageHeight,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.cover,
                     )
                   : CacheImage(
                       image: imagePath,
@@ -78,13 +78,14 @@ class TravelExperienceCard extends StatelessWidget {
                       width: cardWidth,
                       height: imageHeight,
                       fit: BoxFit.cover,
-                      errorWidget: SvgPicture.asset(
-                        AppSvgs.logoIcon,
-                        width: cardWidth,
-                        height: imageHeight,
-                        fit: BoxFit.scaleDown,
-                      ),
-                    ),
+                      errorWidget: Center(
+                        child: SvgPicture.asset(
+                          AppSvgs.logoIcon,
+                          width: mq.size.width * 0.25,
+                          height: mq.size.width * 0.15,
+                          fit: BoxFit.contain,
+                        ),
+                      )),
             ),
 
             Padding(
@@ -94,7 +95,6 @@ class TravelExperienceCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Category + Rating
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -110,8 +110,7 @@ class TravelExperienceCard extends StatelessWidget {
                               height: mq.size.width * 0.035),
                           SizedBox(width: mq.size.width * 0.01),
                           AppTextPoppins(
-                       text: rating.toStringAsFixed(1),
-
+                            text: rating.toStringAsFixed(1),
                             fontSize: mq.size.width * 0.03,
                             fontWeight: FontWeight.w600,
                           ),
@@ -141,6 +140,7 @@ class TravelExperienceCard extends StatelessWidget {
                     text: "$location • $duration",
                     fontSize: mq.size.width * 0.03,
                     color: Colors.grey.shade700,
+                    maxLines: 1,
                   ),
 
                   if (pickup != null) ...[
@@ -175,6 +175,7 @@ class TravelExperienceCard extends StatelessWidget {
                     fontSize: mq.size.width * 0.03,
                     fontWeight: FontWeight.w400,
                     color: Colors.grey.shade700,
+                    maxLines: 1,
                   ),
                 ],
               ),

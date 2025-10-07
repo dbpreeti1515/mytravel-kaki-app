@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -50,25 +51,30 @@ class BookingDetailsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(height: h * 0.02),
-      
+
               // Image
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: GestureDetector(
                   onTap: () {
-                    context.pushNamed(RouteConstants.tripDetailScreen);
+                    context.pushNamed(RouteConstants.tripDetailScreen,
+                        extra: controller.selectedTourId.value);
                   },
-                  child: Image.network(
-                    booking?.images!.first ??
+                  child: CacheImage(
+                    image: booking?.images!.first ??
                         'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
                     width: w * 0.7,
                     height: h * 0.28,
                     fit: BoxFit.cover,
+                    errorWidget: SvgPicture.asset(
+                      AppSvgs.logoIcon,
+                      fit: BoxFit.scaleDown,
+                    ),
                   ),
                 ),
               ),
               SizedBox(height: h * 0.02),
-      
+
               // Title
               AppTextPoppins(
                 text: booking!.title ?? '',
@@ -77,7 +83,7 @@ class BookingDetailsScreen extends StatelessWidget {
                 color: AppColors.greenColor,
               ),
               SizedBox(height: h * 0.005),
-      
+
               // Agency
               AppTextInter(
                 text: "Agency: ${booking.hostedBy ?? ''}",
@@ -86,7 +92,7 @@ class BookingDetailsScreen extends StatelessWidget {
                 color: AppColors.textGrey,
               ),
               SizedBox(height: h * 0.02),
-      
+
               // Booking Info Card
               Container(
                 width: double.infinity,
@@ -142,7 +148,7 @@ class BookingDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-      
+
                     // Booking Details
                     Padding(
                       padding: EdgeInsets.symmetric(
@@ -177,14 +183,14 @@ class BookingDetailsScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: h * 0.03),
-      
+
               // Feedback Section
               controller.isBookingCompleted(booking.id ?? '')
                   ? FeedbackExpandableSection(
                       tourId: controller.selectedTourId.value,
                     )
                   : const SizedBox.shrink(),
-      
+
               SizedBox(height: h * 0.03),
               // Guests Details Section
               if ((booking.guests ?? []).isNotEmpty) ...[
@@ -265,7 +271,7 @@ class BookingDetailsScreen extends StatelessWidget {
                       ),
                     )
                   : const SizedBox.shrink(),
-      
+
               SizedBox(
                 height: h * .05,
               )
@@ -641,8 +647,6 @@ class FeedbackExpandableSection extends StatelessWidget {
                         controller.postRatingAndReview(
                             context, tourId, controller.selectedId.value);
                       });
-
-                       
                     },
                     child: AppTextPoppins(
                       text: "Submit Your Review",

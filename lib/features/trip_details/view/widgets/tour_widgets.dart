@@ -171,21 +171,30 @@ Widget buildPopularTourShimmer(
     {bool isHorizontalScroll = true}) {
   return isHorizontalScroll
       ? SizedBox(
-          height: height * 0.3,
+          height: width * 0.68, 
           child: ListView.builder(
             padding: EdgeInsets.symmetric(horizontal: width * 0.05),
             scrollDirection: Axis.horizontal,
-            itemCount: 3,
+            itemCount: 2,
             itemBuilder: (_, index) {
               return Shimmer.fromColors(
                 baseColor: Colors.grey[300]!,
                 highlightColor: Colors.grey[100]!,
                 child: Container(
-                  width: width * 0.7,
-                  margin: EdgeInsets.only(right: width * 0.03),
+                  width: width * 0.44,
+                  margin: EdgeInsets.only(
+                      right: width * 0.04), 
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius:
+                        BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 12,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
                 ),
               );
@@ -222,39 +231,45 @@ Widget buildPopularTourList(
   return controller.popularTours.isNotEmpty
       ? isHorizontalScroll
           ? SizedBox(
-              height: height * 0.34,
+              height: width * 0.74, // match GridView card height
               child: ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 scrollDirection: Axis.horizontal,
                 itemCount: controller.popularTours.length,
-                separatorBuilder: (_, __) => SizedBox(
-                  width: width * 0.04,
-                ),
+                separatorBuilder: (_, __) => SizedBox(width: width * 0.04),
                 itemBuilder: (_, index) {
                   final popularTours = controller.popularTours[index];
-                  return TravelExperienceCard(
-                    imagePath: (popularTours.images != null &&
-                            popularTours.images!.isNotEmpty)
-                        ? popularTours.images!
-                        : AppSvgs.logoIcon,
-                    category: popularTours.travelCategory ?? '',
-                    rating: popularTours.averageRating ?? 0.0,
-                    reviews: popularTours.numberOfUsersRated ?? 0,
-                    title: popularTours.title!,
-                    location: popularTours.city ?? '',
-                    duration: popularTours.totalDurationDays! < 2
-                        ? '${popularTours.totalDurationDays!} Day'
-                        : '${popularTours.totalDurationDays!} Days',
-                    price: popularTours.price!.toDouble(),
-                    // width: width * 0.7,
-                    id: popularTours.id!,
+                  return SizedBox(
+                    width: width * 0.44, // match GridView card width
+                    child: TravelExperienceCard(
+                      imagePath: (popularTours.images != null &&
+                              popularTours.images!.isNotEmpty)
+                          ? popularTours.images!
+                          : AppSvgs.logoIcon,
+                      category: popularTours.travelCategory ?? '',
+                      rating: popularTours.averageRating ?? 0.0,
+                      reviews: popularTours.numberOfUsersRated ?? 0,
+                      title: popularTours.title!,
+                      location: popularTours.city ?? '',
+                      duration: popularTours.totalDurationDays! < 2
+                          ? '${popularTours.totalDurationDays!} Day'
+                          : '${popularTours.totalDurationDays!} Days',
+                      price: popularTours.price!.toDouble(),
+                      id: popularTours.id!,
+                    ),
                   );
                 },
               ),
             )
           : Padding(
               padding: EdgeInsets.symmetric(horizontal: width * 0.02),
-              child: ListView.builder(
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: width * 0.02,
+                  mainAxisSpacing: width * 0.02,
+                  childAspectRatio: 0.59,
+                ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: controller.popularTours.length,
@@ -285,10 +300,16 @@ Widget buildPopularTourList(
 Widget buildDiscoverTourShimmer(double width, HomeController controller) {
   return Padding(
     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-    child: ListView.builder(
+    child: GridView.builder(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: width * 0.04,
+        mainAxisSpacing: width * 0.02,
+        childAspectRatio: 0.58,
+      ),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: 3,
+      itemCount: 2,
       itemBuilder: (context, index) {
         return Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
@@ -310,10 +331,16 @@ Widget buildDiscoverTourShimmer(double width, HomeController controller) {
 Widget buildDiscoverTourList(double width, HomeController controller) {
   return Padding(
     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-    child: ListView.builder(
+    child: GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: controller.discoverTour.length,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: width * 0.04,
+        mainAxisSpacing: width * 0.02,
+        childAspectRatio: 0.58,
+      ),
       itemBuilder: (context, index) {
         final discoverTour = controller.discoverTour[index];
         return TravelExperienceCard(

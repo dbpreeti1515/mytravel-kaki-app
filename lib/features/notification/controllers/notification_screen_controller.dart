@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -27,6 +29,7 @@ class NotificationScreenController extends GetxController {
     context.loaderOverlay.show();
     try {
       final response = await notificationRepo.getNotification();
+      log(response.toString());
       final model = NotificationModel.fromJson(response);
 
       if (model.status == true) {
