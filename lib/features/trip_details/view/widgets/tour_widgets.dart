@@ -254,7 +254,7 @@ Widget buildPopularTourList(
                       duration: popularTours.totalDurationDays! < 2
                           ? '${popularTours.totalDurationDays!} Day'
                           : '${popularTours.totalDurationDays!} Days',
-                      price: popularTours.price!.toDouble(),
+                      price:  popularTours.discountedPrice!.toDouble() == 0.0 ? popularTours.price!.toDouble() : popularTours.discountedPrice!.toDouble(),
                       id: popularTours.id!,
                     ),
                   );

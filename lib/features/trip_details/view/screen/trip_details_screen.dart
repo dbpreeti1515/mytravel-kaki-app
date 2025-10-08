@@ -412,7 +412,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       color: AppColors.textGrey,
                                     ),
                                     AppTextPoppins(
-                                      text: "RM $discountShow",
+                                      text: "RM $priceToShow",
                                       fontSize: AppSizer.fontSize12,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.textGrey,
@@ -426,7 +426,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               Row(
                                 children: [
                                   AppTextPoppins(
-                                    text: "RM $priceToShow",
+                                    text:
+                                        "RM ${discountShow == 0.0 ? priceToShow : discountShow}",
                                     fontSize: AppSizer.fontSize16,
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.w600,
@@ -822,7 +823,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                         fontSize: AppSizer.fontSize16,
                         fontWeight: FontWeight.w500,
                       ),
-
+                      const SizedBox(height: 8),
                       // Available Slots
                       (detail.availableSlot ?? []).isNotEmpty
                           ? SizedBox(
@@ -910,7 +911,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                   ),
                                                 if (discountedPrice > 0)
                                                   AppTextPoppins(
-                                                    text: '$discountedPrice',
+                                                    text: originalPrice,
                                                     fontSize:
                                                         AppSizer.fontSize14,
                                                     fontWeight: FontWeight.w400,
@@ -919,9 +920,10 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                             .lineThrough,
                                                     color: Colors.grey,
                                                   ),
-                                                const SizedBox(width: 8),
+                                                if (discountedPrice > 0) SizedBox(width: 8),
                                                 AppTextPoppins(
-                                                  text: originalPrice,
+                                                  text:
+                                                      '${discountedPrice == 0 ? originalPrice : discountedPrice}',
                                                   fontSize: AppSizer.fontSize12,
                                                   fontWeight: FontWeight.w600,
                                                   color: AppColors.primary,
