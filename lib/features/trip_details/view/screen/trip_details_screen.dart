@@ -57,7 +57,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          tripController.clearTourData();
           tripController.selectedSlotId.value = "";
         }
       },
@@ -149,7 +148,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                   children: [
                                     _circularIconButton(Icons.arrow_back, () {
                                       // Clear tour data when going back
-                                      tripController.clearTourData();
+
                                       tripController.selectedSlotId.value = "";
                                       context.pop();
                                     }),
