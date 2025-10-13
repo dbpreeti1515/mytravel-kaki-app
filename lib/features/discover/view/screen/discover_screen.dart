@@ -31,7 +31,7 @@ class DiscoverScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 child: AppTextPoppins(
-                  text: 'Newly Discover',
+                  text: 'New Experiences',
                   fontSize: AppSizer.fontSize16,
                   fontWeight: FontWeight.w600,
                 ),

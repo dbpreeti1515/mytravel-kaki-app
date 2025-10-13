@@ -295,7 +295,7 @@ class BookingCard extends StatelessWidget {
                                       ),
                                     ),
                                     TextSpan(
-                                      text: " (USD)",
+                                      text: " (RM)",
                                       style: TextStyle(
                                         fontSize: w * 0.031,
                                         fontWeight: FontWeight.w400,

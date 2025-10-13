@@ -9,7 +9,7 @@ import '../../../../data/datasources/local/user_prefrence.dart';
 
 class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context) {
-    Timer(Duration(seconds: 4), () {
+    Timer(Duration(seconds: 3), () {
 
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (context.mounted) {

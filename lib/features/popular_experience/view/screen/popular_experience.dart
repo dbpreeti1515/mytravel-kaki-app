@@ -20,7 +20,7 @@ class PopularExperience extends StatelessWidget {
         appBar: PreferredSize(
             preferredSize: Size(width, height * 0.07),
             child: AppAppBar(
-              title: 'Popular Experience',
+              title: "Featured Experiences",
               isBackIcon: false,
             )),
         body: SingleChildScrollView(
@@ -31,7 +31,7 @@ class PopularExperience extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 child: AppTextPoppins(
-                  text: 'New Experience',
+                  text: "Featured Experiences",
                   fontSize: AppSizer.fontSize16,
                   fontWeight: FontWeight.w600,
                 ),

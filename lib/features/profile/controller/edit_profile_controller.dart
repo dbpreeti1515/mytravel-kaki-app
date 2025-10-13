@@ -14,7 +14,6 @@ import 'package:my_travel_kaki_app/features/profile/repositories/profile_repo.da
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
@@ -166,8 +165,8 @@ class EditProfileController extends GetxController {
       } else {
         Fluttertoast.showToast(
           msg: updateProfileModel.message ?? 'Failed to update profile.',
-          backgroundColor: AppColors.redColor,
-          textColor: Colors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
       }
     } catch (e, stackTrace) {
@@ -213,8 +212,8 @@ class EditProfileController extends GetxController {
       } else {
         Fluttertoast.showToast(
           msg: updateProfileModel.message ?? 'Failed to update profile.',
-          backgroundColor: AppColors.redColor,
-          textColor: Colors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
       }
     } catch (e, stackTrace) {
@@ -316,8 +315,8 @@ class EditProfileController extends GetxController {
       print('************************${stackTrace.toString()}');
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
       );
     } finally {
       context.loaderOverlay.hide();
@@ -348,8 +347,8 @@ class EditProfileController extends GetxController {
     } catch (e) {
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
       );
     } finally {
       context.loaderOverlay.hide();
@@ -382,8 +381,8 @@ class EditProfileController extends GetxController {
     } catch (e) {
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
-        backgroundColor: AppColors.redColor,
-        textColor: Colors.white,
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
       );
     } finally {
       context.loaderOverlay.hide();
