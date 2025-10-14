@@ -87,7 +87,7 @@ class _GuestFormState extends State<GuestForm> {
             SizedBox(height: height * 0.02),
             buildInputField(
               context,
-              "Passport Number",
+              "Passport/IC Number",
               passportController,
               keyboardType: TextInputType.number,
               onChanged: (value) {
