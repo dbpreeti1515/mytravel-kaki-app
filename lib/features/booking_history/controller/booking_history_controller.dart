@@ -50,6 +50,10 @@ class BookingHistoryController extends GetxController {
     return completedList.any((b) => b['id'] == bookingId);
   }
 
+  bool isBookingCanceled(String bookingId) {
+    return canceledList.any((b) => b['id'] == bookingId);
+  }
+
   void updateBookingFeedbackInList(
       String orderId, double ratingValue, String review) {
     // Go through all lists
@@ -110,6 +114,7 @@ class BookingHistoryController extends GetxController {
                 '${order.adults ?? 0} Adults${(order.children ?? 0) > 0 ? ' and ${order.children} Child' : ''}',
             'policy': order.freeCancellationMessage ?? '',
             'totalAmount': order.totalAmount.toString(),
+            'freeCancellation': order.freeCancellation,
           };
         }).toList();
 

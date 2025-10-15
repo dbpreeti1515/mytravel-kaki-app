@@ -62,7 +62,7 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                       borderRadius: BorderRadius.circular(mq.width * .035),
                       border: Border.all(
                         color: field.hasError
-                            ? Colors.red // ✅ red border if invalid
+                            ? AppColors.redColor
                             : AppColors.grey,
                       ),
                     ),
@@ -148,10 +148,14 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                 )),
             if (field.hasError) // ✅ show error message
               Padding(
-                padding: const EdgeInsets.only(top: 5, left: 5),
+                padding: EdgeInsets.only(
+                    top: mq.width * 0.01, left: mq.width * 0.04),
                 child: Text(
                   field.errorText ?? '',
-                  style: TextStyle(color: AppColors.cancledColor, fontSize: 12),
+                  style: TextStyle(
+                    color: AppColors.redColor,
+                    fontSize: AppSizer.fontSize13,
+                  ),
                 ),
               ),
           ],

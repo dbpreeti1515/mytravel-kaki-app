@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
-import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/cms_controller.dart';
 import '../../../../utils/components/appbar/app_appbar.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   PrivacyPolicyScreen({super.key});
-  final EditProfileController controller = Get.put(EditProfileController());
+  final CmsController controller = Get.put(CmsController());
 
   @override
   Widget build(BuildContext context) {

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/cms_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
@@ -22,6 +23,7 @@ class ProfileScreen extends StatelessWidget {
   final ProfileController profileController = Get.put(ProfileController());
   final NotificationScreenController notificationScreenController =
       Get.put(NotificationScreenController());
+  final CmsController cmsController = Get.put(CmsController());
 
   // final PreferenceScreenController preferenceScreenController =
   //     Get.put(PreferenceScreenController());
@@ -67,14 +69,14 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.bookIcon,
           label: "Terms and Conditions",
           onTap: () {
-            controller.termAndCondition(context);
+            cmsController.termAndCondition(context);
             // context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,
           label: "Privacy Policy",
           onTap: () {
-            controller.privacyPolicy(context);
+            cmsController.privacyPolicy(context);
           }),
       ProfileItemModel(
           icon: AppSvgs.logout_icon,
@@ -124,6 +126,7 @@ class ProfileScreen extends StatelessWidget {
                 },
               ),
             ),
+            SizedBox(height: height * 0.02),
           ],
         ),
       ),

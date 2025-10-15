@@ -7,6 +7,8 @@ import 'package:my_travel_kaki_app/features/notification/controllers/notificatio
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../navigation/controller/bottom_nav_controller.dart';
@@ -50,21 +52,32 @@ class HomeScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(width * 0.1),
-                          child: CacheImage(
-                            image: user?.profilePhoto ?? '',
-                            width: width * 0.1,
-                            height: width * 0.1,
-                            fit: BoxFit.cover,
-                            errorWidget: SvgPicture.asset(
-                              AppSvgs.logoIcon,
-                              fit: BoxFit.scaleDown,
+                        Container(
+                          height: width * 0.12,
+                          width: width * 0.12,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(width * 0.1),
+                            border: Border.all(
+                                color: AppColors.primary, width: width * 0.002),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(width * 0.1),
+                            child: CacheImage(
+                              image: user?.profilePhoto ?? '',
+                              width: width * 0.1,
+                              height: width * 0.1,
+                              fit: BoxFit.cover,
+                              errorWidget: Image.asset(
+                                AppImages.dummyImage,
+                                fit: BoxFit.fill,
+                              ),
                             ),
                           ),
                         ),
+                        SizedBox(width: width * 0.02), 
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             const AppTextPoppins(
                               text: 'Welcome',
@@ -84,13 +97,15 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        InkWell(
-                          onTap: () {
-                            // context.pushNamed(RouteConstants.notification);
-                            notificationScreenController
-                                .fetchNotifications(context);
-                          },
-                          child: SvgPicture.asset(AppSvgs.notificationIcon),
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              // context.pushNamed(RouteConstants.notification);
+                              notificationScreenController
+                                  .fetchNotifications(context);
+                            },
+                            child: SvgPicture.asset(AppSvgs.notificationIcon),
+                          ),
                         ),
                       ],
                     ),

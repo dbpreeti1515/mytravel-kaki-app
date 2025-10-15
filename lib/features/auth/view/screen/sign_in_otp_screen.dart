@@ -160,7 +160,7 @@ class SignInOtpScreen extends StatelessWidget {
                         GestureDetector(
                           onTap: () {
                             signIncontroller.signInUser(context,
-                                shouldNavigate: false);
+                                shouldNavigate: false, email: email);
                           },
                           child: AppTextInter(
                             text: ' Resend ',

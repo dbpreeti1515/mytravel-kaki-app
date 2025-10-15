@@ -137,7 +137,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                       }),
                       SizedBox(height: AppRes.height * 0.04),
                       CustomTextField(
-                        validator: Validator.nullValidator,
+                        validator: Validator.validateAddress,
                         hintText: 'Enter your full address',
                         label: 'Address',
                         controller: controller.addressController,

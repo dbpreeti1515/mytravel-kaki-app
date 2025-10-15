@@ -7,7 +7,6 @@ import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
-import 'package:my_travel_kaki_app/features/profile/models/common_models/cms_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/delete_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/update_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/repositories/profile_repo.dart';
@@ -24,8 +23,7 @@ class EditProfileController extends GetxController {
 
   RxBool isLoading = false.obs;
   final selectedNationality = ''.obs;
-  RxString cmsPrivacyHtmlData = ''.obs;
-  RxString cmsTermAndConditionHtmlData = ''.obs;
+
   RxString cmsRefundPolicyHtmlData = ''.obs;
   RxList<String> selectedPreferenceIds = <String>[].obs;
 
@@ -224,66 +222,6 @@ class EditProfileController extends GetxController {
       //       .toString()
       //       .replaceAll("Error During Communication", 'replace')
       //       .trim(),
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
-    } finally {
-      context.loaderOverlay.hide();
-    }
-  }
-
-// For Getting Privacy policy
-  Future<void> privacyPolicy(BuildContext context) async {
-    context.pushNamed(RouteConstants.privacyPolicy);
-    context.loaderOverlay.show();
-
-    try {
-      final response = await profileRepo.getPrivacyPolicy();
-      final model = CMSModel.fromJson(response);
-
-      if (model.status == true && model.data != null) {
-        cmsPrivacyHtmlData.value = model.data!;
-
-        // Fluttertoast.showToast(
-        //   msg: model.message ?? 'Page fetched successfully.',
-        //   backgroundColor: AppColors.green,
-        //   textColor: Colors.white,
-        // );
-      }
-    } catch (e, stackTrace) {
-      print("************************${e.toString()} ${stackTrace.toString()}");
-
-      // Fluttertoast.showToast(
-      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
-    } finally {
-      context.loaderOverlay.hide();
-    }
-  }
-
-  Future<void> termAndCondition(BuildContext context) async {
-    context.pushNamed(RouteConstants.termsNConditon);
-    context.loaderOverlay.show();
-
-    try {
-      final response = await profileRepo.getTermAndCondition();
-      final model = CMSModel.fromJson(response);
-
-      if (model.status == true && model.data != null) {
-        cmsTermAndConditionHtmlData.value = model.data!;
-
-        // Fluttertoast.showToast(
-        //   msg: model.message ?? 'Page fetched successfully.',
-        //   backgroundColor: AppColors.green,
-        //   textColor: Colors.white,
-        // );
-      }
-    } catch (e, stackTrace) {
-      print("************************${e.toString()} ${stackTrace.toString()}");
-      // Fluttertoast.showToast(
-      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
       //   backgroundColor: AppColors.redColor,
       //   textColor: Colors.white,
       // );

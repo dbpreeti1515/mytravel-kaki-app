@@ -100,7 +100,7 @@ class BottomNavBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = NavigationMenuController.instance;
+    final controller = Get.find<NavigationMenuController>();
     return Obx(
       () {
         final isSelected = controller.selectedIndex.value == index;

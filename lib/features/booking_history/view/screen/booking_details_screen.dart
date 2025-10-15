@@ -250,27 +250,61 @@ class BookingDetailsScreen extends StatelessWidget {
               ],
               controller.bookedList.any((b) => b['id'] == booking.id) &&
                       (booking.cancelledOn?.isEmpty ?? true)
-                  ? InkWell(
-                      onTap: () {
-                        BookingScreenBottomsheet.showCancelOrderBottom(
-                          context,
-                          controller: controller.cancelOrderController,
-                          proceedTap: () {
-                            controller.cancelBookedOrder(
+                  ? booking.freeCancellation == true
+                      ? InkWell(
+                          onTap: () {
+                            BookingScreenBottomsheet.showCancelOrderBottom(
                               context,
-                              controller.selectedId.value,
+                              controller: controller.cancelOrderController,
+                              proceedTap: () {
+                                controller.cancelBookedOrder(
+                                  context,
+                                  controller.selectedId.value,
+                                );
+                              },
                             );
                           },
-                        );
-                      },
-                      child: AppTextInter(
-                        text: 'Cancel Booking',
-                        color: AppColors.redColor,
-                        fontSize: AppSizer.fontSize16,
-                        textDecoration: TextDecoration.underline,
-                      ),
-                    )
-                  : const SizedBox.shrink(),
+                          child: AppTextInter(
+                            text: 'Cancel Booking',
+                            color: AppColors.redColor,
+                            fontSize: AppSizer.fontSize16,
+                            textDecoration: TextDecoration.underline,
+                          ),
+                        )
+                      : Container(
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.all(w * 0.02),
+                          width: w * 0.9,
+                          decoration: BoxDecoration(
+                              color:
+                                  AppColors.grey.withAlpha((0.2 * 255).round()),
+                              border: Border.all(
+                                  width: w * 0.001, color: AppColors.grey),
+                              borderRadius: BorderRadius.circular(w * .025)),
+                          child: AppTextPoppins(
+                            text: 'Free cancellation period has passed',
+                            fontSize: w * 0.035,
+                            color: AppColors.redColor,
+                          ),
+                        )
+                  : controller.isBookingCanceled(booking.id ?? '')
+                      ? Container(
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.all(w * 0.02),
+                          width: w * 0.9,
+                          decoration: BoxDecoration(
+                              color:
+                                  AppColors.grey.withAlpha((0.2 * 255).round()),
+                              border: Border.all(
+                                  width: w * 0.001, color: AppColors.grey),
+                              borderRadius: BorderRadius.circular(w * .025)),
+                          child: AppTextPoppins(
+                            text: booking.refundStatus ?? '',
+                            fontSize: w * 0.035,
+                            color: AppColors.redColor,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
 
               SizedBox(
                 height: h * .05,

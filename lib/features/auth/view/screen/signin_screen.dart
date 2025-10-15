@@ -1,8 +1,13 @@
+import 'dart:io';
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/signin_screen_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/cms_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -15,6 +20,7 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class SigninScreen extends StatelessWidget {
   final SignInScreenController controller = Get.put(SignInScreenController());
+  final CmsController cmsController = Get.put(CmsController());
   final formKey = GlobalKey<FormState>();
 
   SigninScreen({super.key});
@@ -96,7 +102,8 @@ class SigninScreen extends StatelessWidget {
                               return;
                             }
                             controller.signInUser(context,
-                                shouldNavigate: true);
+                                shouldNavigate: true,
+                                email: controller.emailController.text);
                           }),
                       SizedBox(height: width * .04),
                       Row(
@@ -109,10 +116,8 @@ class SigninScreen extends StatelessWidget {
                           ),
                           GestureDetector(
                             onTap: () {
-                              if (formKey.currentState!.validate()) {
-                                return;
-                              }
-                              context.pushNamed(RouteConstants.signUpScreen);
+                              context.goNamed(RouteConstants.signUpScreen);
+                              controller.emailController.clear();
                             },
                             child: AppTextInter(
                               text: ' Sign Up ',
@@ -151,24 +156,78 @@ class SigninScreen extends StatelessWidget {
                               controller.userSignInWithGoogle(context);
                             }, AppSvgs.ic_google, "Sign in with Google", width),
                             SizedBox(height: height * 0.02),
-                            _buildSocialButton(() {}, AppSvgs.ic_apple,
-                                "Sign in with Apple", width),
+                            Platform.isAndroid
+                                ? SizedBox.shrink()
+                                : _buildSocialButton(() {}, AppSvgs.ic_apple,
+                                    "Sign in with Apple", width),
+
                             SizedBox(height: height * 0.04),
+
                             Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: width * 0.12),
-                              child: AppTextPoppins(
-                                text:
-                                    "By signing up, you agree to our Terms & Conditions and Privacy Policy.",
-                                fontSize: 12,
-                                color: Colors.grey,
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: width * 0.1),
+                              child: RichText(
                                 textAlign: TextAlign.center,
-                                fontWeight: FontWeight.w500,
+                                text: TextSpan(
+                                  style: GoogleFonts.poppins(
+                                    fontSize: AppSizer.fontSize14,
+                                    color: AppColors.grey,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  children: [
+                                    TextSpan(
+                                      text: "By signing in, you agree to our ",
+                                    ),
+                                    TextSpan(
+                                      text: "Terms & Conditions",
+                                      style: GoogleFonts.poppins(
+                                        color: AppColors.primary,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          // navigation to terms and conditions
+                                          cmsController
+                                              .termAndCondition(context);
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text: " and ",
+                                    ),
+                                    TextSpan(
+                                      text: "Privacy Policy",
+                                      style: GoogleFonts.poppins(
+                                        color: AppColors.primary,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          cmsController.privacyPolicy(context);
+                                          // navigation to privacy policy
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text: ".",
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
+                            // Padding(
+                            //   padding: EdgeInsets.symmetric(
+                            //       horizontal: width * 0.12),
+                            //   child: AppTextPoppins(
+                            //     text:
+                            //         "By signing up, you agree to our Terms & Conditions and Privacy Policy.",
+                            //     fontSize: 12,
+                            //     color: Colors.grey,
+                            //     textAlign: TextAlign.center,
+                            //     fontWeight: FontWeight.w500,
+                            //   ),
+                            // ),
                           ],
                         ),
-                      ),
+                      )
                     ],
                   ),
                 ),

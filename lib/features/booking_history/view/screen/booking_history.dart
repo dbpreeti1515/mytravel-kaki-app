@@ -76,7 +76,7 @@ class BookingHistoryScreen extends StatelessWidget {
                 children: list.map((booking) {
                   final orderId = booking['id']?.toString() ?? '';
                   final tourId = booking['tourId']?.toString() ?? '';
-
+  
                   return GestureDetector(
                     onTap: () {
                       if (orderId.isNotEmpty && tourId.isNotEmpty) {

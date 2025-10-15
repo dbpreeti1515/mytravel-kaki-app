@@ -122,6 +122,19 @@ class Validator {
     }
   }
 
+// VALIDATE ADDRESS
+  static String? validateAddress(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return "Please enter address";
+    }
+    // ✅ Allow letters, numbers, spaces, commas, periods, hyphens, and # (for apartment/unit numbers)
+    else if (!RegExp(r'^[A-Za-z0-9\s,.\-#/]+$').hasMatch(value.trim())) {
+      return "Please enter a valid address";
+    } else {
+      return null;
+    }
+  }
+
   // VALIDATE CAR SEATS NUMBER
   static String? validateCarSeats(String? value) {
     if (value == null || value.isEmpty) {

@@ -7,7 +7,7 @@ import '../../home/view/screen/home_screen.dart';
 import '../../profile/view/screen/profile_screen.dart';
 
 class NavigationMenuController extends GetxController {
-  static NavigationMenuController get instance => Get.find();
+  // static NavigationMenuController get instance => Get.find();
 
   final int? preferredIndex;
   NavigationMenuController({this.preferredIndex});
