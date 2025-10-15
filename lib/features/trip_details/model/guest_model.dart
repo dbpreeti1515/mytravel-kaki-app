@@ -89,7 +89,7 @@ class _GuestFormState extends State<GuestForm> {
               context,
               "Passport/IC Number",
               passportController,
-              keyboardType: TextInputType.number,
+              keyboardType: TextInputType.text,
               onChanged: (value) {
                 widget.onUpdate(nameController.text, value,
                     int.tryParse(ageController.text) ?? 0);
