@@ -33,7 +33,8 @@ class BottomNavBar extends StatelessWidget {
         ),
         bottomNavigationBar: SafeArea(
           child: Container(
-            height: height * 0.08,
+            padding: EdgeInsets.symmetric(vertical: height * 0.01),
+            height: height * 0.085,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: Colors.white,
@@ -104,29 +105,25 @@ class BottomNavBarItem extends StatelessWidget {
     return Obx(
       () {
         final isSelected = controller.selectedIndex.value == index;
-        return Row(
-          children: [
-            GestureDetector(
-              onTap: () => controller.onItemTapped(index),
-              child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(
-                    isSelected
-                        ? controller.bottomBarItems[index].selectedIcon
-                        : controller.bottomBarItems[index].unselectedIcon,
-                  ),
-                  AppTextInter(
-                    text: controller.bottomBarItems[index].title,
-                    color: isSelected ? AppColors.primary : AppColors.black,
-                    fontSize: AppSizer.fontSize12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ],
+        return GestureDetector(
+          onTap: () => controller.onItemTapped(index),
+          child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                isSelected
+                    ? controller.bottomBarItems[index].selectedIcon
+                    : controller.bottomBarItems[index].unselectedIcon,
               ),
-            ),
-          ],
+              AppTextInter(
+                text: controller.bottomBarItems[index].title,
+                color: isSelected ? AppColors.primary : AppColors.black,
+                fontSize: AppSizer.fontSize12,
+                fontWeight: FontWeight.w500,
+              ),
+            ],
+          ),
         );
       },
     );

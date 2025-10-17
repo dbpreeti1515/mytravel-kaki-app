@@ -4,7 +4,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/appbar/app_appbar.dart';
 import '../../../../utils/components/buttons/app_button.dart';
 import '../../../../utils/components/text/app_text.dart';
@@ -16,12 +19,10 @@ class EditPreferenceScreen extends StatelessWidget {
 
   final EditProfileController prefController =
       Get.find<EditProfileController>();
-
+  final PreferenceScreenController preferenceScreenController =
+      Get.put(PreferenceScreenController());
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      prefController.resetToSavedPreferences();
-    });
     final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
 
@@ -60,14 +61,17 @@ class EditPreferenceScreen extends StatelessWidget {
                 SizedBox(height: height * 0.015),
                 Expanded(
                   child: GridView.builder(
+                    shrinkWrap: true,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
-                      crossAxisSpacing: width * .02,
-                      mainAxisSpacing: width * .05,
+                      crossAxisSpacing: width * 0.02,
+                      mainAxisSpacing: width * 0.05,
+                      childAspectRatio: 0.75,
                     ),
-                    itemCount: prefController.preferences.length,
+                    itemCount: preferenceScreenController.preferences.length,
                     itemBuilder: (context, index) {
-                      var preference = prefController.preferences[index];
+                      var preference =
+                          preferenceScreenController.preferences[index];
                       return Obx(() {
                         final isSelected = prefController.selectedPreferenceIds
                             .contains(preference['id']);
@@ -77,6 +81,7 @@ class EditPreferenceScreen extends StatelessWidget {
                             prefController.togglePreference(preference['id']!);
                           },
                           child: Container(
+                            alignment: Alignment.center,
                             padding: EdgeInsets.all(width * 0.03),
                             decoration: BoxDecoration(
                               color: isSelected
@@ -92,10 +97,16 @@ class EditPreferenceScreen extends StatelessWidget {
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                SvgPicture.asset(
-                                  preference['icon']!,
+                                CacheImage(
+                                  image: preference['icon']!,
                                   height: height * 0.06,
+                                  fit: BoxFit.contain,
+                                  errorWidget: SvgPicture.asset(
+                                    AppSvgs.nature,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                                 SizedBox(height: height * 0.015),
                                 AppTextInter(
@@ -103,6 +114,7 @@ class EditPreferenceScreen extends StatelessWidget {
                                       '',
                                   color: Colors.black,
                                   fontSize: AppSizer.fontSize12,
+                                  textAlign: TextAlign.center,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ],

@@ -97,7 +97,7 @@ class ProfileController extends GetxController {
       print(
           "---------------------------- Stack Trace: ${stackTrace.toString()}");
       Fluttertoast.showToast(
-        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        msg: 'Something went wrong , Try again later',
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -201,6 +199,7 @@ class ProfileHeader extends StatelessWidget {
         SizedBox(height: height * 0.02),
         Obx(() {
           final user = controller.userData.value;
+
           return Stack(
             children: [
               Container(
@@ -217,27 +216,20 @@ class ProfileHeader extends StatelessWidget {
                   radius: 50,
                   backgroundColor: Colors.white,
                   child: ClipOval(
-                    child: controller.pickedImage != null
-                        ? Image.file(
-                            File(controller.profileImagePath.value),
+                    child: (user?.profilePhoto != null &&
+                            user!.profilePhoto!.isNotEmpty)
+                        ? CacheImage(
+                            image: user.profilePhoto.toString(),
                             width: 90,
                             height: 90,
                             fit: BoxFit.cover,
                           )
-                        : (user?.profilePhoto != null &&
-                                user!.profilePhoto!.isNotEmpty
-                            ? CacheImage(
-                                image: user.profilePhoto.toString(),
-                                width: 90,
-                                height: 90,
-                                fit: BoxFit.cover,
-                              )
-                            : Image.asset(
-                                AppImages.dummyImage,
-                                width: 90,
-                                height: 90,
-                                fit: BoxFit.cover,
-                              )),
+                        : Image.asset(
+                            AppImages.dummyImage,
+                            width: 90,
+                            height: 90,
+                            fit: BoxFit.cover,
+                          ),
                   ),
                 ),
               ),
@@ -249,15 +241,11 @@ class ProfileHeader extends StatelessWidget {
                     context,
                     cameraTap: () {
                       context.pop();
-                      ProfileController.instance
-                          .pickImages(context, ImageSource.camera);
+                      controller.pickImages(context, ImageSource.camera);
                     },
                     galleryTap: () {
                       context.pop();
-                      ProfileController.instance.pickImages(
-                        context,
-                        ImageSource.gallery,
-                      );
+                      controller.pickImages(context, ImageSource.gallery);
                     },
                   ),
                   child: Container(
@@ -271,8 +259,10 @@ class ProfileHeader extends StatelessWidget {
                       AppSvgs.editIcon,
                       width: width * 0.06,
                       height: height * 0.03,
-                      colorFilter:
-                          ColorFilter.mode(AppColors.black, BlendMode.srcIn),
+                      colorFilter: ColorFilter.mode(
+                        AppColors.black,
+                        BlendMode.srcIn,
+                      ),
                       placeholderBuilder: (context) => const Icon(
                         Icons.edit_outlined,
                         size: 16,
@@ -288,9 +278,8 @@ class ProfileHeader extends StatelessWidget {
         SizedBox(height: height * 0.01),
         Obx(() {
           final user = controller.userData.value;
-          if (user == null) {
-            return const CircularProgressIndicator();
-          }
+          if (user == null) return const CircularProgressIndicator();
+
           return Column(
             children: [
               AppTextInter(
@@ -304,7 +293,7 @@ class ProfileHeader extends StatelessWidget {
                 color: AppColors.black,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w400,
-              )
+              ),
             ],
           );
         }),

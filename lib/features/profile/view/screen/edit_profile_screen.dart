@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_textfield.dart';
-
 import '../../../../utils/components/appbar/app_appbar.dart';
 import '../../../../utils/components/buttons/app_button.dart';
 import '../../../../utils/constants/app_colors.dart';
@@ -19,12 +18,11 @@ class EditProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
-       Get.delete<EditProfileController>();
+        Get.delete<EditProfileController>();
       },
       child: Scaffold(
         appBar: PreferredSize(
@@ -48,21 +46,25 @@ class EditProfileScreen extends StatelessWidget {
                       keyboardType: TextInputType.name,
                       validator: Validator.validateName,
                     ),
-      
+
                     SizedBox(height: height * 0.015),
                     CustomTextField(
-                      label: 'Email',
-                      controller: controller.emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: Validator.validateEmail,
-                    ),
+                        label: 'Email',
+                        controller: controller.emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        validator: Validator.validateEmail,
+                        readOnly: true,
+                        suffixIcon: Icon(
+                          Icons.lock_outline,
+                          color: AppColors.black.withAlpha((255 * 0.8).round()),
+                        )),
                     SizedBox(height: height * 0.015),
                     CustomTextField(
                       label: 'Address',
                       controller: controller.addressController,
                       keyboardType: TextInputType.streetAddress,
                       maxLines: 2,
-                      validator: Validator.nullValidator,
+                      validator: Validator.validateAddress,
                     ),
                     SizedBox(height: height * 0.015),
                     CustomExpandedDropdown(
@@ -96,7 +98,7 @@ class EditProfileScreen extends StatelessWidget {
                             : controller.passportController,
                       );
                     }),
-      
+
                     SizedBox(height: height * 0.15),
                     // SaveButton(),
                     AppButton(

@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -19,6 +21,8 @@ class PreferenceScreen extends StatefulWidget {
 
 class _PreferenceScreenState extends State<PreferenceScreen> {
   late CreateProfileController controller;
+  final PreferenceScreenController preferenceScreenController =
+      Get.put(PreferenceScreenController());
 
   @override
   void initState() {
@@ -97,7 +101,6 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                     fontSize: AppSizer.fontSize12,
                     color: Colors.black45,
                   ),
-                  const SizedBox(height: 30),
                   // Preferences List
                   Expanded(
                     child: GridView.builder(
@@ -105,21 +108,25 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                         crossAxisCount: 3,
                         crossAxisSpacing: width * 0.02,
                         mainAxisSpacing: width * 0.05,
+                        childAspectRatio: 0.75,
                       ),
-                      itemCount: controller.preferences.length,
+                      itemCount: preferenceScreenController.preferences.length,
                       itemBuilder: (context, index) {
-                        final preference = controller.preferences[index];
+                        final preference =
+                            preferenceScreenController.preferences[index];
 
                         // Wrap only the container that depends on isSelected
                         return Obx(() {
-                          final isSelected =
-                              controller.isSelected(preference['title']!);
+                          final isSelected = preferenceScreenController
+                              .isSelected(preference['title']!);
 
                           return GestureDetector(
                             onTap: () {
-                              controller.togglePreference(preference['title']!);
+                              preferenceScreenController
+                                  .togglePreference(preference['title']!);
                             },
                             child: Container(
+                              alignment: Alignment.center,
                               padding: EdgeInsets.all(width * 0.03),
                               decoration: BoxDecoration(
                                 color: isSelected
@@ -135,10 +142,16 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                               ),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  SvgPicture.asset(
-                                    preference['icon']!,
+                                  CacheImage(
+                                    image: preference['icon']!,
                                     height: height * 0.06,
+                                    fit: BoxFit.contain,
+                                    errorWidget: SvgPicture.asset(
+                                      AppSvgs.nature,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                   SizedBox(height: height * 0.015),
                                   AppTextInter(
@@ -147,6 +160,7 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                                             '',
                                     color: Colors.black,
                                     fontSize: AppSizer.fontSize12,
+                                    textAlign: TextAlign.center,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ],
@@ -163,7 +177,8 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                     text: 'Continue',
                     colour: AppColors.primary,
                     onPressed: () {
-                      if (controller.selectedPreferences.isEmpty) {
+                      if (preferenceScreenController
+                          .selectedPreferences.isEmpty) {
                         Fluttertoast.showToast(
                           msg: "Please select at least one preference",
                           toastLength: Toast.LENGTH_SHORT,
@@ -174,7 +189,9 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                       }
                     },
                   ),
-                  SizedBox(height:height*.1,)
+                  SizedBox(
+                    height: height * .1,
+                  )
                 ],
               ),
             ),

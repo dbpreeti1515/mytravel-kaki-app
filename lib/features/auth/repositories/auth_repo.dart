@@ -74,6 +74,19 @@ class AuthRepo {
     }
   }
 
+  // for get all categories
+  Future<MapSD> getAllCategories() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getAllCategories,
+        method: HttpMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   // for log out
   Future<MapSD> logOut() async {
     try {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
 import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
@@ -21,6 +22,8 @@ class HomeScreen extends StatelessWidget {
   final ProfileController currentUser = Get.put(ProfileController());
   final NotificationScreenController notificationScreenController =
       Get.put(NotificationScreenController());
+  final PreferenceScreenController preferenceScreenController =
+      Get.put(PreferenceScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +46,6 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: height * 0.025),
-
-                /// App Bar - Welcome & Notification
                 Obx(() {
                   final user = currentUser.userData.value;
                   return Padding(
@@ -52,29 +53,35 @@ class HomeScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          height: width * 0.12,
-                          width: width * 0.12,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(width * 0.1),
-                            border: Border.all(
-                                color: AppColors.primary, width: width * 0.002),
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(width * 0.1),
-                            child: CacheImage(
-                              image: user?.profilePhoto ?? '',
-                              width: width * 0.1,
-                              height: width * 0.1,
-                              fit: BoxFit.cover,
-                              errorWidget: Image.asset(
-                                AppImages.dummyImage,
-                                fit: BoxFit.fill,
+                        GestureDetector(
+                          onTap: () {
+                            context.pushNamed(RouteConstants.editProfile);
+                          },
+                          child: Container(
+                            height: width * 0.12,
+                            width: width * 0.12,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(width * 0.1),
+                              border: Border.all(
+                                  color: AppColors.primary,
+                                  width: width * 0.002),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(width * 0.1),
+                              child: CacheImage(
+                                image: user?.profilePhoto ?? '',
+                                width: width * 0.1,
+                                height: width * 0.1,
+                                fit: BoxFit.cover,
+                                errorWidget: Image.asset(
+                                  AppImages.dummyImage,
+                                  fit: BoxFit.fill,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                        SizedBox(width: width * 0.02), 
+                        SizedBox(width: width * 0.02),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,

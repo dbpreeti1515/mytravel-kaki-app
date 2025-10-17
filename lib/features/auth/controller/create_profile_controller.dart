@@ -4,16 +4,17 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/auth/models/create_profile_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
 class CreateProfileController extends GetxController {
   // ----------------------Variables----------------------
   final selectedNationality = ''.obs;
+  final PreferenceScreenController preferenceScreenController =
+      Get.put(PreferenceScreenController());
 
   // ----------------------Controllers----------------------
   final TextEditingController nameController = TextEditingController();
@@ -25,37 +26,36 @@ class CreateProfileController extends GetxController {
   final DropdownController nationalityController = DropdownController();
 
   // Toggle selection of preferences
-  final RxList<String> selectedPreferences = <String>[].obs;
 
   // Preference data
 
-  List<Map<String, String>> preferences = [
-    {
-      "title": PreferenceEnum.nature.name,
-      "id": "6870e30d21132b4d152a9f31",
-      "icon": AppSvgs.nature
-    },
-    {
-      "title": PreferenceEnum.adventure.name,
-      "id": "6870e48521132b4d152a9f34",
-      "icon": AppSvgs.adventure
-    },
-    {
-      "title": PreferenceEnum.culture.name,
-      "id": "6889c163761ac2ba362ae6c2",
-      "icon": AppSvgs.culture
-    },
-    {
-      "title": PreferenceEnum.luxury.name,
-      "id": "6889c248761ac2ba362ae6c4",
-      "icon": AppSvgs.luxury
-    },
-    {
-      "title": PreferenceEnum.religious.name,
-      "id": "6889c22c761ac2ba362ae6c3",
-      "icon": AppSvgs.religious
-    }
-  ];
+  // List<Map<String, String>> preferences = [
+  //   {
+  //     "title": PreferenceEnum.nature.name,
+  //     "id": "6870e30d21132b4d152a9f31",
+  //     "icon": AppSvgs.nature
+  //   },
+  //   {
+  //     "title": PreferenceEnum.adventure.name,
+  //     "id": "6870e48521132b4d152a9f34",
+  //     "icon": AppSvgs.adventure
+  //   },
+  //   {
+  //     "title": PreferenceEnum.culture.name,
+  //     "id": "6889c163761ac2ba362ae6c2",
+  //     "icon": AppSvgs.culture
+  //   },
+  //   {
+  //     "title": PreferenceEnum.luxury.name,
+  //     "id": "6889c248761ac2ba362ae6c4",
+  //     "icon": AppSvgs.luxury
+  //   },
+  //   {
+  //     "title": PreferenceEnum.religious.name,
+  //     "id": "6889c22c761ac2ba362ae6c3",
+  //     "icon": AppSvgs.religious
+  //   }
+  // ];
 
   // ----------------------Helper Functions -----------------------
 
@@ -67,24 +67,6 @@ class CreateProfileController extends GetxController {
     passportController.clear();
   }
 
-  void togglePreference(String title) {
-    final preference = preferences.firstWhereOrNull((e) => e['title'] == title);
-    if (preference == null) return;
-
-    final id = preference['id']!;
-    if (selectedPreferences.contains(id)) {
-      selectedPreferences.remove(id);
-    } else {
-      selectedPreferences.add(id);
-    }
-  }
-
-  bool isSelected(String title) {
-    final preference = preferences.firstWhereOrNull((e) => e['title'] == title);
-    if (preference == null) return false;
-    return selectedPreferences.contains(preference['id']);
-  }
-
   // for clear the controllers
   void clearControllers() {
     nameController.clear();
@@ -92,7 +74,7 @@ class CreateProfileController extends GetxController {
     addressController.clear();
     genderController.closeDropdown();
     nationalityController.closeDropdown();
-    selectedPreferences.clear();
+    preferenceScreenController.selectedPreferences.clear();
   }
 
   // -------------------------Variables----------------------
@@ -123,7 +105,8 @@ class CreateProfileController extends GetxController {
       "passportNumber":
           hasPassport ? passportController.text.trim() : "000000000",
       "icNumber": hasIC ? icPassController.text.trim() : "000000000",
-      "travelExperienceCategories": selectedPreferences,
+      "travelExperienceCategories":
+          preferenceScreenController.selectedPreferences,
     };
 
     try {
@@ -143,12 +126,30 @@ class CreateProfileController extends GetxController {
     } catch (e) {
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
       );
       print(e.toString());
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+  Future<void> getAllCategories() async {
+    try {
+      final response = await authRepo.getAllCategories();
+      if (response['status'] == true) {
+        final categories = response['data'];
+        print(categories);
+      } else {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Failed to fetch categories',
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+      }
+    } catch (e) {
+      print(e.toString());
     }
   }
 }

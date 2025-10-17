@@ -74,6 +74,7 @@ class AppUrls {
   static Uri getTourPdf = setUrls("/user/tour/download/");
   static Uri addAndUpdateCart = setUrls("/user/cart/");
   static Uri checkOutCart = setUrls("/user/cart/");
+  static Uri getAllCategories = setUrls("/user/tour/category/all");
 
   static Uri applyPromoCode = setUrls("/user/coupon/");
   static Uri removePromoCode = setUrls("/user/coupon/");

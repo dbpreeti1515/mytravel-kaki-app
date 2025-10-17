@@ -13,8 +13,6 @@ import 'package:my_travel_kaki_app/features/profile/repositories/profile_repo.da
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
 class EditProfileController extends GetxController {
   final HomeController homeController = Get.find<HomeController>();
@@ -28,34 +26,6 @@ class EditProfileController extends GetxController {
   RxList<String> selectedPreferenceIds = <String>[].obs;
 
   final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
-
-  List<Map<String, String>> preferences = [
-    {
-      "title": PreferenceEnum.nature.name,
-      "id": "6870e30d21132b4d152a9f31",
-      "icon": AppSvgs.nature
-    },
-    {
-      "title": PreferenceEnum.adventure.name,
-      "id": "6870e48521132b4d152a9f34",
-      "icon": AppSvgs.adventure
-    },
-    {
-      "title": PreferenceEnum.culture.name,
-      "id": "6889c163761ac2ba362ae6c2",
-      "icon": AppSvgs.culture
-    },
-    {
-      "title": PreferenceEnum.luxury.name,
-      "id": "6889c248761ac2ba362ae6c4",
-      "icon": AppSvgs.luxury
-    },
-    {
-      "title": PreferenceEnum.religious.name,
-      "id": "6889c22c761ac2ba362ae6c3",
-      "icon": AppSvgs.religious
-    }
-  ];
 
 // --------------------------Helper Functions --------------------------
 
@@ -204,7 +174,8 @@ class EditProfileController extends GetxController {
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
-        // await currentUserController.fetchUserProfile();
+        await currentUserController.fetchUserProfile();
+        resetToSavedPreferences();
         await homeController.getCategory();
         context.pop();
       } else {

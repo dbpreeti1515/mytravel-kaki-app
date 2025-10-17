@@ -2,7 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/text/app_text.dart';
@@ -55,7 +56,7 @@ Widget buildCategoryShimmer(double width, HomeController controller) {
 }
 
 Widget buildCategoryList(double width, HomeController controller) {
-  final profileController = Get.find<EditProfileController>();
+  final preferenceScreenController = Get.find<PreferenceScreenController>();
 
   return SizedBox(
     height: 85,
@@ -74,7 +75,8 @@ Widget buildCategoryList(double width, HomeController controller) {
           // Find matching preference by id
           Map<String, String>? matchedPreference;
           if (index != 0) {
-            matchedPreference = profileController.preferences.firstWhere(
+            matchedPreference =
+                preferenceScreenController.preferences.firstWhere(
               (pref) => pref['id'] == item.id,
               orElse: () => {},
             );
@@ -108,7 +110,6 @@ Widget buildCategoryList(double width, HomeController controller) {
                     color: item.activate ?? false
                         ? const Color(0xFFFF9900)
                         : Colors.white,
-                    border: Border.all(color: Colors.grey.shade300),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black12,
@@ -117,7 +118,7 @@ Widget buildCategoryList(double width, HomeController controller) {
                       ),
                     ],
                   ),
-                  padding: const EdgeInsets.all(10),
+                  padding: EdgeInsets.all(width * 0.01),
                   child: ClipOval(
                     child: index == 0
                         ? SvgPicture.asset(
@@ -130,15 +131,13 @@ Widget buildCategoryList(double width, HomeController controller) {
                               BlendMode.srcIn,
                             ),
                           )
-                        : SvgPicture.asset(
-                            matchedPreference?['icon'] ??
+                        : CacheImage(
+                            image: matchedPreference?['icon'] ??
                                 AppSvgs.allCategoryIcon,
                             fit: BoxFit.cover,
-                            colorFilter: ColorFilter.mode(
-                              item.activate ?? false
-                                  ? Colors.white
-                                  : Colors.black,
-                              BlendMode.srcIn,
+                            errorWidget: SvgPicture.asset(
+                              AppSvgs.nature,
+                              fit: BoxFit.scaleDown,
                             ),
                           ),
                   ),
@@ -171,7 +170,7 @@ Widget buildPopularTourShimmer(
     {bool isHorizontalScroll = true}) {
   return isHorizontalScroll
       ? SizedBox(
-          height: width * 0.68, 
+          height: width * 0.68,
           child: ListView.builder(
             padding: EdgeInsets.symmetric(horizontal: width * 0.05),
             scrollDirection: Axis.horizontal,
@@ -182,12 +181,10 @@ Widget buildPopularTourShimmer(
                 highlightColor: Colors.grey[100]!,
                 child: Container(
                   width: width * 0.44,
-                  margin: EdgeInsets.only(
-                      right: width * 0.04), 
+                  margin: EdgeInsets.only(right: width * 0.04),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius:
-                        BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.05),
@@ -254,7 +251,9 @@ Widget buildPopularTourList(
                       duration: popularTours.totalDurationDays! < 2
                           ? '${popularTours.totalDurationDays!} Day'
                           : '${popularTours.totalDurationDays!} Days',
-                      price:  popularTours.discountedPrice!.toDouble() == 0.0 ? popularTours.price!.toDouble() : popularTours.discountedPrice!.toDouble(),
+                      price: popularTours.discountedPrice!.toDouble() == 0.0
+                          ? popularTours.price!.toDouble()
+                          : popularTours.discountedPrice!.toDouble(),
                       id: popularTours.id!,
                     ),
                   );
