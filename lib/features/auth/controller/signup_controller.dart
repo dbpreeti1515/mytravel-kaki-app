@@ -66,8 +66,6 @@ class SignupController extends GetxController {
           msg: signUpModel.message ?? "OTP sent to your email",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
         );
         // clearControllers();
       } else {

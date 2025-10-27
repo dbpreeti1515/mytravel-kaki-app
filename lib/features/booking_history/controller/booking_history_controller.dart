@@ -9,7 +9,6 @@ import 'package:my_travel_kaki_app/features/booking_history/models/booking_detai
 import 'package:my_travel_kaki_app/features/booking_history/models/cancel_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/completed_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/repository/booking_repo.dart';
-import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -49,6 +48,26 @@ class BookingHistoryController extends GetxController {
   // ------------------- Helpers --------------------
   bool isBookingCompleted(String bookingId) {
     return completedList.any((b) => b['id'] == bookingId);
+  }
+
+  bool isBookingCanceled(String bookingId) {
+    return canceledList.any((b) => b['id'] == bookingId);
+  }
+
+  void updateBookingFeedbackInList(
+      String orderId, double ratingValue, String review) {
+    // Go through all lists
+    for (var list in [bookedList, completedList, canceledList]) {
+      final index = list.indexWhere((b) => b['id'] == orderId);
+      if (index != -1) {
+        list[index]['userRatingValue'] = ratingValue;
+        list[index]['userReview'] = review;
+
+        // Trigger reactive update
+        list[index] = Map<String, dynamic>.from(list[index]);
+        break;
+      }
+    }
   }
 
   void toggleGuestCardExpansion(int index) {
@@ -95,6 +114,7 @@ class BookingHistoryController extends GetxController {
                 '${order.adults ?? 0} Adults${(order.children ?? 0) > 0 ? ' and ${order.children} Child' : ''}',
             'policy': order.freeCancellationMessage ?? '',
             'totalAmount': order.totalAmount.toString(),
+            'freeCancellation': order.freeCancellation,
           };
         }).toList();
 
@@ -220,12 +240,17 @@ class BookingHistoryController extends GetxController {
 
   // ------------------- API: Booking Detail --------------------
   Future<void> fetchBookingDetails(
-      BuildContext context, String orderId, String tourId) async {
+    BuildContext context,
+    String orderId,
+    String tourId,
+  ) async {
+    if (!context.mounted) return;
+    context.loaderOverlay.show();
+
     try {
-      context.loaderOverlay.show();
       final response = await bookingRepo.getOrderDetail(orderId);
       final bookingData = BookingDetailsModel.fromJson(response);
-      context.pushNamed(RouteConstants.bookingDetails);
+
       if (bookingData.status == true && bookingData.data != null) {
         bookingDetail.value = bookingData.data;
         selectedTourId.value = tourId;
@@ -239,7 +264,16 @@ class BookingHistoryController extends GetxController {
           existingRating = null;
           existingReview = null;
         }
+
+        // ✅ Hide overlay *before* navigation
+        if (context.mounted) context.loaderOverlay.hide();
+
+        // ✅ Now it's safe to navigate
+        if (context.mounted) {
+          context.pushNamed(RouteConstants.bookingDetails);
+        }
       } else {
+        if (context.mounted) context.loaderOverlay.hide();
         Fluttertoast.showToast(
           msg: bookingData.message ?? 'Something went wrong',
         );
@@ -247,7 +281,8 @@ class BookingHistoryController extends GetxController {
     } catch (e) {
       print("❌ Error fetching booking details: $e");
     } finally {
-      context.loaderOverlay.hide();
+      // ✅ Double safety — only hide if still mounted
+      if (context.mounted) context.loaderOverlay.hide();
     }
   }
 
@@ -264,17 +299,23 @@ class BookingHistoryController extends GetxController {
       context.loaderOverlay.show();
 
       final response = await bookingRepo.reviewAndRating(body);
-
       if (response['status'] == true) {
-        BookingScreenBottomsheet.submitReviewAndRating(context,
-            onTap: () async {
-          await fetchBookingDetails(context, orderId, tourId);
-          context.pop();
-        });
+        // Update the reactive list immediately
+        updateBookingFeedbackInList(
+            orderId, rating.value, feedbackController.text.trim());
 
+        // Clear inputs
         feedbackController.clear();
         rating.value = 0;
         isExpanded.value = false;
+
+        // Optionally refresh booking detail if needed
+        if (context.mounted) {
+          fetchBookingDetails(context, orderId, tourId);
+        }
+        if (context.mounted) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        }
       } else {
         Fluttertoast.showToast(
           msg: response['message'] ?? "Failed to submit review.",
@@ -308,7 +349,12 @@ class BookingHistoryController extends GetxController {
 
       if (response['status'] == true) {
         fetchActiveOrders(context);
-        context.pop();
+        Fluttertoast.showToast(
+          msg: response['message'] ?? "Booking cancelled successfully.",
+          gravity: ToastGravity.BOTTOM,
+          toastLength: Toast.LENGTH_SHORT,
+        );
+        context.goNamed(RouteConstants.bottomNavBar);
       } else {
         print("❌ Failed to cancel booking: ${response['message']}");
         Fluttertoast.showToast(
@@ -344,5 +390,13 @@ class BookingHistoryController extends GetxController {
 
   void changeTab(int index) {
     selectedTab.value = index;
+  }
+
+  // ------------------- Cleanup --------------------
+  @override
+  void onClose() {
+    feedbackController.dispose();
+    cancelOrderController.dispose();
+    super.onClose();
   }
 }

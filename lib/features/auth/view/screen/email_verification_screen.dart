@@ -161,7 +161,7 @@ class EmailVerificationScreen extends StatelessWidget {
                           onTap: () {
                             // Resend OTP logic here
                             signUpScreenController.signInUser(context,
-                                shouldNavigate: false);
+                                shouldNavigate: false, email: email);
                           },
                           child: AppTextInter(
                             text: ' Resend ',

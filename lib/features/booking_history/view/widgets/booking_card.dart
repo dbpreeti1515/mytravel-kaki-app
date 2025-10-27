@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
@@ -43,12 +44,16 @@ class BookingCard extends StatelessWidget {
                   height: w * .2,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      booking['imageUrl'] ??
+                    child: CacheImage(
+                      image: booking['imageUrl'] ??
                           'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
                       width: w * 0.25,
                       height: h * 0.11,
                       fit: BoxFit.cover,
+                      errorWidget: SvgPicture.asset(
+                        AppSvgs.logoIcon,
+                        fit: BoxFit.scaleDown,
+                      ),
                     ),
                   ),
                 ),
@@ -290,7 +295,7 @@ class BookingCard extends StatelessWidget {
                                       ),
                                     ),
                                     TextSpan(
-                                      text: " (USD)",
+                                      text: " (RM)",
                                       style: TextStyle(
                                         fontSize: w * 0.031,
                                         fontWeight: FontWeight.w400,

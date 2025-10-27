@@ -32,6 +32,9 @@ class TripController extends GetxController {
 
   RxString tripId = "".obs;
   RxString pdfUrl = "".obs;
+  
+  // Track current tour ID to detect changes
+  String? _currentTourId;
 
   // RxBool isPopularTourLoading = false.obs;
   // RxBool isDiscoverTourLoading = false.obs;
@@ -69,16 +72,45 @@ class TripController extends GetxController {
     pageController.jumpToPage(index);
     selectedIndex.value = index;
   }
+
+  // Method to reset all tour-related data
+  void resetTourData() {
+    selectedSlotId.value = "";
+    bookingCart.value = GetBookingcartData();
+    tourDetail.value = TourDetailModel();
+    currentPage.value = 0;
+    selectedIndex.value = 0;
+    isDetailFetched.value = false;
+    _currentTourId = null;
+  }
+
+  // Method to clear data when user navigates away
+  void clearTourData() {
+    resetTourData();
+    if (pageController.hasClients) {
+      pageController.jumpToPage(0);
+    }
+    if (imageViewController.hasClients) {
+      imageViewController.jumpToPage(0);
+    }
+  }
+
+  // Method to check if tour has changed and reset data accordingly
+  void checkAndResetForNewTour(String newTripId) {
+    if (_currentTourId != null && _currentTourId != newTripId) {
+      log("🔄 Tour changed from $_currentTourId to $newTripId - resetting data");
+      resetTourData();
+    }
+    _currentTourId = newTripId;
+  }
+
 // For get tour details
-  Future<void> getTourDetails(BuildContext context) async {
-    context.loaderOverlay.show();
+  Future<void> getTourDetails() async {
     try {
       isDetailFetched.value = true;
 
-      // ✅ Reset slotId only when tripId changes
-      if (tourDetail.value.id != tripId.value) {
-        selectedSlotId.value = "";
-      }
+      // ✅ Check if this is a new tour and reset data accordingly
+      checkAndResetForNewTour(tripId.value);
 
       AppUrls.setTourDetails(tripId.value);
 
@@ -87,8 +119,7 @@ class TripController extends GetxController {
       if (value['status']) {
         if (value['data'] != null) {
           tourDetail.value = TourDetailModel.fromJson(value['data']);
-          print('Type of data: ${value['data'].runtimeType}');
-          print('Value of data: ${value['data']}');
+          log("✅ Tour details loaded successfully for trip ID: ${tripId.value}");
         }
       } else {
         Fluttertoast.showToast(
@@ -103,7 +134,6 @@ class TripController extends GetxController {
       log("❌ Exception in getTourDetails: $e $stackTrace");
     } finally {
       isDetailFetched.value = false;
-      context.loaderOverlay.hide();
     }
   }
 
@@ -117,7 +147,6 @@ class TripController extends GetxController {
       AppUrls.setTourPdfId(ttripId);
 
       final value = await dashboardRepo.getTourPdf();
-      print("---------------------value: ${value['status']}");
 
       if (value['status']) {
         if (value['data'] != null) {
@@ -157,7 +186,6 @@ class TripController extends GetxController {
     try {
       context.loaderOverlay.show();
       if (selectedSlotId.isEmpty) {
-        // print("---------------------selectedSlotId: ${selectedSlotId}");
         Fluttertoast.showToast(
           msg: "Please select a slot",
           toastLength: Toast.LENGTH_SHORT,
@@ -174,23 +202,19 @@ class TripController extends GetxController {
       };
 
       final value = await dashboardRepo.addAndUpdateCart(body);
-      print("---------------------value: ${value['status']}");
 
       if (value['status']) {
         if (value['data'] != null) {
           bookingCart.value = GetBookingcartData.fromJson(value['data']);
 
           if (bookingCart.value.title != null) {
+            log("✅ Booking cart created successfully - navigating to contact info");
             context.push(AppRoutes.tripContactInfo, extra: bookingCart.value);
           }
-          // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-          // log("----------bookingCart.value  : ${bookingCart.value.toString() }  ${bookingCart.value.title }");
-          // log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
         } else {
-          // log("----------Popular Tours success, but data is null or not a List");
           Fluttertoast.showToast(
             msg: value['message'] ??
-                "Popular Tours success, but data is null or not a List",
+                "Booking failed - data is null",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
             backgroundColor: AppColors.redColor,
@@ -199,7 +223,7 @@ class TripController extends GetxController {
         }
       } else {
         Fluttertoast.showToast(
-          msg: value['message'] ?? "Failed to fetch pdf url",
+          msg: value['message'] ?? "Failed to add to cart",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: AppColors.redColor,
@@ -207,7 +231,6 @@ class TripController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      // ❌ Error
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
@@ -215,10 +238,23 @@ class TripController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      log("❌ Exception in getPopularTours: $e $stackTrace");
+      log("❌ Exception in addAndUpdateCart: $e $stackTrace");
     } finally {
-      print("--------------------------FINALLY RUNNN ");
       context.loaderOverlay.hide();
     }
   }
+
+  // Method to handle booking completion cleanup
+  void onBookingCompleted() {
+    log("🎉 Booking completed - clearing tour data");
+    clearTourData();
+  }
+
+  // Method to handle booking cancellation cleanup
+  void onBookingCancelled() {
+    log("❌ Booking cancelled - clearing tour data");
+    clearTourData();
+  }
+
+  
 }

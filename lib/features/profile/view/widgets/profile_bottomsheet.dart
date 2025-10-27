@@ -20,35 +20,37 @@ class ProfileBottomSheets {
             BorderRadius.vertical(top: Radius.circular(mq.width * .04)),
       ),
       builder: (_) {
-        return Padding(
-          padding: EdgeInsets.symmetric(
-              vertical: mq.width * .025, horizontal: mq.width * .035),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(height: mq.width * .035),
-              AppTextInter(
-                text: 'Update Profile Picture',
-                fontSize: AppSizer.fontSize18,
-                color: AppColors.fontBlack,
-                fontWeight: FontWeight.w500,
-              ),
-              SizedBox(height: mq.width * .05),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  buildOption(context,
-                      imageUrl: AppSvgs.camera,
-                      label: 'Camera',
-                      onTap: cameraTap),
-                  buildOption(context,
-                      imageUrl: AppSvgs.gallery,
-                      label: 'Gallery',
-                      onTap: galleryTap),
-                ],
-              ),
-              SizedBox(height: mq.width * .05),
-            ],
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+                vertical: mq.width * .025, horizontal: mq.width * .035),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: mq.width * .035),
+                AppTextInter(
+                  text: 'Update Profile Picture',
+                  fontSize: AppSizer.fontSize18,
+                  color: AppColors.fontBlack,
+                  fontWeight: FontWeight.w500,
+                ),
+                SizedBox(height: mq.width * .05),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    buildOption(context,
+                        imageUrl: AppSvgs.camera,
+                        label: 'Camera',
+                        onTap: cameraTap),
+                    buildOption(context,
+                        imageUrl: AppSvgs.gallery,
+                        label: 'Gallery',
+                        onTap: galleryTap),
+                  ],
+                ),
+                SizedBox(height: mq.width * .05),
+              ],
+            ),
           ),
         );
       },
@@ -100,64 +102,66 @@ class ProfileBottomSheets {
             BorderRadius.vertical(top: Radius.circular(mq.width * .04)),
       ),
       builder: (_) {
-        return Padding(
-          padding: EdgeInsets.symmetric(
-              vertical: mq.width * .025, horizontal: mq.width * .035),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(height: mq.width * .035),
-              AppTextInter(
-                text: title,
-                fontSize: AppSizer.fontSize20,
-                color: AppColors.fontBlack,
-                fontWeight: FontWeight.w500,
-              ),
-              SizedBox(height: mq.width * .05),
-              AppTextInter(
-                text: message,
-                fontSize: AppSizer.fontSize16,
-                color: AppColors.shelterBlack,
-                fontWeight: FontWeight.w500,
-              ),
-              SizedBox(height: mq.width * .02),
-              AppTextInter(
-                text: alertNote,
-                fontSize: AppSizer.fontSize15,
-                color: AppColors.shelterGrey,
-                fontWeight: FontWeight.w500,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: mq.width * .05),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: AppButton(
-                      text: 'Cancel',
-                      onTap: () {
-                        context.pop();
-                      },
-                      buttonColor: AppColors.white,
-                      borderColor: AppColors.shelterGrey,
-                      fontColor: AppColors.shelterGrey,
-                      borderRadiuss: mq.width * .035,
-                    ),
-                  ),
-                  SizedBox(width: mq.width * .02),
-                  Expanded(
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+                vertical: mq.width * .025, horizontal: mq.width * .035),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: mq.width * .035),
+                AppTextInter(
+                  text: title,
+                  fontSize: AppSizer.fontSize20,
+                  color: AppColors.fontBlack,
+                  fontWeight: FontWeight.w500,
+                ),
+                SizedBox(height: mq.width * .05),
+                AppTextInter(
+                  text: message,
+                  fontSize: AppSizer.fontSize16,
+                  color: AppColors.shelterBlack,
+                  fontWeight: FontWeight.w500,
+                ),
+                SizedBox(height: mq.width * .02),
+                AppTextInter(
+                  text: alertNote,
+                  fontSize: AppSizer.fontSize15,
+                  color: AppColors.shelterGrey,
+                  fontWeight: FontWeight.w500,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: mq.width * .05),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Expanded(
                       child: AppButton(
-                    text: 'Submit',
-                    onTap: submitTap,
-                    buttonColor: AppColors.cancledColor,
-                    fontColor: AppColors.white,
-                    borderRadiuss: mq.width * .035,
-                  )),
-                ],
-              ),
-              SizedBox(height: mq.width * .05),
-            ],
+                        text: 'Cancel',
+                        onTap: () {
+                          context.pop();
+                        },
+                        buttonColor: AppColors.white,
+                        borderColor: AppColors.shelterGrey,
+                        fontColor: AppColors.shelterGrey,
+                        borderRadiuss: mq.width * .035,
+                      ),
+                    ),
+                    SizedBox(width: mq.width * .02),
+                    Expanded(
+                        child: AppButton(
+                      text: 'Submit',
+                      onTap: submitTap,
+                      buttonColor: AppColors.cancledColor,
+                      fontColor: AppColors.white,
+                      borderRadiuss: mq.width * .035,
+                    )),
+                  ],
+                ),
+                SizedBox(height: mq.width * .05),
+              ],
+            ),
           ),
         );
       },

@@ -1,8 +1,13 @@
+import 'dart:io';
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/signin_screen_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/cms_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -16,6 +21,7 @@ import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class SignUpScreen extends StatelessWidget {
   final SignupController controller = Get.put(SignupController());
+  final CmsController cmsController = Get.put(CmsController());
 
   final formKey = GlobalKey<FormState>();
 
@@ -55,7 +61,7 @@ class SignUpScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(width * .035)),
+                    BorderRadius.vertical(top: Radius.circular(width * .04)),
                 boxShadow: [
                   BoxShadow(
                       color: Colors.black26,
@@ -71,14 +77,14 @@ class SignUpScreen extends StatelessWidget {
                     children: [
                       SizedBox(height: width * .02),
                       AppTextPoppins(
-                        text: 'Ready to explore the world?',
+                        text: 'Your Malaysia Experience Starts Here',
                         fontSize: AppSizer.fontSize16,
                         color: Colors.black,
                         fontWeight: FontWeight.w600,
                       ),
                       AppTextPoppins(
                         text:
-                            'Sign up to plan and book your next trip with ease!',
+                            'Join us to explore, experience and make lasting memories!',
                         fontSize: AppSizer.fontSize12,
                         color: Colors.black45,
                         fontWeight: FontWeight.w500,
@@ -111,7 +117,8 @@ class SignUpScreen extends StatelessWidget {
                           ),
                           GestureDetector(
                             onTap: () {
-                              context.pushNamed(RouteConstants.signInScreen);
+                              context.goNamed(RouteConstants.signInScreen);
+                              controller.emailController.clear();
                             },
                             child: AppTextInter(
                               text: ' Sign In ',
@@ -150,8 +157,61 @@ class SignUpScreen extends StatelessWidget {
                               socialController.userSignInWithGoogle(context);
                             }, AppSvgs.ic_google, "Sign up with Google", width),
                             SizedBox(height: height * 0.02),
-                            _buildSocialButton(() {}, AppSvgs.ic_apple,
-                                "Sign up with Apple", width),
+                            Platform.isAndroid
+                                ? SizedBox.shrink()
+                                : _buildSocialButton(() {}, AppSvgs.ic_apple,
+                                    "Sign up with Apple", width),
+                            SizedBox(height: height * 0.04),
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: width * 0.11),
+                              child: RichText(
+                                textAlign: TextAlign.center,
+                                text: TextSpan(
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 12,
+                                    color: Colors.grey,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  children: [
+                                    TextSpan(
+                                      text: "By signing up, you agree to our ",
+                                    ),
+                                    TextSpan(
+                                      text: "Terms & Conditions",
+                                      style: GoogleFonts.poppins(
+                                        color: AppColors.primary,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          // navigation to terms and conditions
+                                          cmsController
+                                              .termAndCondition(context);
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text: " and ",
+                                    ),
+                                    TextSpan(
+                                      text: "Privacy Policy",
+                                      style: GoogleFonts.poppins(
+                                        color: AppColors.primary,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          cmsController.privacyPolicy(context);
+                                          // navigation to privacy policy
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text: ".",
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),

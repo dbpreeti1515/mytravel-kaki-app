@@ -42,6 +42,7 @@ class ActiveOrderData {
   String? freeCancellationMessage;
   int? adults;
   int? children;
+  bool? freeCancellation;
 
   ActiveOrderData({
     this.sId,
@@ -58,6 +59,7 @@ class ActiveOrderData {
     this.freeCancellationMessage,
     this.adults,
     this.children,
+    this.freeCancellation,
   });
 
   ActiveOrderData.fromJson(Map<String, dynamic> json) {
@@ -71,10 +73,11 @@ class ActiveOrderData {
     numberOfUsersRated = (json['numberOfUsersRated'] as num?)?.toInt();
     averageRating = (json['averageRating'] as num?)?.toDouble();
     dateRange = json['dateRange'];
-    totalAmount = (json['totalAmount'] as num?)?.toInt(); // ✅ Mapping
+    totalAmount = (json['totalAmount'] as num?)?.toInt();
     freeCancellationMessage = json['freeCancellationMessage'];
     adults = (json['adults'] as num?)?.toInt();
     children = (json['children'] as num?)?.toInt();
+    freeCancellation = json['freeCancellation'];
   }
 
   Map<String, dynamic> toJson() {
@@ -93,6 +96,7 @@ class ActiveOrderData {
     data['freeCancellationMessage'] = freeCancellationMessage;
     data['adults'] = adults;
     data['children'] = children;
+    data['freeCancellation'] = freeCancellation;
     return data;
   }
 

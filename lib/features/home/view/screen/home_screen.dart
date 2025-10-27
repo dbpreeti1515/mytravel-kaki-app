@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
+import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_svgs.dart';
 import '../../../navigation/controller/bottom_nav_controller.dart';
@@ -15,6 +20,10 @@ class HomeScreen extends StatelessWidget {
 
   final HomeController controller = Get.put(HomeController());
   final ProfileController currentUser = Get.put(ProfileController());
+  final NotificationScreenController notificationScreenController =
+      Get.put(NotificationScreenController());
+  final PreferenceScreenController preferenceScreenController =
+      Get.put(PreferenceScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -37,43 +46,78 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: height * 0.025),
-
-                /// App Bar - Welcome & Notification
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const AppTextPoppins(
-                            text: 'Welcome',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: Colors.black,
+                Obx(() {
+                  final user = currentUser.userData.value;
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            context.pushNamed(RouteConstants.editProfile);
+                          },
+                          child: Container(
+                            height: width * 0.12,
+                            width: width * 0.12,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(width * 0.1),
+                              border: Border.all(
+                                  color: AppColors.primary,
+                                  width: width * 0.002),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(width * 0.1),
+                              child: CacheImage(
+                                image: user?.profilePhoto ?? '',
+                                width: width * 0.1,
+                                height: width * 0.1,
+                                fit: BoxFit.cover,
+                                errorWidget: Image.asset(
+                                  AppImages.dummyImage,
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                            ),
                           ),
-                          Obx(() {
-                            final user = currentUser.userData.value;
-                            return AppTextPoppins(
-                              text: user?.name ?? '',
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFFFF9900),
-                              maxLines: 1,
-                            );
-                          }),
-                        ],
-                      ),
-                      InkWell(
-                        onTap: () {
-                          context.pushNamed(RouteConstants.notification);
-                        },
-                        child: SvgPicture.asset(AppSvgs.notificationIcon),
-                      ),
-                    ],
-                  ),
-                ),
+                        ),
+                        SizedBox(width: width * 0.02),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const AppTextPoppins(
+                              text: 'Welcome',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.black,
+                            ),
+                            SizedBox(
+                              width: width * 0.6,
+                              child: AppTextPoppins(
+                                text: user?.name ?? '',
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFFFF9900),
+                                maxLines: 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              // context.pushNamed(RouteConstants.notification);
+                              notificationScreenController
+                                  .fetchNotifications(context);
+                            },
+                            child: SvgPicture.asset(AppSvgs.notificationIcon),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
 
                 SizedBox(height: height * 0.03),
 
@@ -123,7 +167,7 @@ class HomeScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppTextPoppins(
-                        text: "Popular Experiences",
+                        text: "Featured Experiences",
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -162,7 +206,7 @@ class HomeScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppTextPoppins(
-                        text: "Newly Discover",
+                        text: "New Experiences",
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),

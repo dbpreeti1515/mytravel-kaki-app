@@ -83,8 +83,8 @@ class ProfileController extends GetxController {
         await fetchUserProfile();
         Fluttertoast.showToast(
           msg: "Profile picture updated successfully",
-          backgroundColor: AppColors.greenColor,
-          textColor: AppColors.white,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
       } else {
         Fluttertoast.showToast(
@@ -97,7 +97,7 @@ class ProfileController extends GetxController {
       print(
           "---------------------------- Stack Trace: ${stackTrace.toString()}");
       Fluttertoast.showToast(
-        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        msg: 'Something went wrong , Try again later',
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );

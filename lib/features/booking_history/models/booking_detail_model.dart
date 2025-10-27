@@ -6,8 +6,8 @@ class BookingDetailsModel {
   BookingDetailsModel({this.status, this.message, this.data});
 
   BookingDetailsModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    message = json['message'];
+    status = json['status'] as bool?;
+    message = json['message'] as String?;
     data =
         json['data'] != null ? BookingDetailsData.fromJson(json['data']) : null;
   }
@@ -36,6 +36,8 @@ class BookingDetailsData {
   int? adults;
   int? children;
   UserReview? userReview;
+  String? refundStatus;
+  bool? freeCancellation;
 
   BookingDetailsData({
     this.id,
@@ -50,23 +52,28 @@ class BookingDetailsData {
     this.adults,
     this.children,
     this.userReview,
+    this.refundStatus,
+    this.freeCancellation,
   });
 
   BookingDetailsData.fromJson(Map<String, dynamic> json) {
-    id = json['_id'];
+    id = json['_id'] as String?;
     images = (json['images'] as List?)?.map((e) => e.toString()).toList();
-    title = json['title'];
-    hostedBy = json['hostedBy'];
-    cancelledOn = json['cancelledOn'];
-    bookedOn = json['bookedOn'];
-    dateRange = json['dateRange'];
-    orderId = json['orderId'];
+    title = json['title'] as String?;
+    hostedBy = json['hostedBy'] as String?;
+    cancelledOn = json['cancelledOn'] as String?;
+    bookedOn = json['bookedOn'] as String?;
+    dateRange = json['dateRange'] as String?;
+    orderId = json['orderId'] as String?;
     guests = (json['guests'] as List?)?.map((e) => Guest.fromJson(e)).toList();
-    adults = json['adults'];
-    children = json['children'];
-    userReview = json['userReview'] != null
-        ? UserReview.fromJson(json['userReview'])
-        : null;
+    adults = (json['adults'] as num?)?.toInt();
+    children = (json['children'] as num?)?.toInt();
+    userReview =
+        (json['userReview'] != null && (json['userReview'] as Map).isNotEmpty)
+            ? UserReview.fromJson(json['userReview'])
+            : null;
+    refundStatus = json['refundStatus'] as String?;
+    freeCancellation = json['freeCancellation'] as bool?;
   }
 
   Map<String, dynamic> toJson() {
@@ -83,6 +90,8 @@ class BookingDetailsData {
     dataMap['adults'] = adults;
     dataMap['children'] = children;
     dataMap['userReview'] = userReview?.toJson();
+    dataMap['refundStatus'] = refundStatus;
+    dataMap['freeCancellation'] = freeCancellation;
     return dataMap;
   }
 }
@@ -95,9 +104,9 @@ class Guest {
   Guest({this.name, this.passportNumber, this.age});
 
   Guest.fromJson(Map<String, dynamic> json) {
-    name = json['guestName'];
-    passportNumber = json['passportNumber'];
-    age = json['age'];
+    name = json['guestName'] as String?;
+    passportNumber = json['passportNumber'] as String?;
+    age = (json['age'] as num?)?.toInt();
   }
 
   Map<String, dynamic> toJson() {
@@ -116,8 +125,8 @@ class UserReview {
   UserReview({this.review, this.rating});
 
   UserReview.fromJson(Map<String, dynamic> json) {
-    review = json['review'];
-    rating = json['rating'];
+    review = json['review'] as String?;
+    rating = (json['rating'] as num?)?.toInt();
   }
 
   Map<String, dynamic> toJson() {

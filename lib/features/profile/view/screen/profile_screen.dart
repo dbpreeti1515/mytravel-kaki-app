@@ -1,10 +1,9 @@
-import 'dart:io';
-
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:my_travel_kaki_app/features/notification/controllers/notification_screen_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/cms_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
@@ -22,6 +21,7 @@ class ProfileScreen extends StatelessWidget {
   final ProfileController profileController = Get.put(ProfileController());
   final NotificationScreenController notificationScreenController =
       Get.put(NotificationScreenController());
+  final CmsController cmsController = Get.put(CmsController());
 
   // final PreferenceScreenController preferenceScreenController =
   //     Get.put(PreferenceScreenController());
@@ -58,17 +58,23 @@ class ProfileScreen extends StatelessWidget {
             context.pushNamed(RouteConstants.helpSupport);
           }),
       ProfileItemModel(
+          icon: AppSvgs.refundPolicy,
+          label: "Refund Policy",
+          onTap: () {
+            controller.refundPolicy(context);
+          }),
+      ProfileItemModel(
           icon: AppSvgs.bookIcon,
           label: "Terms and Conditions",
           onTap: () {
-            controller.termAndCondition(context);
+            cmsController.termAndCondition(context);
             // context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,
           label: "Privacy Policy",
           onTap: () {
-            controller.privacyPolicy(context);
+            cmsController.privacyPolicy(context);
           }),
       ProfileItemModel(
           icon: AppSvgs.logout_icon,
@@ -118,6 +124,7 @@ class ProfileScreen extends StatelessWidget {
                 },
               ),
             ),
+            SizedBox(height: height * 0.02),
           ],
         ),
       ),
@@ -144,6 +151,7 @@ class MenuTile extends StatelessWidget {
         child: ListTile(
           leading: SvgPicture.asset(
             item.icon,
+            height: width * 0.06,
           ),
           title: AppTextPoppins(
             text: item.label,
@@ -191,6 +199,7 @@ class ProfileHeader extends StatelessWidget {
         SizedBox(height: height * 0.02),
         Obx(() {
           final user = controller.userData.value;
+
           return Stack(
             children: [
               Container(
@@ -207,27 +216,20 @@ class ProfileHeader extends StatelessWidget {
                   radius: 50,
                   backgroundColor: Colors.white,
                   child: ClipOval(
-                    child: controller.pickedImage != null
-                        ? Image.file(
-                            File(controller.profileImagePath.value),
+                    child: (user?.profilePhoto != null &&
+                            user!.profilePhoto!.isNotEmpty)
+                        ? CacheImage(
+                            image: user.profilePhoto.toString(),
                             width: 90,
                             height: 90,
                             fit: BoxFit.cover,
                           )
-                        : (user?.profilePhoto != null &&
-                                user!.profilePhoto!.isNotEmpty
-                            ? CacheImage(
-                                image: user.profilePhoto.toString(),
-                                width: 90,
-                                height: 90,
-                                fit: BoxFit.cover,
-                              )
-                            : Image.asset(
-                                AppImages.dummyImage,
-                                width: 90,
-                                height: 90,
-                                fit: BoxFit.cover,
-                              )),
+                        : Image.asset(
+                            AppImages.dummyImage,
+                            width: 90,
+                            height: 90,
+                            fit: BoxFit.cover,
+                          ),
                   ),
                 ),
               ),
@@ -239,15 +241,11 @@ class ProfileHeader extends StatelessWidget {
                     context,
                     cameraTap: () {
                       context.pop();
-                      ProfileController.instance
-                          .pickImages(context, ImageSource.camera);
+                      controller.pickImages(context, ImageSource.camera);
                     },
                     galleryTap: () {
                       context.pop();
-                      ProfileController.instance.pickImages(
-                        context,
-                        ImageSource.gallery,
-                      );
+                      controller.pickImages(context, ImageSource.gallery);
                     },
                   ),
                   child: Container(
@@ -261,8 +259,10 @@ class ProfileHeader extends StatelessWidget {
                       AppSvgs.editIcon,
                       width: width * 0.06,
                       height: height * 0.03,
-                      colorFilter:
-                          ColorFilter.mode(AppColors.black, BlendMode.srcIn),
+                      colorFilter: ColorFilter.mode(
+                        AppColors.black,
+                        BlendMode.srcIn,
+                      ),
                       placeholderBuilder: (context) => const Icon(
                         Icons.edit_outlined,
                         size: 16,
@@ -278,9 +278,8 @@ class ProfileHeader extends StatelessWidget {
         SizedBox(height: height * 0.01),
         Obx(() {
           final user = controller.userData.value;
-          if (user == null) {
-            return const CircularProgressIndicator();
-          }
+          if (user == null) return const CircularProgressIndicator();
+
           return Column(
             children: [
               AppTextInter(
@@ -294,7 +293,7 @@ class ProfileHeader extends StatelessWidget {
                 color: AppColors.black,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w400,
-              )
+              ),
             ],
           );
         }),

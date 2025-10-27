@@ -57,6 +57,8 @@ class SignInOtpController extends GetxController {
         await prefs.setUserId(userData.sId!); //  Store User ID
 
         if (userData.isFormComplete == true) {
+          // for navigation false
+          await prefs.setIsFirstTimeFalse();
           await prefs.setIsLoggedIn(true);
           context.goNamed(RouteConstants.bottomNavBar);
         } else {

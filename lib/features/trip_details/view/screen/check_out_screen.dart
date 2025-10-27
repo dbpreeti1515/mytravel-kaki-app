@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +16,7 @@ import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 
 class CheckOutScreen extends StatefulWidget {
+  final String tripId = "";
   const CheckOutScreen({super.key});
 
   @override
@@ -28,8 +31,16 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // controller.getTourDetails(widget.tripId);
+      // Reset coupon data when entering checkout screen
+      controller.resetCouponData();
     });
+  }
+
+  @override
+  void dispose() {
+    controller.promoCodeController.clear();
+    controller.resetCouponData();
+    super.dispose();
   }
 
   @override
@@ -37,25 +48,41 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: AppTextPoppins(
-          text: "Contact Info",
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: AppColors.black,
+    return PopScope(onPopInvokedWithResult: (didPop, result) {
+      if (didPop) {
+        controller.removePromoCode(context,
+            controller.tripController.bookingCart.value.sId.toString());
+        controller.promoCodeController.clear();
+        controller.tripController.bookingCart.value.sId = "";
+      }
+    }, child: Obx(() {
+      final cart = controller.tripController.bookingCart.value;
+      log("***************** ${cart.sId}");
+      return Scaffold(
+        appBar: AppBar(
+          title: AppTextPoppins(
+            text: "Contact Info",
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: AppColors.black,
+          ),
+          centerTitle: true,
+          leading: GestureDetector(
+              onTap: () {
+                // Clear all checkout data when going back
+                controller.promoCodeController.clear();
+                controller.resetCouponData();
+                if (controller.tripController.bookingCart.value.sId != null) {
+                  controller.removePromoCode(context, cart.sId.toString());
+                }
+                context.pop();
+              },
+              child: const Icon(Icons.arrow_back)),
+          backgroundColor: AppColors.white,
+          elevation: 0,
         ),
-        centerTitle: true,
-        leading: GestureDetector(
-            onTap: () => context.pop(), child: const Icon(Icons.arrow_back)),
-        backgroundColor: AppColors.white,
-        elevation: 0,
-      ),
-      body: SafeArea(
-        child: Obx(() {
-          final cart = controller.promoBookingCart.value ??
-              controller.tripController.bookingCart.value;
-          return Padding(
+        body: SafeArea(
+          child: Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.04),
             child: SingleChildScrollView(
               child: Column(
@@ -90,6 +117,8 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                     textAlign: TextAlign.start,
                   ),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Expanded(
                         child: CustomTextField(
@@ -99,13 +128,14 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                       SizedBox(width: width * 0.01),
                       SizedBox(
                         width: width * 0.25,
-                        height: height * 0.06,
+                        height: height * 0.053,
                         child: AppButton(
                           text: 'Apply',
                           onTap: () {
-                            controller.applyPromoCode(context);
+                            controller.applyPromoCode(
+                                context, cart.sId.toString());
                           },
-                          borderRadiuss: width * 0.02,
+                          borderRadiuss: width * 0.025,
                           buttonColor: AppColors.primary,
                           fontColor: AppColors.white,
                         ),
@@ -115,22 +145,23 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                 ],
               ),
             ),
-          );
-        }),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.only(
-              bottom: height * 0.02, left: width * 0.04, right: width * 0.04),
-          child: CustomeButton(
-            text: "Confirm And Pay",
-            onPressed: () {
-              controller.checkOutCart(context);
-            },
           ),
         ),
-      ),
-    );
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.only(
+                bottom: height * 0.02, left: width * 0.04, right: width * 0.04),
+            child: CustomeButton(
+              text: "Confirm And Pay",
+              onPressed: () {
+                controller.promoCodeController.clear();
+                controller.checkOutCart(context, cart.sId.toString());
+              },
+            ),
+          ),
+        ),
+      );
+    }));
   }
 }
 

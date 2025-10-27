@@ -29,7 +29,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       body: Stack(
         children: [
           // Background Image
@@ -38,21 +38,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
             fit: BoxFit.cover,
             height: double.infinity,
             width: double.infinity,
-          ),
-
-          /// back icon
-          // Positioned(
-          //   top: height * 0.08,
-          //   left: width * 0.07,
-          //   child: GestureDetector(
-          //     onTap: () => context.pop(),
-          //     child: SvgPicture.asset(
-          //       AppSvgs.back_icon,
-          //       colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
-          //     ),
-          //   ),
-          // ),
-
+          ),   
           /// header text
           Positioned(
             top: height * 0.17,
@@ -64,7 +50,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
               color: Colors.white,
             ),
           ),
-
+    
           /// bottom white container
           Positioned(
             bottom: 0,
@@ -93,7 +79,6 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 10),
                       AppTextPoppins(
                         text: 'Basic Information',
                         fontSize: AppSizer.fontSize16,
@@ -103,12 +88,12 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                       SizedBox(height: height * 0.01),
                       AppTextPoppins(
                         text:
-                            'Share your essential information so we can customize your travel recommendations!',
+                            'Share your essential information for us to curate your travel experience.',
                         fontSize: AppSizer.fontSize12,
                         color: Colors.black54,
                       ),
                       const SizedBox(height: 30),
-
+    
                       /// Name Field
                       CustomTextField(
                         hintText: 'Enter your name',
@@ -118,7 +103,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         borderColor: AppColors.grey,
                       ),
                       SizedBox(height: AppRes.height * 0.03),
-
+    
                       /// Age Field
                       CustomTextField(
                         hintText: 'Enter your age',
@@ -129,7 +114,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         borderColor: AppColors.grey,
                       ),
                       SizedBox(height: AppRes.height * 0.03),
-
+    
                       /// Gender Dropdown
                       CustomExpandedDropdown(
                         validator: Validator.nullValidator,
@@ -140,9 +125,9 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         listOfItems: controller.genders,
                         hintText: 'Gender',
                       ),
-
-                      SizedBox(height: AppRes.height * 0.15),
-
+    
+                      SizedBox(height: AppRes.width * 0.15),
+    
                       /// Next Button
                       CustomeButton(
                         text: 'Next',
@@ -150,8 +135,8 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         onPressed: () {
                           print(controller.nameController.text);
                           print(controller.ageController.text);
-                          print(
-                              controller.genderController.valueSelected.value);
+                          print(controller
+                              .genderController.valueSelected.value);
                           if (!_formKey.currentState!.validate()) {
                             return;
                           }

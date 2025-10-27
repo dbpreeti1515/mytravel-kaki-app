@@ -75,13 +75,12 @@ class DashboardRepo {
     }
   }
 
-  Future<MapSD> checkOutCart(String? cartId, MapSD body) async {
+  Future<MapSD> checkOutCart(String? cartId) async {
     try {
       return await services.sendHttpRequest0(
-        url: Uri.parse("${AppUrls.addAndUpdateCart}$cartId"),
+        url: Uri.parse("${AppUrls.checkOutCart}$cartId"),
         method: HttpMethod.post,
-        body: body,
-        useToken: true, // ✅ You're manually passing the token
+        useToken: true,
       );
     } catch (e) {
       rethrow;
@@ -130,6 +129,18 @@ class DashboardRepo {
         url: Uri.parse("${AppUrls.applyPromoCode}$id"),
         method: HttpMethod.post,
         body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> removePromoCode({required String id}) async {
+    try {
+      return await services.sendHttpRequest(
+        url: Uri.parse("${AppUrls.removePromoCode}$id"),
+        method: HttpMethod.delete,
+        showToastOnError: false, // Don't show toast when no coupon is applied
       );
     } catch (e) {
       rethrow;

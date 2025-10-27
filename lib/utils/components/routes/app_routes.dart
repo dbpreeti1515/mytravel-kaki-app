@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/home/view/screen/show_search_tour.dart';
 import 'package:my_travel_kaki_app/features/popular_experience/view/screen/popular_experience.dart';
+import 'package:my_travel_kaki_app/features/profile/view/screen/refund_policy_screen.dart';
 
 import 'package:my_travel_kaki_app/features/static/splash/view/splash_screen.dart';
 import 'package:my_travel_kaki_app/features/static/onboarding/view/screen/on_boarding_screen.dart';
@@ -13,6 +14,7 @@ import 'package:my_travel_kaki_app/features/auth/view/screen/signin_screen.dart'
 import 'package:my_travel_kaki_app/features/auth/view/screen/signup_screen.dart';
 import 'package:my_travel_kaki_app/features/auth/view/screen/preference_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/check_out_screen.dart';
+import 'package:my_travel_kaki_app/features/trip_details/view/screen/payment_webview.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/pdf_view_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_details_screen.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/screen/trip_contact_info.dart';
@@ -185,12 +187,17 @@ class AppRouter {
           _buildTransitionPage(context, state, PrivacyPolicyScreen()),
     ),
     GoRoute(
+      name: RouteConstants.refundPolicy,
+      path: AppRoutes.refundPolicy,
+      pageBuilder: (context, state) =>
+          _buildTransitionPage(context, state, RefundPolicyScreen()),
+    ),
+    GoRoute(
       name: RouteConstants.showSearchTour,
       path: AppRoutes.showSearchTour,
       pageBuilder: (context, state) =>
           _buildTransitionPage(context, state, ShowSearchTour()),
     ),
-
     ///rohit
     GoRoute(
       name: RouteConstants.popular_experience,
@@ -212,5 +219,18 @@ class AppRouter {
           return _buildTransitionPage(
               context, state, PdfViewScreen(tripId: tripId));
         }),
+    GoRoute(
+      name: RouteConstants.paymentWebView,
+      path: AppRoutes.paymentWebView,
+      pageBuilder: (context, state) {
+        String checkoutUrl = state.extra as String? ?? '';
+        return _buildTransitionPage(
+            context,
+            state,
+            PaymentWebView(
+              checkoutUrl: checkoutUrl,
+            ));
+      },
+    ),
   ]);
 }

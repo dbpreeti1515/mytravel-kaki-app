@@ -7,7 +7,7 @@ import '../../home/view/screen/home_screen.dart';
 import '../../profile/view/screen/profile_screen.dart';
 
 class NavigationMenuController extends GetxController {
-  static NavigationMenuController get instance => Get.find();
+  // static NavigationMenuController get instance => Get.find();
 
   final int? preferredIndex;
   NavigationMenuController({this.preferredIndex});
@@ -22,12 +22,12 @@ class NavigationMenuController extends GetxController {
       unselectedIcon: AppSvgs.homeUnselected,
     ),
     BottomBarItemModel(
-      title: "New",
+      title: "Discover",
       selectedIcon: AppSvgs.discoverSelected,
       unselectedIcon: AppSvgs.discoverUnselected,
     ),
     BottomBarItemModel(
-      title: "Schedule",
+      title: "Bookings",
       selectedIcon: AppSvgs.calendarSelected,
       unselectedIcon: AppSvgs.calendarUnselected,
     ),

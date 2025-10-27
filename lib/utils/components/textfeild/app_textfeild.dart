@@ -132,6 +132,10 @@ class AppTextField extends StatelessWidget {
                 horizontal: isBorder ?? false ? width * 0.04 : width * 0.01,
                 vertical: height * 0.014,
               ),
+              errorStyle: TextStyle(
+                color: AppColors.redColor,
+                fontSize: AppSizer.fontSize13,
+              ),
               counterStyle: const TextStyle(height: double.minPositive),
               counterText: "",
               alignLabelWithHint: true,

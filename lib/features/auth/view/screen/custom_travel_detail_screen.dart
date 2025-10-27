@@ -32,7 +32,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       body: Stack(
         children: [
           Image.asset(
@@ -91,7 +91,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                     children: [
                       const SizedBox(height: 10),
                       AppTextPoppins(
-                        text: 'Customize Your Travel Details',
+                        text: 'Enter Your Travel Information',
                         fontSize: AppSizer.fontSize16,
                         color: Colors.black,
                         fontWeight: FontWeight.w600,
@@ -137,7 +137,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                       }),
                       SizedBox(height: AppRes.height * 0.04),
                       CustomTextField(
-                        validator: Validator.nullValidator,
+                        validator: Validator.validateAddress,
                         hintText: 'Enter your full address',
                         label: 'Address',
                         controller: controller.addressController,

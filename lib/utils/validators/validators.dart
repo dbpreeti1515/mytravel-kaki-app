@@ -43,8 +43,8 @@ class Validator {
     }
 
     // Must be exactly 10 characters
-    if (value.length != 10) {
-      return 'IC number must be exactly 10 characters';
+    if (value.length != 12) {
+      return 'IC number must be exactly 12 digits';
     }
 
     // Must be alphanumeric only
@@ -64,8 +64,8 @@ class Validator {
 
     final cleanedValue = value.trim();
 
-    if (cleanedValue.length < 6) {
-      return 'Passport number must be at least 6 characters';
+    if (cleanedValue.length < 6 || cleanedValue.length > 9) {
+      return 'Passport number must be 6–9 characters.';
     }
 
     final regex = RegExp(r'^[A-Za-z0-9]+$');
@@ -117,6 +117,19 @@ class Validator {
     else if (!RegExp(r'^[A-Za-z,.\-]+(?: [A-Za-z,.\-]+)*$')
         .hasMatch(value.trim())) {
       return "Please enter valid name";
+    } else {
+      return null;
+    }
+  }
+
+// VALIDATE ADDRESS
+  static String? validateAddress(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return "Please enter address";
+    }
+    // ✅ Allow letters, numbers, spaces, commas, periods, hyphens, and # (for apartment/unit numbers)
+    else if (!RegExp(r'^[A-Za-z0-9\s,.\-#/]+$').hasMatch(value.trim())) {
+      return "Please enter a valid address";
     } else {
       return null;
     }

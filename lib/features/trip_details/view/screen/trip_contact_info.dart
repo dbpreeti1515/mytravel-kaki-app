@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_contact_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/contatc_info_card.dart';
@@ -27,7 +30,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // controller.getTourDetails(widget.tripId);
+      log(widget.tripId);
     });
   }
 
@@ -35,7 +38,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final cart = controller.tripController.bookingCart.value;
     final user = profileController.userData.value;
     controller.isGuestUpdated.value = false;
 
@@ -50,7 +52,8 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
         centerTitle: true,
         leading: GestureDetector(
             onTap: () {
-              Navigator.pop(context);
+              context.pop();
+              controller.guests.clear();
             },
             child: Icon(Icons.arrow_back)),
         backgroundColor: AppColors.white,
@@ -58,6 +61,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
       ),
       body: SafeArea(
         child: Obx(() {
+          final cart = controller.tripController.bookingCart.value;
           controller.isLoading.value;
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.04),
@@ -131,28 +135,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                                 value: user?.nationality == 'Malaysia'
                                     ? user?.icNumber ?? ''
                                     : user?.passportNumber ?? ''),
-
-                            // buildInputField(
-                            //     context,
-                            //     "Name",
-                            //     isReadOnly: true,
-                            //     TextEditingController(text: user?.name ?? "")),
-                            // SizedBox(height: height * 0.015),
-                            // buildInputField(
-                            //   context,
-                            //   "Email",
-                            //   isReadOnly: true,
-                            //   TextEditingController(text: user?.email ?? ""),
-                            // ),
-                            // SizedBox(height: height * 0.015),
-                            // buildInputField(
-                            //     context,
-                            //     "Passport Number",
-                            //     isReadOnly: true,
-                            //     TextEditingController(
-                            //         text: user?.passportNumber ?? ""),
-                            //     keyboardType: TextInputType.number),
-                            // SizedBox(height: height * 0.015),
                           ],
                         ),
                       ),
@@ -178,11 +160,11 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                             borderRadius: BorderRadius.circular(width * .025)),
                         child: AppTextPoppins(
                           text:
-                              "Note : Children aged 11 years or below are eligible for a 40% discount (only 60% of the fee is payable).",
+                              "Adults must provide a valid IC or passport number for insurance purposes. For children aged 11 years or below, please enter “NONE” if they do not have an IC or passport. Children aged 11 years or below are eligible for a 40% discount.",
                           fontSize: AppSizer.fontSize12,
                           color: AppColors.black,
                           textAlign: TextAlign.start,
-                          maxLines: 3,
+                          maxLines: 7,
                         ),
                       ),
                       SizedBox(
@@ -218,6 +200,9 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                         textColour: Colors.black87,
                         borderColor: AppColors.primary,
                       ),
+                      SizedBox(
+                        height: height * 0.01,
+                      ),
                     ],
                   ),
                 ],
@@ -233,7 +218,9 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
           child: CustomeButton(
             text: "Next",
             onPressed: () {
-              controller.addGuestAndUpdateCart(context);
+              controller.addGuestAndUpdateCart(
+                context,
+              );
               for (var guest in controller.guests) {
                 print(
                     'Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');

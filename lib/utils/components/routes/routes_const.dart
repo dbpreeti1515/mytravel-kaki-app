@@ -10,6 +10,7 @@ class RouteConstants {
   static const signInScreen = 'signInScreen';
   static const signUpScreen = 'signUpScreen';
   static const preferenceScreen = 'preferenceScreen';
+  static const refundPolicy = 'refundPolicy';
 
   static const bottomNavBar = 'bottomNavBar';
 
@@ -41,6 +42,8 @@ class RouteConstants {
   static const popular_experience = 'popular_experience';
   static const pdf_view_screen = 'pdf_view_screen';
   static const checkOutScreen = 'check_out_screen';
+  static const paymentWebView = 'payment_webview';
+
 }
 
 class AppRoutes {
@@ -55,6 +58,7 @@ class AppRoutes {
   static const signInScreen = '/signin_screen';
   static const signUpScreen = '/signup_screen';
   static const preferenceScreen = '/preference_screen';
+  static const refundPolicy = '/refund_policy';
 
   static const bottomNavBar = '/bottom_nav_bar';
 
@@ -86,4 +90,5 @@ class AppRoutes {
   static const popular_experience = '/popular_experience';
   static const pdf_view_screen = '/pdf_view_screen';
   static const checkOutScreen = '/check_out_screen';
+  static const paymentWebView = '/payment_webview';
 }

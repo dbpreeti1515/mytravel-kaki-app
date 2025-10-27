@@ -35,14 +35,14 @@ class SignInScreenController extends GetxController {
   //---------------------------------------Api Call-----------------------------------------
 
   Future<void> signInUser(BuildContext context,
-      {bool shouldNavigate = true}) async {
+      {bool shouldNavigate = true, required String email}) async {
     context.loaderOverlay.show();
 
     final String token = await FirebaseMessaging.instance.getToken() ?? '';
 
     log("-------------------------Device Token: $token  \n  email ${emailController.text}");
     final body = {
-      "email": emailController.text.trim(),
+      "email": email,
       "deviceToken": token,
     };
 
@@ -69,8 +69,6 @@ class SignInScreenController extends GetxController {
           msg: signInModel.message ?? "OTP sent to your email",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
         );
       }
     } catch (e) {
@@ -95,6 +93,8 @@ class SignInScreenController extends GetxController {
 
     try {
       context.loaderOverlay.show();
+      await FirebaseAuth.instance.signOut();
+      await GoogleSignIn().signOut();
 
       // Step 1: Google Sign In
       final googleUser = await GoogleSignIn().signIn();
@@ -141,6 +141,7 @@ class SignInScreenController extends GetxController {
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
         // await prefs.setIsLoggedIn(true);
+        await prefs.setIsFirstTimeFalse();
         print('-----------------------------------------${userData.sId}');
         print(userData.token);
 
@@ -148,8 +149,6 @@ class SignInScreenController extends GetxController {
           msg: socialLoginModel.message ?? "Login successful",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.green,
-          textColor: AppColors.white,
         );
 
         // Navigate to bottom nav screen

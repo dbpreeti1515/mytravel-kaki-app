@@ -4,12 +4,9 @@ class AppSvgs {
   static const String appLogo = 'assets/svgs/app_logo.svg';
   static const String logoIcon = 'assets/svgs/logo_icon.svg';
   static const String verifiedOtp = 'assets/svgs/verified_otp.svg';
-  // static const String editIcon = 'assets/svgs/edit_icon.svg';
+  static const String congratulation = 'assets/svgs/congratulation.svg';
 
-  //rohit auth - onboarding work
-  static const onboarding1 = 'assets/svgs/onboarding1.svg';
-  static const onboarding2 = 'assets/svgs/onboarding2.svg';
-  static const onboarding3 = 'assets/svgs/onboarding3.svg';
+  // static const String editIcon = 'assets/svgs/edit_icon.svg';
 
   static const camera = 'assets/svgs/camera.svg';
   static const gallery = 'assets/svgs/gallery.svg';
@@ -59,7 +56,7 @@ class AppSvgs {
   static const String natureIcon = 'assets/svgs/nature_icon.svg';
   static const String sightseeingIcon = 'assets/svgs/sightseeing_icon.svg';
   static const String religiousIcon = 'assets/svgs/religious_icon.svg';
-
+  static const String refundPolicy = 'assets/svgs/refund_policy.svg';
   static const String rateIconUnfill = 'assets/svgs/rating_star.svg';
 
   //---ashu---booking history----
