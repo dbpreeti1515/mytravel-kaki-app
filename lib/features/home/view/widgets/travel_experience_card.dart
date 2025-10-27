@@ -136,13 +136,15 @@ class TravelExperienceCard extends StatelessWidget {
                   SizedBox(height: mq.size.height * 0.008),
 
                   // Location + Duration
-                  AppTextInter(
-                    text: "$location • $duration",
-                    fontSize: mq.size.width * 0.03,
-                    color: Colors.grey.shade700,
-                    maxLines: 1,
-                  ),
-
+                  if (location.isNotEmpty || duration.isNotEmpty) ...[
+                    AppTextInter(
+                      text:
+                          "$location ${duration.isNotEmpty ? "• $duration" : ""}",
+                      fontSize: mq.size.width * 0.03,
+                      color: Colors.grey.shade700,
+                      maxLines: 1,
+                    ),
+                  ],
                   if (pickup != null) ...[
                     SizedBox(height: mq.size.height * 0.004),
                     AppTextPoppins(

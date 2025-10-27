@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
@@ -132,8 +133,16 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                         child: AppButton(
                           text: 'Apply',
                           onTap: () {
-                            controller.applyPromoCode(
-                                context, cart.sId.toString());
+                            if (controller
+                                .promoCodeController.text.isNotEmpty) {
+                              controller.applyPromoCode(
+                                  context, cart.sId.toString());
+                            } else {
+                              Fluttertoast.showToast(
+                                msg: "Please enter a promo code",
+                                toastLength: Toast.LENGTH_SHORT,
+                              );
+                            }
                           },
                           borderRadiuss: width * 0.025,
                           buttonColor: AppColors.primary,

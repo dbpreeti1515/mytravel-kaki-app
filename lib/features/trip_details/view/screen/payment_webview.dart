@@ -20,6 +20,7 @@ class PaymentWebView extends StatefulWidget {
 
 class _PaymentWebViewState extends State<PaymentWebView> {
   late final WebViewController _controller;
+  bool _isLoading = true; // 👈 Add loading state
 
   @override
   void initState() {
@@ -30,6 +31,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (url) {
+            setState(() => _isLoading = true);
             debugPrint("🌍 Navigating to: $url");
 
             if (url.endsWith("/success/")) {
@@ -40,29 +42,31 @@ class _PaymentWebViewState extends State<PaymentWebView> {
               _handlePaymentResult("cancel");
             }
           },
+          onPageFinished: (url) {
+            setState(() => _isLoading = false);
+          },
         ),
       )
       ..loadRequest(Uri.parse(widget.checkoutUrl));
   }
 
   void _handlePaymentResult(String status) {
-    // Check if widget is still mounted before proceeding
     if (!mounted) return;
 
     if (status == "success") {
-      // For success, show dialog first, then navigate when user taps button
-      MessegeDialog.congratulationsDialogue(context,
-          imageIcon: AppSvgs.congratulation,
-          title: "Congratulations!",
-          buttonText: "Return to Home",
-          message:
-              "Your booking has been confirmed successfully. Please check the Schedule section and your email for confirmation.",
-          onTap: () {
-        // Navigator.of(context).pop(); // Close dialog
-        if (mounted) {
-          context.goNamed(RouteConstants.bottomNavBar);
-        }
-      });
+      MessegeDialog.congratulationsDialogue(
+        context,
+        imageIcon: AppSvgs.congratulation,
+        title: "Congratulations!",
+        buttonText: "Return to Home",
+        message:
+            "Your booking has been confirmed successfully. Please check the Schedule section and your email for confirmation.",
+        onTap: () {
+          if (mounted) {
+            context.goNamed(RouteConstants.bottomNavBar);
+          }
+        },
+      );
     } else if (status == "fail") {
       if (mounted) {
         Navigator.pop(context, status);
@@ -80,7 +84,15 @@ class _PaymentWebViewState extends State<PaymentWebView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Complete Payment")),
-      body: WebViewWidget(controller: _controller),
+      body: Stack(
+        children: [
+          WebViewWidget(controller: _controller),
+          if (_isLoading)
+            const Center(
+              child: CircularProgressIndicator(),
+            ),
+        ],
+      ),
     );
   }
 }

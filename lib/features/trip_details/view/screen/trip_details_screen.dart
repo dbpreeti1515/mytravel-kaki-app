@@ -329,23 +329,13 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                   ),
 
                   Obx(() => !tripController.isDetailFetched.value
-                      ? Container(
-                          constraints: BoxConstraints(
-                            minHeight: height * 0.5,
-                            maxHeight: height * 1.5,
-                          ),
-                          child: PageView(
-                            physics: NeverScrollableScrollPhysics(),
-                            controller: tripController.pageController,
-                            onPageChanged: (index) {
-                              tripController.selectedIndex.value = index;
-                            },
-                            children: [
-                              AboutTabView(),
-                              ItineraryTabView(),
-                              ReviewsTabView(),
-                            ],
-                          ),
+                      ? IndexedStack(
+                          index: tripController.selectedIndex.value,
+                          children: [
+                            AboutTabView(),
+                            ItineraryTabView(),
+                            ReviewsTabView(),
+                          ],
                         )
                       : Shimmer.fromColors(
                           baseColor: Colors.grey[300]!,
