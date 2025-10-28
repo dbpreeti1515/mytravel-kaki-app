@@ -6,6 +6,7 @@ import 'package:my_travel_kaki_app/features/home/controller/filter_controller.da
 import 'package:my_travel_kaki_app/features/home/controller/search_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/home/view/widgets/available_experience_card.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -475,11 +476,16 @@ Widget _placeCard(String? imageUrl, String? name, double height, double width,
       child: Stack(
         children: [
           imageUrl != null && imageUrl.isNotEmpty
-              ? Image.network(
-                  imageUrl,
+              ? CacheImage(
+                  image: imageUrl,
+                  isNetworkImage: true,
                   height: height * 0.106,
                   width: double.infinity,
                   fit: BoxFit.cover,
+                  errorWidget: Image.asset(
+                    AppImages.topPickError,
+                    fit: BoxFit.cover,
+                  ),
                 )
               : Container(
                   height: height * 0.106,
