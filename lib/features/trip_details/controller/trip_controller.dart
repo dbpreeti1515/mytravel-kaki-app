@@ -25,7 +25,6 @@ class TripController extends GetxController {
   final PageController imageViewController = PageController();
   RxInt currentPage = 0.obs;
   RxInt selectedIndex = 0.obs;
-  late PageController pageController;
 
   RxBool isDetailFetched = false.obs;
   RxString selectedSlotId = "".obs;
@@ -44,14 +43,12 @@ class TripController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    pageController = PageController(initialPage: selectedIndex.value);
     // getTourDetails();
     // getTourPdf();
   }
 
   @override
   void onClose() {
-    pageController.dispose();
     imageViewController.dispose();
     super.dispose();
   }
@@ -69,7 +66,6 @@ class TripController extends GetxController {
   }
 
   void onTabTapped(int index) {
-    pageController.jumpToPage(index);
     selectedIndex.value = index;
   }
 
@@ -87,9 +83,6 @@ class TripController extends GetxController {
   // Method to clear data when user navigates away
   void clearTourData() {
     resetTourData();
-    if (pageController.hasClients) {
-      pageController.jumpToPage(0);
-    }
     if (imageViewController.hasClients) {
       imageViewController.jumpToPage(0);
     }

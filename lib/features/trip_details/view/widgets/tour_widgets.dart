@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
-import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/text/app_text.dart';
@@ -131,13 +130,13 @@ Widget buildCategoryList(double width, HomeController controller) {
                               BlendMode.srcIn,
                             ),
                           )
-                        : CacheImage(
-                            image: matchedPreference?['icon'] ??
-                                AppSvgs.allCategoryIcon,
+                        : Image.network(
+                            matchedPreference?['icon'] ?? "",
                             fit: BoxFit.cover,
-                            errorWidget: SvgPicture.asset(
+                            errorBuilder: (context, error, stackTrace) =>
+                                SvgPicture.asset(
                               AppSvgs.nature,
-                              fit: BoxFit.scaleDown,
+                              fit: BoxFit.cover,
                             ),
                           ),
                   ),

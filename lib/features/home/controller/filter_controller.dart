@@ -4,41 +4,10 @@ import 'package:my_travel_kaki_app/data/datasources/remote/network_api_service.d
 import 'package:my_travel_kaki_app/features/home/controller/search_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/home/repo/dashboard_repo.dart';
 import 'package:my_travel_kaki_app/features/home/models/filter_tour_model.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-import 'package:my_travel_kaki_app/utils/enums/app_enums.dart';
 
 class FilterTripController extends GetxController {
   final DashboardRepo repo = DashboardRepo();
   RxList<FilterTourModelDetails> filteredTours = <FilterTourModelDetails>[].obs;
-
-  // List Of Preference data
-  List<Map<String, String>> preferences = [
-    {
-      "title": PreferenceEnum.nature.name,
-      "id": "6870e30d21132b4d152a9f31",
-      "icon": AppSvgs.nature
-    },
-    {
-      "title": PreferenceEnum.adventure.name,
-      "id": "6870e48521132b4d152a9f34",
-      "icon": AppSvgs.adventure
-    },
-    {
-      "title": PreferenceEnum.culture.name,
-      "id": "6889c163761ac2ba362ae6c2",
-      "icon": AppSvgs.culture
-    },
-    {
-      "title": PreferenceEnum.luxury.name,
-      "id": "6889c248761ac2ba362ae6c4",
-      "icon": AppSvgs.luxury
-    },
-    {
-      "title": PreferenceEnum.religious.name,
-      "id": "6889c22c761ac2ba362ae6c3",
-      "icon": AppSvgs.religious
-    }
-  ];
 
   // List Of Prices Pref
   final pricesPref = [
@@ -129,7 +98,7 @@ class FilterTripController extends GetxController {
 
       // Add selected preferences
       if (selectedPreferences.isNotEmpty) {
-        queryParams['preferences'] = selectedPreferences.join(',');
+        queryParams['category'] = selectedPreferences.join(',');
       }
 
       // Add selected rating filter
@@ -138,8 +107,20 @@ class FilterTripController extends GetxController {
       }
 
       // Add sorting option
+      // Add sorting option
       if (selectedPricesPref.isNotEmpty) {
-        queryParams['sort'] = selectedPricesPref.first;
+        final selected = selectedPricesPref.first;
+        String sortKey = '';
+
+        if (selected.contains('Low to High')) {
+          sortKey = 'priceLowToHigh';
+        } else if (selected.contains('High to Low')) {
+          sortKey = 'priceHighToLow';
+        } else if (selected.contains('Most')) {
+          sortKey = 'newEntries';
+        }
+
+        queryParams['sortBy'] = sortKey;
       }
 
       // Call repo
@@ -166,27 +147,28 @@ class FilterTripController extends GetxController {
     email.value = value;
   }
 
-  // List to store selected preferences
-  // RxList<String> selectedPreferences = <String>[].obs;
-  final RxList<String> selectedPreferences = <String>[].obs;
+  RxList<String> selectedPreferences = <String>[].obs;
   RxList<String> selectedPricesPref = <String>[].obs;
   RxList<String> selectedRatePref = <String>[].obs;
 
   // Toggle selection of preferences
-  void togglePreference(String preference) {
-    if (selectedPreferences.contains(preference)) {
-      selectedPreferences.remove(preference);
+  void togglePreference(String categoryId) {
+    if (selectedPreferences.contains(categoryId)) {
+      selectedPreferences.remove(categoryId);
     } else {
-      selectedPreferences.add(preference);
+      selectedPreferences.add(categoryId);
     }
   }
 
   // Toggle selection of preferences
-  void togglepricesPref(String preference) {
-    if (selectedPricesPref.contains(preference)) {
-      selectedPricesPref.remove(preference);
+  void togglepricesPref(String title) {
+    if (selectedPricesPref.contains(title)) {
+      // Deselect if tapped again
+      selectedPricesPref.remove(title);
     } else {
-      selectedPricesPref.add(preference);
+      // Clear others so only one remains selected
+      selectedPricesPref.clear();
+      selectedPricesPref.add(title);
     }
   }
 

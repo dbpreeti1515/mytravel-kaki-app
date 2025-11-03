@@ -91,7 +91,7 @@ class AppUrls {
 
 //-----------ashu----------------------
   static Uri getBookingCart = setUrls("/user/cart");
-  static Uri filterallToure = setUrls("/user/tour");
+  static Uri filterallTour = setUrls("/user/tour");
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");

@@ -28,7 +28,13 @@ class ShowSearchTour extends StatelessWidget {
       ),
       body: Padding(
         padding: EdgeInsets.all(mq.width * .05),
-        child: ListView.builder(
+        child: GridView.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: mq.width * 0.04,
+            mainAxisSpacing: mq.width * 0.02,
+            childAspectRatio: 0.58,
+          ),
           shrinkWrap: true,
           itemCount: filterController.filteredTours.length,
           itemBuilder: (context, index) {
@@ -41,7 +47,9 @@ class ShowSearchTour extends StatelessWidget {
               title: tour.title ?? "",
               location: tour.city ?? "",
               duration: "",
-              price: tour.price?.toDouble() ?? 0,
+              price: tour.discountedPrice!.toDouble() == 0.0
+                  ? tour.price!.toDouble()
+                  : tour.discountedPrice!.toDouble(),
               id: tour.sId,
             );
           },

@@ -22,25 +22,28 @@ class AvailableExperienceCard extends StatelessWidget {
   final double? height;
   final double? imgHeight;
   final String? id;
-  const AvailableExperienceCard(
-      {super.key,
-      required this.imagePath,
-      required this.category,
-      required this.rating,
-      required this.reviews,
-      required this.title,
-      required this.location,
-      required this.duration,
-      this.pickup,
-      required this.price,
-      this.width,
-      this.height,
-      this.imgHeight,
-      this.id});
+
+  const AvailableExperienceCard({
+    super.key,
+    required this.imagePath,
+    required this.category,
+    required this.rating,
+    required this.reviews,
+    required this.title,
+    required this.location,
+    required this.duration,
+    this.pickup,
+    required this.price,
+    this.width,
+    this.height,
+    this.imgHeight,
+    this.id,
+  });
 
   @override
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
+
     return InkWell(
       onTap: () {
         context.pushNamed(RouteConstants.tripDetailScreen, extra: id ?? "");
@@ -56,7 +59,7 @@ class AvailableExperienceCard extends StatelessWidget {
             BoxShadow(
               color: AppColors.black.withAlpha((0.05 * 255).round()),
               blurRadius: 12,
-              offset: Offset(0, 1),
+              offset: const Offset(0, 1),
             ),
           ],
         ),
@@ -78,75 +81,81 @@ class AvailableExperienceCard extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(
-              width: mq.width * .028,
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    AppTextPoppins(
-                      text: category,
-                      fontSize: AppSizer.fontSize14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.shelterGrey,
-                    ),
-                    SizedBox(
-                      width: mq.width * .25,
-                    ),
-                    Row(
-                      children: [
-                        SvgPicture.asset(AppSvgs.rateIcon, height: 16),
-                        const SizedBox(width: 4),
-                        AppTextPoppins(
-                          text: "$rating ",
+            SizedBox(width: mq.width * .028),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Top Row (category + rating)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextPoppins(
+                          text: category,
                           fontSize: AppSizer.fontSize14,
                           fontWeight: FontWeight.w600,
                           color: AppColors.shelterGrey,
                         ),
-                        AppTextPoppins(
-                          text: "($reviews)",
-                          fontSize: AppSizer.fontSize11,
-                          color: AppColors.grey,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                AppTextInter(
-                  text: title,
-                  fontSize: AppSizer.fontSize16,
-                  color: AppColors.shelterBlack,
-                  fontWeight: FontWeight.w500,
-                ),
-                Row(
-                  children: [
-                    AppTextInter(
-                      text: "From ",
-                      fontSize: AppSizer.fontSize14,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.grey.shade700,
-                    ),
-                    AppTextInter(
-                      text: "RM ${price.toStringAsFixed(0)} ",
-                      fontSize: AppSizer.fontSize16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.ornageColor,
-                    ),
-                    AppTextInter(
-                      text: "per person",
-                      fontSize: AppSizer.fontSize14,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.grey.shade700,
-                    ),
-                  ],
-                ),
-              ],
-            )
+                      ),
+                      const SizedBox(width: 4),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SvgPicture.asset(AppSvgs.rateIcon, height: 16),
+                          const SizedBox(width: 4),
+                          AppTextPoppins(
+                            text: "$rating ",
+                            fontSize: AppSizer.fontSize14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.shelterGrey,
+                          ),
+                          AppTextPoppins(
+                            text: "($reviews)",
+                            fontSize: AppSizer.fontSize11,
+                            color: AppColors.grey,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  // Title
+                  AppTextInter(
+                    text: title,
+                    fontSize: AppSizer.fontSize16,
+                    color: AppColors.shelterBlack,
+                    fontWeight: FontWeight.w500,
+                    maxLines: 2,
+                  ),
+
+                  // Price Row
+                  Row(
+                    children: [
+                      AppTextInter(
+                        text: "From ",
+                        fontSize: AppSizer.fontSize14,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.grey.shade700,
+                      ),
+                      AppTextInter(
+                        text: "RM ${price.toStringAsFixed(0)} ",
+                        fontSize: AppSizer.fontSize16,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ornageColor,
+                      ),
+                      AppTextInter(
+                        text: "per person",
+                        fontSize: AppSizer.fontSize14,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.grey.shade700,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

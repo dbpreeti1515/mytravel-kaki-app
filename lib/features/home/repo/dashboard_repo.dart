@@ -113,7 +113,7 @@ class DashboardRepo {
   Future<MapSD> allFilterToure(Map<String, String> queryParams) async {
     try {
       return await services.sendHttpRequest0(
-          url: AppUrls.filterallToure,
+          url: AppUrls.filterallTour,
           method: HttpMethod.get,
           queryParams: queryParams,
           useToken: true);

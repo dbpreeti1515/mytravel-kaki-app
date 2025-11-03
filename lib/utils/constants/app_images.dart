@@ -19,6 +19,7 @@ class AppImages {
 
   //-----dummy booking history
   static const dummyBookingHistory = 'assets/images/dummy_booking_history.png';
+  static const topPickError = 'assets/images/top_pick_error.jpg';
 
 // -- Profile Screen
   static const dummyProfile = '$baseUrl/dummy_profile_image.jpg';

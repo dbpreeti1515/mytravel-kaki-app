@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/auth/controller/preference_screen_controller.dart';
 import 'package:my_travel_kaki_app/features/home/controller/search_screen_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/appbar/app_appbar.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
@@ -15,6 +17,8 @@ class FilterTripScreen extends StatelessWidget {
   FilterTripScreen({super.key});
 
   final FilterTripController controller = Get.put(FilterTripController());
+  final PreferenceScreenController preferenceScreenController =
+      Get.put(PreferenceScreenController());
   final SearchScreenController searchScreenController =
       Get.put(SearchScreenController());
 
@@ -24,29 +28,14 @@ class FilterTripScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            AppTextPoppins(
-              text: "Filter Trip",
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: AppColors.black,
-            ),
-          ],
-        ),
-        leading: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12),
-          child: IconButton(
-            onPressed: () => Navigator.pop(context),
-            icon: Icon(
-              Icons.arrow_back,
-              color: AppColors.black,
-            ),
-          ),
-        ),
-      ),
+      appBar: PreferredSize(
+          preferredSize: Size(width, height * 0.065),
+          child: AppAppBar(
+            title: 'Filter Trip',
+            onBack: () {
+              context.pop();
+            },
+          )),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: width * 0.05),
         child: Column(
@@ -62,8 +51,8 @@ class FilterTripScreen extends StatelessWidget {
             SizedBox(height: height * 0.01),
             // Wrap to display the preferences
             Wrap(
-              spacing: 10, // Horizontal spacing between items
-              runSpacing: 10, // Vertical spacing between rows
+              spacing: 10,
+              runSpacing: 10,
               children: controller.pricesPref.map((preference) {
                 return Obx(() {
                   bool isSelected = controller.selectedPricesPref
@@ -116,7 +105,7 @@ class FilterTripScreen extends StatelessWidget {
               controller.rangeValues,
               controller.minController,
               controller.maxController,
-              unit: "\$",
+              unit: "RM",
               minRange: 0,
               maxRange: 8500,
             ),
@@ -126,7 +115,6 @@ class FilterTripScreen extends StatelessWidget {
               color: Colors.grey.shade300,
             ),
             SizedBox(height: height * 0.02),
-            // Experience Theme Section
             AppTextPoppins(
               text: "Experience Theme",
               fontSize: AppSizer.fontSize16,
@@ -134,17 +122,27 @@ class FilterTripScreen extends StatelessWidget {
               color: AppColors.black,
             ),
             SizedBox(height: height * 0.01),
-            // Wrap to display the preferences
             Wrap(
-              spacing: 10, // Horizontal spacing between items
-              runSpacing: 10, // Vertical spacing between rows
-              children: controller.preferences.map((preference) {
+              spacing: 10,
+              runSpacing: 10,
+              children:
+                  preferenceScreenController.preferences.map((preference) {
                 return Obx(() {
-                  bool isSelected = controller.selectedPreferences
-                      .contains(preference['title']);
+                  // Ensure IDs and titles are accessed correctly
+                  final String categoryId =
+                      preference['_id'] ?? preference['id'] ?? '';
+                  final String categoryTitle = preference['title'] ?? '';
+                  final String? iconPath = preference['icon'];
+                  final bool isSelected =
+                      controller.selectedPreferences.contains(categoryId);
+
                   return GestureDetector(
                     onTap: () {
-                      controller.togglePreference(preference['title']!);
+                      if (categoryId.isNotEmpty) {
+                        controller.togglePreference(categoryId);
+                      } else {
+                        print("⚠️ Missing category ID for: $categoryTitle");
+                      }
                     },
                     child: Container(
                       padding: EdgeInsets.all(width * 0.02),
@@ -163,13 +161,10 @@ class FilterTripScreen extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          SvgPicture.asset(
-                            preference['icon']!,
-                            height: height * 0.03,
-                          ),
+                          _buildPreferenceIcon(iconPath, height, isSelected),
                           SizedBox(width: width * 0.015),
                           AppTextInter(
-                            text: preference['title']!,
+                            text: categoryTitle,
                             color: Colors.black,
                             fontSize: AppSizer.fontSize12,
                             fontWeight: FontWeight.w500,
@@ -358,5 +353,57 @@ class FilterTripScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildPreferenceIcon(
+      String? iconPath, double height, bool isSelected) {
+    if (iconPath == null || iconPath.isEmpty) {
+      return SvgPicture.asset(
+        AppSvgs.nature,
+        height: height * 0.03,
+        fit: BoxFit.scaleDown,
+      );
+    }
+
+    if (iconPath.endsWith('.svg')) {
+      return SvgPicture.asset(
+        iconPath,
+        height: height * 0.03,
+        colorFilter: ColorFilter.mode(
+          isSelected ? AppColors.primary : Colors.black,
+          BlendMode.srcIn,
+        ),
+      );
+    } else if (iconPath.startsWith('http') || iconPath.startsWith('https')) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: Image.network(
+          iconPath,
+          height: height * 0.03,
+          width: height * 0.03,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => SvgPicture.asset(
+            AppSvgs.nature,
+            height: height * 0.03,
+            fit: BoxFit.scaleDown,
+          ),
+        ),
+      );
+    } else {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: Image.asset(
+          iconPath,
+          height: height * 0.03,
+          width: height * 0.03,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => SvgPicture.asset(
+            AppSvgs.nature,
+            height: height * 0.03,
+            fit: BoxFit.scaleDown,
+          ),
+        ),
+      );
+    }
   }
 }
