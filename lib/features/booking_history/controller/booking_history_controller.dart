@@ -243,6 +243,7 @@ class BookingHistoryController extends GetxController {
     BuildContext context,
     String orderId,
     String tourId,
+    String? policy,
   ) async {
     if (!context.mounted) return;
     context.loaderOverlay.show();
@@ -252,7 +253,12 @@ class BookingHistoryController extends GetxController {
       final bookingData = BookingDetailsModel.fromJson(response);
 
       if (bookingData.status == true && bookingData.data != null) {
+        // ✅ Store booking details
         bookingDetail.value = bookingData.data;
+
+        // ✅ Add the policy from the list item
+        bookingDetail.value?.policy = policy;
+
         selectedTourId.value = tourId;
         selectedId.value = orderId;
 
@@ -265,10 +271,8 @@ class BookingHistoryController extends GetxController {
           existingReview = null;
         }
 
-        // ✅ Hide overlay *before* navigation
         if (context.mounted) context.loaderOverlay.hide();
 
-        // ✅ Now it's safe to navigate
         if (context.mounted) {
           context.pushNamed(RouteConstants.bookingDetails);
         }
@@ -281,7 +285,6 @@ class BookingHistoryController extends GetxController {
     } catch (e) {
       print("❌ Error fetching booking details: $e");
     } finally {
-      // ✅ Double safety — only hide if still mounted
       if (context.mounted) context.loaderOverlay.hide();
     }
   }
@@ -311,7 +314,7 @@ class BookingHistoryController extends GetxController {
 
         // Optionally refresh booking detail if needed
         if (context.mounted) {
-          fetchBookingDetails(context, orderId, tourId);
+          fetchBookingDetails(context, orderId, tourId, '');
         }
         if (context.mounted) {
           context.goNamed(RouteConstants.bottomNavBar);

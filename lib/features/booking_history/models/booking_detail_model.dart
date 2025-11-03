@@ -39,6 +39,9 @@ class BookingDetailsData {
   String? refundStatus;
   bool? freeCancellation;
 
+  // ✅ Add this field
+  String? policy;
+
   BookingDetailsData({
     this.id,
     this.images,
@@ -54,6 +57,7 @@ class BookingDetailsData {
     this.userReview,
     this.refundStatus,
     this.freeCancellation,
+    this.policy,
   });
 
   BookingDetailsData.fromJson(Map<String, dynamic> json) {
@@ -74,6 +78,9 @@ class BookingDetailsData {
             : null;
     refundStatus = json['refundStatus'] as String?;
     freeCancellation = json['freeCancellation'] as bool?;
+
+    // ✅ Optional: If API doesn’t send it, we can set later manually
+    policy = json['policy'] as String?;
   }
 
   Map<String, dynamic> toJson() {
@@ -92,6 +99,10 @@ class BookingDetailsData {
     dataMap['userReview'] = userReview?.toJson();
     dataMap['refundStatus'] = refundStatus;
     dataMap['freeCancellation'] = freeCancellation;
+
+    // ✅ Add this too
+    dataMap['policy'] = policy;
+
     return dataMap;
   }
 }
