@@ -25,6 +25,7 @@ class TripContactInfoScreen extends StatefulWidget {
 class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
   final TripContactController controller = Get.put(TripContactController());
   final profileController = Get.find<ProfileController>();
+  final formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -102,7 +103,6 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                         color: AppColors.black,
                         textAlign: TextAlign.start,
                       ),
-
                       SizedBox(
                         height: height * 0.01,
                       ),
@@ -170,28 +170,30 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                       SizedBox(
                         height: height * 0.01,
                       ),
-                      Obx(() {
-                        return SingleChildScrollView(
-                          padding: EdgeInsets.all(width * 0.015),
-                          child: Column(
-                            children: [
-                              for (int i = 0; i < controller.guests.length; i++)
-                                GuestForm(
-                                  index: i,
-                                  guest: controller.guests[i],
-                                  onRemove: () => controller.removeGuest(i),
-                                  onUpdate: (name, password, age) {
-                                    controller.updateGuest(
-                                        i, name, password, age!);
-                                  },
-                                ),
-                            ],
-                          ),
-                        );
-                      }),
-                      // SizedBox(
-                      //   height: height * 0.01,
-                      // ),
+                      Form(
+                        key: formKey,
+                        child: Obx(() {
+                          return SingleChildScrollView(
+                            padding: EdgeInsets.all(width * 0.015),
+                            child: Column(
+                              children: [
+                                for (int i = 0;
+                                    i < controller.guests.length;
+                                    i++)
+                                  GuestForm(
+                                    index: i,
+                                    guest: controller.guests[i],
+                                    onRemove: () => controller.removeGuest(i),
+                                    onUpdate: (name, passport, age) {
+                                      controller.updateGuest(
+                                          i, name, passport, age!);
+                                    },
+                                  ),
+                              ],
+                            ),
+                          );
+                        }),
+                      ),
                       CustomeButton(
                         text: "Add Guest",
                         onPressed: controller.addGuest,
@@ -218,16 +220,17 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
           child: CustomeButton(
             text: "Next",
             onPressed: () {
-              controller.addGuestAndUpdateCart(
-                context,
-              );
+              final isValid = formKey.currentState?.validate() ?? false;
+
+              if (!isValid) {
+                return;
+              }
+              controller.addGuestAndUpdateCart(context);
+
               for (var guest in controller.guests) {
                 print(
                     'Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');
               }
-              // if (!controller.isGuestUpdated.value) {
-
-              // }
             },
           ),
         ),
