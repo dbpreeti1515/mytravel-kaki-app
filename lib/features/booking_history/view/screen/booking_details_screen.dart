@@ -282,7 +282,7 @@ class BookingDetailsScreen extends StatelessWidget {
                                   width: w * 0.001, color: AppColors.grey),
                               borderRadius: BorderRadius.circular(w * .025)),
                           child: AppTextPoppins(
-                            text: 'Free cancellation period has passed',
+                            text: booking.policy ?? "",
                             fontSize: w * 0.035,
                             color: AppColors.redColor,
                           ),
