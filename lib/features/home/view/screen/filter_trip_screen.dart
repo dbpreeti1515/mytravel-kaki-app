@@ -249,107 +249,125 @@ class FilterTripScreen extends StatelessWidget {
             }),
 
             SizedBox(height: height * 0.02),
-            Divider(
-              thickness: 1,
-              color: Colors.grey.shade300,
-            ),
-            SizedBox(height: height * 0.02),
+            // Divider(
+            //   thickness: 1,
+            //   color: Colors.grey.shade300,
+            // ),
+            // SizedBox(height: height * 0.02),
 
             //locations
 
-            AppTextPoppins(
-              text: "Rating",
-              fontSize: AppSizer.fontSize16,
-              fontWeight: FontWeight.w600,
-              color: AppColors.black,
-            ),
-            SizedBox(height: height * 0.01),
+            // AppTextPoppins(
+            //   text: "Rating",
+            //   fontSize: AppSizer.fontSize16,
+            //   fontWeight: FontWeight.w600,
+            //   color: AppColors.black,
+            // ),
+            // SizedBox(height: height * 0.01),
 
-            Wrap(
-              spacing: 10, // Horizontal spacing between items
-              runSpacing: 10, // Vertical spacing between rows
-              children: controller.ratePref.map((preference) {
-                return Obx(() {
-                  bool isSelected =
-                      controller.selectedRatePref.contains(preference['title']);
-                  return GestureDetector(
-                    onTap: () {
-                      controller.toggleRatePref(preference['title']!);
-                    },
-                    child: Container(
-                      padding: EdgeInsets.all(width * 0.02),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.containerFill
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(15),
-                        border: Border.all(
-                          color: isSelected
-                              ? AppColors.primary
-                              : AppColors.containerLightGreyBorder,
-                          width: 1,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SvgPicture.asset(
-                            isSelected
-                                ? AppSvgs.rateIconUnfill
-                                : AppSvgs.rateIconUnfill,
-                            height: height * 0.03,
-                          ),
-                          SizedBox(width: width * 0.015),
-                          AppTextInter(
-                            text: preference['title']!,
-                            color: Colors.black,
-                            fontSize: AppSizer.fontSize12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                });
-              }).toList(),
-            ),
+            // Wrap(
+            //   spacing: 10, // Horizontal spacing between items
+            //   runSpacing: 10, // Vertical spacing between rows
+            //   children: controller.ratePref.map((preference) {
+            //     return Obx(() {
+            //       bool isSelected =
+            //           controller.selectedRatePref.contains(preference['title']);
+            //       return GestureDetector(
+            //         onTap: () {
+            //           controller.toggleRatePref(preference['title']!);
+            //         },
+            //         child: Container(
+            //           padding: EdgeInsets.all(width * 0.02),
+            //           decoration: BoxDecoration(
+            //             color: isSelected
+            //                 ? AppColors.containerFill
+            //                 : Colors.transparent,
+            //             borderRadius: BorderRadius.circular(15),
+            //             border: Border.all(
+            //               color: isSelected
+            //                   ? AppColors.primary
+            //                   : AppColors.containerLightGreyBorder,
+            //               width: 1,
+            //             ),
+            //           ),
+            //           child: Row(
+            //             mainAxisSize: MainAxisSize.min,
+            //             children: [
+            //               SvgPicture.asset(
+            //                 isSelected
+            //                     ? AppSvgs.rateIconUnfill
+            //                     : AppSvgs.rateIconUnfill,
+            //                 height: height * 0.03,
+            //               ),
+            //               SizedBox(width: width * 0.015),
+            //               AppTextInter(
+            //                 text: preference['title']!,
+            //                 color: Colors.black,
+            //                 fontSize: AppSizer.fontSize12,
+            //                 fontWeight: FontWeight.w500,
+            //               ),
+            //             ],
+            //           ),
+            //         ),
+            //       );
+            //     });
+            //   }).toList(),
+            // ),
 
             SizedBox(height: height * 0.02),
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-            horizontal: width * 0.04, vertical: height * 0.02),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            InkWell(
-              onTap: () => controller.clearFilters(),
-              child: AppTextPoppins(
-                  text: 'Clear All',
-                  fontSize: AppSizer.fontSize14,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w500),
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.shelterBlack.withAlpha((.2 * 255).round()),
+                blurRadius: 10,
+                offset: const Offset(0, 1),
+              ),
+            ],
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(width * 0.05),
+              topRight: Radius.circular(width * 0.05),
             ),
-            CustomeButton(
-              text: "Tours Found",
-              onPressed: () {
-                context.pop();
-                controller.getFilteredTours({});
-              },
-              textSize: AppSizer.fontSize14,
-              borderColor: AppColors.primary,
-              textColour: AppColors.white,
-              colour: AppColors.primary,
-              buttonHeight: height * 0.01,
-              buttonWidth: width * 0.05,
-              horizontalPadding: width * 0.04,
-              verticalPadding: height * 0.01,
-              borderRadius: 15,
-              borderWidth: 1,
-            )
-          ],
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: width * 0.04, vertical: height * 0.01),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                InkWell(
+                  onTap: () => controller.clearFilters(),
+                  child: AppTextPoppins(
+                      text: 'Clear All',
+                      fontSize: AppSizer.fontSize14,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500),
+                ),
+                CustomeButton(
+                  text: "Tours Found",
+                  onPressed: () {
+                    context.pop();
+                    controller.getFilteredTours({});
+                  },
+                  textSize: AppSizer.fontSize14,
+                  borderColor: AppColors.primary,
+                  textColour: AppColors.white,
+                  colour: AppColors.primary,
+                  buttonHeight: height * 0.01,
+                  buttonWidth: width * 0.05,
+                  horizontalPadding: width * 0.04,
+                  verticalPadding: height * 0.01,
+                  borderRadius: 15,
+                  borderWidth: 1,
+                )
+              ],
+            ),
+          ),
         ),
       ),
     );

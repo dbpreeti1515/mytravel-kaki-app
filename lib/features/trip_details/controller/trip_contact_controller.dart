@@ -97,20 +97,15 @@ class TripContactController extends GetxController {
             msg: "All fields are empty",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.redColor,
-            textColor: AppColors.white,
           );
           return;
         }
 
-        // ✅ Case 2: Individual validations
         if (isNameEmpty) {
           Fluttertoast.showToast(
             msg: "Name should not be empty",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.redColor,
-            textColor: AppColors.white,
           );
           return;
         }
@@ -120,8 +115,6 @@ class TripContactController extends GetxController {
             msg: "Passport number should not be empty",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.redColor,
-            textColor: AppColors.white,
           );
           return;
         }
@@ -131,8 +124,6 @@ class TripContactController extends GetxController {
             msg: "Age should not be empty or 0",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.redColor,
-            textColor: AppColors.white,
           );
           return;
         }

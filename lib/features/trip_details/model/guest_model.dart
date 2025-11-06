@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
-import 'package:my_travel_kaki_app/features/booking_history/view/screen/booking_details_screen.dart';
+import 'package:my_travel_kaki_app/features/booking_history/view/widgets/expandable_guestcard.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
+import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 
 class GuestForm extends StatefulWidget {
   final int index;
@@ -80,9 +81,13 @@ class _GuestFormState extends State<GuestForm> {
               "Name",
               nameController,
               onChanged: (value) {
-                widget.onUpdate(value, passportController.text,
-                    int.tryParse(ageController.text) ?? 0);
+                widget.onUpdate(
+                  value,
+                  passportController.text,
+                  int.tryParse(ageController.text) ?? 0,
+                );
               },
+              validator: Validator.validateName,
             ),
             SizedBox(height: height * 0.02),
             buildInputField(
@@ -108,6 +113,7 @@ class _GuestFormState extends State<GuestForm> {
                   value.isEmpty ? null : int.tryParse(value),
                 );
               },
+              validator: Validator.validateAge,
             ),
           ],
         ),
