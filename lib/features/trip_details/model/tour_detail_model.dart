@@ -9,6 +9,7 @@ class TourDetailModel {
   int? totalDurationNights;
   String? about;
   List<String>? languages;
+  String? hostedBy;
   List<String>? inclusion;
   List<String>? exclusion;
   List<Review>? reviews;
@@ -30,6 +31,7 @@ class TourDetailModel {
     this.totalDurationNights,
     this.about,
     this.languages,
+    this.hostedBy,
     this.inclusion,
     this.exclusion,
     this.reviews,
@@ -56,6 +58,7 @@ class TourDetailModel {
       languages: (json['languages'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      hostedBy: json['hostedBy'] as String?,
       inclusion: (json['inclusion'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
@@ -90,6 +93,7 @@ class TourDetailModel {
       'totalDurationNights': totalDurationNights,
       'about': about,
       'languages': languages,
+      'hostedBy': hostedBy,
       'inclusion': inclusion,
       'exclusion': exclusion,
       'reviews': reviews?.map((e) => e.toJson()).toList(),
@@ -183,19 +187,15 @@ class Itinerary {
 }
 
 class Activity {
-  String? time;
   String? label;
   String? icon;
-  String? description;
   List<String>? images;
   bool? ticketIncluded;
   String? note;
 
   Activity({
-    this.time,
     this.label,
     this.icon,
-    this.description,
     this.images,
     this.ticketIncluded,
     this.note,
@@ -203,10 +203,8 @@ class Activity {
 
   factory Activity.fromJson(Map<String, dynamic> json) {
     return Activity(
-      time: json['time'] as String?,
       label: json['label'] as String?,
       icon: json['icon'] as String?,
-      description: json['description'] as String?,
       images:
           (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
       ticketIncluded: json['ticketIncluded'] as bool?,
@@ -216,10 +214,8 @@ class Activity {
 
   Map<String, dynamic> toJson() {
     return {
-      'time': time,
       'label': label,
       'icon': icon,
-      'description': description,
       'images': images,
       'ticketIncluded': ticketIncluded,
       'note': note,
@@ -231,6 +227,7 @@ class AvailableSlot {
   String? id;
   String? date;
   int? totalSlots;
+  int? bookedSlots;
   double? price;
   double? discountedPrice;
   String? reportingTime;
@@ -240,6 +237,7 @@ class AvailableSlot {
     this.id,
     this.date,
     this.totalSlots,
+    this.bookedSlots,
     this.price,
     this.discountedPrice,
     this.reportingTime,
@@ -251,6 +249,7 @@ class AvailableSlot {
       id: json['_id'] as String?,
       date: json['date'] as String?,
       totalSlots: json['totalSlots'] as int?,
+      bookedSlots: json['bookedSlots'] as int?,
       price: (json['price'] as num?)?.toDouble(),
       discountedPrice: (json['discountedPrice'] as num?)?.toDouble(),
       reportingTime: json['reportingTime'] as String?,
@@ -263,6 +262,7 @@ class AvailableSlot {
       '_id': id,
       'date': date,
       'totalSlots': totalSlots,
+      'bookedSlots': bookedSlots,
       'price': price,
       'discountedPrice': discountedPrice,
       'reportingTime': reportingTime,
