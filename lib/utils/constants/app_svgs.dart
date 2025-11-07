@@ -77,4 +77,11 @@ class AppSvgs {
   static const String delete_icon = '$baseUrl/delete_icon.svg';
   static const String logout_icon = '$baseUrl/logout_icon.svg';
   static const String helpSupport = '$baseUrl/help_support.svg';
+
+  // -- Trip Details Screen
+  static const String aboutIcon = 'assets/svgs/about.svg';
+  static const String itineraryIcon = 'assets/svgs/ltinerary.svg';
+  static const String reviewsIcon = 'assets/svgs/reviews.svg';
+  static const String exclusionsIcon = 'assets/svgs/exclusions.svg';
+  static const String inclusionsIcon = 'assets/svgs/inclusion.svg';
 }

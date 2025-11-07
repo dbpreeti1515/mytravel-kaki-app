@@ -11,7 +11,7 @@ import '../../../../utils/constants/app_svgs.dart';
 import '../../../../utils/helper/dotted_line.dart';
 import '../../../../utils/utils.dart';
 
-Widget RideIconLineText(Activity activity) {
+Widget rideIconLineText(Activity activity) {
   var dottedLineHeight = 0.0;
   var titleDottedLine = Utils.calculateDottedLineHeight(
       AppRes.appContext, activity.label ?? "Data Unavailable");
@@ -86,7 +86,7 @@ Widget RideIconLineText(Activity activity) {
                     ? SizedBox(height: AppRes.height * 0.02)
                     : SizedBox(),
                 activity.images != null
-                    ? Container(
+                    ? SizedBox(
                         width: AppRes.width * 0.732,
                         height: AppRes.height * 0.11,
                         child: ListView.separated(
@@ -173,17 +173,20 @@ Widget RideIconLineText(Activity activity) {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       AppTextPoppins(
-                        text: "Tips : ",
+                        text: "Notes : ",
                         maxLines: 40,
                         fontSize: AppSizer.fontSize12,
                         fontWeight: FontWeight.w600,
                         color: AppColors.redColor,
                       ),
-                      AppTextPoppins(
-                        text: activity.note ?? "Data Unavailable",
-                        maxLines: 40,
-                        fontSize: AppSizer.fontSize12,
-                        color: AppColors.textGrey,
+                      SizedBox(
+                        width: AppSizer.width * 0.6,
+                        child: AppTextPoppins(
+                          text: activity.note ?? "Data Unavailable",
+                          maxLines: 40,
+                          fontSize: AppSizer.fontSize12,
+                          color: AppColors.textGrey,
+                        ),
                       ),
                     ],
                   ),
@@ -195,13 +198,12 @@ Widget RideIconLineText(Activity activity) {
   );
 }
 
-Widget RideIconLineTextImage(
+Widget rideIconLineTextImage(
     String text, String iconPath, List<String> imagePath) {
   final dottedLineHeight =
       Utils.calculateDottedLineHeight(AppRes.appContext, text);
   final extraDottedLine =
       Utils.calculateDottedLineHeight(AppRes.appContext, "text") * 7;
-  // final dottedOneLineHeight = Utils.calculateDottedLineHeight(AppRes.appContext, "startAddress");
 
   return Row(
     mainAxisAlignment: MainAxisAlignment.start,
