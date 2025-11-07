@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../data/datasources/local/user_prefrence.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_urls.dart';
@@ -13,6 +14,12 @@ import '../../home/repo/dashboard_repo.dart';
 import '../model/get_booking_cart_model.dart';
 
 class TripController extends GetxController {
+  Map<String, String> meals = {
+    'Lunch': AppSvgs.lunchIcon,
+    'Dinner': AppSvgs.dinnerIcon,
+    'Breakfast': AppSvgs.breakfastIcon,
+  };
+
   var isItinery = false.obs;
 
   //--------------------------------------dep---------------------------------------
@@ -31,7 +38,7 @@ class TripController extends GetxController {
 
   RxString tripId = "".obs;
   RxString pdfUrl = "".obs;
-  
+
   // Track current tour ID to detect changes
   String? _currentTourId;
 
@@ -206,8 +213,7 @@ class TripController extends GetxController {
           }
         } else {
           Fluttertoast.showToast(
-            msg: value['message'] ??
-                "Booking failed - data is null",
+            msg: value['message'] ?? "Booking failed - data is null",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
             backgroundColor: AppColors.redColor,
@@ -248,6 +254,4 @@ class TripController extends GetxController {
     log("❌ Booking cancelled - clearing tour data");
     clearTourData();
   }
-
-  
 }

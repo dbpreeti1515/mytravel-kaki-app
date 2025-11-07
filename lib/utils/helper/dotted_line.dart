@@ -38,8 +38,8 @@ class DottedLinePainter extends CustomPainter {
       ..strokeWidth = 2;
 
     var max = size.height;
-    var dashWidth = 4;
-    var dashSpace = 4;
+    var dashWidth = 2;
+    var dashSpace = 2;
     double startY = 0;
     while (startY < max) {
       canvas.drawLine(Offset(0, startY), Offset(0, startY + dashWidth), paint);

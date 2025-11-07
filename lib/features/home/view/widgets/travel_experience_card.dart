@@ -97,12 +97,16 @@ class TravelExperienceCard extends StatelessWidget {
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppTextPoppins(
-                        text: category,
-                        fontSize: mq.size.width * 0.03,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.grey.shade700,
+                      Expanded(
+                        child: AppTextPoppins(
+                          text: category,
+                          fontSize: mq.size.width * 0.03,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.grey.shade700,
+                          maxLines: 2,
+                        ),
                       ),
                       Row(
                         children: [
@@ -127,11 +131,13 @@ class TravelExperienceCard extends StatelessWidget {
                   SizedBox(height: mq.size.height * 0.008),
 
                   // Title
-                  AppTextPoppins(
-                    text: title,
-                    fontSize: mq.size.width * 0.035,
-                    fontWeight: FontWeight.w600,
-                    maxLines: 2,
+                  SizedBox(
+                    child: AppTextPoppins(
+                      text: title,
+                      fontSize: mq.size.width * 0.035,
+                      fontWeight: FontWeight.w600,
+                      maxLines: 2,
+                    ),
                   ),
                   SizedBox(height: mq.size.height * 0.008),
 
