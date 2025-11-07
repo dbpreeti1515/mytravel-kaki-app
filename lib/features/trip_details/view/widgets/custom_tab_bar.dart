@@ -56,7 +56,7 @@ class CustomTabBar extends StatelessWidget {
         onTap: () => onTap(index),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          height: AppSizer.height * 0.06,
+          height: AppSizer.width * 0.11,
           decoration: isSelected ? activeDecoration : inactiveDecoration,
           padding: EdgeInsets.symmetric(horizontal: AppSizer.width * 0.02),
           child: Row(
@@ -75,7 +75,7 @@ class CustomTabBar extends StatelessWidget {
               SizedBox(width: AppSizer.width * 0.01),
               AppTextPoppins(
                   text: text,
-                  fontSize: AppSizer.fontSize14,
+                  fontSize: AppSizer.fontSize13,
                   fontWeight: FontWeight.w500,
                   color: isSelected ? AppColors.white : AppColors.textGrey1),
             ],

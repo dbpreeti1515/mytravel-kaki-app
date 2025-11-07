@@ -1,5 +1,6 @@
 // Itinerary Card with updated styling
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
@@ -7,6 +8,8 @@ import 'package:my_travel_kaki_app/features/trip_details/view/widgets/ride_icon_
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/helper/dotted_line.dart';
 
 class ItineraryTabView extends StatelessWidget {
   ItineraryTabView({super.key});
@@ -61,6 +64,7 @@ class ItineraryDayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     var isExpanded = false.obs;
     return Obx(() {
+      print("${itinerary.meals?.join(", ")}");
       return !isExpanded.value
           ? GestureDetector(
               onTap: () {
@@ -139,26 +143,11 @@ class ItineraryDayCard extends StatelessWidget {
                     },
                     child: Row(
                       children: [
-                        Container(
-                          height: AppSizer.height * 0.04,
-                          alignment: Alignment.center,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSizer.width * 0.02,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.containerLightGreyBorder,
-                            borderRadius: BorderRadius.only(
-                                bottomRight:
-                                    Radius.circular(AppSizer.cardRadiusMd),
-                                topRight:
-                                    Radius.circular(AppSizer.cardRadiusMd)),
-                          ),
-                          child: AppTextPoppins(
-                              text: day,
-                              fontSize: AppSizer.fontSize16,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.shadeBlack),
-                        ),
+                        AppTextPoppins(
+                            text: day,
+                            fontSize: AppSizer.fontSize16,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.shadeBlack),
                         SizedBox(width: AppSizer.width * 0.04),
                         AppTextPoppins(
                             text: title,
@@ -174,35 +163,126 @@ class ItineraryDayCard extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(
+                        horizontal: AppSizer.width * 0.02,
+                        vertical: AppSizer.height * 0.01),
+                    child: Column(
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Column(
+                              children: [
+                                SvgPicture.asset(
+                                  AppSvgs.ic_info,
+                                  height: AppSizer.width * 0.04,
+                                ),
+                                CustomPaint(
+                                  painter: DottedLinePainter(),
+                                  size: Size(0, AppSizer.height * 0.1),
+                                ),
+                              ],
+                            ),
+                            SizedBox(width: AppSizer.width * 0.02),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: AppSizer.width * 0.75,
+                                  child: AppTextPoppins(
+                                    text: itinerary.description ?? "",
+                                    fontSize: AppSizer.fontSize12,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.textGrey1,
+                                    maxLines: 10,
+                                  ),
+                                ),
+                                SizedBox(height: AppSizer.height * 0.01),
+                                if ((itinerary.meals ?? []).isNotEmpty)
+                                  Row(
+                                    children: [
+                                      ...itinerary.meals!.map(
+                                        (meal) => Padding(
+                                          padding: EdgeInsets.only(
+                                              right: AppSizer.width * 0.04),
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              SvgPicture.asset(
+                                                tripController
+                                                        .meals[meal.trim()] ??
+                                                    AppSvgs.breakfastIcon,
+                                                height: AppSizer.width * 0.08,
+                                                width: AppSizer.width * 0.06,
+                                                colorFilter: ColorFilter.mode(
+                                                  AppColors.ornageColor,
+                                                  BlendMode.srcIn,
+                                                ),
+                                                fit: BoxFit.scaleDown,
+                                              ),
+                                              AppTextPoppins(
+                                                text: meal,
+                                                fontSize: AppSizer.fontSize13,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppColors.ornageColor,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  ...(itinerary.activities ?? []).map(
+                    (activity) => rideIconLineText(activity),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
                       horizontal: AppSizer.width * 0.02,
                       vertical: AppSizer.height * 0.01,
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          Icons.info,
-                          color: AppColors.greenColor,
-                          size: AppSizer.width * 0.04,
+                        SvgPicture.asset(
+                          AppSvgs.ic_info,
+                          height: AppSizer.width * 0.04,
                         ),
                         SizedBox(width: AppSizer.width * 0.02),
-                        SizedBox(
-                          width: AppSizer.width * 0.75,
-                          child: AppTextPoppins(
-                            text: itinerary.description ?? "",
-                            fontSize: AppSizer.fontSize12,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.textGrey1,
+                        Expanded(
+                          child: RichText(
                             maxLines: 10,
+                            overflow: TextOverflow.ellipsis,
+                            text: TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: "Tips:  ",
+                                  style: TextStyle(
+                                    color: AppColors.redColor,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: AppSizer.fontSize14,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: itinerary.tips ?? "",
+                                  style: TextStyle(
+                                    color: AppColors.textGrey,
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: AppSizer.fontSize14,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  SizedBox(height: AppSizer.height * 0.01),
-                  ...(itinerary.activities ?? []).map(
-                    (activity) => rideIconLineText(activity),
-                  ),
+                  )
                 ],
               ),
             );

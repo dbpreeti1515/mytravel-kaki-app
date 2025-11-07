@@ -84,4 +84,12 @@ class AppSvgs {
   static const String reviewsIcon = 'assets/svgs/reviews.svg';
   static const String exclusionsIcon = 'assets/svgs/exclusions.svg';
   static const String inclusionsIcon = 'assets/svgs/inclusion.svg';
+  static const String activitiesIcon = 'assets/svgs/activities.svg';
+  // -- Meals Icons
+  static const String breakfastIcon = 'assets/svgs/breakfast.svg';
+  static const String lunchIcon = 'assets/svgs/lunch.svg';
+  static const String dinnerIcon = 'assets/svgs/dinner.svg';
+  static const String notesIcon = 'assets/svgs/notes.svg';
+
+  static const String emptyImage = 'assets/svgs/empty_tour.svg';
 }
