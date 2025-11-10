@@ -47,13 +47,17 @@ class SignInScreenController extends GetxController {
     };
 
     try {
+      log("-------------------------Function is here--- try");
       final value = await authRepo.signIn(body);
       print("value: $value['status']");
 
       final signInModel = SignInModel.fromJson(value);
       final userData = signInModel.data;
 
-      if (signInModel.status! && userData != null) {
+      log("-------------------------status: ${signInModel.status}");
+
+      if (signInModel.status == true && userData != null) {
+        log(" condition is true  ${signInModel.status}");
         // ✅ Success
         log("SignIn Success");
         log("User Email: ${userData.email}");
@@ -69,6 +73,14 @@ class SignInScreenController extends GetxController {
           msg: signInModel.message ?? "OTP sent to your email",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
+        );
+      } else {
+        Fluttertoast.showToast(
+          msg: signInModel.message ?? "User is deactivated",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
         );
       }
     } catch (e) {
