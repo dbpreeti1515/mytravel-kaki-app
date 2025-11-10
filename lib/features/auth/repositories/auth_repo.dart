@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:my_travel_kaki_app/data/datasources/remote/network_api_service.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_urls.dart';
 import '../../../utils/constants/enums.dart';
@@ -26,7 +28,8 @@ class AuthRepo {
           method: HttpMethod.post,
           body: body,
           useToken: false);
-    } catch (e) {
+    } catch (e, stackTrace) {
+      log("-------------------------error: $e $stackTrace");
       rethrow;
     }
   }
