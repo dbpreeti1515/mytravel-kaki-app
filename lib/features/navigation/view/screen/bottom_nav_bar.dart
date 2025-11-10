@@ -10,9 +10,9 @@ import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import '../../controller/bottom_nav_controller.dart';
 
 class BottomNavBar extends StatelessWidget {
-   BottomNavBar({super.key});
+  BottomNavBar({super.key});
 
-    DateTime? lastBackPress;
+  DateTime? lastBackPress;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class BottomNavBar extends StatelessWidget {
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
-        if(!didPop)_handleBackPress(context);
+        if (!didPop) _handleBackPress(context);
       },
       child: Scaffold(
         body: PageView(
@@ -71,6 +71,7 @@ class BottomNavBar extends StatelessWidget {
       ),
     );
   }
+
   void _handleBackPress(BuildContext context) {
     final now = DateTime.now();
     if (lastBackPress == null ||
@@ -81,6 +82,7 @@ class BottomNavBar extends StatelessWidget {
       SystemNavigator.pop(); // Exit app
     }
   }
+
   void _showExitToast(BuildContext context) {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     Fluttertoast.showToast(
@@ -105,29 +107,31 @@ class BottomNavBarItem extends StatelessWidget {
     return Obx(
       () {
         final isSelected = controller.selectedIndex.value == index;
-        return GestureDetector(
-          onTap: () => controller.onItemTapped(index),
-          child: Column(
+        return Expanded(
+          child: InkWell(
+            highlightColor: Colors.transparent,
+            splashColor: Colors.transparent,
+            onTap: () => controller.onItemTapped(index),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SvgPicture.asset(
-                isSelected
-                    ? controller.bottomBarItems[index].selectedIcon
-                    : controller.bottomBarItems[index].unselectedIcon,
-              ),
-              AppTextInter(
-                text: controller.bottomBarItems[index].title,
-                color: isSelected ? AppColors.primary : AppColors.black,
-                fontSize: AppSizer.fontSize12,
-                fontWeight: FontWeight.w500,
-              ),
-            ],
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  isSelected
+                      ? controller.bottomBarItems[index].selectedIcon
+                      : controller.bottomBarItems[index].unselectedIcon,
+                ),
+                AppTextInter(
+                  text: controller.bottomBarItems[index].title,
+                  color: isSelected ? AppColors.primary : AppColors.black,
+                  fontSize: AppSizer.fontSize12,
+                  fontWeight: FontWeight.w500,
+                ),
+              ],
+            ),
           ),
         );
       },
     );
   }
-
-  
 }
