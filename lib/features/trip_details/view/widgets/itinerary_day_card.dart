@@ -173,7 +173,7 @@ class ItineraryDayCard extends StatelessWidget {
                             Column(
                               children: [
                                 SvgPicture.asset(
-                                  AppSvgs.ic_info,
+                                  AppSvgs.icInfo,
                                   height: AppSizer.width * 0.04,
                                 ),
                                 CustomPaint(
@@ -250,7 +250,7 @@ class ItineraryDayCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SvgPicture.asset(
-                          AppSvgs.ic_info,
+                          AppSvgs.icInfo,
                           height: AppSizer.width * 0.04,
                         ),
                         SizedBox(width: AppSizer.width * 0.02),

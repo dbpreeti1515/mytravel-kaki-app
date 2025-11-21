@@ -154,11 +154,11 @@ class SigninScreen extends StatelessWidget {
                           children: [
                             _buildSocialButton(() {
                               controller.userSignInWithGoogle(context);
-                            }, AppSvgs.ic_google, "Sign in with Google", width),
+                            }, AppSvgs.icGoogle, "Sign in with Google", width),
                             SizedBox(height: height * 0.02),
                             Platform.isAndroid
                                 ? SizedBox.shrink()
-                                : _buildSocialButton(() {}, AppSvgs.ic_apple,
+                                : _buildSocialButton(() {}, AppSvgs.icApple,
                                     "Sign in with Apple", width),
 
                             SizedBox(height: height * 0.04),

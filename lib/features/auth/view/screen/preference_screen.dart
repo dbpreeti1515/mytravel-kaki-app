@@ -49,7 +49,7 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
             child: GestureDetector(
               onTap: () => Navigator.pop(context),
               child: SvgPicture.asset(
-                AppSvgs.back_icon,
+                AppSvgs.backIcon,
                 colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
               ),
             ),

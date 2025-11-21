@@ -41,7 +41,7 @@ class SignInOtpScreen extends StatelessWidget {
                 onTap: () {
                   context.pop();
                 },
-                child: SvgPicture.asset(AppSvgs.back_icon,
+                child: SvgPicture.asset(AppSvgs.backIcon,
                     colorFilter:
                         ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
           ),

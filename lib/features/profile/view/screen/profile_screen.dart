@@ -77,7 +77,7 @@ class ProfileScreen extends StatelessWidget {
             cmsController.privacyPolicy(context);
           }),
       ProfileItemModel(
-          icon: AppSvgs.logout_icon,
+          icon: AppSvgs.logoutIcon,
           isLogoutDelete: true,
           label: "Logout",
           onTap: () {
@@ -91,7 +91,7 @@ class ProfileScreen extends StatelessWidget {
                     'You can log back in anytime to continue where you left off.');
           }),
       ProfileItemModel(
-          icon: AppSvgs.delete_icon,
+          icon: AppSvgs.deleteIcon,
           isLogoutDelete: true,
           label: "Delete Account",
           onTap: () {

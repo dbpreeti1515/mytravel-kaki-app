@@ -124,7 +124,7 @@ Widget rideIconLineText(Activity activity) {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SvgPicture.asset(
-                        AppSvgs.ic_ticket,
+                        AppSvgs.icTicket,
                         height: AppRes.height * 0.021,
                         colorFilter: ColorFilter.mode(
                           activity.ticketIncluded ?? false
@@ -292,7 +292,7 @@ Widget rideIconLineTextImage(
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset(
-                AppSvgs.ic_ticket,
+                AppSvgs.icTicket,
                 height: AppRes.height * 0.021,
               ),
               SizedBox(

@@ -50,7 +50,7 @@ class SearchScreen extends StatelessWidget {
                     controller.clearSearch();
                     controller.selectedDate.value = null;
                   },
-                  child: SvgPicture.asset(AppSvgs.back_icon,
+                  child: SvgPicture.asset(AppSvgs.backIcon,
                       colorFilter:
                           ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
             ),

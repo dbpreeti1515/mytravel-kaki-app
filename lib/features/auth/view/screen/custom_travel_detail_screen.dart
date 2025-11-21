@@ -47,7 +47,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
             child: GestureDetector(
               onTap: () => context.pop(),
               child: SvgPicture.asset(
-                AppSvgs.back_icon,
+                AppSvgs.backIcon,
                 colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
               ),
             ),

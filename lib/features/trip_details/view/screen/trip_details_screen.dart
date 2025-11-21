@@ -227,71 +227,54 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      tripController
+                                    AppTextInter(
+                                      text: tripController
                                           .tourDetail.value.travelCategory!,
-                                      style: TextStyle(
-                                        fontFamily: 'Inter',
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: const Color(0xFF515151),
-                                        letterSpacing: 0.02,
-                                      ),
+                                      fontSize: AppSizer.fontSize12,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.textGrey2,
                                     ),
                                     Row(
                                       children: [
-                                        const Icon(
-                                          Icons.star,
-                                          color: Color(0xFFDDB832),
-                                          size: 14,
+                                        SvgPicture.asset(
+                                          AppSvgs.rateIcon,
+                                          width: AppSizer.width * 0.035,
+                                          height: AppSizer.width * 0.035,
                                         ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          '${tripController.tourDetail.value.averageRating!.toStringAsFixed(2)} (${tripController.tourDetail.value.numberOfUsersRated ?? 0})',
-                                          style: TextStyle(
-                                            fontFamily: 'Inter',
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-                                            color: const Color(0xFF515151),
-                                            letterSpacing: 0.02,
-                                          ),
+                                        SizedBox(width: AppSizer.width * 0.01),
+                                        AppTextInter(
+                                          text:
+                                              '${tripController.tourDetail.value.averageRating!.toStringAsFixed(2)} (${tripController.tourDetail.value.numberOfUsersRated ?? 0})',
+                                          fontSize: AppSizer.fontSize12,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.textGrey2,
                                         )
                                       ],
                                     )
                                   ],
                                 ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  tripController.tourDetail.value.title!,
-                                  style: TextStyle(
-                                    fontFamily: 'Poppins',
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: Color(0xFF121212),
-                                    height: 1.5,
-                                  ),
+                                SizedBox(height: AppSizer.height * 0.005),
+                                AppTextPoppins(
+                                  text: tripController.tourDetail.value.title!,
+                                  fontSize: AppSizer.fontSize16,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.shelterBlack,
                                 ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  '${tripController.tourDetail.value.totalDurationDays ?? 0} Days and ${tripController.tourDetail.value.totalDurationNights ?? 0} Nights',
-                                  style: TextStyle(
-                                    fontFamily: 'Inter',
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: const Color(0xFF686868),
-                                    height: 1.4,
-                                  ),
+                                SizedBox(height: AppSizer.height * 0.005),
+                                AppTextInter(
+                                  text:
+                                      '${tripController.tourDetail.value.totalDurationDays ?? 0} Days and ${tripController.tourDetail.value.totalDurationNights ?? 0} Nights',
+                                  fontSize: AppSizer.fontSize14,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textGrey1,
                                 ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  '${tripController.tourDetail.value.city}, ${tripController.tourDetail.value.state}',
-                                  style: TextStyle(
-                                    fontFamily: 'Inter',
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.textGrey1,
-                                    height: 1.3,
-                                  ),
+                                SizedBox(height: AppSizer.height * 0.005),
+                                AppTextInter(
+                                  text:
+                                      '${tripController.tourDetail.value.city}, ${tripController.tourDetail.value.state}',
+                                  fontSize: AppSizer.fontSize12,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textGrey1,
                                 ),
                               ],
                             )
@@ -302,13 +285,13 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   showShimmerOnText(width: width * 0.2),
-                                  const SizedBox(height: 8),
+                                  SizedBox(height: AppSizer.height * 0.005),
                                   showShimmerOnText(width: width * 0.4),
                                   SizedBox(
-                                    height: 8,
+                                    height: AppSizer.height * 0.005,
                                   ),
                                   showShimmerOnText(width: width * 0.25),
-                                  SizedBox(height: 8),
+                                  SizedBox(height: AppSizer.height * 0.005),
                                 ],
                               ),
                             ),
@@ -318,8 +301,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                   ///
                   // 1. CUSTOM TAB BAR
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0, vertical: 16.0),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: AppSizer.width * 0.05,
+                        vertical: AppSizer.width * 0.027),
                     child: Obx(
                       () => CustomTabBar(
                         selectedIndex: tripController.selectedIndex.value,
@@ -479,4 +463,3 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     );
   }
 }
-

@@ -1,11 +1,13 @@
 // Reviews Tab
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 
 class ReviewsTabView extends StatelessWidget {
   ReviewsTabView({super.key});
@@ -51,34 +53,40 @@ class ReviewsTabView extends StatelessWidget {
                     fontSize: mq.width * .075,
                     fontWeight: FontWeight.bold,
                     color: AppColors.shadeBlack),
-                SizedBox(width: AppSizer.width * 0.016),
+                SizedBox(width: AppSizer.width * 0.02),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
+                      spacing: AppSizer.width * 0.008,
                       children: List.generate(5, (index) {
                         double rating = averageRating;
-
                         if (index < rating.toInt()) {
                           // Full star
-                          return const Icon(
-                            Icons.star,
-                            color: Colors.amber,
-                            size: 20,
+                          return SvgPicture.asset(
+                            AppSvgs.rateIcon,
+                            width: AppSizer.width * 0.04,
+                            height: AppSizer.width * 0.04,
+                            colorFilter: ColorFilter.mode(
+                                AppColors.ratingIcon, BlendMode.srcIn),
                           );
                         } else if (index == rating.toInt() && rating % 1 != 0) {
                           // Half star
-                          return const Icon(
-                            Icons.star_half,
-                            color: Colors.amber,
-                            size: 20,
+                          return SvgPicture.asset(
+                            AppSvgs.halfStarIcon,
+                            width: AppSizer.width * 0.04,
+                            height: AppSizer.width * 0.04,
+                            colorFilter: ColorFilter.mode(
+                                AppColors.ratingIcon, BlendMode.srcIn),
                           );
                         } else {
                           // Empty star
-                          return const Icon(
-                            Icons.star_border,
-                            color: Colors.amber,
-                            size: 20,
+                          return SvgPicture.asset(
+                            AppSvgs.rateIconUnfill,
+                            width: AppSizer.width * 0.035,
+                            height: AppSizer.width * 0.035,
+                            colorFilter: ColorFilter.mode(
+                                AppColors.ratingIcon, BlendMode.srcIn),
                           );
                         }
                       }),
@@ -141,9 +149,11 @@ Widget _buildReviewCard(Review review) {
                 CircleAvatar(
                   radius: 20,
                   backgroundColor: Color(0xFFE8ECEA),
-                  child: Text(review.reviewerName!.substring(0, 1),
-                      style: TextStyle(
-                          color: Colors.black, fontWeight: FontWeight.bold)),
+                  child: AppTextPoppins(
+                      text: review.reviewerName!.substring(0, 1),
+                      fontSize: AppSizer.fontSize16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.shadeBlack),
                 ),
                 SizedBox(width: AppSizer.width * 0.012),
                 Column(
@@ -164,9 +174,16 @@ Widget _buildReviewCard(Review review) {
               ],
             ),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.star, color: Colors.amber, size: 20),
-                SizedBox(width: AppSizer.width * 0.004),
+                SvgPicture.asset(
+                  AppSvgs.rateIcon,
+                  width: AppSizer.width * 0.04,
+                  colorFilter:
+                      ColorFilter.mode(AppColors.ratingIcon, BlendMode.srcIn),
+                ),
+                SizedBox(width: AppSizer.width * 0.01),
                 AppTextPoppins(
                     text: '${review.rating!}',
                     fontSize: AppSizer.fontSize16,
