@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
@@ -37,21 +39,20 @@ class SignInOtpController extends GetxController {
       "otp": otpController.text,
     };
 
-    print("------------Function is here");
+    log("------------Function is here");
     try {
       final value = await authRepo.otpVerify(body);
       final verifyOtpModel = VerifyOtpModel.fromJson(value);
       final userData = verifyOtpModel.data;
 
-      print("------------Function is in try block");
+      log("------------Function is in try block");
 
       if (verifyOtpModel.status == true && userData != null) {
-        print(
-            "------------IF CONDITION IS TRUE --- verifyOtpModel.status == true && userData != null");
+        log("------------IF CONDITION IS TRUE --- verifyOtpModel.status == true && userData != null");
         // ✅ Success
-        print("Otp Verification Success");
-        print("User Email: ${userData.email}");
-        print("Data: ${verifyOtpModel.data?.toJson()}");
+        log("Otp Verification Success");
+        log("User Email: ${userData.email}");
+        log("Data: ${verifyOtpModel.data?.toJson()}");
 
         await prefs.setToken(userData.token!); // Save Token
         await prefs.setUserId(userData.sId!); //  Store User ID
@@ -87,7 +88,7 @@ class SignInOtpController extends GetxController {
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );
-      print("❌ Exception in signin: $e $stackTrace");
+      log("❌ Exception in signin: $e $stackTrace");
     } finally {
       context.loaderOverlay.hide();
     }

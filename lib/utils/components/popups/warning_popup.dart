@@ -36,7 +36,7 @@ class WarningPopup extends StatelessWidget {
               text: message,
               fontSize: AppSizer.fontSize12,
               fontWeight: FontWeight.w500,
-              color: AppColors.black.withOpacity(0.6),
+              color: AppColors.black.withAlpha((0.6 * 255).round()),
             ),
           ],
         ),

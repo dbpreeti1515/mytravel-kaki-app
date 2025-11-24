@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -10,13 +11,12 @@ import '../../../../data/datasources/local/user_prefrence.dart';
 class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context) {
     Timer(Duration(seconds: 3), () {
-
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (context.mounted) {
           final prefs = UserPreferences();
           bool isFirstTime = await prefs.getIsFirstTime();
 
-          print('---------------isFirstTime---$isFirstTime');
+          log('---------------isFirstTime---$isFirstTime');
 
           // -- temporary code for testing
           // context.go(AppRoutes.bottomNavBar);
@@ -24,7 +24,6 @@ class SplashScreenController extends GetxController {
           if (isFirstTime) {
             await prefs.setIsFirstTimeFalse();
             context.goNamed(RouteConstants.onBoarding);
-
           } else {
             bool isLoggedIn = await prefs.getIsLoggedIn();
             if (isLoggedIn) {

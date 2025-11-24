@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -127,7 +129,7 @@ class BookingHistoryController extends GetxController {
         );
       }
     } catch (e) {
-      print("❌ Error fetching bookings: $e");
+      log("❌ Error fetching bookings: $e");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", "").trim(),
         backgroundColor: AppColors.redColor,
@@ -178,7 +180,7 @@ class BookingHistoryController extends GetxController {
         );
       }
     } catch (e) {
-      print("❌ Error fetching cancelled orders: $e");
+      log("❌ Error fetching cancelled orders: $e");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", "").trim(),
         backgroundColor: AppColors.redColor,
@@ -227,7 +229,7 @@ class BookingHistoryController extends GetxController {
         );
       }
     } catch (e) {
-      print("❌ Error fetching completed orders: $e");
+      log("❌ Error fetching completed orders: $e");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", "").trim(),
         backgroundColor: AppColors.redColor,
@@ -283,7 +285,7 @@ class BookingHistoryController extends GetxController {
         );
       }
     } catch (e) {
-      print("❌ Error fetching booking details: $e");
+      log("❌ Error fetching booking details: $e");
     } finally {
       if (context.mounted) context.loaderOverlay.hide();
     }
@@ -327,7 +329,7 @@ class BookingHistoryController extends GetxController {
         );
       }
     } catch (e) {
-      print("❌ Exception in postRatingAndReview: $e");
+      log("❌ Exception in postRatingAndReview: $e");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: Colors.red,
@@ -359,7 +361,7 @@ class BookingHistoryController extends GetxController {
         );
         context.goNamed(RouteConstants.bottomNavBar);
       } else {
-        print("❌ Failed to cancel booking: ${response['message']}");
+        log("❌ Failed to cancel booking: ${response['message']}");
         Fluttertoast.showToast(
           msg: response['message'] ?? "Failed to cancel booking.",
           backgroundColor: Colors.red,
@@ -367,7 +369,7 @@ class BookingHistoryController extends GetxController {
         );
       }
     } catch (e) {
-      print("❌ Exception in cancelBookedOrder: $e");
+      log("❌ Exception in cancelBookedOrder: $e");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: Colors.red,

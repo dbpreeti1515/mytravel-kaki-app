@@ -29,7 +29,7 @@ class EmailVerificationScreen extends StatelessWidget {
       body: Stack(
         children: [
           // Background Image (already provided)
-          Image.asset(AppImages.auth_bg,
+          Image.asset(AppImages.authBg,
               fit: BoxFit.cover,
               height: double.infinity,
               width: double.infinity),
@@ -40,7 +40,7 @@ class EmailVerificationScreen extends StatelessWidget {
                 onTap: () {
                   context.pop();
                 },
-                child: SvgPicture.asset(AppSvgs.back_icon,
+                child: SvgPicture.asset(AppSvgs.backIcon,
                     colorFilter:
                         ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
           ),

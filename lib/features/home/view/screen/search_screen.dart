@@ -37,7 +37,7 @@ class SearchScreen extends StatelessWidget {
         resizeToAvoidBottomInset: false,
         body: Stack(
           children: [
-            Image.asset(AppImages.auth_bg,
+            Image.asset(AppImages.authBg,
                 fit: BoxFit.cover,
                 height: double.infinity,
                 width: double.infinity),
@@ -50,7 +50,7 @@ class SearchScreen extends StatelessWidget {
                     controller.clearSearch();
                     controller.selectedDate.value = null;
                   },
-                  child: SvgPicture.asset(AppSvgs.back_icon,
+                  child: SvgPicture.asset(AppSvgs.backIcon,
                       colorFilter:
                           ColorFilter.mode(AppColors.white, BlendMode.srcIn))),
             ),
@@ -70,7 +70,7 @@ class SearchScreen extends StatelessWidget {
                       onTap: () {
                         context.pushNamed(RouteConstants.filterTripScreen);
                       },
-                      child: Image.asset(AppImages.filter_icon,
+                      child: Image.asset(AppImages.filterIcon,
                           height: height * 0.045)),
                   SizedBox(width: width * 0.03),
                 ],
@@ -194,7 +194,7 @@ class SearchScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Image.asset(AppImages.map_icon,
+                                Image.asset(AppImages.mapIcon,
                                     height: height * 0.051),
                                 AppTextPoppins(
                                   text: 'Top Picks for 2025!',

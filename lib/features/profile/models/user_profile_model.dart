@@ -8,9 +8,7 @@ class UserProfileModel {
   UserProfileModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null
-        ? new UserProfileData.fromJson(json['data'])
-        : null;
+    data = json['data'] != null ? UserProfileData.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {

@@ -36,7 +36,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
       body: Stack(
         children: [
           Image.asset(
-            AppImages.auth_bg,
+            AppImages.authBg,
             fit: BoxFit.cover,
             height: double.infinity,
             width: double.infinity,
@@ -47,7 +47,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
             child: GestureDetector(
               onTap: () => context.pop(),
               child: SvgPicture.asset(
-                AppSvgs.back_icon,
+                AppSvgs.backIcon,
                 colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
               ),
             ),

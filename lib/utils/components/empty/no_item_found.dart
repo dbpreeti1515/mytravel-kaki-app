@@ -43,7 +43,7 @@ class NoItemsFound extends StatelessWidget {
               "We couldn't find any videos matching your search criteria.",
           fontSize: width * 0.028,
           fontWeight: FontWeight.w500,
-          color: AppColors.white.withOpacity(0.6),
+          color: AppColors.white.withAlpha((0.6 * 255).round()),
           textAlign: TextAlign.center,
           height: 1.5,
         ),

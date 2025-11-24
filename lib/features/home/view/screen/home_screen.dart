@@ -173,7 +173,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                       GestureDetector(
                         onTap: () {
-                          context.pushNamed(RouteConstants.popular_experience);
+                          context.pushNamed(RouteConstants.popularExperience);
                         },
                         child: AppTextPoppins(
                           text: "See More",

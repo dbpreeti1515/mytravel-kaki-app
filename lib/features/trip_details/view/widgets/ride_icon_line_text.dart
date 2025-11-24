@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
@@ -30,8 +32,7 @@ Widget rideIconLineText(Activity activity) {
     dottedLineHeight += ticketDottedLine;
   }
 
-  print(
-      "-------------heigth of AppRes.height * 0.03 = ${AppRes.height * 0.03}-----------//total $dottedLineHeight text $titleDottedLine  image $imageDottedLine = ${AppRes.height * 0.08}");
+  log("-------------heigth of AppRes.height * 0.03 = ${AppRes.height * 0.03}-----------//total $dottedLineHeight text $titleDottedLine  image $imageDottedLine = ${AppRes.height * 0.08}");
 
   return Padding(
     padding: EdgeInsets.symmetric(
@@ -124,7 +125,7 @@ Widget rideIconLineText(Activity activity) {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SvgPicture.asset(
-                        AppSvgs.ic_ticket,
+                        AppSvgs.icTicket,
                         height: AppRes.height * 0.021,
                         colorFilter: ColorFilter.mode(
                           activity.ticketIncluded ?? false
@@ -292,7 +293,7 @@ Widget rideIconLineTextImage(
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset(
-                AppSvgs.ic_ticket,
+                AppSvgs.icTicket,
                 height: AppRes.height * 0.021,
               ),
               SizedBox(

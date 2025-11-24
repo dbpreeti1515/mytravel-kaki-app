@@ -18,7 +18,7 @@ class AppSnackBar {
           content: Container(
             padding: const EdgeInsets.all(10.0),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.8),
+              color: Colors.black.withAlpha((0.8 * 255).round()),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
@@ -48,7 +48,6 @@ class AppSnackBar {
       );
     });
   }
-
 
   static void showSnackbar({
     required BuildContext context,

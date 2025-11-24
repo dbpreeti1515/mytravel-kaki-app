@@ -18,7 +18,7 @@ class AppAppBar extends StatelessWidget {
     return AppBar(
       surfaceTintColor: Colors.white,
       backgroundColor: Colors.white,
-      shadowColor: AppColors.grey.withOpacity(0.2),
+      shadowColor: AppColors.grey.withAlpha((0.2 * 255).round()),
       elevation: 4.0,
       leading: isBackIcon == false
           ? null

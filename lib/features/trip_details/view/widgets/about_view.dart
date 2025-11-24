@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_controller.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -21,12 +22,12 @@ class _AboutTabViewState extends State<AboutTabView> {
   bool _isExpanded = false;
 
   // Text Styles defined from the details
-  final TextStyle headTextStyle = const TextStyle(
+  final TextStyle headTextStyle = GoogleFonts.inter(
       fontWeight: FontWeight.w600,
       fontSize: 16,
       color: AppColors.shadeBlack,
       height: 24.0 / 16.0);
-  final TextStyle subTextStyle = const TextStyle(
+  final TextStyle subTextStyle = GoogleFonts.inter(
       fontWeight: FontWeight.w400,
       fontSize: 14,
       color: AppColors.textGrey1,
@@ -61,7 +62,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppTextPoppins(
+                        AppTextInter(
                             text: 'Trip Highlights',
                             fontSize: AppSizer.fontSize16,
                             fontWeight: FontWeight.w600,
@@ -128,15 +129,15 @@ class _AboutTabViewState extends State<AboutTabView> {
                           color: AppColors.shadeBlack,
                         ),
                         AppTextInter(
-                          text: detail.hostedBy ?? '',
-                          fontSize: AppSizer.fontSize12,
+                          text: detail.hostedBy ?? 'My Travel Kaki',
+                          fontSize: AppSizer.fontSize13,
                           fontWeight: FontWeight.w400,
                           color: AppColors.shadeBlack,
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(height: AppSizer.height * 0.02),
+                  SizedBox(height: AppSizer.height * 0.01),
 
                   // Inclusions & Exclusions
                   Column(

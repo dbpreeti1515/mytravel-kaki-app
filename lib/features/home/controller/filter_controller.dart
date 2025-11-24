@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/data/datasources/remote/network_api_service.dart';
@@ -74,7 +76,7 @@ class FilterTripController extends GetxController {
     try {
       isLoading.value = true;
 
-      print("******************** Query Parameters: $queryParams");
+      log("******************** Query Parameters: $queryParams");
 
       // Add state if available
       final state = searchController.searchController.text.trim();
@@ -125,7 +127,7 @@ class FilterTripController extends GetxController {
 
       // Call repo
       final MapSD response = await repo.allFilterToure(queryParams);
-      print("*************************** Final Params: $queryParams");
+      log("*************************** Final Params: $queryParams");
 
       if (response['status'] == true && response['data'] != null) {
         filteredTours.value = response['data']
@@ -136,7 +138,7 @@ class FilterTripController extends GetxController {
         filteredTours.clear();
       }
     } catch (e) {
-      print("Error fetching tours: $e");
+      log("Error fetching tours: $e");
       filteredTours.clear();
     } finally {
       isLoading.value = false;

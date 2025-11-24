@@ -37,7 +37,7 @@ class SignUpScreen extends StatelessWidget {
       resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
-          Image.asset(AppImages.auth_bg,
+          Image.asset(AppImages.authBg,
               fit: BoxFit.cover,
               height: double.infinity,
               width: double.infinity),
@@ -155,11 +155,11 @@ class SignUpScreen extends StatelessWidget {
                           children: [
                             _buildSocialButton(() {
                               socialController.userSignInWithGoogle(context);
-                            }, AppSvgs.ic_google, "Sign up with Google", width),
+                            }, AppSvgs.icGoogle, "Sign up with Google", width),
                             SizedBox(height: height * 0.02),
                             Platform.isAndroid
                                 ? SizedBox.shrink()
-                                : _buildSocialButton(() {}, AppSvgs.ic_apple,
+                                : _buildSocialButton(() {}, AppSvgs.icApple,
                                     "Sign up with Apple", width),
                             SizedBox(height: height * 0.04),
                             Padding(

@@ -53,7 +53,7 @@ class AppDropdownWidget extends StatelessWidget {
           hintText,
           style: TextStyle(
             fontSize: AppSizer.fontSize13,
-            color: AppColors.black.withOpacity(0.6),
+            color: AppColors.black.withAlpha((0.6 * 255).round()),
             fontWeight: FontWeight.w500,
           ),
         ),

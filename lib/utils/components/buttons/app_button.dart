@@ -107,7 +107,8 @@ class CustomBorderButton extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadiuss ?? 4),
           border: Border.all(
-            color: borderColor ?? AppColors.redColor.withOpacity(0.4),
+            color:
+                borderColor ?? AppColors.redColor.withAlpha((.4 * 255).round()),
           ),
         ),
         child: Center(

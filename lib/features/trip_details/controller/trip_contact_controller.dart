@@ -180,7 +180,7 @@ class TripContactController extends GetxController {
       );
       log("❌ Exception in addGuestAndUpdateCart: $e\n$stackTrace");
     } finally {
-      print("-------------------------- FINALLY RUN ------------------");
+      log("-------------------------- FINALLY RUN ------------------");
       if (context.mounted) {
         context.loaderOverlay.hide();
       }

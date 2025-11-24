@@ -198,10 +198,11 @@ class AppRouter {
       pageBuilder: (context, state) =>
           _buildTransitionPage(context, state, ShowSearchTour()),
     ),
+
     ///rohit
     GoRoute(
-      name: RouteConstants.popular_experience,
-      path: AppRoutes.popular_experience,
+      name: RouteConstants.popularExperience,
+      path: AppRoutes.popularExperience,
       pageBuilder: (context, state) =>
           _buildTransitionPage(context, state, PopularExperience()),
     ),
@@ -212,8 +213,8 @@ class AppRouter {
           _buildTransitionPage(context, state, CheckOutScreen()),
     ),
     GoRoute(
-        name: RouteConstants.pdf_view_screen,
-        path: AppRoutes.pdf_view_screen,
+        name: RouteConstants.pdfViewScreen,
+        path: AppRoutes.pdfViewScreen,
         pageBuilder: (context, state) {
           String tripId = state.extra as String? ?? '';
           return _buildTransitionPage(

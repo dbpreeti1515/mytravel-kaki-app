@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -34,11 +36,12 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
         children: [
           // Background Image
           Image.asset(
-            AppImages.auth_bg,
+            AppImages.authBg,
             fit: BoxFit.cover,
             height: double.infinity,
             width: double.infinity,
-          ),   
+          ),
+
           /// header text
           Positioned(
             top: height * 0.17,
@@ -50,7 +53,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
               color: Colors.white,
             ),
           ),
-    
+
           /// bottom white container
           Positioned(
             bottom: 0,
@@ -93,7 +96,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         color: Colors.black54,
                       ),
                       const SizedBox(height: 30),
-    
+
                       /// Name Field
                       CustomTextField(
                         hintText: 'Enter your name',
@@ -103,7 +106,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         borderColor: AppColors.grey,
                       ),
                       SizedBox(height: AppRes.height * 0.03),
-    
+
                       /// Age Field
                       CustomTextField(
                         hintText: 'Enter your age',
@@ -114,7 +117,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         borderColor: AppColors.grey,
                       ),
                       SizedBox(height: AppRes.height * 0.03),
-    
+
                       /// Gender Dropdown
                       CustomExpandedDropdown(
                         validator: Validator.nullValidator,
@@ -125,18 +128,17 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         listOfItems: controller.genders,
                         hintText: 'Gender',
                       ),
-    
+
                       SizedBox(height: AppRes.width * 0.15),
-    
+
                       /// Next Button
                       CustomeButton(
                         text: 'Next',
                         colour: AppColors.primary,
                         onPressed: () {
-                          print(controller.nameController.text);
-                          print(controller.ageController.text);
-                          print(controller
-                              .genderController.valueSelected.value);
+                          log(controller.nameController.text);
+                          log(controller.ageController.text);
+                          log(controller.genderController.valueSelected.value);
                           if (!_formKey.currentState!.validate()) {
                             return;
                           }

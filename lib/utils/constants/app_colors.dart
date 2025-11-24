@@ -4,6 +4,7 @@ class AppColors {
   //--ashu
   static const textGrey = Color(0xFF606060);
   static const textGrey1 = Color(0xFF727272);
+  static const textGrey2 = Color(0xFF515151);
   static const containerLightOrange = Color(0xFFFFE8E6);
   static const cancledColor = Color(0xFFE04435);
   static const ornageColor = Color(0xFFE19935);

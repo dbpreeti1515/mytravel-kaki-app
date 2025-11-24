@@ -49,7 +49,7 @@ class SignInScreenController extends GetxController {
     try {
       log("-------------------------Function is here--- try");
       final value = await authRepo.signIn(body);
-      print("value: $value['status']");
+      log("value: $value['status']");
 
       final signInModel = SignInModel.fromJson(value);
       final userData = signInModel.data;
@@ -154,8 +154,8 @@ class SignInScreenController extends GetxController {
         await prefs.setUserId(userData.sId!); //  Store User ID
         // await prefs.setIsLoggedIn(true);
         await prefs.setIsFirstTimeFalse();
-        print('-----------------------------------------${userData.sId}');
-        print(userData.token);
+        log('-----------------------------------------${userData.sId}');
+        log(userData.token.toString());
 
         Fluttertoast.showToast(
           msg: socialLoginModel.message ?? "Login successful",

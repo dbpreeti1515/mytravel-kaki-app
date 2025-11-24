@@ -1,4 +1,6 @@
 // Itinerary Card with updated styling
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -64,7 +66,7 @@ class ItineraryDayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     var isExpanded = false.obs;
     return Obx(() {
-      print("${itinerary.meals?.join(", ")}");
+      log("${itinerary.meals?.join(", ")}");
       return !isExpanded.value
           ? GestureDetector(
               onTap: () {
@@ -173,7 +175,7 @@ class ItineraryDayCard extends StatelessWidget {
                             Column(
                               children: [
                                 SvgPicture.asset(
-                                  AppSvgs.ic_info,
+                                  AppSvgs.icInfo,
                                   height: AppSizer.width * 0.04,
                                 ),
                                 CustomPaint(
@@ -250,7 +252,7 @@ class ItineraryDayCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SvgPicture.asset(
-                          AppSvgs.ic_info,
+                          AppSvgs.icInfo,
                           height: AppSizer.width * 0.04,
                         ),
                         SizedBox(width: AppSizer.width * 0.02),

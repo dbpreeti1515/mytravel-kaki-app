@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -31,7 +33,7 @@ class ProfileController extends GetxController {
         userData.value = profile.data;
       }
     } catch (e) {
-      print("Error fetching profile: $e");
+      log("Error fetching profile: $e");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", "").trim(),
         backgroundColor: AppColors.redColor,
@@ -47,7 +49,7 @@ class ProfileController extends GetxController {
       profileImagePath.value = pickedImage!.path;
       int sizeInBytes = await pickedImage!.length();
       double sizeInMb = sizeInBytes / (1024 * 1024);
-      print("Picked image size: ${sizeInMb.toStringAsFixed(2)} MB");
+      log("Picked image size: ${sizeInMb.toStringAsFixed(2)} MB");
       if (sizeInMb > 2) {
         Fluttertoast.showToast(
           msg:
@@ -94,8 +96,7 @@ class ProfileController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      print(
-          "---------------------------- Stack Trace: ${stackTrace.toString()}");
+      log("---------------------------- Stack Trace: ${stackTrace.toString()}");
       Fluttertoast.showToast(
         msg: 'Something went wrong , Try again later',
         backgroundColor: AppColors.redColor,

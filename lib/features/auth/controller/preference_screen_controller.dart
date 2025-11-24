@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/auth/models/all_category_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
@@ -62,7 +64,7 @@ class PreferenceScreenController extends GetxController {
         preferences.clear();
       }
     } catch (e) {
-      print("❌ Error fetching categories: $e");
+      log("❌ Error fetching categories: $e");
       preferences.clear();
     }
   }

@@ -11,9 +11,9 @@ class AppSvgs {
   static const camera = 'assets/svgs/camera.svg';
   static const gallery = 'assets/svgs/gallery.svg';
 
-  static const String ic_google = 'assets/svgs/ic_google.svg';
-  static const String ic_apple = 'assets/svgs/ic_apple.svg';
-  static const String back_icon = 'assets/svgs/back_icon.svg';
+  static const String icGoogle = 'assets/svgs/ic_google.svg';
+  static const String icApple = 'assets/svgs/ic_apple.svg';
+  static const String backIcon = 'assets/svgs/back_icon.svg';
   static const String adventure = 'assets/svgs/adventure.svg';
   static const String culture = 'assets/svgs/culture.svg';
   static const String luxury = 'assets/svgs/luxury.svg';
@@ -23,13 +23,13 @@ class AppSvgs {
   static const String ratingIconStar = 'assets/svgs/rating_icon_star.svg';
 
   // -- Trip Icons
-  static const String ic_info = 'assets/svgs/ic_info.svg';
-  static const String ic_card_ride = 'assets/svgs/ic_card_ride.svg';
-  static const String ic_train_ride = 'assets/svgs/ic_train_ride.svg';
-  static const String ic_location_trip = 'assets/svgs/ic_location_trip.svg';
-  static const String ic_dinner = 'assets/svgs/ic_dinner.svg';
-  static const String ic_hotel = 'assets/svgs/ic_hotel.svg';
-  static const String ic_ticket = 'assets/svgs/ic_ticket.svg';
+  static const String icInfo = 'assets/svgs/ic_info.svg';
+  static const String icCardRide = 'assets/svgs/ic_card_ride.svg';
+  static const String icTrainRide = 'assets/svgs/ic_train_ride.svg';
+  static const String icLocationTrip = 'assets/svgs/ic_location_trip.svg';
+  static const String icDinner = 'assets/svgs/ic_dinner.svg';
+  static const String icHotel = 'assets/svgs/ic_hotel.svg';
+  static const String icTicket = 'assets/svgs/ic_ticket.svg';
 
   // -- Bottom Nav T
   static const String homeSelected = 'assets/svgs/home_selected_icon.svg';
@@ -64,6 +64,7 @@ class AppSvgs {
   static const String rateIcon = 'assets/svgs/Rate.svg';
   //---empty booking history
   static const String emptyBooking = 'assets/svgs/Empty_booking.svg';
+  static const String halfStarIcon = 'assets/svgs/half_star.svg';
 
   // -- Profile Screen
   static const String editIcon = '$baseUrl/edit_icon.svg';
@@ -74,8 +75,8 @@ class AppSvgs {
   static const String likeIcon = '$baseUrl/like.svg';
   static const String bookIcon = '$baseUrl/book.svg';
   static const String lockIcon = '$baseUrl/lock.svg';
-  static const String delete_icon = '$baseUrl/delete_icon.svg';
-  static const String logout_icon = '$baseUrl/logout_icon.svg';
+  static const String deleteIcon = '$baseUrl/delete_icon.svg';
+  static const String logoutIcon = '$baseUrl/logout_icon.svg';
   static const String helpSupport = '$baseUrl/help_support.svg';
 
   // -- Trip Details Screen

@@ -57,7 +57,7 @@ class AppTextField extends StatelessWidget {
     final underlineBorder = UnderlineInputBorder(
       borderSide: BorderSide(
         width: width * 0.0035,
-        color: AppColors.black.withOpacity(0.8),
+        color: AppColors.black.withAlpha((0.8 * 255).round()),
       ),
     );
 
@@ -65,7 +65,7 @@ class AppTextField extends StatelessWidget {
       borderRadius: BorderRadius.circular(10),
       borderSide: BorderSide(
         width: width * 0.0035,
-        color: borderColor ?? AppColors.black.withOpacity(0.5),
+        color: borderColor ?? AppColors.black.withAlpha((0.5 * 255).round()),
       ),
     );
 
@@ -143,7 +143,7 @@ class AppTextField extends StatelessWidget {
               hintText: hintText ?? "",
               hintStyle: GoogleFonts.inter(
                 fontSize: AppSizer.fontSize13,
-                color: AppColors.black.withOpacity(0.6),
+                color: AppColors.black.withAlpha((0.6 * 255).round()),
                 fontWeight: FontWeight.w500,
                 fontStyle: FontStyle.normal,
               ),
