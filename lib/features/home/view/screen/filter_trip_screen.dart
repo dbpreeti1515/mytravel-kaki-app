@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -141,7 +143,7 @@ class FilterTripScreen extends StatelessWidget {
                       if (categoryId.isNotEmpty) {
                         controller.togglePreference(categoryId);
                       } else {
-                        print("⚠️ Missing category ID for: $categoryTitle");
+                        log("⚠️ Missing category ID for: $categoryTitle");
                       }
                     },
                     child: Container(

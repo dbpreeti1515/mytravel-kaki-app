@@ -228,8 +228,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
               controller.addGuestAndUpdateCart(context);
 
               for (var guest in controller.guests) {
-                print(
-                    'Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');
+                log('Guest: ${guest.name}, ${guest.passportNumber}, ${guest.age}');
               }
             },
           ),

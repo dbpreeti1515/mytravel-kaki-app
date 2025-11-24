@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:my_travel_kaki_app/data/datasources/remote/network_api_service.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_urls.dart';
 import '../../../utils/constants/enums.dart';
@@ -16,7 +18,7 @@ class DashboardRepo {
 
   Future<MapSD> getPopularTours(List<String?>? catIds) async {
     try {
-      print("________________________ ${catIds?.join(',')}");
+      log("________________________ ${catIds?.join(',')}");
       return await services.sendHttpRequest0(
           url: AppUrls.getPopularTour,
           method: HttpMethod.get,

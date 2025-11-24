@@ -117,10 +117,10 @@ class NetworkApiServices {
       final statusCode = response.statusCode;
       final responseJson = statusCode != 500 ? jsonDecode(response.body) : null;
 
-      print("responseBody--------------------: ${response.body}");
+      log("responseBody--------------------: ${response.body}");
 
       if (statusCode >= 200 && statusCode < 300) {
-        print("responseBody--------------------: $statusCode");
+        log("responseBody--------------------: $statusCode");
         return responseJson;
       } else if (statusCode >= 400 && statusCode < 500) {
         if (responseJson != null && responseJson.containsKey('message')) {
@@ -342,7 +342,7 @@ class NetworkApiServices {
           })
         : url;
 
-    print('🌐 Full URI: $uri');
+    log('🌐 Full URI: $uri');
 
     // Get headers
     Map<String, String> requestHeaders = headers ?? {};
@@ -352,14 +352,14 @@ class NetworkApiServices {
           await UserPreferences().getHeader(); // from local storage
     }
 
-    print('📦 Final Headers: $requestHeaders');
+    log('📦 Final Headers: $requestHeaders');
 
     try {
       http.BaseRequest request;
 
       // If files are present, use Multipart request
       if (files != null && files.isNotEmpty) {
-        print('📁 Preparing Multipart Request...');
+        log('📁 Preparing Multipart Request...');
         if (method == HttpMethod.get) {
           throw FetchDataException(
               "GET method is not supported for multipart requests.");
@@ -378,39 +378,39 @@ class NetworkApiServices {
           for (var entry in fileMap.entries) {
             final key = entry.key;
             final path = entry.value;
-            print("🖼️ Adding file to multipart - key: $key, path: $path");
+            log("🖼️ Adding file to multipart - key: $key, path: $path");
             multipartRequest.files
                 .add(await http.MultipartFile.fromPath(key, path));
           }
         }
 
-        print("🧾 Multipart Fields: ${multipartRequest.fields}");
+        log("🧾 Multipart Fields: ${multipartRequest.fields}");
         request = multipartRequest;
       } else {
-        print('📤 Preparing JSON Request...');
-        print("URL------ $uri");
+        log('📤 Preparing JSON Request...');
+        log("URL------ $uri");
         final httpRequest = http.Request(method.name, uri)
           ..headers.addAll(requestHeaders);
 
         if (method != HttpMethod.get && body != null) {
           httpRequest.headers["Content-Type"] = "application/json";
           httpRequest.body = jsonEncode(body);
-          print("🧾 JSON Body:--------- ${httpRequest.body}");
+          log("🧾 JSON Body:--------- ${httpRequest.body}");
         }
 
         request = httpRequest;
       }
 
-      print("🚀 Sending ${method.name} request to: $uri");
+      log("🚀 Sending ${method.name} request to: $uri");
       final streamedResponse =
           await request.send().timeout(const Duration(seconds: 30));
       final response = await http.Response.fromStream(streamedResponse);
 
-      print("📬 Status Code: ${response.statusCode}");
-      print("📨 Raw Response Body: ${response.body}");
+      log("📬 Status Code: ${response.statusCode}");
+      log("📨 Raw Response Body: ${response.body}");
 
       final responseJson = errorHandling(response);
-      print("✅ Parsed Response JSON: $responseJson");
+      log("✅ Parsed Response JSON: $responseJson");
 
       return responseJson;
     } on SocketException {
@@ -418,7 +418,7 @@ class NetworkApiServices {
     } on TimeoutException {
       throw FetchDataException("Request timed out. Please try again later.");
     } catch (e) {
-      print('❌ Error occurred: $e');
+      log('❌ Error occurred: $e');
       throw FetchDataException(e.toString());
     }
   }
@@ -443,101 +443,4 @@ class NetworkApiServices {
         throw Exception('Failed to load data: ${response.statusCode}');
     }
   }
-
-  // Future sendHttpRequest1({
-  //   required Uri url,
-  //   required HttpMethod method,
-  //   Map<String, dynamic>? body,
-  //   Map<String, dynamic>? queryParams,
-  //   String? id,
-  //   bool useToken = false,
-  // }) async {
-  //   if (id != null) {
-  //     url = Uri.parse(url.toString() + "/$id");
-  //   }
-
-  //   print('url: $url');
-
-  //   final uri = _buildUrl(url, id, queryParams);
-  //   print(uri);
-  //   print(
-  //       "(((((((((((((((((((((((((((((((((((((object)))))))))))))))))))))))))))))))))))))");
-  //   if (body != null) (body).log(uri.path);
-  //   dynamic responseJson;
-
-  //   print(useToken);
-  //   final getHeader = await UserPreferences().getHeader1(useToken);
-  //   print(getHeader);
-  //   try {
-  //     late final http.Request request;
-  //     switch (method) {
-  //       case HttpMethod.get:
-  //         request = http.Request('GET', uri);
-  //         request.headers.addAll(getHeader);
-  //         break;
-  //       case HttpMethod.post:
-  //         request = http.Request('POST', uri);
-  //         if (body != null) {
-  //           print("Request body before encoding: $body");
-
-  //           request.body = jsonEncode(body); // Encode body as JSON
-  //         }
-  //         request.headers.addAll({
-  //           ...getHeader,
-  //           "Content-Type": "application/json", // Use JSON content-type
-  //         });
-  //         break;
-
-  //       case HttpMethod.put:
-  //         request = http.Request('PUT', uri);
-  //         request.body = json.encode(body); // Encode body as JSON
-  //         request.headers.addAll(getHeader);
-  //         break;
-
-  //       case HttpMethod.delete:
-  //         request = http.Request('DELETE', uri);
-  //         if (body != null) {
-  //           request.body = jsonEncode(body); // Encode body as JSON
-  //         }
-  //         request.headers.addAll(getHeader);
-  //         break;
-  //       case HttpMethod.patch:
-  //         request = http.Request('PATCH', uri);
-  //         request.body = jsonEncode(body); // Encode body as JSON
-  //         request.headers.addAll(getHeader);
-  //         break;
-  //     }
-
-  //     request.headers.log("Header🎏🎎🎍🎋");
-  //     http.StreamedResponse streamedResponse =
-  //         await request.send().timeout(const Duration(seconds: 30));
-
-  //     http.Response response = await http.Response.fromStream(streamedResponse);
-  //     response.body.log(uri.path);
-  //     print(response.statusCode);
-  //     print(
-  //         "responseJson ---------------------------- ${response.body} resssssssssssssssss");
-
-  //     ///response handle
-  //     responseJson = errorHandling(response);
-  //     (response.statusCode).log(response.request!.url.path.toString());
-  //     print(
-  //         "responseJson ---------------------------- $responseJson resssssssssssssssss");
-  //     return responseJson;
-  //   } on SocketException {
-  //     print(
-  //         "responseJson -----------------444444----------- ${responseJson} resssssssssssssssss");
-
-  //     throw FetchDataException("No Internet Connection");
-  //   } on TimeoutException {
-  //     print(
-  //         "responseJson -----------------555555555----------- ${responseJson} resssssssssssssssss");
-
-  //     throw FetchDataException("Request timed out. Please try again later.");
-  //   } catch (e) {
-  //     print(
-  //         "responseJson -----------------66666666666----------- ${e.toString()} resssssssssssssssss");
-  //     throw FetchDataException(e.toString());
-  //   }
-  // }
 }

@@ -154,7 +154,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                     }),
                                     _circularIconButton(
                                         Icons.file_download_outlined, () {
-                                      context.push(AppRoutes.pdf_view_screen,
+                                      context.push(AppRoutes.pdfViewScreen,
                                           extra: tripController
                                               .tourDetail.value.id);
                                     }),

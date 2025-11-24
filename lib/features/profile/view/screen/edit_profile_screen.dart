@@ -1,5 +1,7 @@
 // ignore_for_file: must_be_immutable
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
@@ -104,12 +106,10 @@ class EditProfileScreen extends StatelessWidget {
                     AppButton(
                       text: 'Save',
                       onTap: () {
-                        print(
-                            "name---------------  ${controller.nameController.text}");
-                        print(
-                            "---------------------------${_formKey.currentState!.validate()}");
+                        log("name---------------  ${controller.nameController.text}");
+                        log("---------------------------${_formKey.currentState!.validate()}");
                         if (!_formKey.currentState!.validate()) {
-                          print("____________________ttttt");
+                          log("____________________ttttt");
                           return;
                         }
                         controller.profileUpdate(context);

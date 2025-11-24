@@ -11,7 +11,7 @@ class GetAllCitiesModel {
     if (json['data'] != null) {
       data = <GetCitiesData>[];
       json['data'].forEach((v) {
-        data!.add(new GetCitiesData.fromJson(v));
+        data!.add(GetCitiesData.fromJson(v));
       });
     }
   }

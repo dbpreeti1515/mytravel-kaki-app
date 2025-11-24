@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +20,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   final notificationService = NotificationService();
   notificationService.showNotification(message.data);
-  print("Background Message: ${message.data}");
+  log("Background Message: ${message.data}");
   final context = navigatorKey.currentContext;
   if (context != null) {
     // context.push(AppRoutes.NOTIFICATION_SCREEN);
@@ -30,7 +32,7 @@ void main() async {
   try {
     await Firebase.initializeApp();
   } catch (e) {
-    print('🔥 Firebase init error: $e');
+    log('🔥 Firebase init error: $e');
   }
 
   await AppLocalStorage.init('myBucket');

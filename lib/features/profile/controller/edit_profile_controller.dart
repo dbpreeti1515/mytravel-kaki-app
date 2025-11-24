@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -118,7 +120,7 @@ class EditProfileController extends GetxController {
     };
     try {
       final value = await profileRepo.updateProfile(body);
-      print(body);
+      log(body.toString());
       final updateProfileModel = UpdateProfileModel.fromJson(value);
 
       if (updateProfileModel.status == true) {
@@ -138,7 +140,7 @@ class EditProfileController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      print("************************${e.toString()} ${stackTrace.toString()}");
+      log("************************${e.toString()} ${stackTrace.toString()}");
       // Fluttertoast.showToast(
       //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
       //   backgroundColor: AppColors.redColor,
@@ -166,7 +168,7 @@ class EditProfileController extends GetxController {
     };
     try {
       final value = await profileRepo.updatePreferences(body);
-      print(body);
+      log(body.toString());
       final updateProfileModel = UpdateProfileModel.fromJson(value);
       if (updateProfileModel.status == true) {
         Fluttertoast.showToast(
@@ -186,7 +188,7 @@ class EditProfileController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      print("************************${e.toString()} ${stackTrace.toString()}");
+      log("************************${e.toString()} ${stackTrace.toString()}");
 
       // Fluttertoast.showToast(
       //   msg: e
@@ -221,7 +223,7 @@ class EditProfileController extends GetxController {
         context.goNamed(RouteConstants.signUpScreen);
       }
     } catch (e, stackTrace) {
-      print('************************${stackTrace.toString()}');
+      log('************************${stackTrace.toString()}');
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_SHORT,
@@ -310,7 +312,7 @@ class EditProfileController extends GetxController {
         cmsRefundPolicyHtmlData.value = response['data'];
       }
     } catch (e, stackTrace) {
-      print("************************${e.toString()} ${stackTrace.toString()}");
+      log("************************${e.toString()} ${stackTrace.toString()}");
     } finally {
       context.loaderOverlay.hide();
     }

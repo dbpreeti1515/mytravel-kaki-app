@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -30,7 +32,7 @@ class CmsController extends GetxController {
         // );
       }
     } catch (e, stackTrace) {
-      print("************************${e.toString()} ${stackTrace.toString()}");
+      log("************************${e.toString()} ${stackTrace.toString()}");
 
       // Fluttertoast.showToast(
       //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
@@ -54,7 +56,7 @@ class CmsController extends GetxController {
         cmsTermAndConditionHtmlData.value = model.data!;
       }
     } catch (e, stackTrace) {
-      print("************************${e.toString()} ${stackTrace.toString()}");
+      log("************************${e.toString()} ${stackTrace.toString()}");
     } finally {
       context.loaderOverlay.hide();
     }

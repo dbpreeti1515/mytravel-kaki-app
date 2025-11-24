@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'storage_utility.dart';
 
 class UserPreferences {
@@ -40,22 +42,20 @@ class UserPreferences {
   // -- Remove login status (logout)
   Future<void> removeIsLoggedIn() async {
     await _storage.removeData('isLoggedIn');
-    print("Login Status Removed");
+    log("Login Status Removed");
   }
-
 
   //------------------------------------ Token Management ------------------------------------//
 
   // -- Set token (auth token)
   Future<void> setToken(String authToken) async {
     await _storage.writeData('x-auth-token', authToken);
-    print("--> $authToken Token Saved");
+    log("--> $authToken Token Saved");
   }
 
   // -- Get token (auth token)
   Future<String?> getToken() async {
     return _storage.readData<String>('x-auth-token');
-
   }
 
   // -- Remove token (auth token)
@@ -67,7 +67,7 @@ class UserPreferences {
   Future<void> printToken() async {
     final token = await getToken();
     if (token != null) {
-      print("Token: $token");
+      log("Token: $token");
     }
   }
   //------------------------------------ User ID Management ------------------------------------//
@@ -82,7 +82,7 @@ class UserPreferences {
   // -- set device token
   Future<void> setDeviceToken(String deviceToken) async {
     await _storage.writeData('device_token', deviceToken);
-    print("--> $deviceToken DeviceToken Saved");
+    log("--> $deviceToken DeviceToken Saved");
   }
 
   // -- Get device token
@@ -99,23 +99,21 @@ class UserPreferences {
   Future<void> printDeviceToken() async {
     final deviceToken = await getDeviceToken();
     if (deviceToken != null) {
-      print("Device Token: $deviceToken");
+      log("Device Token: $deviceToken");
     }
   }
 
   //------------------------------------ Header Management ------------------------------------//
 
   // -- Get header
-  Future<Map<String, String>> getHeader1( bool useToken) async {
+  Future<Map<String, String>> getHeader1(bool useToken) async {
     final String? token = await getToken();
     return {
-      if(useToken)
-        'Authorization': 'Bearer $token',
+      if (useToken) 'Authorization': 'Bearer $token',
       'Content-Type': 'application/json',
       "Accept": "application/json"
     };
   }
-
 
   Future<Map<String, String>> getHeader() async {
     final String? token = await getToken();

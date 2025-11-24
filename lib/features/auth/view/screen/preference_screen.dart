@@ -39,7 +39,7 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
       resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
-          Image.asset(AppImages.auth_bg,
+          Image.asset(AppImages.authBg,
               fit: BoxFit.cover,
               height: double.infinity,
               width: double.infinity),

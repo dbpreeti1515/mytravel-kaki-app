@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -129,7 +131,7 @@ class CreateProfileController extends GetxController {
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
-      print(e.toString());
+      log(e.toString());
     } finally {
       context.loaderOverlay.hide();
     }
@@ -140,7 +142,7 @@ class CreateProfileController extends GetxController {
       final response = await authRepo.getAllCategories();
       if (response['status'] == true) {
         final categories = response['data'];
-        print(categories);
+        log(categories.toString());
       } else {
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Failed to fetch categories',
@@ -149,7 +151,7 @@ class CreateProfileController extends GetxController {
         );
       }
     } catch (e) {
-      print(e.toString());
+      log(e.toString());
     }
   }
 }

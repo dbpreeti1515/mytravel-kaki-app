@@ -48,13 +48,6 @@ class TripController extends GetxController {
   // -- init -- //
 
   @override
-  void onInit() {
-    super.onInit();
-    // getTourDetails();
-    // getTourPdf();
-  }
-
-  @override
   void onClose() {
     imageViewController.dispose();
     super.dispose();
@@ -152,7 +145,7 @@ class TripController extends GetxController {
         if (value['data'] != null) {
           pdfUrl.value = value['data'];
           log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
-          log("----------Title : ${pdfUrl}");
+          log("----------Title : $pdfUrl");
           log("-------------🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟----------");
         } else {
           // log("----------Popular Tours success, but data is null or not a List");

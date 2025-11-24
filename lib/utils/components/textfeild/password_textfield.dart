@@ -39,7 +39,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
     UnderlineInputBorder underlineBorder = UnderlineInputBorder(
       borderSide: BorderSide(
         width: width * 0.0035,
-        color: AppColors.black.withOpacity(0.8),
+        color: AppColors.black.withAlpha((0.8 * 255).round()),
       ),
     );
 
@@ -72,7 +72,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
           hintText: widget.hintText,
           hintStyle: TextStyle(
             fontSize: AppSizer.fontSize13,
-            color: AppColors.black.withOpacity(0.6),
+            color: AppColors.black.withAlpha((0.6 * 255).round()),
             fontWeight: FontWeight.w500,
           ),
           fillColor: AppColors.white,
@@ -99,7 +99,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
                     hint: 'tap',
                     child: Icon(
                       Iconsax.eye_copy,
-                      color: AppColors.black.withOpacity(0.5),
+                      color: AppColors.black.withAlpha((0.5 * 255).round()),
                     ),
                   )
                 : Semantics(
@@ -108,7 +108,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
                     hint: 'tap',
                     child: Icon(
                       Iconsax.eye_slash_copy,
-                      color: AppColors.black.withOpacity(0.6),
+                      color: AppColors.black.withAlpha((0.6 * 255).round()),
                     ),
                   ),
             onPressed: () {

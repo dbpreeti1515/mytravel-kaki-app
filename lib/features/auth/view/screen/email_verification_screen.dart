@@ -29,7 +29,7 @@ class EmailVerificationScreen extends StatelessWidget {
       body: Stack(
         children: [
           // Background Image (already provided)
-          Image.asset(AppImages.auth_bg,
+          Image.asset(AppImages.authBg,
               fit: BoxFit.cover,
               height: double.infinity,
               width: double.infinity),
