@@ -55,7 +55,8 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         GestureDetector(
                           onTap: () {
-                            context.pushNamed(RouteConstants.editProfile);
+                            Get.put(NavigationMenuController()).onItemTapped(3);
+                            // context.pushNamed(RouteConstants.editProfile);
                           },
                           child: Container(
                             height: width * 0.12,
