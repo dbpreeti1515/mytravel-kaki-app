@@ -15,18 +15,6 @@ import 'features/notification/services/notification_services.dart';
 // Notification
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  final notificationService = NotificationService();
-  notificationService.showNotification(message.data);
-  log("Background Message: ${message.data}");
-  final context = navigatorKey.currentContext;
-  if (context != null) {
-    // context.push(AppRoutes.NOTIFICATION_SCREEN);
-  }
-}
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
@@ -36,6 +24,9 @@ void main() async {
   }
 
   await AppLocalStorage.init('myBucket');
+
+  // Register background message handler (must be done at top level)
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   // Initializing notifications
   final notificationService = NotificationService();
@@ -94,7 +85,7 @@ class MyApp extends StatelessWidget {
               scaffoldBackgroundColor: AppColors.appScaffold,
               colorScheme: const ColorScheme.light(
                 primary: AppColors.primary,
-                onPrimary: Colors.white,
+                onPrimary: AppColors.white,
               )),
         ));
   }

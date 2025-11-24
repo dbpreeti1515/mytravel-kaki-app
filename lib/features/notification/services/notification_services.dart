@@ -21,8 +21,6 @@ class NotificationService {
     await _initializeLocalNotifications();
     log("[DEBUG] Setting up foreground notification handler...");
     setupForegroundNotificationHandler();
-    log("[DEBUG] Setting up background notification handler...");
-    _setupBackgroundNotificationHandler();
     log("[DEBUG] Setting up token refresh handler...");
     _setupTokenRefreshHandler();
     log("[DEBUG] Handling notifications in terminated state...");
@@ -89,10 +87,6 @@ class NotificationService {
         log("[DEBUG] Notification missing title or body, skipping display.");
       }
     });
-  }
-
-  void _setupBackgroundNotificationHandler() {
-    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   }
 
   Future<void> showNotification(Map<String, dynamic> message) async {
