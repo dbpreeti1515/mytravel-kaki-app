@@ -71,8 +71,7 @@ class MyApp extends StatelessWidget {
           );
         },
         child: MaterialApp.router(
-          debugShowCheckedModeBanner: false, // Disable the debug banner
-
+          debugShowCheckedModeBanner: false,
           //---------------------------------------------- Routing ----------------------------
           routeInformationParser: AppRouter.router.routeInformationParser,
           routerDelegate: AppRouter.router.routerDelegate,

@@ -105,7 +105,7 @@ class TravelExperienceCard extends StatelessWidget {
                           fontSize: mq.size.width * 0.03,
                           fontWeight: FontWeight.w500,
                           color: Colors.grey.shade700,
-                          maxLines: 2,
+                          maxLines: 1,
                         ),
                       ),
                       Row(
@@ -136,7 +136,7 @@ class TravelExperienceCard extends StatelessWidget {
                       text: title,
                       fontSize: mq.size.width * 0.035,
                       fontWeight: FontWeight.w600,
-                      maxLines: 2,
+                      maxLines: 1,
                     ),
                   ),
                   SizedBox(height: mq.size.height * 0.008),
