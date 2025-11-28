@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
+import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
@@ -102,13 +103,13 @@ Widget rideIconLineText(Activity activity) {
                               return ClipRRect(
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(15)),
-                                child: Image.network(
-                                  activity.images![index],
-                                  height: AppRes.height * 0.08,
+                                child: CacheImage(
+                                  image: activity.images![index],
+                                  isNetworkImage: true,
                                   width: AppRes.width * 0.42,
+                                  height: AppRes.height * 0.08,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) =>
-                                      SvgPicture.asset(
+                                  errorWidget: SvgPicture.asset(
                                     AppSvgs.emptyImage,
                                     fit: BoxFit.scaleDown,
                                   ),

@@ -240,7 +240,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                       // Available Slots
                       (detail.availableSlot ?? []).isNotEmpty
                           ? SizedBox(
-                              height: AppSizer.height * 0.17,
+                              height: AppSizer.height * 0.18,
                               child: ListView.separated(
                                 padding: EdgeInsets.only(right: width * 0.03),
                                 scrollDirection: Axis.horizontal,
@@ -291,6 +291,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
                                           children: [
                                             AppTextPoppins(
                                               text: date,
@@ -311,33 +313,39 @@ class _AboutTabViewState extends State<AboutTabView> {
                                               fontWeight: FontWeight.w400,
                                               color: Colors.black54,
                                             ),
-                                            const SizedBox(height: 12),
+                                            const SizedBox(height: 8),
                                             Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
                                               children: [
                                                 if (discountedPrice > 0)
                                                   AppTextPoppins(
-                                                    text: 'From ',
+                                                    text: "From ",
                                                     fontSize:
                                                         AppSizer.fontSize12,
                                                     fontWeight: FontWeight.w400,
-                                                    color: Colors.black54,
+                                                    color: AppColors.textGrey,
                                                   ),
                                                 if (discountedPrice > 0)
                                                   AppTextPoppins(
-                                                    text: originalPrice,
+                                                    text: "RM $originalPrice",
                                                     fontSize:
-                                                        AppSizer.fontSize14,
+                                                        AppSizer.fontSize12,
                                                     fontWeight: FontWeight.w400,
+                                                    color: AppColors.textGrey,
                                                     textDecoration:
                                                         TextDecoration
                                                             .lineThrough,
-                                                    color: Colors.grey,
                                                   ),
-                                                if (discountedPrice > 0)
-                                                  SizedBox(width: 8),
+                                              ],
+                                            ),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              children: [
                                                 AppTextPoppins(
                                                   text:
-                                                      '${discountedPrice == 0 ? originalPrice : discountedPrice}',
+                                                      'RM ${discountedPrice == 0 ? originalPrice : discountedPrice}',
                                                   fontSize: AppSizer.fontSize12,
                                                   fontWeight: FontWeight.w600,
                                                   color: AppColors.primary,
