@@ -27,6 +27,14 @@ class BookingDetailsScreen extends StatelessWidget {
     final w = MediaQuery.sizeOf(context).width;
     final booking = controller.bookingDetail.value;
 
+    var image = "";
+
+    if (booking?.images?.isEmpty ?? true) {
+      image = "https://kaki-server.onrender.com/uploads/tour/image1.jpg";
+    } else {
+      image = booking?.images?.first ?? "";
+    }
+
     return SafeArea(
       bottom: true,
       top: false,
@@ -59,8 +67,7 @@ class BookingDetailsScreen extends StatelessWidget {
                         extra: controller.selectedTourId.value);
                   },
                   child: CacheImage(
-                    image: booking?.images!.first ??
-                        'https://kaki-server.onrender.com/uploads/tour/image1.jpg',
+                    image: image,
                     width: w * 0.7,
                     height: h * 0.28,
                     fit: BoxFit.cover,
