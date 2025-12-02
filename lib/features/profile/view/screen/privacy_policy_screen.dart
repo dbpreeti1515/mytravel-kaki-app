@@ -18,15 +18,19 @@ class PrivacyPolicyScreen extends StatelessWidget {
           child: AppAppBar(
             title: 'Privacy Policy',
           )),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
-        child: Obx(() => SingleChildScrollView(
-              padding: const EdgeInsets.all(4),
-              child: Html(
-                data: controller.cmsPrivacyHtmlData.value,
-              ),
-            )),
-      ),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
+        }
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
+          child: Html(
+            data: controller.cmsPrivacyHtmlData.value,
+          ),
+        );
+      }),
     );
   }
 }

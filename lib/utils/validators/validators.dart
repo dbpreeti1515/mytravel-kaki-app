@@ -203,4 +203,45 @@ class Validator {
     }
     return null;
   }
+
+  static String? validateDOB(String? value) {
+    if (value == null || value.isEmpty) {
+      return "Date of Birth is required";
+    }
+
+    // Check format DD/MM/YYYY
+    final reg = RegExp(r'^\d{2}/\d{2}/\d{4}$');
+    if (!reg.hasMatch(value)) {
+      return "Enter date in DD/MM/YYYY format";
+    }
+
+    try {
+      final parts = value.split('/');
+      final day = int.parse(parts[0]);
+      final month = int.parse(parts[1]);
+      final year = int.parse(parts[2]);
+
+      final dob = DateTime(year, month, day);
+
+      if (dob.day != day || dob.month != month || dob.year != year) {
+        return "Invalid date";
+      }
+
+      final today = DateTime.now();
+      int age = today.year - dob.year;
+
+      if (today.month < dob.month ||
+          (today.month == dob.month && today.day < dob.day)) {
+        age--;
+      }
+
+      if (age < 18) {
+        return "You must be at least 18 years old";
+      }
+    } catch (e) {
+      return "Invalid date";
+    }
+
+    return null; // Valid DOB
+  }
 }

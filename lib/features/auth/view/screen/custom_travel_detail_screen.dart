@@ -7,6 +7,7 @@ import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_lists.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/validators/validators.dart';
@@ -111,7 +112,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                         buttonWidth: width * .9,
                         hintText: 'Select Country',
                         buttonHeight: width * .12,
-                        listOfItems: controller.nationality,
+                        listOfItems: AppLists.nationality,
                         onChanged: (value) {
                           controller.selectedNationality(value);
                           controller.passportController.clear();
@@ -137,9 +138,9 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                       }),
                       SizedBox(height: AppRes.height * 0.04),
                       CustomTextField(
-                        validator: Validator.validateAddress,
+                        // validator: Validator.validateAddress,
                         hintText: 'Enter your full address',
-                        label: 'Address',
+                        label: 'Address (Optional)',
                         controller: controller.addressController,
                         maxLines: 2,
                       ),

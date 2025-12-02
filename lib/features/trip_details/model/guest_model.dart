@@ -66,7 +66,7 @@ class _GuestFormState extends State<GuestForm> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 AppTextPoppins(
-                    text: 'Traveler ${widget.index + 1}',
+                    text: 'Guest ${widget.index + 1}',
                     fontSize: width * 0.04,
                     fontWeight: FontWeight.w600),
                 IconButton(

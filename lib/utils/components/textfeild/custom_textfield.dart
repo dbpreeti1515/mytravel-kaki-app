@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
-import '../../validators/validators.dart';
 import '../text/app_text.dart';
 import 'app_textfeild.dart';
 
@@ -15,7 +15,8 @@ class CustomTextField extends StatelessWidget {
       this.borderColor,
       this.hintText,
       this.suffixIcon,
-      this.readOnly});
+      this.readOnly,
+      this.inputFormatters});
   final String? label;
   final String? hintText;
   final TextEditingController controller;
@@ -25,6 +26,7 @@ class CustomTextField extends StatelessWidget {
   final int? maxLines;
   final Widget? suffixIcon;
   final bool? readOnly;
+  final List<TextInputFormatter>? inputFormatters;
   @override
   Widget build(BuildContext context) {
     final double height = MediaQuery.of(context).size.height;
@@ -41,19 +43,20 @@ class CustomTextField extends StatelessWidget {
             : SizedBox(),
         SizedBox(height: height * 0.001),
         AppTextField(
-            isReadOnly: readOnly ?? false,
-            isBorder: true,
-            controller: controller,
-            maxLines: maxLines ?? 1,
-            hintText: hintText,
-            keyboardType: keyboardType ?? TextInputType.text,
-            validator: validator ?? Validator.nullValidator,
-            textSize: AppSizer.fontSize14,
-            borderColor: borderColor,
-            suffixIcon: suffixIcon
-            // contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-            //border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            ),
+          isReadOnly: readOnly ?? false,
+          isBorder: true,
+          controller: controller,
+          maxLines: maxLines ?? 1,
+          hintText: hintText,
+          keyboardType: keyboardType ?? TextInputType.text,
+          validator: validator,
+          textSize: AppSizer.fontSize14,
+          borderColor: borderColor,
+          suffixIcon: suffixIcon,
+          inputFormatters: inputFormatters,
+          // contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          //border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+        ),
       ],
     );
   }

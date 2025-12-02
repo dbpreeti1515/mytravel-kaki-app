@@ -127,7 +127,6 @@ class _PreferenceScreenState extends State<PreferenceScreen> {
                             },
                             child: Container(
                               alignment: Alignment.center,
-                              padding: EdgeInsets.all(width * 0.03),
                               decoration: BoxDecoration(
                                 color: isSelected
                                     ? AppColors.containerFill
