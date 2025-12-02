@@ -254,13 +254,19 @@ class BookingCard extends StatelessWidget {
                         Divider(color: AppColors.containerLightOrange),
                         SizedBox(height: h * 0.01),
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SvgPicture.asset(AppSvgs.greyClockIcon),
+                            Padding(
+                              padding: EdgeInsets.only(top: h * 0.004),
+                              child: SvgPicture.asset(AppSvgs.greyClockIcon),
+                            ),
                             SizedBox(width: w * 0.01),
-                            AppTextPoppins(
-                              text: booking['policy'] ?? '',
-                              fontSize: w * 0.035,
-                              color: AppColors.textGrey,
+                            Flexible(
+                              child: AppTextPoppins(
+                                text: booking['policy'] ?? '',
+                                fontSize: w * 0.033,
+                                color: AppColors.textGrey,
+                              ),
                             ),
                           ],
                         ),

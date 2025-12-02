@@ -34,11 +34,11 @@ class ProfileController extends GetxController {
       }
     } catch (e) {
       log("Error fetching profile: $e");
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll("Error During Communication", "").trim(),
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
-      );
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error During Communication", "").trim(),
+      //   backgroundColor: AppColors.redColor,
+      //   textColor: AppColors.white,
+      // );
     }
   }
 

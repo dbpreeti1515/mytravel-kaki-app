@@ -186,8 +186,10 @@ class SignUpScreen extends StatelessWidget {
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
                                           // navigation to terms and conditions
-                                          cmsController
-                                              .termAndCondition(context);
+                                          // cmsController
+                                          //     .termAndCondition();
+                                          context.pushNamed(
+                                              RouteConstants.termsNConditon);
                                         },
                                     ),
                                     TextSpan(
@@ -201,7 +203,9 @@ class SignUpScreen extends StatelessWidget {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
-                                          cmsController.privacyPolicy(context);
+                                          // cmsController.privacyPolicy();
+                                          context.pushNamed(
+                                              RouteConstants.privacyPolicy);
                                           // navigation to privacy policy
                                         },
                                     ),

@@ -82,7 +82,6 @@ class EditPreferenceScreen extends StatelessWidget {
                           },
                           child: Container(
                             alignment: Alignment.center,
-                            padding: EdgeInsets.all(width * 0.03),
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? AppColors.containerFill
@@ -110,13 +109,14 @@ class EditPreferenceScreen extends StatelessWidget {
                                 ),
                                 SizedBox(height: height * 0.015),
                                 AppTextInter(
-                                  text: preference['title']!.capitalizeFirst ??
-                                      '',
-                                  color: Colors.black,
-                                  fontSize: AppSizer.fontSize12,
-                                  textAlign: TextAlign.center,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                    text:
+                                        preference['title']!.capitalizeFirst ??
+                                            '',
+                                    color: Colors.black,
+                                    fontSize: AppSizer.fontSize12,
+                                    textAlign: TextAlign.center,
+                                    fontWeight: FontWeight.w500,
+                                    maxLines: 2),
                               ],
                             ),
                           ),

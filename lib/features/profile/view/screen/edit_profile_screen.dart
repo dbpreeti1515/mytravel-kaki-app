@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_textfield.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_lists.dart';
 import '../../../../utils/components/appbar/app_appbar.dart';
 import '../../../../utils/components/buttons/app_button.dart';
 import '../../../../utils/constants/app_colors.dart';
@@ -66,7 +67,7 @@ class EditProfileScreen extends StatelessWidget {
                       controller: controller.addressController,
                       keyboardType: TextInputType.streetAddress,
                       maxLines: 2,
-                      validator: Validator.validateAddress,
+                      // validator: Validator.validateAddress,
                     ),
                     SizedBox(height: height * 0.015),
                     CustomExpandedDropdown(
@@ -76,7 +77,7 @@ class EditProfileScreen extends StatelessWidget {
                       buttonWidth: width * .9,
                       hintText: 'Select Country',
                       buttonHeight: width * .12,
-                      listOfItems: controller.nationality,
+                      listOfItems: AppLists.nationality,
                       onChanged: (value) {
                         controller.selectedNationality(value);
                         controller.passportController.clear();

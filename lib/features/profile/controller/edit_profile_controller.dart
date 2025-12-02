@@ -24,10 +24,9 @@ class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;
   final selectedNationality = ''.obs;
 
-  RxString cmsRefundPolicyHtmlData = ''.obs;
   RxList<String> selectedPreferenceIds = <String>[].obs;
 
-  final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
+  // final List<String> nationality = ['America', 'Malaysia', 'Alaska', 'India'];
 
 // --------------------------Helper Functions --------------------------
 
@@ -118,19 +117,19 @@ class EditProfileController extends GetxController {
       "passportNumber": isMalaysia ? "" : passportController.text.trim(),
       "icNumber": isMalaysia ? icPassController.text.trim() : "",
     };
+
     try {
       final value = await profileRepo.updateProfile(body);
       log(body.toString());
       final updateProfileModel = UpdateProfileModel.fromJson(value);
 
       if (updateProfileModel.status == true) {
-        Fluttertoast.showToast(
+        currentUserController.fetchUserProfile();
+        await Fluttertoast.showToast(
           msg: updateProfileModel.message ?? 'Profile updated successfully!',
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
-        await currentUserController.fetchUserProfile();
-
         context.pop();
       } else {
         Fluttertoast.showToast(
@@ -189,15 +188,6 @@ class EditProfileController extends GetxController {
       }
     } catch (e, stackTrace) {
       log("************************${e.toString()} ${stackTrace.toString()}");
-
-      // Fluttertoast.showToast(
-      //   msg: e
-      //       .toString()
-      //       .replaceAll("Error During Communication", 'replace')
-      //       .trim(),
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
     } finally {
       context.loaderOverlay.hide();
     }
@@ -295,24 +285,6 @@ class EditProfileController extends GetxController {
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
-    } finally {
-      context.loaderOverlay.hide();
-    }
-  }
-
-// for Refund Policy
-  Future<void> refundPolicy(BuildContext context) async {
-    context.pushNamed(RouteConstants.refundPolicy);
-    context.loaderOverlay.show();
-
-    try {
-      final response = await profileRepo.getRefundPolicy();
-
-      if (response['status'] == true && response['data'] != null) {
-        cmsRefundPolicyHtmlData.value = response['data'];
-      }
-    } catch (e, stackTrace) {
-      log("************************${e.toString()} ${stackTrace.toString()}");
     } finally {
       context.loaderOverlay.hide();
     }

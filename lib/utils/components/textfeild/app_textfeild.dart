@@ -24,7 +24,7 @@ class AppTextField extends StatelessWidget {
   final bool? isBorder, isFilled;
   final Color? borderColor;
   final int? maxInputLength; // New parameter
-
+  final List<TextInputFormatter>? inputFormatters;
   const AppTextField({
     super.key,
     required this.controller,
@@ -46,7 +46,8 @@ class AppTextField extends StatelessWidget {
     this.textSize,
     this.cursorHeight,
     this.maxInputLength,
-    this.onChanged, // Initialize the new parameter
+    this.onChanged,
+    this.inputFormatters, // Initialize the new parameter
   });
 
   @override
@@ -110,12 +111,13 @@ class AppTextField extends StatelessWidget {
             cursorColor: Colors.black,
             cursorHeight: cursorHeight ?? height * 0.028,
             maxLines: maxLines ?? 1,
-            inputFormatters: [
-              if (isNumberTypeField ?? false)
-                FilteringTextInputFormatter.digitsOnly,
-              if (maxInputLength != null)
-                LengthLimitingTextInputFormatter(maxInputLength),
-            ],
+            inputFormatters: inputFormatters ??
+                [
+                  if (isNumberTypeField ?? false)
+                    FilteringTextInputFormatter.digitsOnly,
+                  if (maxInputLength != null)
+                    LengthLimitingTextInputFormatter(maxInputLength),
+                ],
             keyboardType: isNumberTypeField ?? false
                 ? TextInputType.number
                 : keyboardType ?? TextInputType.text,

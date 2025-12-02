@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/features/auth/controller/create_profile_controller.dart';
@@ -9,6 +10,7 @@ import 'package:my_travel_kaki_app/utils/components/textfeild/custom_dropdown.da
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/helper/date_formatter.dart';
 import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 import '../../../../utils/components/buttons/custom_button.dart';
 import '../../../../utils/components/textfeild/custom_textfield.dart';
@@ -109,12 +111,16 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
 
                       /// Age Field
                       CustomTextField(
-                        hintText: 'Enter your age',
-                        label: 'Your Age',
-                        controller: controller.ageController,
-                        validator: Validator.validateAge,
+                        hintText: 'DD/MM/YYYY',
+                        label: 'Date of Birth',
+                        controller: controller.dobController,
+                        validator: Validator.validateDOB,
                         keyboardType: TextInputType.number,
                         borderColor: AppColors.grey,
+                        inputFormatters: [
+                          DateInputFormatter(),
+                          LengthLimitingTextInputFormatter(10),
+                        ],
                       ),
                       SizedBox(height: AppRes.height * 0.03),
 
@@ -137,7 +143,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                         colour: AppColors.primary,
                         onPressed: () {
                           log(controller.nameController.text);
-                          log(controller.ageController.text);
+                          log(controller.dobController.text);
                           log(controller.genderController.valueSelected.value);
                           if (!_formKey.currentState!.validate()) {
                             return;

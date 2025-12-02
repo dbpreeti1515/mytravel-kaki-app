@@ -1,22 +1,30 @@
 import 'dart:developer';
-
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/features/profile/models/common_models/cms_model.dart';
 import 'package:my_travel_kaki_app/features/profile/repositories/profile_repo.dart';
-import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 
 class CmsController extends GetxController {
+  // final BuildContext? context;
+  // CmsController({this.context});
   RxString cmsPrivacyHtmlData = ''.obs;
   RxString cmsTermAndConditionHtmlData = ''.obs;
+  RxString cmsRefundPolicyHtmlData = ''.obs;
+  RxBool isLoading = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    privacyPolicy();
+    termAndCondition();
+    refundPolicy();
+  }
 
   final ProfileRepo profileRepo = ProfileRepo();
 
-  Future<void> privacyPolicy(BuildContext context) async {
-    context.pushNamed(RouteConstants.privacyPolicy);
-    context.loaderOverlay.show();
+  Future<void> privacyPolicy() async {
+    // context.pushNamed(RouteConstants.privacyPolicy);
+    // context?.loaderOverlay.show();
+    isLoading.value = true;
 
     try {
       final response = await profileRepo.getPrivacyPolicy();
@@ -24,29 +32,20 @@ class CmsController extends GetxController {
 
       if (model.status == true && model.data != null) {
         cmsPrivacyHtmlData.value = model.data!;
-
-        // Fluttertoast.showToast(
-        //   msg: model.message ?? 'Page fetched successfully.',
-        //   backgroundColor: AppColors.green,
-        //   textColor: Colors.white,
-        // );
       }
     } catch (e, stackTrace) {
       log("************************${e.toString()} ${stackTrace.toString()}");
-
-      // Fluttertoast.showToast(
-      //   msg: e.toString().replaceAll("Error During Communication", '').trim(),
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: Colors.white,
-      // );
     } finally {
-      context.loaderOverlay.hide();
+      // context?.loaderOverlay.hide();
+      isLoading.value = false;
     }
   }
 
-  Future<void> termAndCondition(BuildContext context) async {
-    context.pushNamed(RouteConstants.termsNConditon);
-    context.loaderOverlay.show();
+  Future<void> termAndCondition() async {
+    // context?.pushNamed(RouteConstants.termsNConditon);
+    // context?.loaderOverlay.show();
+
+    isLoading.value = true;
 
     try {
       final response = await profileRepo.getTermAndCondition();
@@ -58,7 +57,29 @@ class CmsController extends GetxController {
     } catch (e, stackTrace) {
       log("************************${e.toString()} ${stackTrace.toString()}");
     } finally {
-      context.loaderOverlay.hide();
+      // context?.loaderOverlay.hide();
+      isLoading.value = false;
+    }
+  }
+
+  // for Refund Policy
+  Future<void> refundPolicy() async {
+    // context?.pushNamed(RouteConstants.refundPolicy);
+    // context?.loaderOverlay.show();
+
+    isLoading.value = true;
+
+    try {
+      final response = await profileRepo.getRefundPolicy();
+
+      if (response['status'] == true && response['data'] != null) {
+        cmsRefundPolicyHtmlData.value = response['data'];
+      }
+    } catch (e, stackTrace) {
+      log("************************${e.toString()} ${stackTrace.toString()}");
+    } finally {
+      // context?.loaderOverlay.hide();
+      isLoading.value = false;
     }
   }
 }

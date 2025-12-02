@@ -61,20 +61,22 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.refundPolicy,
           label: "Refund Policy",
           onTap: () {
-            controller.refundPolicy(context);
+            // cmsController.refundPolicy();
+            context.pushNamed(RouteConstants.refundPolicy);
           }),
       ProfileItemModel(
           icon: AppSvgs.bookIcon,
           label: "Terms and Conditions",
           onTap: () {
-            cmsController.termAndCondition(context);
-            // context.pushNamed(RouteConstants.termsNConditon);
+            // cmsController.termAndCondition();
+            context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,
           label: "Privacy Policy",
           onTap: () {
-            cmsController.privacyPolicy(context);
+            // cmsController.privacyPolicy();
+            context.pushNamed(RouteConstants.privacyPolicy);
           }),
       ProfileItemModel(
           icon: AppSvgs.logoutIcon,

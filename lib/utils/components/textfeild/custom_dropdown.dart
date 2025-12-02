@@ -106,8 +106,11 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                               shrinkWrap: true,
                               padding: EdgeInsets.zero,
                               itemCount: widget.listOfItems.length,
-                              separatorBuilder: (_, __) =>
-                                  Divider(height: 1, color: AppColors.textGrey),
+                              separatorBuilder: (_, __) => Divider(
+                                  height: 1,
+                                  endIndent: mq.width * 0.01,
+                                  indent: mq.width * 0.01,
+                                  color: AppColors.textGrey),
                               itemBuilder: (context, index) {
                                 final option = widget.listOfItems[index];
                                 return InkWell(

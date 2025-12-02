@@ -73,7 +73,7 @@ class HomeController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      log(stackTrace.toString());
+      log("Get Category Error: ${stackTrace.toString()}");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,
@@ -125,7 +125,7 @@ class HomeController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      log(stackTrace.toString());
+      log("Get Popular Tours Error: ${stackTrace.toString()}");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", "").trim(),
         toastLength: Toast.LENGTH_LONG,
@@ -159,7 +159,7 @@ class HomeController extends GetxController {
         );
       }
     } catch (e, stackTrace) {
-      log(stackTrace.toString());
+      log("Get Tours Discover Error: ${stackTrace.toString()}");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", "").trim(),
         toastLength: Toast.LENGTH_LONG,

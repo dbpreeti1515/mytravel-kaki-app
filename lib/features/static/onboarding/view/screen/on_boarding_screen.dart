@@ -62,8 +62,8 @@ class OnboardingScreenView extends StatelessWidget {
                       text: isLastPage ? '' : "Skip",
                       fontSize: AppSizer.fontSize13,
                       color: isFirstPage
-                          ? AppColors.greenColor
-                          : AppColors.mTKWhite,
+                          ? AppColors.mTKWhite
+                          : AppColors.greenColor,
                       fontWeight: FontWeight.w500,
                     )));
           }),
