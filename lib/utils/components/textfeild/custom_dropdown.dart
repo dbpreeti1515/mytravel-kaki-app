@@ -136,7 +136,7 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                                     ),
                                     child: AppTextPoppins(
                                       text: option,
-                                      color: AppColors.greyColor,
+                                      color: AppColors.shadeBlack,
                                       fontSize: AppSizer.fontSize14,
                                       fontWeight: FontWeight.w400,
                                     ),

@@ -92,10 +92,13 @@ class EmailVerificationScreen extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                     AppTextPoppins(
-                        text:
-                            'We sent your code to $email go ahead and enter it below.',
-                        fontSize: AppSizer.fontSize12,
-                        color: Colors.black45),
+                      text:
+                          'We sent your code to $email go ahead and enter it below.',
+                      fontSize: AppSizer.fontSize12,
+                      color: Colors.black45,
+                      fontWeight: FontWeight.w500,
+                      maxLines: 4,
+                    ),
                     SizedBox(height: 30),
                     // OTP Field with Pinput
                     Center(

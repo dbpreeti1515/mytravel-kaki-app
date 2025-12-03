@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -137,11 +138,24 @@ Widget buildInputField(
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      AppTextPoppins(
-        text: "$label *",
-        fontSize: w * 0.035,
-        fontWeight: FontWeight.w500,
-        color: AppColors.black,
+      RichText(
+        text: TextSpan(
+          text: label,
+          style: GoogleFonts.poppins(
+            fontSize: w * 0.035,
+            fontWeight: FontWeight.w500,
+            color: AppColors.black,
+          ),
+          children: [
+            TextSpan(
+              text: " *",
+              style: TextStyle(
+                color: AppColors.redColor,
+                fontSize: w * 0.035,
+              ),
+            ),
+          ],
+        ),
       ),
       const SizedBox(height: 6),
       TextFormField(
@@ -159,3 +173,40 @@ Widget buildInputField(
     ],
   );
 }
+
+// Widget buildInputField(
+//   BuildContext context,
+//   String label,
+//   TextEditingController? controller, {
+//   TextInputType keyboardType = TextInputType.text,
+//   String? filledvalue,
+//   bool isReadOnly = false,
+//   Function(String)? onChanged,
+//   String? Function(String?)? validator,
+// }) {
+//   final w = MediaQuery.of(context).size.width;
+//   return Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       AppTextPoppins(
+//         text: "$label *",
+//         fontSize: w * 0.035,
+//         fontWeight: FontWeight.w500,
+//         color: AppColors.black,
+//       ),
+//       const SizedBox(height: 6),
+//       TextFormField(
+//         readOnly: isReadOnly,
+//         controller: controller,
+//         onChanged: onChanged,
+//         keyboardType: keyboardType,
+//         validator: validator,
+//         decoration: InputDecoration(
+//           contentPadding:
+//               const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+//           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+//         ),
+//       ),
+//     ],
+//   );
+// }

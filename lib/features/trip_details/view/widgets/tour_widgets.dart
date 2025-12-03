@@ -84,6 +84,7 @@ Widget buildCategoryList(double width, HomeController controller) {
           return GestureDetector(
             onTap: () {
               if (item.name == "All") {
+                // Selecting All
                 if (!(categories[0].activate ?? false)) {
                   for (int i = 1; i < categories.length; i++) {
                     categories[i].activate = false;
@@ -91,8 +92,19 @@ Widget buildCategoryList(double width, HomeController controller) {
                   categories[0].activate = true;
                 }
               } else {
-                categories[0].activate = false;
+                // Toggle current category
                 item.activate = !(item.activate ?? false);
+
+                // Always unselect "All" when selecting other categories
+                categories[0].activate = false;
+
+                // ✅ If no category is selected → auto-select "All"
+                bool anySelected =
+                    categories.skip(1).any((c) => c.activate == true);
+
+                if (!anySelected) {
+                  categories[0].activate = true; // Auto switch to ALL
+                }
               }
 
               controller.categoryModel.refresh();
@@ -102,12 +114,14 @@ Widget buildCategoryList(double width, HomeController controller) {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  height: 55,
-                  width: 55,
+                  height: 60,
+                  width: 60,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: item.activate ?? false
-                        ? const Color(0xFFFF9900)
+                        ? index == 0
+                            ? AppColors.ornageColor
+                            : Colors.white
                         : Colors.white,
                     boxShadow: [
                       BoxShadow(
@@ -116,8 +130,11 @@ Widget buildCategoryList(double width, HomeController controller) {
                         offset: const Offset(0, 2),
                       ),
                     ],
+                    border: Border.all(
+                        color: item.activate ?? false
+                            ? AppColors.ornageColor
+                            : Colors.white),
                   ),
-                  padding: EdgeInsets.all(width * 0.01),
                   child: ClipOval(
                     child: index == 0
                         ? SvgPicture.asset(
@@ -130,13 +147,19 @@ Widget buildCategoryList(double width, HomeController controller) {
                               BlendMode.srcIn,
                             ),
                           )
-                        : Image.network(
-                            matchedPreference?['icon'] ?? "",
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) =>
-                                SvgPicture.asset(
-                              AppSvgs.nature,
-                              fit: BoxFit.cover,
+                        : Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Image.network(
+                              matchedPreference?['icon'] ?? "",
+                              color: item.activate ?? false
+                                  ? AppColors.ornageColor
+                                  : null,
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  SvgPicture.asset(
+                                AppSvgs.nature,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
                   ),

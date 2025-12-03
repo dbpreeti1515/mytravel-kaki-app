@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/cms_controller.dart';
+import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import '../../../../utils/components/appbar/app_appbar.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -22,6 +26,35 @@ class PrivacyPolicyScreen extends StatelessWidget {
         if (controller.isLoading.value) {
           return const Center(
             child: CircularProgressIndicator(),
+          );
+        } else if (controller.cmsPrivacyHtmlData.value.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Lottie.asset(
+                  AppSvgs.noData,
+                  width: width * 0.8,
+                ),
+                AppTextInter(
+                    text: "Privacy Policy Not Found",
+                    fontSize: width * 0.04,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.shadeBlack),
+                SizedBox(height: height * 0.01),
+                GestureDetector(
+                  onTap: () {
+                    controller.privacyPolicy();
+                  },
+                  child: AppTextInter(
+                      text: "Retry",
+                      fontSize: width * 0.040,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.ornageColor),
+                ),
+              ],
+            ),
           );
         }
         return SingleChildScrollView(

@@ -93,4 +93,6 @@ class AppSvgs {
   static const String notesIcon = 'assets/svgs/notes.svg';
 
   static const String emptyImage = 'assets/svgs/empty_tour.svg';
+  static const String noInternet = 'assets/svgs/internet.svg';
+  static const String noData = 'assets/json/no_data.json';
 }
