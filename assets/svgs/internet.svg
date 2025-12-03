@@ -1,0 +1,18 @@
+<svg width="183" height="183" viewBox="0 0 183 183" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6283_9656)">
+<path d="M115.627 107.727C117.292 99.1695 118.207 89.8637 118.207 80.1296C118.207 38.0626 101.147 3.96033 80.102 3.96033C59.0575 3.96033 41.9976 38.0626 41.9976 80.1296C41.9976 122.197 59.0575 156.299 80.102 156.299C87.4718 156.299 94.3514 152.112 100.182 144.87" stroke="#909090" stroke-width="6.43554" stroke-miterlimit="10" stroke-linejoin="round"/>
+<path d="M80.1021 3.96033V156.299" stroke="#909090" stroke-width="6.43554" stroke-miterlimit="10" stroke-linejoin="round"/>
+<path d="M104.667 120.221C96.9602 118.907 88.6973 118.195 80.102 118.195C57.5404 118.195 37.2734 123.104 23.3262 130.901" stroke="#909090" stroke-width="6.43554" stroke-miterlimit="10" stroke-linejoin="round"/>
+<path d="M136.878 29.3589C122.93 37.1559 102.664 42.0648 80.102 42.0648C57.5404 42.0648 37.2734 37.1559 23.3262 29.3589" stroke="#909090" stroke-width="6.43554" stroke-miterlimit="10" stroke-linejoin="round"/>
+<path d="M156.271 80.1296H3.93262" stroke="#909090" stroke-width="6.43554" stroke-miterlimit="10" stroke-linejoin="round"/>
+<path d="M126.782 126.754L152.002 151.975" stroke="#909090" stroke-width="6.43554" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152.002 126.754L126.782 151.975" stroke="#909090" stroke-width="6.43554" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153.028 102.171C155.134 95.1931 156.271 87.7947 156.271 80.1296C156.271 38.0626 122.169 3.96033 80.1019 3.96033C38.0349 3.96033 3.93262 38.0626 3.93262 80.1296C3.93262 122.197 38.0349 156.299 80.1019 156.299C87.7917 156.299 95.2129 155.155 102.211 153.036" stroke="#5F5F5F" stroke-width="6.43554" stroke-miterlimit="10" stroke-linejoin="round"/>
+<path d="M139.436 179.04C161.324 179.04 179.067 161.297 179.067 139.409C179.067 117.522 161.324 99.7784 139.436 99.7784C117.549 99.7784 99.8057 117.522 99.8057 139.409C99.8057 161.297 117.549 179.04 139.436 179.04Z" stroke="#5F5F5F" stroke-width="6.43554" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_6283_9656">
+<rect width="183" height="183" fill="white"/>
+</clipPath>
+</defs>
+</svg>
