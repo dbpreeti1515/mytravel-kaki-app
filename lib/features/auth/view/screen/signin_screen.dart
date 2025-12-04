@@ -160,9 +160,7 @@ class SigninScreen extends StatelessWidget {
                                 ? SizedBox.shrink()
                                 : _buildSocialButton(() {}, AppSvgs.icApple,
                                     "Sign in with Apple", width),
-
                             SizedBox(height: height * 0.04),
-
                             Padding(
                               padding:
                                   EdgeInsets.symmetric(horizontal: width * 0.1),
@@ -186,7 +184,6 @@ class SigninScreen extends StatelessWidget {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
-                                          // navigation to terms and conditions
                                           // cmsController.termAndCondition();
                                           context.pushNamed(
                                               RouteConstants.termsNConditon);
@@ -203,7 +200,6 @@ class SigninScreen extends StatelessWidget {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
-                                          // cmsController.privacyPolicy();
                                           context.pushNamed(
                                               RouteConstants.privacyPolicy);
                                           // navigation to privacy policy
@@ -216,18 +212,6 @@ class SigninScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            // Padding(
-                            //   padding: EdgeInsets.symmetric(
-                            //       horizontal: width * 0.12),
-                            //   child: AppTextPoppins(
-                            //     text:
-                            //         "By signing up, you agree to our Terms & Conditions and Privacy Policy.",
-                            //     fontSize: 12,
-                            //     color: Colors.grey,
-                            //     textAlign: TextAlign.center,
-                            //     fontWeight: FontWeight.w500,
-                            //   ),
-                            // ),
                           ],
                         ),
                       )

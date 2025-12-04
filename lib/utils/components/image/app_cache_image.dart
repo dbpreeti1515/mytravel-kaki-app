@@ -83,6 +83,7 @@ class CacheImage extends StatelessWidget {
     this.emptyImage,
     this.emptyWidget,
     this.progressIndicatorBuilder,
+    this.color,
   });
 
   final BoxFit? fit;
@@ -95,7 +96,7 @@ class CacheImage extends StatelessWidget {
   final String? emptyImage;
   final Widget? emptyWidget;
   final ProgressIndicatorBuilder? progressIndicatorBuilder;
-
+  final Color? color;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -112,6 +113,7 @@ class CacheImage extends StatelessWidget {
                 fit: fit,
                 imageUrl: image,
                 filterQuality: FilterQuality.high,
+                color: color,
                 progressIndicatorBuilder: progressIndicatorBuilder ??
                     (context, url, progress) => Shimmer.fromColors(
                           baseColor: Colors.grey[300]!,

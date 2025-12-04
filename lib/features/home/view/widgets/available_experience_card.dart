@@ -140,7 +140,7 @@ class AvailableExperienceCard extends StatelessWidget {
                         color: Colors.grey.shade700,
                       ),
                       AppTextInter(
-                        text: "RM ${price.toStringAsFixed(0)} ",
+                        text: "RM ${price.toStringAsFixed(2)} ",
                         fontSize: AppSizer.fontSize16,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ornageColor,

@@ -386,7 +386,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       color: AppColors.textGrey,
                                     ),
                                     AppTextPoppins(
-                                      text: "RM $priceToShow",
+                                      text: "RM ${priceToShow.toStringAsFixed(2)}",
                                       fontSize: AppSizer.fontSize12,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.textGrey,
@@ -401,7 +401,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 children: [
                                   AppTextPoppins(
                                     text:
-                                        "RM ${discountShow == 0.0 ? priceToShow : discountShow}",
+                                        "RM ${discountShow == 0.0 ? priceToShow.toStringAsFixed(2) : discountShow.toStringAsFixed(2)}",
                                     fontSize: AppSizer.fontSize16,
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.w600,
