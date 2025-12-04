@@ -160,7 +160,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                             borderRadius: BorderRadius.circular(width * .025)),
                         child: AppTextPoppins(
                           text:
-                              "Adults must provide a valid IC or passport number for insurance purposes. For children aged 11 years or below, please enter “NONE” if they do not have an IC or passport. Children aged 11 years or below are eligible for a 40% discount.",
+                              "Adults must provide a valid IC or passport number for insurance purposes. For children aged 11 years or below, please enter “NONE” if they do not have an IC or passport.",
                           fontSize: AppSizer.fontSize12,
                           color: AppColors.black,
                           textAlign: TextAlign.start,

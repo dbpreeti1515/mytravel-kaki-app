@@ -115,7 +115,7 @@ class BookingHistoryController extends GetxController {
             'guests':
                 '${order.adults ?? 0} Adults${(order.children ?? 0) > 0 ? ' and ${order.children} Child' : ''}',
             'policy': order.freeCancellationMessage ?? '',
-            'totalAmount': order.totalAmount.toString(),
+            'totalAmount': order.totalAmount?.toStringAsFixed(2) ?? '0.00',
             'freeCancellation': order.freeCancellation,
           };
         }).toList();

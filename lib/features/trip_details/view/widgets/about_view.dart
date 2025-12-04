@@ -258,7 +258,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                   final description =
                                       'Slot available: ${availableSlot.totalSlots ?? 'N/A'}';
                                   final originalPrice =
-                                      '${availableSlot.price ?? 0}';
+                                      availableSlot.price ?? 0;
                                   final discountedPrice =
                                       availableSlot.discountedPrice ?? 0.0;
                                   return GestureDetector(
@@ -328,7 +328,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                   ),
                                                 if (discountedPrice > 0)
                                                   AppTextPoppins(
-                                                    text: "RM $originalPrice",
+                                                    text:
+                                                        "RM ${originalPrice.toStringAsFixed(2)}",
                                                     fontSize:
                                                         AppSizer.fontSize12,
                                                     fontWeight: FontWeight.w400,
@@ -345,7 +346,7 @@ class _AboutTabViewState extends State<AboutTabView> {
                                               children: [
                                                 AppTextPoppins(
                                                   text:
-                                                      'RM ${discountedPrice == 0 ? originalPrice : discountedPrice}',
+                                                      'RM ${discountedPrice == 0 ? originalPrice.toStringAsFixed(2) : discountedPrice.toStringAsFixed(2)}',
                                                   fontSize: AppSizer.fontSize12,
                                                   fontWeight: FontWeight.w600,
                                                   color: AppColors.primary,

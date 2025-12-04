@@ -33,7 +33,7 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           // Background Image
@@ -78,12 +78,18 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                   ),
                 ],
               ),
-              child: SingleChildScrollView(
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+              child: AnimatedPadding(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                ),
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                       AppTextPoppins(
                         text: 'Basic Information',
                         fontSize: AppSizer.fontSize16,
@@ -138,21 +144,22 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                       SizedBox(height: AppRes.width * 0.15),
 
                       /// Next Button
-                      CustomeButton(
-                        text: 'Next',
-                        colour: AppColors.primary,
-                        onPressed: () {
-                          log(controller.nameController.text);
-                          log(controller.dobController.text);
-                          log(controller.genderController.valueSelected.value);
-                          if (!_formKey.currentState!.validate()) {
-                            return;
-                          }
-                          context.pushNamed(
-                              RouteConstants.customTravelDetailScreen);
-                        },
-                      ),
-                    ],
+                        CustomeButton(
+                          text: 'Next',
+                          colour: AppColors.primary,
+                          onPressed: () {
+                            log(controller.nameController.text);
+                            log(controller.dobController.text);
+                            log(controller.genderController.valueSelected.value);
+                            if (!_formKey.currentState!.validate()) {
+                              return;
+                            }
+                            context.pushNamed(
+                                RouteConstants.customTravelDetailScreen);
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

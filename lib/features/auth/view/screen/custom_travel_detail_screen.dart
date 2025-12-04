@@ -33,7 +33,7 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           Image.asset(
@@ -84,12 +84,18 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                   ),
                 ],
               ),
-              child: SingleChildScrollView(
-                child: Form(
-                  key: formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+              child: AnimatedPadding(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                ),
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                       const SizedBox(height: 10),
                       AppTextPoppins(
                         text: 'Enter Your Travel Information',
@@ -145,16 +151,17 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                         maxLines: 2,
                       ),
                       SizedBox(height: width * .1),
-                      CustomeButton(
-                        text: 'Next',
-                        colour: AppColors.primary,
-                        onPressed: () {
-                          if (formKey.currentState!.validate()) {
-                            context.pushNamed(RouteConstants.preferenceScreen);
-                          }
-                        },
-                      ),
-                    ],
+                        CustomeButton(
+                          text: 'Next',
+                          colour: AppColors.primary,
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              context.pushNamed(RouteConstants.preferenceScreen);
+                            }
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
