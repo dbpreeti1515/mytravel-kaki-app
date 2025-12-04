@@ -121,7 +121,7 @@ Widget buildCategoryList(double width, HomeController controller) {
                     color: item.activate ?? false
                         ? index == 0
                             ? AppColors.ornageColor
-                            : Colors.white
+                            : AppColors.containerFill
                         : Colors.white,
                     boxShadow: [
                       BoxShadow(
@@ -131,6 +131,7 @@ Widget buildCategoryList(double width, HomeController controller) {
                       ),
                     ],
                     border: Border.all(
+                        width: 2,
                         color: item.activate ?? false
                             ? AppColors.ornageColor
                             : Colors.white),
@@ -151,9 +152,6 @@ Widget buildCategoryList(double width, HomeController controller) {
                             padding: const EdgeInsets.all(8.0),
                             child: Image.network(
                               matchedPreference?['icon'] ?? "",
-                              color: item.activate ?? false
-                                  ? AppColors.ornageColor
-                                  : null,
                               fit: BoxFit.contain,
                               errorBuilder: (context, error, stackTrace) =>
                                   SvgPicture.asset(
