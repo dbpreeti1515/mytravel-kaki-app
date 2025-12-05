@@ -6,11 +6,11 @@ import 'package:my_travel_kaki_app/features/booking_history/controller/booking_h
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/expandable_guestcard.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/feedback_expandable.dart';
+import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
 import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 
@@ -256,25 +256,37 @@ class BookingDetailsScreen extends StatelessWidget {
               controller.bookedList.any((b) => b['id'] == booking.id) &&
                       (booking.cancelledOn?.isEmpty ?? true)
                   ? booking.freeCancellation == true
-                      ? InkWell(
-                          onTap: () {
-                            BookingScreenBottomsheet.showCancelOrderBottom(
-                              context,
-                              controller: controller.cancelOrderController,
-                              proceedTap: () {
-                                controller.cancelBookedOrder(
+                      ? Column(
+                          children: [
+                            SizedBox(height: h * 0.02),
+                            CustomeButton(
+                              buttonWidth: w * 0.6,
+                              buttonHeight: h * 0.045,
+                              text: 'Cancel Booking',
+                              borderRadius: w * 0.025,
+                              colour: AppColors.cancledColor,
+                              borderWidth: 0,
+                              textColour: AppColors.white,
+                              onPressed: () {
+                                BookingScreenBottomsheet.showCancelOrderBottom(
                                   context,
-                                  controller.selectedId.value,
+                                  controller: controller.cancelOrderController,
+                                  proceedTap: () {
+                                    controller.cancelBookedOrder(
+                                      context,
+                                      controller.selectedId.value,
+                                    );
+                                  },
                                 );
                               },
-                            );
-                          },
-                          child: AppTextInter(
-                            text: 'Cancel Booking',
-                            color: AppColors.redColor,
-                            fontSize: AppSizer.fontSize16,
-                            textDecoration: TextDecoration.underline,
-                          ),
+                            ),
+                            SizedBox(height: h * 0.01),
+                            AppTextPoppins(
+                              text: booking.policy ?? "",
+                              fontSize: w * 0.035,
+                              color: AppColors.shelterGrey,
+                            ),
+                          ],
                         )
                       : Container(
                           alignment: Alignment.center,
@@ -282,14 +294,14 @@ class BookingDetailsScreen extends StatelessWidget {
                           width: w * 0.9,
                           decoration: BoxDecoration(
                               color:
-                                  AppColors.grey.withAlpha((0.2 * 255).round()),
+                                  AppColors.grey.withAlpha((0.1 * 255).round()),
                               border: Border.all(
                                   width: w * 0.001, color: AppColors.grey),
                               borderRadius: BorderRadius.circular(w * .025)),
                           child: AppTextPoppins(
                             text: booking.policy ?? "",
                             fontSize: w * 0.035,
-                            color: AppColors.redColor,
+                            color: AppColors.shelterGrey,
                           ),
                         )
                   : controller.isBookingCanceled(booking.id ?? '')
@@ -299,14 +311,14 @@ class BookingDetailsScreen extends StatelessWidget {
                           width: w * 0.9,
                           decoration: BoxDecoration(
                               color:
-                                  AppColors.grey.withAlpha((0.2 * 255).round()),
+                                  AppColors.grey.withAlpha((0.1 * 255).round()),
                               border: Border.all(
                                   width: w * 0.001, color: AppColors.grey),
                               borderRadius: BorderRadius.circular(w * .025)),
                           child: AppTextPoppins(
                             text: booking.refundStatus ?? '',
                             fontSize: w * 0.035,
-                            color: AppColors.redColor,
+                            color: AppColors.shelterGrey,
                           ),
                         )
                       : const SizedBox.shrink(),
