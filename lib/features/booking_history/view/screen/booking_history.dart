@@ -34,72 +34,101 @@ class BookingHistoryScreen extends StatelessWidget {
         ),
       ),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: height * 0.02),
-
-            // 🔹 Tabs
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          // ✅ Call appropriate API based on selected tab
+          final selectedTab = controller.selectedTab.value;
+          if (selectedTab == 0) {
+            await controller.fetchActiveOrders(context);
+          } else if (selectedTab == 1) {
+            await controller.fetchCompletedOrders(context);
+          } else if (selectedTab == 2) {
+            await controller.fetchCancelledOrders(context);
+          }
+        },
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight:
+                  height - MediaQuery.of(context).padding.top - kToolbarHeight,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                BookingTabItem(
-                    label: 'Booked', index: 0, height: height, width: width),
-                BookingTabItem(
-                    label: 'Completed', index: 1, height: height, width: width),
-                BookingTabItem(
-                    label: 'Canceled', index: 2, height: height, width: width),
+                SizedBox(height: height * 0.02),
+
+                // 🔹 Tabs
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    BookingTabItem(
+                        label: 'Booked',
+                        index: 0,
+                        height: height,
+                        width: width),
+                    BookingTabItem(
+                        label: 'Completed',
+                        index: 1,
+                        height: height,
+                        width: width),
+                    BookingTabItem(
+                        label: 'Canceled',
+                        index: 2,
+                        height: height,
+                        width: width),
+                  ],
+                ),
+                SizedBox(height: height * 0.025),
+
+                // 🔹 Booking List
+                Obx(() {
+                  final list = controller.currentList;
+                  if (list.isEmpty) {
+                    return SizedBox(
+                      height: height * 0.5,
+                      child: Center(
+                        child: AppTextPoppins(
+                          text: "No bookings found.",
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.textGrey,
+                        ),
+                      ),
+                    );
+                  }
+
+                  return Column(
+                    children: list.map((booking) {
+                      final orderId = booking['id']?.toString() ?? '';
+                      final tourId = booking['tourId']?.toString() ?? '';
+
+                      return GestureDetector(
+                        onTap: () {
+                          if (orderId.isNotEmpty && tourId.isNotEmpty) {
+                            final policy = booking['policy'] ?? '';
+                            controller.fetchBookingDetails(
+                                context, orderId, tourId, policy);
+                          } else {
+                            Fluttertoast.showToast(
+                              msg: "Order ID or Tour ID not available.",
+                              backgroundColor: AppColors.redColor,
+                              textColor: Colors.white,
+                            );
+                          }
+                        },
+                        child: BookingCard(
+                          booking: booking,
+                          selectedTab: controller.selectedTab.value,
+                        ),
+                      );
+                    }).toList(),
+                  );
+                }),
               ],
             ),
-            SizedBox(height: height * 0.025),
-
-            // 🔹 Booking List
-            Obx(() {
-              final list = controller.currentList;
-              if (list.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: EdgeInsets.only(top: height * 0.2),
-                    child: AppTextPoppins(
-                      text: "No bookings found.",
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textGrey,
-                    ),
-                  ),
-                );
-              }
-
-              return Column(
-                children: list.map((booking) {
-                  final orderId = booking['id']?.toString() ?? '';
-                  final tourId = booking['tourId']?.toString() ?? '';
-
-                  return GestureDetector(
-                    onTap: () {
-                      if (orderId.isNotEmpty && tourId.isNotEmpty) {
-                        final policy = booking['policy'] ?? '';
-                        controller.fetchBookingDetails(
-                            context, orderId, tourId, policy);
-                      } else {
-                        Fluttertoast.showToast(
-                          msg: "Order ID or Tour ID not available.",
-                          backgroundColor: AppColors.redColor,
-                          textColor: Colors.white,
-                        );
-                      }
-                    },
-                    child: BookingCard(
-                      booking: booking,
-                      selectedTab: controller.selectedTab.value,
-                    ),
-                  );
-                }).toList(),
-              );
-            }),
-          ],
+          ),
         ),
       ),
     );
