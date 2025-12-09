@@ -42,14 +42,14 @@ class Validator {
       return 'IC number is required';
     }
 
-    // Must be exactly 10 characters
+    // Must be exactly 12 digits
     if (value.length != 12) {
       return 'IC number must be exactly 12 digits';
     }
 
-    // Must be alphanumeric only
-    if (!RegExp(r'^[a-zA-Z0-9]+$').hasMatch(value)) {
-      return 'IC number must contain only letters and digits';
+    // Must contain digits only
+    if (!RegExp(r'^[0-9]+$').hasMatch(value)) {
+      return 'IC number must contain numbers only';
     }
 
     return null; // Valid
