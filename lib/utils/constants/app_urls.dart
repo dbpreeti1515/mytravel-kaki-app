@@ -11,11 +11,6 @@ class AppUrls {
   static const String dummyProfilePic =
       "https://w7.pngwing.com/pngs/722/101/png-transparent-computer-icons-user-profile-circle-abstract-miscellaneous-rim-account.png";
 
-  // static const String googleAddresUrl =
-  //     'https://maps.googleapis.com/maps/api/place/autocomplete/json';
-  // static const String kPLACES_API_KEY =
-  //     'AIzaSyCx-cGRGxdiU0cYI0q5TdWvATXEsIXUYFY';
-
   final googleAPIUrl = "https://maps.googleapis.com/maps/api";
   static const String googleAddresUrl =
       'https://maps.googleapis.com/maps/api/place/autocomplete/json';
@@ -23,9 +18,7 @@ class AppUrls {
   static const String distanceMatrixUrl =
       "https://maps.googleapis.com/maps/api/distancematrix/json";
 
-  // "https://maps.googleapis.com/maps/api/distancematrix/json?destinations=40.659569,-73.933783&origins=40.6655101,-73.89188969999998&key=YOUR_API_KEY_HERE";
   static const String kplacesApiKey = 'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
-  //  'AIzaSyCx-cGRGxdiU0cYI0q5TdWvATXEsIXUYFY';
 
   static const String distanceMatrixKey =
       'AIzaSyBAk_0ajt79misplo0srcLSWzjPnZSDRzQ';
@@ -45,7 +38,7 @@ class AppUrls {
   static Uri termAndCondition = setUrls("/user/cms/terms-and-conditions");
   static Uri notification = setUrls("/user/notification");
   static Uri helpNSupport = setUrls("/user/profile/support");
-  static Uri refundPolicy = setUrls("/user/cms/refund-policy");
+  static Uri refundPolicy = setUrls("/user/cms/refund-policy-and-cancellation");
 
   //----- My Bookings
   static Uri activeOrders = setUrls("/user/booking/active");
