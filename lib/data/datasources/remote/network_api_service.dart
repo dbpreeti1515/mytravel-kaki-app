@@ -107,7 +107,7 @@ class NetworkApiServices {
 
   Future<http.Response> _sendAndHandleRequest(http.BaseRequest request) async {
     final streamedResponse =
-        await request.send().timeout(const Duration(seconds: 30));
+        await request.send().timeout(const Duration(seconds: 45));
     return await http.Response.fromStream(streamedResponse);
   }
 

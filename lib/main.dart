@@ -31,6 +31,7 @@ void main() async {
   // Initializing notifications
   final notificationService = NotificationService();
   await notificationService.initialize();
+  await notificationService.requestPermission();
   notificationService.getToken();
 
   runApp(const MyApp());
