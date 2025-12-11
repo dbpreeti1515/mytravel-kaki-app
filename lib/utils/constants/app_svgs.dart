@@ -70,8 +70,9 @@ class AppSvgs {
   static const String editIcon = '$baseUrl/edit_icon.svg';
   static const String filterIcon = '$baseUrl/filter.svg';
   static const String cardIcon = '$baseUrl/card.svg';
+  static const String notification = 'assets/svgs/notification.svg';
   static const String notificationOutlineIcon =
-      '$baseUrl/notification-bing.svg';
+      'assets/svgs/notification-bing.svg';
   static const String likeIcon = '$baseUrl/like.svg';
   static const String bookIcon = '$baseUrl/book.svg';
   static const String lockIcon = '$baseUrl/lock.svg';

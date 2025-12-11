@@ -10,12 +10,14 @@ class NotificationItem extends StatelessWidget {
   final String title;
   final String message;
   final String time;
+  final bool isRead;
 
   const NotificationItem({
     super.key,
     required this.title,
     required this.message,
     required this.time,
+    this.isRead = true,
   });
 
   @override
@@ -23,8 +25,18 @@ class NotificationItem extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: width * 0.04),
+    final backgroundColor = isRead
+        ? Colors.transparent
+        : AppColors.ornageColor.withAlpha((0.15 * 255).round());
+
+    return Container(
+      decoration: BoxDecoration(
+        color: backgroundColor,
+      ),
+      padding: EdgeInsets.symmetric(
+        vertical: width * 0.035,
+        horizontal: width * 0.03,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
@@ -56,14 +68,11 @@ class NotificationItem extends StatelessWidget {
               ),
             ],
           ),
+          SizedBox(height: height * 0.01),
           AppTextPoppins(
             text: TFormatter.getFormattedTime(time),
             fontSize: width * 0.030,
             color: Colors.grey.shade600,
-          ),
-          Divider(
-            color: AppColors.grey,
-            thickness: 0.5,
           ),
         ],
       ),

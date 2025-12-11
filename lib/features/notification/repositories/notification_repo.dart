@@ -15,4 +15,28 @@ class NotificationRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> deleteAllNotifications() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.deleteAllNotifications,
+        method: HttpMethod.delete,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> readAllNotifications() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.readAllNotifications,
+        method: HttpMethod.put,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

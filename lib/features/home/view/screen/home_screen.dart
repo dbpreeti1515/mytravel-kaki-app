@@ -20,13 +20,14 @@ class HomeScreen extends StatelessWidget {
 
   final HomeController controller = Get.put(HomeController());
   final ProfileController currentUser = Get.put(ProfileController());
-  final NotificationScreenController notificationScreenController =
-      Get.put(NotificationScreenController());
+
   final PreferenceScreenController preferenceScreenController =
       Get.put(PreferenceScreenController());
 
   @override
   Widget build(BuildContext context) {
+    final NotificationScreenController notificationScreenController =
+        Get.put(NotificationScreenController());
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
@@ -107,12 +108,51 @@ class HomeScreen extends StatelessWidget {
                         ),
                         Expanded(
                           child: InkWell(
-                            onTap: () {
-                              // context.pushNamed(RouteConstants.notification);
-                              notificationScreenController
-                                  .fetchNotifications(context);
+                            onTap: () async {
+                              context.pushNamed(RouteConstants.notification);
+                              await notificationScreenController
+                                  .readAllNotifications();
                             },
-                            child: SvgPicture.asset(AppSvgs.notificationIcon),
+                            child: Stack(
+                              children: [
+                                Container(
+                                  width: width * 0.11,
+                                  height: width * 0.11,
+                                  padding: EdgeInsets.all(width * 0.01),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: AppColors.grey,
+                                      width: width * 0.002,
+                                    ),
+                                  ),
+                                  child: SvgPicture.asset(
+                                    AppSvgs.notification,
+                                    height: width * 0.06,
+                                    fit: BoxFit.scaleDown,
+                                  ),
+                                ),
+                                Obx(() {
+                                  final hasUnread = notificationScreenController
+                                      .notificationList
+                                      .any((item) => item.isRead != true);
+                                  if (!hasUnread) return const SizedBox();
+
+                                  return Positioned(
+                                    right: width * 0.05,
+                                    child: Container(
+                                      width: width * 0.03,
+                                      height: width * 0.03,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.redColor,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                  );
+                                }),
+                              ],
+                            ),
                           ),
                         ),
                       ],

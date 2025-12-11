@@ -21,46 +21,38 @@ class WarningPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final width = MediaQuery.sizeOf(context).width;
     return AlertDialog(
+      actionsPadding: EdgeInsets.zero,
+      actionsAlignment: MainAxisAlignment.end,
       title: AppTextPoppins(
         text: title,
         fontSize: AppSizer.fontSize15,
         fontWeight: FontWeight.w600,
         color: AppColors.black,
       ),
-      content: SingleChildScrollView(
-        child: ListBody(
-          children: <Widget>[
-            AppTextPoppins(
-              text: message,
-              fontSize: AppSizer.fontSize12,
-              fontWeight: FontWeight.w500,
-              color: AppColors.black.withAlpha((0.6 * 255).round()),
-            ),
-          ],
-        ),
+      content: AppTextPoppins(
+        text: message,
+        fontSize: AppSizer.fontSize12,
+        fontWeight: FontWeight.w500,
+        color: AppColors.black.withAlpha((0.6 * 255).round()),
       ),
-      actions: <Widget>[
+      actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: AppTextPoppins(
             text: cancelText ?? "Cancel",
             fontSize: AppSizer.fontSize13,
             fontWeight: FontWeight.w500,
-            color: AppColors.darkBlue,
+            color: AppColors.black,
           ),
         ),
         TextButton(
-          onPressed: () {
-            onConfirm();
-            Navigator.of(context).pop();
-          },
+          onPressed: onConfirm,
           child: AppTextPoppins(
-            text: confirmText ?? "OK",
+            text: confirmText ?? "Confirm",
             fontSize: AppSizer.fontSize13,
             fontWeight: FontWeight.w500,
-            color: AppColors.redColor,
+            color: AppColors.ornageColor,
           ),
         ),
       ],
