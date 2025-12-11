@@ -48,8 +48,8 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.notificationOutlineIcon,
           label: "Notifications",
           onTap: () {
-            notificationScreenController.fetchNotifications(context);
-            // context.pushNamed(RouteConstants.notification);
+            // notificationScreenController.fetchNotifications();
+            context.pushNamed(RouteConstants.notification);
           }),
       ProfileItemModel(
           icon: AppSvgs.likeIcon,

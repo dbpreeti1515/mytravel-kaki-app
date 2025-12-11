@@ -14,9 +14,6 @@ class NotificationService {
   // Flag to prevent duplicate notifications
   bool isNotificationAlreadyShown = false;
   Future<void> initialize() async {
-    log("[DEBUG] Initializing Firebase...");
-    await Firebase.initializeApp();
-    log("[DEBUG] Firebase initialized.");
     log("[DEBUG] Initializing local notifications...");
     await _initializeLocalNotifications();
     log("[DEBUG] Setting up foreground notification handler...");
@@ -43,6 +40,8 @@ class NotificationService {
   Future<void> _initializeLocalNotifications() async {
     const AndroidInitializationSettings androidInitializationSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
+    // Create the notification channel before showing any notifications (Android 8+)
+    await _createNotificationChannel();
     const DarwinInitializationSettings iosInitializationSettings =
         DarwinInitializationSettings(
       requestAlertPermission: true,
@@ -67,13 +66,36 @@ class NotificationService {
     );
   }
 
+  Future<void> _createNotificationChannel() async {
+    final androidImplementation = _flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+
+    if (androidImplementation == null) {
+      log("[DEBUG] Android notification implementation not available.");
+      return;
+    }
+
+    const AndroidNotificationChannel channel = AndroidNotificationChannel(
+      'default_channel',
+      'Default',
+      description: 'Default notification channel',
+      importance: Importance.max,
+    );
+
+    log("[DEBUG] Creating Android notification channel...");
+    await androidImplementation.createNotificationChannel(channel);
+  }
+
   void setupForegroundNotificationHandler() {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       log("[DEBUG] Foreground notification received: ${message.data}");
-      // Only show manual notification if the message does NOT already have a "notification" payload
-
       RemoteNotification? notification = message.notification;
       AndroidNotification? android = message.notification?.android;
+
+      // Prefer the notification payload; fallback to data payload if provided.
+      final dataTitle = message.data['title'];
+      final dataBody = message.data['body'];
 
       if (notification != null &&
           android != null &&
@@ -82,6 +104,12 @@ class NotificationService {
         showNotification({
           "title": notification.title!,
           "body": notification.body!,
+        });
+      } else if ((dataTitle is String && dataTitle.isNotEmpty) ||
+          (dataBody is String && dataBody.isNotEmpty)) {
+        showNotification({
+          "title": dataTitle ?? '',
+          "body": dataBody ?? '',
         });
       } else {
         log("[DEBUG] Notification missing title or body, skipping display.");

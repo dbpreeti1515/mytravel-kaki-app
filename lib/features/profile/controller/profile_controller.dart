@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 
 import 'package:flutter/widgets.dart';
@@ -34,11 +36,6 @@ class ProfileController extends GetxController {
       }
     } catch (e) {
       log("Error fetching profile: $e");
-      // Fluttertoast.showToast(
-      //   msg: e.toString().replaceAll("Error During Communication", "").trim(),
-      //   backgroundColor: AppColors.redColor,
-      //   textColor: AppColors.white,
-      // );
     }
   }
 
@@ -49,11 +46,11 @@ class ProfileController extends GetxController {
       profileImagePath.value = pickedImage!.path;
       int sizeInBytes = await pickedImage!.length();
       double sizeInMb = sizeInBytes / (1024 * 1024);
-      log("Picked image size: ${sizeInMb.toStringAsFixed(2)} MB");
-      if (sizeInMb > 2) {
+      log("Picked image size: ${sizeInMb.toStringAsFixed(5)} MB");
+      if (sizeInMb > 5) {
         Fluttertoast.showToast(
           msg:
-              "Image size is greater than 2 MB. Please choose a smaller image.",
+              "Image size is greater than 5 MB. Please choose a smaller image.",
           backgroundColor: AppColors.redColor,
           textColor: AppColors.white,
         );
@@ -77,28 +74,26 @@ class ProfileController extends GetxController {
 
     try {
       context.loaderOverlay.show();
-
       // Wait for the future to resolve
       final request = await profileRepo.updateProfilePicture(pickedImage!);
 
       if (request["status"] == true) {
+        userData.update((user) {
+          if (user != null) {
+            user.profilePhoto = pickedImage!.path;
+          }
+        });
         await fetchUserProfile();
         Fluttertoast.showToast(
           msg: "Profile picture updated successfully",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
-      } else {
-        Fluttertoast.showToast(
-          msg: request["message"] ?? "Failed to update profile picture",
-          backgroundColor: AppColors.redColor,
-          textColor: AppColors.white,
-        );
       }
     } catch (e, stackTrace) {
       log("---------------------------- Stack Trace: ${stackTrace.toString()}");
       Fluttertoast.showToast(
-        msg: 'Something went wrong , Try again later',
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
         backgroundColor: AppColors.redColor,
         textColor: AppColors.white,
       );

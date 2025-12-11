@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -124,7 +126,18 @@ class EditProfileController extends GetxController {
       final updateProfileModel = UpdateProfileModel.fromJson(value);
 
       if (updateProfileModel.status == true) {
-        currentUserController.fetchUserProfile();
+        currentUserController.userData.update((user) {
+          if (user != null) {
+            user.name = nameController.text.trim();
+            user.email = emailController.text.trim();
+            user.address = addressController.text.trim();
+            user.nationality = nationallityController.valueSelected.value;
+            user.passportNumber =
+                isMalaysia ? "" : passportController.text.trim();
+            user.icNumber = isMalaysia ? icPassController.text.trim() : "";
+          }
+        });
+        await currentUserController.fetchUserProfile();
         await Fluttertoast.showToast(
           msg: updateProfileModel.message ?? 'Profile updated successfully!',
           toastLength: Toast.LENGTH_SHORT,

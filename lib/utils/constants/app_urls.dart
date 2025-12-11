@@ -39,6 +39,8 @@ class AppUrls {
   static Uri notification = setUrls("/user/notification");
   static Uri helpNSupport = setUrls("/user/profile/support");
   static Uri refundPolicy = setUrls("/user/cms/refund-policy-and-cancellation");
+  static Uri deleteAllNotifications = setUrls("/user/notification");
+  static Uri readAllNotifications = setUrls("/user/notification");
 
   //----- My Bookings
   static Uri activeOrders = setUrls("/user/booking/active");
@@ -47,10 +49,6 @@ class AppUrls {
   static Uri orderDetail = setUrls("/user/booking/");
   static Uri ratingAndReview = setUrls("/user/review");
 
-  static Uri register = setUrls("/api/auth/register");
-  static Uri forgotPassword = setUrls("/api/auth/forgot-password");
-  static Uri resetPassword = setUrls("/api/auth/reset-password");
-  static Uri logout = setUrls("/api/auth/logout");
   static Uri cancelOrder = setUrls("/user/booking/");
   static Uri getAllCities = setUrls("/user/tour/cities");
   static Uri topPicks = setUrls("/user/tour/top-picks");
@@ -86,50 +84,5 @@ class AppUrls {
   static Uri getBookingCart = setUrls("/user/cart");
   static Uri filterallTour = setUrls("/user/tour");
 
-  // -- Home
-  static Uri getBanners = setUrls("/api/get-banners");
-  static Uri getDashboardData = setUrls("/api/get-dashboard-data");
-
-  // -- Search
-  static Uri getSearchFilters = setUrls("/api/search-by-filter");
-  static Uri getCategories = setUrls("/api/get-categories");
-  static Uri getGenres = setUrls("/api/get-genres");
-  static Uri getYears = setUrls("/api/get-years");
-
-  // -- Wishlist
-  static Uri getFavorites = setUrls("/api/user-favorite-data");
-
-  // -- Video
-  static Uri getVideo = setUrls("/api/get-video-player");
-  static Uri getVideoDetails = setUrls("/api/get-video-details");
-  static Uri getMoreLikeThis = setUrls("/api/get-more-like-this");
-  static Uri getAvailableAudios = setUrls("/api/get-available-audios");
-  static Uri getEpisodes = setUrls("/api/get-episodes");
-  static Uri getTrailersAndMore = setUrls("/api/get-trailers-and-more");
-
-  // -- Continue Watching
-  static Uri getContinueWatching = setUrls("/api/get-continue-watching");
-  static Uri addContinueWatching = setUrls("/api/add-continue-watching");
-
-  // -- Faq
-  static Uri getFaq = setUrls("/api/get-faqs");
-
-  // -- Support
-  static Uri postQuery = setUrls("/api/support");
-
   // -- Settings
-  static Uri toggleNotification = setUrls("/api/notification-on-off");
-  static Uri getWatchedList = setUrls("/api/get-watched-video");
-
-  static Uri getPages = setUrls("/api/get-pages");
-
-  // -- Payment
-  static Uri createIntent = setUrls("/api/createIntent");
-
-  // -- Subscription
-  static Uri getSubscriptions = setUrls("/api/get-plans");
-  static Uri addSubscription = setUrls("/api/add-subscription");
-
-  // -- Reward
-  static Uri getRefferals = setUrls("/api/get-referrals");
 }

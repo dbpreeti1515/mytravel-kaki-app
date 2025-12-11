@@ -7,8 +7,13 @@ class AppAppBar extends StatelessWidget {
   final String title;
   final bool? isBackIcon;
   final VoidCallback? onBack;
+  final List<Widget>? actions;
   const AppAppBar(
-      {super.key, required this.title, this.isBackIcon, this.onBack});
+      {super.key,
+      required this.title,
+      this.isBackIcon,
+      this.onBack,
+      this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +42,7 @@ class AppAppBar extends StatelessWidget {
         color: Colors.black,
       ),
       centerTitle: true,
+      actions: actions,
     );
   }
 }
