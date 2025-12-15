@@ -7,11 +7,15 @@ import 'package:my_travel_kaki_app/utils/components/textfeild/custom_textfield.d
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 
 class BookingScreenBottomsheet {
-  static void showCancelOrderBottom(BuildContext context,
-      {required TextEditingController controller,
-      required Function() proceedTap}) {
+  static void showCancelOrderBottom(
+    BuildContext context, {
+    required TextEditingController controller,
+    required Function() proceedTap,
+    required GlobalKey<FormState> formKey,
+  }) {
     var mq = MediaQuery.of(context).size;
     showModalBottomSheet(
       context: context,
@@ -51,11 +55,16 @@ class BookingScreenBottomsheet {
                     SizedBox(
                       height: mq.height * .025,
                     ),
-                    CustomTextField(
-                      label: 'Reason For Cancellation',
-                      controller: controller,
-                      maxLines: 3,
-                      hintText: 'Please let us know the reason for canceling...',
+                    Form(
+                      key: formKey,
+                      child: CustomTextField(
+                        validator: Validator.nullValidator,
+                        label: 'Reason For Cancellation',
+                        controller: controller,
+                        maxLines: 3,
+                        hintText:
+                            'Please let us know the reason for canceling...',
+                      ),
                     ),
                     SizedBox(height: mq.width * .05),
                     AppTextInter(
@@ -87,16 +96,18 @@ class BookingScreenBottomsheet {
                         ),
                         SizedBox(width: mq.width * .02),
                         Expanded(
-                            child: AppButton(
-                          text: 'Proceed',
-                          onTap: proceedTap,
-                          // onTap: () {
-                          //   showAutoCloseBottomSheet(context);
-                          // },
-                          buttonColor: AppColors.cancledColor,
-                          fontColor: AppColors.white,
-                          borderRadiuss: mq.width * .035,
-                        )),
+                          child: AppButton(
+                            text: 'Proceed',
+                            onTap: () {
+                              if (formKey.currentState?.validate() ?? false) {
+                                proceedTap();
+                              }
+                            },
+                            buttonColor: AppColors.cancledColor,
+                            fontColor: AppColors.white,
+                            borderRadiuss: mq.width * .035,
+                          ),
+                        ),
                       ],
                     ),
                   ],

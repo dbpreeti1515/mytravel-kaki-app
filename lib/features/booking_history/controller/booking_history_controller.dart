@@ -366,8 +366,8 @@ class BookingHistoryController extends GetxController {
         log("❌ Failed to cancel booking: ${response['message']}");
         Fluttertoast.showToast(
           msg: response['message'] ?? "Failed to cancel booking.",
-          backgroundColor: Colors.red,
-          textColor: Colors.white,
+          gravity: ToastGravity.BOTTOM,
+          toastLength: Toast.LENGTH_SHORT,
         );
       }
     } catch (e) {

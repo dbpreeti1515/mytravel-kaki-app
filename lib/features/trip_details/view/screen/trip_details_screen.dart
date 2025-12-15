@@ -386,7 +386,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       color: AppColors.textGrey,
                                     ),
                                     AppTextPoppins(
-                                      text: "RM ${priceToShow.toStringAsFixed(2)}",
+                                      text:
+                                          "RM ${priceToShow.toStringAsFixed(2)}",
                                       fontSize: AppSizer.fontSize12,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.textGrey,
@@ -424,8 +425,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               if (tripController.selectedSlotId.value.isEmpty) {
                                 Fluttertoast.showToast(
                                   msg: "Please select a slot before booking",
-                                  backgroundColor: AppColors.redColor,
-                                  textColor: AppColors.white,
                                 );
                                 return;
                               }

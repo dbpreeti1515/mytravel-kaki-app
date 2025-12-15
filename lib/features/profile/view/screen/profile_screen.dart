@@ -204,34 +204,77 @@ class ProfileHeader extends StatelessWidget {
 
           return Stack(
             children: [
-              Container(
-                padding: const EdgeInsets.all(2.5),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const LinearGradient(
-                    colors: [AppColors.primary, AppColors.darkGreen],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+              GestureDetector(
+                onTap: () {
+                  if (user!.profilePhoto!.isEmpty) return;
+                  showDialog(
+                    context: context,
+                    barrierDismissible: true,
+                    barrierColor: Colors.black.withValues(
+                      alpha: 0.6,
+                    ),
+                    builder: (_) {
+                      return Scaffold(
+                        backgroundColor: Colors.transparent,
+                        body: Stack(
+                          children: [
+                            SizedBox.expand(
+                              child: InteractiveViewer(
+                                minScale: 1,
+                                maxScale: 4,
+                                child: CacheImage(
+                                  image: user.profilePhoto.toString(),
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: MediaQuery.of(context).padding.top + 12,
+                              right: 16,
+                              child: IconButton(
+                                icon: const Icon(
+                                  Icons.close,
+                                  color: Colors.white,
+                                  size: 28,
+                                ),
+                                onPressed: () => Navigator.pop(context),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(2.5),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      colors: [AppColors.primary, AppColors.darkGreen],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
                   ),
-                ),
-                child: CircleAvatar(
-                  radius: 50,
-                  backgroundColor: Colors.white,
-                  child: ClipOval(
-                    child: (user?.profilePhoto != null &&
-                            user!.profilePhoto!.isNotEmpty)
-                        ? CacheImage(
-                            image: user.profilePhoto.toString(),
-                            width: 90,
-                            height: 90,
-                            fit: BoxFit.cover,
-                          )
-                        : Image.asset(
-                            AppImages.dummyImage,
-                            width: 90,
-                            height: 90,
-                            fit: BoxFit.cover,
-                          ),
+                  child: CircleAvatar(
+                    radius: 50,
+                    backgroundColor: Colors.white,
+                    child: ClipOval(
+                      child: (user?.profilePhoto != null &&
+                              user!.profilePhoto!.isNotEmpty)
+                          ? CacheImage(
+                              image: user.profilePhoto.toString(),
+                              width: 90,
+                              height: 90,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.asset(
+                              AppImages.dummyImage,
+                              width: 90,
+                              height: 90,
+                              fit: BoxFit.cover,
+                            ),
+                    ),
                   ),
                 ),
               ),
