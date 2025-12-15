@@ -271,6 +271,7 @@ class BookingDetailsScreen extends StatelessWidget {
                                 BookingScreenBottomsheet.showCancelOrderBottom(
                                   context,
                                   controller: controller.cancelOrderController,
+                                  formKey: GlobalKey<FormState>(),
                                   proceedTap: () {
                                     controller.cancelBookedOrder(
                                       context,
