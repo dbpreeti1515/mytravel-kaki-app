@@ -26,7 +26,7 @@ class AppDropdownWidget extends StatelessWidget {
       height: height * 0.055,
       child: DropdownButtonFormField<String>(
         padding: EdgeInsets.zero,
-        value: selectedItem,
+        initialValue: selectedItem,
         dropdownColor: Colors.white,
         focusColor: Colors.white,
         decoration: InputDecoration(
