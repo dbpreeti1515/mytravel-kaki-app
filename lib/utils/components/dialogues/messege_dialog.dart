@@ -22,7 +22,6 @@ class MessegeDialog {
         return AlertDialog(
           // backgroundColor: AppColors.ornageColor.withAlpha((0.8 * 255).round()),
           backgroundColor: AppColors.bookedContainer,
-
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(mq.width * .035),
           ),
@@ -56,7 +55,7 @@ class MessegeDialog {
               AppTextPoppins(
                 text: message ??
                     "Your booking has been confirmed successfully. Please check the Schedule section and your email for confirmation.",
-                maxLines: 4,
+                maxLines: 6,
                 // color: AppColors.white,
                 color: AppColors.black,
                 fontWeight: FontWeight.w500,
