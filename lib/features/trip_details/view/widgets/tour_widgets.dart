@@ -367,7 +367,7 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
               (discoverTour.images != null && discoverTour.images!.isNotEmpty)
                   ? discoverTour.images!.first
                   : AppSvgs.logoIcon,
-          category: discoverTour.travelCategory!,
+          category: discoverTour.travelCategory!, 
           rating: discoverTour.averageRating!,
           reviews: discoverTour.numberOfUsersRated!,
           title: discoverTour.title!,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
-import 'package:my_travel_kaki_app/utils/components/appbar/app_appbar.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../trip_details/view/widgets/tour_widgets.dart';
@@ -17,12 +17,15 @@ class DiscoverScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-        appBar: PreferredSize(
-            preferredSize: Size(width, height * 0.07),
-            child: AppAppBar(
-              title: 'Discover',
-              isBackIcon: false,
-            )),
+        appBar: AppBar(
+          centerTitle: true,
+          title: AppTextPoppins(
+            text: 'Discover',
+            fontSize: AppSizer.fontSize18,
+            fontWeight: FontWeight.w600,
+            color: AppColors.black,
+          ),
+        ),
         body: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

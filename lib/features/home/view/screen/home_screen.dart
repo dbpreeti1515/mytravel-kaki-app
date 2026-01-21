@@ -40,129 +40,124 @@ class HomeScreen extends StatelessWidget {
         ]);
       },
       child: Scaffold(
+        appBar: AppBar(
+          toolbarHeight: height * 0.1,
+          title: Obx(() {
+            final user = currentUser.userData.value;
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Get.put(NavigationMenuController()).onItemTapped(3);
+                  },
+                  child: Container(
+                    height: width * 0.12,
+                    width: width * 0.12,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(width * 0.1),
+                      border: Border.all(
+                          color: AppColors.primary, width: width * 0.002),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(width * 0.1),
+                      child: CacheImage(
+                        image: user?.profilePhoto ?? '',
+                        width: width * 0.1,
+                        height: width * 0.1,
+                        fit: BoxFit.cover,
+                        errorWidget: Image.asset(
+                          AppImages.dummyImage,
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: width * 0.02),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const AppTextPoppins(
+                      text: 'Welcome',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                    SizedBox(
+                      width: width * 0.6,
+                      child: AppTextPoppins(
+                        text: user?.name ?? '',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFFF9900),
+                        maxLines: 1,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(width: width * 0.02),
+                Expanded(
+                  child: InkWell(
+                    onTap: () async {
+                      context.pushNamed(RouteConstants.notification);
+                      await notificationScreenController.readAllNotifications();
+                    },
+                    child: Stack(
+                      children: [
+                        Container(
+                          width: width * 0.11,
+                          height: width * 0.11,
+                          padding: EdgeInsets.all(width * 0.01),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.grey,
+                              width: width * 0.002,
+                            ),
+                          ),
+                          child: SvgPicture.asset(
+                            AppSvgs.notification,
+                            height: width * 0.06,
+                            fit: BoxFit.scaleDown,
+                          ),
+                        ),
+                        Obx(() {
+                          final hasUnread = notificationScreenController
+                              .notificationList
+                              .any((item) => item.isRead != true);
+                          if (!hasUnread) return const SizedBox();
+
+                          return Positioned(
+                            right: width * 0.05,
+                            child: Container(
+                              width: width * 0.03,
+                              height: width * 0.03,
+                              decoration: BoxDecoration(
+                                color: AppColors.redColor,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          );
+                        }),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          }),
+        ),
         backgroundColor: Colors.white,
         body: SafeArea(
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.025),
-                Obx(() {
-                  final user = currentUser.userData.value;
-                  return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Get.put(NavigationMenuController()).onItemTapped(3);
-                            // context.pushNamed(RouteConstants.editProfile);
-                          },
-                          child: Container(
-                            height: width * 0.12,
-                            width: width * 0.12,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(width * 0.1),
-                              border: Border.all(
-                                  color: AppColors.primary,
-                                  width: width * 0.002),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(width * 0.1),
-                              child: CacheImage(
-                                image: user?.profilePhoto ?? '',
-                                width: width * 0.1,
-                                height: width * 0.1,
-                                fit: BoxFit.cover,
-                                errorWidget: Image.asset(
-                                  AppImages.dummyImage,
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: width * 0.02),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const AppTextPoppins(
-                              text: 'Welcome',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black,
-                            ),
-                            SizedBox(
-                              width: width * 0.6,
-                              child: AppTextPoppins(
-                                text: user?.name ?? '',
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFFF9900),
-                                maxLines: 1,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Expanded(
-                          child: InkWell(
-                            onTap: () async {
-                              context.pushNamed(RouteConstants.notification);
-                              await notificationScreenController
-                                  .readAllNotifications();
-                            },
-                            child: Stack(
-                              children: [
-                                Container(
-                                  width: width * 0.11,
-                                  height: width * 0.11,
-                                  padding: EdgeInsets.all(width * 0.01),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.white,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: AppColors.grey,
-                                      width: width * 0.002,
-                                    ),
-                                  ),
-                                  child: SvgPicture.asset(
-                                    AppSvgs.notification,
-                                    height: width * 0.06,
-                                    fit: BoxFit.scaleDown,
-                                  ),
-                                ),
-                                Obx(() {
-                                  final hasUnread = notificationScreenController
-                                      .notificationList
-                                      .any((item) => item.isRead != true);
-                                  if (!hasUnread) return const SizedBox();
-
-                                  return Positioned(
-                                    right: width * 0.05,
-                                    child: Container(
-                                      width: width * 0.03,
-                                      height: width * 0.03,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.redColor,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                  );
-                                }),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }),
-
-                SizedBox(height: height * 0.03),
-
                 /// Search Bar
+                SizedBox(height: height * 0.02),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                   child: GestureDetector(
@@ -272,8 +267,7 @@ class HomeScreen extends StatelessWidget {
                 Obx(() => controller.isDiscoverTourLoading.value
                     ? buildDiscoverTourShimmer(width, controller)
                     : buildDiscoverTourList(width, controller)),
-
-                SizedBox(height: height * 0.05), // Bottom padding
+                SizedBox(height: height * 0.05),
               ],
             ),
           ),

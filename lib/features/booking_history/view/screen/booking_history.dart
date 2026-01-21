@@ -38,80 +38,62 @@ class BookingHistoryScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: RefreshIndicator(
         onRefresh: () async {
-          // ✅ Call appropriate API based on selected tab
           final selectedTab = controller.selectedTab.value;
           if (selectedTab == 0) {
             await controller.fetchActiveOrders(context);
           } else if (selectedTab == 1) {
             await controller.fetchCompletedOrders(context);
-          } else if (selectedTab == 2) {
+          } else {
             await controller.fetchCancelledOrders(context);
           }
         },
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight:
-                  height - MediaQuery.of(context).padding.top - kToolbarHeight,
+        child: CustomScrollView(
+          slivers: [
+            /// 🔹 Sticky Tabs
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: _BookingTabHeader(
+                height: height,
+                width: width,
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: height * 0.02),
 
-                // 🔹 Tabs
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    BookingTabItem(
-                        label: 'Booked',
-                        index: 0,
-                        height: height,
-                        width: width),
-                    BookingTabItem(
-                        label: 'Completed',
-                        index: 1,
-                        height: height,
-                        width: width),
-                    BookingTabItem(
-                        label: 'Canceled',
-                        index: 2,
-                        height: height,
-                        width: width),
-                  ],
-                ),
-                SizedBox(height: height * 0.025),
+            /// 🔹 Booking List
+            Obx(() {
+              final list = controller.currentList;
 
-                // 🔹 Booking List
-                Obx(() {
-                  final list = controller.currentList;
-                  if (list.isEmpty) {
-                    return SizedBox(
-                      height: height * 0.5,
-                      child: Center(
-                        child: AppTextPoppins(
-                          text: "No bookings found.",
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.textGrey,
-                        ),
-                      ),
-                    );
-                  }
+              if (list.isEmpty) {
+                return SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
+                    child: AppTextPoppins(
+                      text: "No bookings found.",
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textGrey,
+                    ),
+                  ),
+                );
+              }
 
-                  return Column(
-                    children: list.map((booking) {
+              return SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final booking = list[index];
                       final orderId = booking['id']?.toString() ?? '';
                       final tourId = booking['tourId']?.toString() ?? '';
 
                       return GestureDetector(
                         onTap: () {
                           if (orderId.isNotEmpty && tourId.isNotEmpty) {
-                            final policy = booking['policy'] ?? '';
                             controller.fetchBookingDetails(
-                                context, orderId, tourId, policy);
+                              context,
+                              orderId,
+                              tourId,
+                              booking['policy'] ?? '',
+                            );
                           } else {
                             Fluttertoast.showToast(
                               msg: "Order ID or Tour ID not available.",
@@ -125,16 +107,58 @@ class BookingHistoryScreen extends StatelessWidget {
                           selectedTab: controller.selectedTab.value,
                         ),
                       );
-                    }).toList(),
-                  );
-                }),
-              ],
-            ),
-          ),
+                    },
+                    childCount: list.length,
+                  ),
+                ),
+              );
+            }),
+          ],
         ),
       ),
     );
   }
+}
+
+class _BookingTabHeader extends SliverPersistentHeaderDelegate {
+  final double height;
+  final double width;
+
+  _BookingTabHeader({required this.height, required this.width});
+
+  final BookingHistoryController controller =
+      Get.find<BookingHistoryController>();
+
+  @override
+  double get minExtent => height * 0.08;
+
+  @override
+  double get maxExtent => height * 0.08;
+
+  @override
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return Container(
+      color: Colors.white,
+      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+      alignment: Alignment.center,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          BookingTabItem(
+              label: 'Booked', index: 0, height: height, width: width),
+          BookingTabItem(
+              label: 'Completed', index: 1, height: height, width: width),
+          BookingTabItem(
+              label: 'Canceled', index: 2, height: height, width: width),
+        ],
+      ),
+    );
+  }
+
+  @override
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
+      true;
 }
 
 class BookingTabItem extends StatelessWidget {

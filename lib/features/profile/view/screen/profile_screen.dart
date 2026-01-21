@@ -109,25 +109,20 @@ class ProfileScreen extends StatelessWidget {
     ];
     return Scaffold(
       backgroundColor: Colors.white,
+      appBar: AppBar(
+        centerTitle: true,
+        toolbarHeight: height * 0.3,
+        title: ProfileHeader(),
+      ),
       body: SafeArea(
-        child: Column(
-          children: [
-            SizedBox(height: height * 0.02),
-            ProfileHeader(),
-            const SizedBox(height: 20),
-            Expanded(
-              child: ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                itemCount: items.length,
-                separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
-                itemBuilder: (_, index) {
-                  final item = items[index];
-                  return MenuTile(item: item);
-                },
-              ),
-            ),
-            SizedBox(height: height * 0.02),
-          ],
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+          itemCount: items.length,
+          separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
+          itemBuilder: (_, index) {
+            final item = items[index];
+            return MenuTile(item: item);
+          },
         ),
       ),
     );
