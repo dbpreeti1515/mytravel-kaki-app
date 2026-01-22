@@ -26,13 +26,14 @@ class BookingHistoryScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(
-          child: AppTextPoppins(
-            text: AppText.bookingHistory,
-            fontSize: AppSizer.fontSize18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.black,
-          ),
+        elevation: 3,
+        centerTitle: true,
+        shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+        title: AppTextPoppins(
+          text: AppText.bookingHistory,
+          fontSize: AppSizer.fontSize18,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black,
         ),
       ),
       backgroundColor: Colors.white,

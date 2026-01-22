@@ -35,12 +35,14 @@ class HomeScreen extends StatelessWidget {
       onRefresh: () async {
         await Future.wait([
           controller.getCategory(),
-          controller.getToursDiscover(),
-          controller.getPopularTours(),
+          controller.getToursDiscover(isInitial: true),
+          controller.getPopularTours(isInitial: true),
         ]);
       },
       child: Scaffold(
         appBar: AppBar(
+          elevation: 3,
+          shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
           toolbarHeight: height * 0.1,
           title: Obx(() {
             final user = currentUser.userData.value;

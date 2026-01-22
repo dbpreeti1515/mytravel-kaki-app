@@ -1,4 +1,6 @@
 // ignore_for_file: invalid_use_of_protected_member
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -108,7 +110,7 @@ Widget buildCategoryList(double width, HomeController controller) {
               }
 
               controller.categoryModel.refresh();
-              controller.getPopularTours();
+              controller.getPopularTours(isInitial: true);
             },
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -248,11 +250,11 @@ Widget buildPopularTourList(
   return controller.popularTours.isNotEmpty
       ? isHorizontalScroll
           ? SizedBox(
-              height: width * 0.74, // match GridView card height
+              height: width * 0.74,
               child: ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 scrollDirection: Axis.horizontal,
-                itemCount: controller.popularTours.length,
+                itemCount: min(3, controller.popularTours.length),
                 separatorBuilder: (_, __) => SizedBox(width: width * 0.04),
                 itemBuilder: (_, index) {
                   final popularTours = controller.popularTours[index];
@@ -348,12 +350,14 @@ Widget buildDiscoverTourShimmer(double width, HomeController controller) {
 }
 
 Widget buildDiscoverTourList(double width, HomeController controller) {
+  final items = controller.discoverTour.take(4).toList();
+
   return Padding(
     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
     child: GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: controller.discoverTour.length,
+      itemCount: min(3, items.length),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: width * 0.04,
@@ -361,20 +365,19 @@ Widget buildDiscoverTourList(double width, HomeController controller) {
         childAspectRatio: 0.58,
       ),
       itemBuilder: (context, index) {
-        final discoverTour = controller.discoverTour[index];
+        final discoverTour = items[index];
         return TravelExperienceCard(
-          imagePath:
-              (discoverTour.images != null && discoverTour.images!.isNotEmpty)
-                  ? discoverTour.images!.first
-                  : AppSvgs.logoIcon,
-          category: discoverTour.travelCategory!, 
+          imagePath: discoverTour.images?.isNotEmpty == true
+              ? discoverTour.images!.first
+              : AppSvgs.logoIcon,
+          category: discoverTour.travelCategory!,
           rating: discoverTour.averageRating!,
           reviews: discoverTour.numberOfUsersRated!,
           title: discoverTour.title!,
           location: discoverTour.city!,
           duration: discoverTour.totalDurationDays! < 2
-              ? '${discoverTour.totalDurationDays!} Day'
-              : '${discoverTour.totalDurationDays!} Days',
+              ? '${discoverTour.totalDurationDays} Day'
+              : '${discoverTour.totalDurationDays} Days',
           price: discoverTour.price!.toDouble(),
           id: discoverTour.id,
         );
@@ -388,7 +391,6 @@ Widget buildEmptyTour(double height, double width) {
     padding: EdgeInsets.symmetric(horizontal: width * 0.02),
     child: Container(
       width: width,
-      // height: height * 0.6,
       margin: const EdgeInsets.only(bottom: 18),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(

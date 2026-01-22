@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/state_manager.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
@@ -17,14 +18,25 @@ class HomeController extends GetxController {
 
   RxList<CategoryNameModel> categoryModel = RxList();
   RxList<PopularTourModel> popularTours = RxList<PopularTourModel>();
-  // RxList<DiscoverTourData> discoverTour = RxList<DiscoverTourData>();
-  var discoverTour = <DiscoverTourData>[].obs;
 
   RxBool isCategoryLoading = false.obs;
   RxBool isPopularTourLoading = false.obs;
+  RxBool isMorePopularTourLoading = false.obs;
   RxBool isDiscoverTourLoading = false.obs;
+  RxBool isMoreDiscoverTourLoading = false.obs;
 
-  // -- init -- //
+  final ScrollController discoverScrollController = ScrollController();
+  final ScrollController popularScrollController = ScrollController();
+
+  RxList<DiscoverTourData> discoverTour = <DiscoverTourData>[].obs;
+
+  int _page = 1;
+  final int _popularLimit = 10;
+  int _popularPage = 1;
+  final int _limit = 10;
+  bool _hasMore = true;
+  bool _popularHasMore = true;
+
   @override
   void onInit() {
     super.onInit();
@@ -33,9 +45,39 @@ class HomeController extends GetxController {
     notificationServices.requestPermission();
 
     getCategory();
-    getPopularTours();
-    getToursDiscover();
+    getPopularTours(isInitial: true);
+    getToursDiscover(isInitial: true);
+    _setupDiscoverPagination();
+    _setupPopularPagination();
   }
+
+  void _setupPopularPagination() {
+    popularScrollController.addListener(() {
+      if (popularScrollController.position.pixels >=
+              popularScrollController.position.maxScrollExtent - 200 &&
+          !_isPopularLoadingAny() &&
+          _popularHasMore) {
+        getPopularTours();
+      }
+    });
+  }
+
+  bool _isPopularLoadingAny() =>
+      isPopularTourLoading.value || isMorePopularTourLoading.value;
+
+  void _setupDiscoverPagination() {
+    discoverScrollController.addListener(() {
+      if (discoverScrollController.position.pixels >=
+              discoverScrollController.position.maxScrollExtent - 200 &&
+          !_isLoadingAny() &&
+          _hasMore) {
+        getToursDiscover();
+      }
+    });
+  }
+
+  bool _isLoadingAny() =>
+      isDiscoverTourLoading.value || isMoreDiscoverTourLoading.value;
 
   // -- get category -- //
   Future<void> getCategory() async {
@@ -87,9 +129,18 @@ class HomeController extends GetxController {
   }
 
   // -- get popular tours -- //
-  Future<void> getPopularTours() async {
+  Future<void> getPopularTours({bool isInitial = false}) async {
+    if (_isPopularLoadingAny()) return;
     try {
-      isPopularTourLoading.value = true;
+      if (isInitial) {
+        _popularPage = 1;
+        _popularHasMore = true;
+        popularTours.clear();
+        isPopularTourLoading.value = true;
+      } else {
+        isMorePopularTourLoading.value = true;
+      }
+
       List<String?> catIds = [];
       Map<String, dynamic> value = {};
 
@@ -98,19 +149,34 @@ class HomeController extends GetxController {
             .where((item) => item.activate == true && item.name != 'All')
             .map((item) => item.id)
             .toList();
-        value = await dashboardRepo.getPopularTours(catIds);
+        value = await dashboardRepo.getPopularTours(catIds,
+            page: _popularPage, limit: _popularLimit);
       } else {
-        value = await dashboardRepo.getPopularTours([]);
+        value = await dashboardRepo
+            .getPopularTours([], page: _popularPage, limit: _popularLimit);
       }
 
       if (value['status'] == true) {
         final data = value['data'];
 
         if (data is List) {
-          popularTours.value =
+          final List<PopularTourModel> fetchedTours =
               data.map((item) => PopularTourModel.fromJson(item)).toList();
+
+          if (isInitial) {
+            popularTours.value = fetchedTours;
+          } else {
+            popularTours.addAll(fetchedTours);
+          }
+
+          if (fetchedTours.length < _popularLimit) {
+            _popularHasMore = false;
+          } else {
+            _popularPage++;
+          }
         } else if (data is Map<String, dynamic>) {
           popularTours.value = [PopularTourModel.fromJson(data)];
+          _popularHasMore = false;
         } else {
           Fluttertoast.showToast(
               msg: "Unexpected data format for popular tours");
@@ -135,40 +201,51 @@ class HomeController extends GetxController {
       );
     } finally {
       isPopularTourLoading.value = false;
+      isMorePopularTourLoading.value = false;
     }
   }
 
   // -- get discover tours -- //
+  Future<void> getToursDiscover({bool isInitial = false}) async {
+    if (_isLoadingAny()) return;
 
-  Future<void> getToursDiscover() async {
     try {
-      isDiscoverTourLoading.value = true;
+      if (isInitial) {
+        _page = 1;
+        _hasMore = true;
+        discoverTour.clear();
+        isDiscoverTourLoading.value = true;
+      } else {
+        isMoreDiscoverTourLoading.value = true;
+      }
 
-      final value = await dashboardRepo.getTourDiscover();
+      final value = await dashboardRepo.getTourDiscover(
+        page: _page,
+        limit: _limit,
+      );
+
       final data = DiscoverTourModel.fromJson(value);
 
       if (data.status == true && data.data != null) {
-        discoverTour.value = data.data!; // Assign parsed list directly
-      } else {
-        Fluttertoast.showToast(
-          msg: data.message ?? "Failed to fetch discover tours",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          backgroundColor: AppColors.redColor,
-          textColor: AppColors.white,
-        );
+        final existingIds = discoverTour.map((e) => e.id).toSet();
+
+        final newItems =
+            data.data!.where((e) => !existingIds.contains(e.id)).toList();
+
+        discoverTour.addAll(newItems);
+
+        /// pagination end check
+        if (data.data!.length < _limit) {
+          _hasMore = false;
+        } else {
+          _page++;
+        }
       }
     } catch (e, stackTrace) {
-      log("Get Tours Discover Error: ${stackTrace.toString()}");
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll("Error During Communication", "").trim(),
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
-        backgroundColor: AppColors.redColor,
-        textColor: AppColors.white,
-      );
+      log("Get Tours Discover Error: $stackTrace");
     } finally {
       isDiscoverTourLoading.value = false;
+      isMoreDiscoverTourLoading.value = false;
     }
   }
 }

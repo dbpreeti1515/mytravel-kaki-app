@@ -110,8 +110,10 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+        elevation: 3,
         centerTitle: true,
-        toolbarHeight: height * 0.3,
+        toolbarHeight: height * 0.25,
         title: ProfileHeader(),
       ),
       body: SafeArea(
@@ -121,7 +123,12 @@ class ProfileScreen extends StatelessWidget {
           separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
           itemBuilder: (_, index) {
             final item = items[index];
-            return MenuTile(item: item);
+            return Column(
+              children: [
+                SizedBox(height: height * 0.015),
+                MenuTile(item: item),
+              ],
+            );
           },
         ),
       ),

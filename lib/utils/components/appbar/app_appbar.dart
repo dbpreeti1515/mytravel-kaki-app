@@ -21,10 +21,8 @@ class AppAppBar extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     return AppBar(
-      surfaceTintColor: Colors.white,
-      backgroundColor: Colors.white,
-      shadowColor: AppColors.grey.withAlpha((0.2 * 255).round()),
-      elevation: 4.0,
+      shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+      elevation: 3.0,
       leading: isBackIcon == false
           ? null
           : InkWell(
