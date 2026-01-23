@@ -24,6 +24,7 @@ class PopularExperience extends StatelessWidget {
               isBackIcon: false,
             )),
         body: SingleChildScrollView(
+          controller: controller.popularScrollController,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -44,8 +45,20 @@ class PopularExperience extends StatelessWidget {
                       isHorizontalScroll: false)
                   : controller.popularTours.isEmpty
                       ? buildEmptyTour(height, width)
-                      : buildPopularTourList(width, height, controller,
-                          isHorizontalScroll: false)),
+                      : Column(
+                          children: [
+                            buildPopularTourList(width, height, controller,
+                                isHorizontalScroll: false),
+                            if (controller.isMorePopularTourLoading.value)
+                              const Padding(
+                                padding: EdgeInsets.symmetric(vertical: 20),
+                                child: Center(
+                                    child: CircularProgressIndicator(
+                                  color: Color(0xFFFF9900),
+                                )),
+                              ),
+                          ],
+                        )),
             ],
           ),
         ));

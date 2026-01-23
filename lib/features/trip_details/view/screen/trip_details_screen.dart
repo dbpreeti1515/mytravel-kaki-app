@@ -428,6 +428,32 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 );
                                 return;
                               }
+
+                              // Check if there are enough slots available
+                              final slots = tripController
+                                      .tourDetail.value.availableSlot ??
+                                  [];
+                              final selectedSlot = slots.firstWhereOrNull(
+                                (slot) =>
+                                    slot.id ==
+                                    tripController.selectedSlotId.value,
+                              );
+
+                              if (selectedSlot != null) {
+                                int availableSlots =
+                                    selectedSlot.totalSlots ?? 0;
+
+                                log("availableSlots: $availableSlots");
+                                if (availableSlots <= 0) {
+                                  Fluttertoast.showToast(
+                                    msg: "Not enough slots available",
+                                    toastLength: Toast.LENGTH_SHORT,
+                                    gravity: ToastGravity.BOTTOM,
+                                  );
+                                  return;
+                                }
+                              }
+
                               log("🚀 Starting booking process for trip ID: ${tripController.selectedSlotId.value}");
                               tripController.addAndUpdateCart(
                                   widget.tripId, context);

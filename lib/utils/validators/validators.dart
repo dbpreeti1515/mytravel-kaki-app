@@ -98,6 +98,19 @@ class Validator {
     return null;
   }
 
+// VALIDATE FEEDBACK / REVIEW
+  static String? feedbackValidator(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return "Please write your feedback";
+    }
+
+    if (value.trim().length < 10) {
+      return "Feedback must be at least 10 characters long";
+    }
+
+    return null;
+  }
+
   // VALIDATE NAME -- No Special Characters Allowed, No Numbers Allowed, Min 2 Characters
   // static String? validateName(String? value) {
   //   if (value == null || value.isEmpty) {

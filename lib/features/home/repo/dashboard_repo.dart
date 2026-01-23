@@ -16,28 +16,35 @@ class DashboardRepo {
     }
   }
 
-  Future<MapSD> getPopularTours(List<String?>? catIds) async {
+  Future<MapSD> getPopularTours(List<String?>? catIds,
+      {int? page, int? limit}) async {
     try {
       log("________________________ ${catIds?.join(',')}");
+      Map<String, String> queryParams = {
+        'category': catIds != null ? catIds.join(',') : '',
+      };
+      if (page != null) queryParams['page'] = page.toString();
+      if (limit != null) queryParams['limit'] = limit.toString();
+
       return await services.sendHttpRequest0(
           url: AppUrls.getPopularTour,
           method: HttpMethod.get,
-          queryParams: {
-            'category': catIds != null ? catIds.join(',') : '',
-            'limit': '3'
-          },
+          queryParams: queryParams,
           useToken: true);
     } catch (e) {
       rethrow;
     }
   }
 
-  Future<MapSD> getTourDiscover() async {
+  Future<MapSD> getTourDiscover({
+    required int page,
+    required int limit,
+  }) async {
     try {
       return await services.sendHttpRequest0(
           url: AppUrls.getTourDiscover,
           method: HttpMethod.get,
-          queryParams: {'page': '1', 'limit': '3'},
+          queryParams: {'page': page.toString(), 'limit': limit.toString()},
           useToken: true);
     } catch (e) {
       rethrow;

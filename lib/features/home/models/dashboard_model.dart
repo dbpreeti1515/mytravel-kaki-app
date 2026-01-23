@@ -1,3 +1,5 @@
+import 'package:my_travel_kaki_app/features/home/models/discover_tour_model.dart';
+
 class CategoryNameModel {
   String? id;
   String? name;
@@ -18,6 +20,36 @@ class CategoryNameModel {
     data['name'] = name;
     data['image'] = image;
     return data;
+  }
+}
+
+class PopularTourResponseModel {
+  bool? status;
+  String? message;
+  List<PopularTourModel>? data;
+  Pagination? pagination;
+
+  PopularTourResponseModel({
+    this.status,
+    this.message,
+    this.data,
+    this.pagination,
+  });
+
+  PopularTourResponseModel.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+
+    if (json['data'] != null) {
+      data = <PopularTourModel>[];
+      json['data'].forEach((v) {
+        data!.add(PopularTourModel.fromJson(v));
+      });
+    }
+
+    pagination = json['pagination'] != null
+        ? Pagination.fromJson(json['pagination'])
+        : null;
   }
 }
 

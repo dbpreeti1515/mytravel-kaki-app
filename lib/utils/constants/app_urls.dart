@@ -60,7 +60,7 @@ class AppUrls {
   // --------------------rohit ----
   static Uri getCategory = setUrls("/user/tour/category");
   static Uri getPopularTour = setUrls("/user/tour/popular?limit=3&category=");
-  static Uri getTourDiscover = setUrls("/user/tour/discover?limit=5&page=1");
+  static Uri getTourDiscover = setUrls("/user/tour/discover");
   static Uri getTourDetails = setUrls("/user/tour/");
   static Uri getTourPdf = setUrls("/user/tour/download/");
   static Uri addAndUpdateCart = setUrls("/user/cart/");
@@ -83,6 +83,4 @@ class AppUrls {
 //-----------ashu----------------------
   static Uri getBookingCart = setUrls("/user/cart");
   static Uri filterallTour = setUrls("/user/tour");
-
-  // -- Settings
 }

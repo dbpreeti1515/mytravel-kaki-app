@@ -190,6 +190,23 @@ class TripController extends GetxController {
         return;
       }
 
+      // Check for slot availability
+      final selectedSlot = tourDetail.value.availableSlot?.firstWhereOrNull(
+        (slot) => slot.id == selectedSlotId.value,
+      );
+
+      if (selectedSlot != null) {
+        int availableSlots = (selectedSlot.totalSlots ?? 0);
+        if (availableSlots <= 0) {
+          Fluttertoast.showToast(
+            msg: "Not enough slots available",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+          );
+          return;
+        }
+      }
+
       final body = {
         "tourId": tripId.value,
         "availableDateId": selectedSlotId.value,
