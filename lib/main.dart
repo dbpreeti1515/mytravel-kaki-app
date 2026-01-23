@@ -11,6 +11,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter/services.dart';
 
 import 'features/notification/services/notification_services.dart';
+import 'package:my_travel_kaki_app/utils/components/internet/internet_check_wrapper.dart';
 
 // Notification
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -62,31 +63,37 @@ class MyApp extends StatelessWidget {
     ]);
 
     return GlobalLoaderOverlay(
-        duration: Durations.medium4,
-        reverseDuration: Durations.medium4,
-        overlayColor: Colors.grey.withAlpha((0.6 * 255).round()),
-        overlayWidgetBuilder: (_) {
-          //ignored progress for the moment
-          return Center(
-            child: CircularProgressIndicator(color: AppColors.primary),
+      duration: Durations.medium4,
+      reverseDuration: Durations.medium4,
+      overlayColor: Colors.grey.withAlpha((0.6 * 255).round()),
+      overlayWidgetBuilder: (_) {
+        //ignored progress for the moment
+        return Center(
+          child: CircularProgressIndicator(color: AppColors.primary),
+        );
+      },
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        //---------------------------------------------- Routing ----------------------------
+        routeInformationParser: AppRouter.router.routeInformationParser,
+        routerDelegate: AppRouter.router.routerDelegate,
+        routeInformationProvider: AppRouter.router.routeInformationProvider,
+        key: navigatorKey, // For deep linking
+
+        //----------------------------------------------Set Up---------------------------
+        title: 'MyTravelKaki',
+        theme: ThemeData(
+            scaffoldBackgroundColor: AppColors.appScaffold,
+            colorScheme: const ColorScheme.light(
+              primary: AppColors.primary,
+              onPrimary: AppColors.white,
+            )),
+        builder: (context, child) {
+          return InternetCheckWrapper(
+            child: child!,
           );
         },
-        child: MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          //---------------------------------------------- Routing ----------------------------
-          routeInformationParser: AppRouter.router.routeInformationParser,
-          routerDelegate: AppRouter.router.routerDelegate,
-          routeInformationProvider: AppRouter.router.routeInformationProvider,
-          key: navigatorKey, // For deep linking
-
-          //----------------------------------------------Set Up---------------------------
-          title: 'MyTravelKaki',
-          theme: ThemeData(
-              scaffoldBackgroundColor: AppColors.appScaffold,
-              colorScheme: const ColorScheme.light(
-                primary: AppColors.primary,
-                onPrimary: AppColors.white,
-              )),
-        ));
+      ),
+    );
   }
 }
