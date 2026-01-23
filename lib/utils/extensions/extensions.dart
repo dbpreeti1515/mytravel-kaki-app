@@ -1,7 +1,6 @@
 import 'dart:developer' as dev show log;
 
 import 'package:flutter/material.dart';
-import '../constants/enums.dart';
 
 // This extension is used to navigate to a new screen
 extension NavigationExtensions on BuildContext {
@@ -34,14 +33,5 @@ extension StringExtension on String {
   String get appCapitalize {
     if (isEmpty) return this;
     return this[0].toUpperCase() + substring(1);
-  }
-}
-
-extension RideStatusEnumExtension on RideStatusEnum {
-  static RideStatusEnum fromString(String status) {
-    return RideStatusEnum.values.firstWhere(
-      (e) => e.toString().split('.').last == status,
-      orElse: () => RideStatusEnum.published,
-    );
   }
 }

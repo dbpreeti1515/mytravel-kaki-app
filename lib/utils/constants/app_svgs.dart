@@ -21,6 +21,7 @@ class AppSvgs {
   static const String religious = 'assets/svgs/religious.svg';
   static const String sightseeing = 'assets/svgs/sightseeing.svg';
   static const String ratingIconStar = 'assets/svgs/rating_icon_star.svg';
+  static const String filterIcon = 'assets/svgs/filterIcon.svg';
 
   // -- Trip Icons
   static const String icInfo = 'assets/svgs/ic_info.svg';
@@ -30,6 +31,7 @@ class AppSvgs {
   static const String icDinner = 'assets/svgs/ic_dinner.svg';
   static const String icHotel = 'assets/svgs/ic_hotel.svg';
   static const String icTicket = 'assets/svgs/ic_ticket.svg';
+  static const String mapIcon = 'assets/svgs/location.svg';
 
   // -- Bottom Nav T
   static const String homeSelected = 'assets/svgs/home_selected_icon.svg';
@@ -68,7 +70,6 @@ class AppSvgs {
 
   // -- Profile Screen
   static const String editIcon = '$baseUrl/edit_icon.svg';
-  static const String filterIcon = '$baseUrl/filter.svg';
   static const String cardIcon = '$baseUrl/card.svg';
   static const String notification = 'assets/svgs/notification.svg';
   static const String notificationOutlineIcon =

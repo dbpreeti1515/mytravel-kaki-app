@@ -273,7 +273,6 @@ Widget rideIconLineTextImage(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Place 1 (with rounded top-left corner)
               ClipRRect(
                 borderRadius: BorderRadius.all(Radius.circular(15)),
                 child: Image.asset(AppImages.dummyPlaceOne,
@@ -282,7 +281,7 @@ Widget rideIconLineTextImage(
               SizedBox(width: AppRes.width * 0.03),
               ClipRRect(
                 borderRadius: BorderRadius.all(Radius.circular(15)),
-                child: Image.asset(AppImages.dummyPlaceTwo,
+                child: Image.asset(AppImages.dummyPlaceOne,
                     height: AppRes.height * 0.12),
               ),
             ],
