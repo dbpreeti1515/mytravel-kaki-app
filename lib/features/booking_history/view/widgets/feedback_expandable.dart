@@ -5,8 +5,10 @@ import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
+import 'package:my_travel_kaki_app/utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
+import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 
 class FeedbackExpandableSection extends StatelessWidget {
   final String tourId;
@@ -18,7 +20,7 @@ class FeedbackExpandableSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
-
+    final formKey = GlobalKey<FormState>();
     // Listen to the reactive variables
     final existingRating = controller.existingRating?.value;
     final existingReview = controller.existingReview?.value;
@@ -160,23 +162,13 @@ class FeedbackExpandableSection extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: h * 0.01),
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.01),
-                  child: TextFormField(
+                Form(
+                  key: formKey,
+                  child: CustomTextField(
                     controller: controller.feedbackController,
                     maxLines: 4,
                     keyboardType: TextInputType.multiline,
-                    decoration: InputDecoration(
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
+                    validator: Validator.feedbackValidator,
                   ),
                 ),
                 SizedBox(height: h * 0.02),
@@ -191,11 +183,13 @@ class FeedbackExpandableSection extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      BookingScreenBottomsheet.submitReviewAndRating(context,
-                          onTap: () async {
-                        controller.postRatingAndReview(
-                            context, tourId, controller.selectedId.value);
-                      });
+                      if (formKey.currentState!.validate()) {
+                        BookingScreenBottomsheet.submitReviewAndRating(context,
+                            onTap: () async {
+                          controller.postRatingAndReview(
+                              context, tourId, controller.selectedId.value);
+                        });
+                      }
                     },
                     child: AppTextPoppins(
                       text: "Submit Your Review",
