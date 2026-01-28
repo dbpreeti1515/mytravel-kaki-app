@@ -158,8 +158,10 @@ class SigninScreen extends StatelessWidget {
                             SizedBox(height: height * 0.02),
                             Platform.isAndroid
                                 ? SizedBox.shrink()
-                                : _buildSocialButton(() {}, AppSvgs.icApple,
-                                    "Sign in with Apple", width),
+                                : _buildSocialButton(() {
+                                    controller.signInWithApple(context);
+                                  }, AppSvgs.icApple, "Sign in with Apple",
+                                    width),
                             SizedBox(height: height * 0.04),
                             Padding(
                               padding:
