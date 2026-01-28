@@ -4,15 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/controller/trip_contact_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/contatc_info_card.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/app_button.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
+import 'package:my_travel_kaki_app/utils/components/dialogues/messege_dialog.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:my_travel_kaki_app/utils/helper/guest_helper.dart';
 import 'package:shimmer/shimmer.dart';
-
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 
@@ -163,6 +165,21 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
             child: CustomeButton(
               text: "Confirm And Pay",
               onPressed: () {
+                if (GuestHelper.isGuest()) {
+                  MessegeDialog.showCustomAlertPopup(
+                    onTap: () {
+                      EditProfileController()
+                          .logOutAccount(context, isGuest: true);
+                    },
+                    title: "You’re just one step away!",
+                    description:
+                        "Create an account to complete your booking and manage your travel plans with ease!",
+                    onTapText: "Sign Up",
+                    context: context,
+                  );
+
+                  return;
+                }
                 controller.promoCodeController.clear();
                 controller.checkOutCart(context, cart.sId.toString());
               },

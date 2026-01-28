@@ -6,6 +6,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
+import 'package:my_travel_kaki_app/features/auth/models/sign_in_model.dart';
 import 'package:my_travel_kaki_app/features/auth/models/sign_up_model.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
@@ -28,7 +30,7 @@ class SignupController extends GetxController {
 
   //--------------------------------------dep---------------------------------------
   final AuthRepo authRepo = AuthRepo();
-  // final UserPreferences prefs = UserPreferences();
+  final UserPreferences prefs = UserPreferences();
 
 // Additional functions like OTP generation can go here.
 
@@ -87,6 +89,60 @@ class SignupController extends GetxController {
         textColor: AppColors.white,
       );
       log("❌ Exception in signup: $e $stackTrace");
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  //-------------------------- For Guest Login --------------------------
+  Future<void> continueAsGuest(BuildContext context) async {
+    context.loaderOverlay.show();
+
+    final String token = await FirebaseMessaging.instance.getToken() ?? '';
+
+    log("-------------------------Device Token: $token  \n  email ${emailController.text}");
+    final body = {
+      "email": 'dbpramodtomar@gmail.com',
+      "deviceToken": 'xyz',
+    };
+
+    try {
+      log("-------------------------Function is here--- try");
+      final value = await authRepo.signIn(body);
+      log("value: $value['status']");
+
+      final signInModel = SignInModel.fromJson(value);
+      final userData = signInModel.data;
+
+      log("-------------------------status: ${signInModel.status}");
+
+      if (signInModel.status == true && userData != null) {
+        await prefs.setToken(userData.token!);
+        await prefs.setUserId(userData.sId!);
+        await prefs.setIsFirstTimeFalse();
+        prefs.setIsLoggedIn(true);
+        if (context.mounted) {
+          context.goNamed(RouteConstants.bottomNavBar);
+        }
+      } else {
+        Fluttertoast.showToast(
+          msg: signInModel.message ?? "User is deactivated",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        Fluttertoast.showToast(
+          msg: e.toString().replaceAll("Error During Communication", '').trim(),
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: AppColors.redColor,
+          textColor: AppColors.white,
+        );
+      }
     } finally {
       context.loaderOverlay.hide();
     }
