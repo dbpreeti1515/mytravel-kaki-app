@@ -163,7 +163,7 @@ class SignUpScreen extends StatelessWidget {
                                     socialController.signInWithApple(context);
                                   }, AppSvgs.icApple, "Sign up with Apple",
                                     width),
-
+                            SizedBox(height: height * 0.02),
                             CustomeButton(
                               buttonWidth: width * 0.85,
                               text: "Continue as guest",
@@ -175,7 +175,7 @@ class SignUpScreen extends StatelessWidget {
                               textColour: AppColors.primary,
                               borderRadius: 12,
                             ),
-                            SizedBox(height: height * 0.04),
+                            SizedBox(height: height * 0.02),
                             Padding(
                               padding: EdgeInsets.symmetric(
                                   horizontal: width * 0.11),
