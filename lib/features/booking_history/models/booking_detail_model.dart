@@ -25,7 +25,7 @@ class BookingDetailsModel {
 
 class BookingDetailsData {
   String? id;
-  List<String>? images;
+  String? image;
   String? title;
   String? hostedBy;
   String? cancelledOn;
@@ -38,13 +38,13 @@ class BookingDetailsData {
   UserReview? userReview;
   String? refundStatus;
   bool? freeCancellation;
+  String? freeCancellationMessage;
 
-  // ✅ Add this field
   String? policy;
 
   BookingDetailsData({
     this.id,
-    this.images,
+    this.image,
     this.title,
     this.hostedBy,
     this.cancelledOn,
@@ -57,39 +57,46 @@ class BookingDetailsData {
     this.userReview,
     this.refundStatus,
     this.freeCancellation,
+    this.freeCancellationMessage,
     this.policy,
   });
 
   BookingDetailsData.fromJson(Map<String, dynamic> json) {
     id = json['_id'] as String?;
-    images = (json['images'] as List?)?.map((e) => e.toString()).toList();
+    image = json['tourImage'] as String?; // ✅ mapped correctly
     title = json['title'] as String?;
     hostedBy = json['hostedBy'] as String?;
-    cancelledOn = json['cancelledOn'] as String?;
+    cancelledOn = (json['cancelledOn'] as String?)?.isEmpty == true
+        ? null
+        : json['cancelledOn'];
     bookedOn = json['bookedOn'] as String?;
     dateRange = json['dateRange'] as String?;
     orderId = json['orderId'] as String?;
+
     guests = (json['guests'] as List?)?.map((e) => Guest.fromJson(e)).toList();
+
     adults = (json['adults'] as num?)?.toInt();
     children = (json['children'] as num?)?.toInt();
+
     userReview =
         (json['userReview'] != null && (json['userReview'] as Map).isNotEmpty)
             ? UserReview.fromJson(json['userReview'])
             : null;
+
     refundStatus = json['refundStatus'] as String?;
     freeCancellation = json['freeCancellation'] as bool?;
+    freeCancellationMessage = json['freeCancellationMessage'] as String?;
 
-    // ✅ Optional: If API doesn’t send it, we can set later manually
     policy = json['policy'] as String?;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> dataMap = <String, dynamic>{};
     dataMap['_id'] = id;
-    dataMap['images'] = images;
+    dataMap['tourImage'] = image;
     dataMap['title'] = title;
     dataMap['hostedBy'] = hostedBy;
-    dataMap['cancelledOn'] = cancelledOn;
+    dataMap['cancelledOn'] = cancelledOn ?? "";
     dataMap['bookedOn'] = bookedOn;
     dataMap['dateRange'] = dateRange;
     dataMap['orderId'] = orderId;
@@ -99,10 +106,8 @@ class BookingDetailsData {
     dataMap['userReview'] = userReview?.toJson();
     dataMap['refundStatus'] = refundStatus;
     dataMap['freeCancellation'] = freeCancellation;
-
-    // ✅ Add this too
+    dataMap['freeCancellationMessage'] = freeCancellationMessage;
     dataMap['policy'] = policy;
-
     return dataMap;
   }
 }
