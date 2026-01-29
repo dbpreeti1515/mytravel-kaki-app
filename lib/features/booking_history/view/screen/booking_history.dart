@@ -58,8 +58,18 @@ class BookingHistoryScreen extends StatelessWidget {
               ),
             ),
 
-            /// 🔹 Booking List
             Obx(() {
+              if (controller.isLoading.value) {
+                return const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                );
+              }
+
               final list = controller.currentList;
 
               if (list.isEmpty) {
