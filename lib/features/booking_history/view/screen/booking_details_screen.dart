@@ -66,7 +66,8 @@ class BookingDetailsScreen extends StatelessWidget {
                         extra: controller.selectedTourId.value);
                   },
                   child: CacheImage(
-                    image: booking?.image ?? "",
+                    image: booking?.image ??
+                        "https://kaki-server.onrender.com/uploads/tour/image1.jpg",
                     width: w * 0.7,
                     height: h * 0.28,
                     fit: BoxFit.cover,
