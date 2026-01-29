@@ -70,7 +70,7 @@ class CreateProfileController extends GetxController {
     final dobForBackend = convertDOBToBackendFormat(dobController.text.trim());
 
     final body = {
-      "name": nameController.text.trim(),
+      "name": nameController.text.capitalize.toString(),
       "dateOfBirth": dobForBackend,
       "gender": genderController.valueSelected.value,
       "nationality": nationalityController.valueSelected.value,

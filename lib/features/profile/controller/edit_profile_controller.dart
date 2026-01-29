@@ -112,7 +112,7 @@ class EditProfileController extends GetxController {
     context.loaderOverlay.show();
     final isMalaysia = nationallityController.valueSelected.value == 'Malaysia';
     final body = {
-      "name": nameController.text.trim(),
+      "name": nameController.text.capitalize.toString(),
       "email": emailController.text.trim(),
       "address": addressController.text.trim(),
       "nationality": nationallityController.valueSelected.value,
@@ -128,7 +128,7 @@ class EditProfileController extends GetxController {
       if (updateProfileModel.status == true) {
         currentUserController.userData.update((user) {
           if (user != null) {
-            user.name = nameController.text.trim();
+            user.name = nameController.text.capitalize.toString();
             user.email = emailController.text.trim();
             user.address = addressController.text.trim();
             user.nationality = nationallityController.valueSelected.value;
