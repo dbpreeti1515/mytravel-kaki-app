@@ -26,13 +26,13 @@ class BookingDetailsScreen extends StatelessWidget {
     final w = MediaQuery.sizeOf(context).width;
     final booking = controller.bookingDetail.value;
 
-    var image = "";
+    // var image = "";
 
-    if (booking?.images?.isEmpty ?? true) {
-      image = "https://kaki-server.onrender.com/uploads/tour/image1.jpg";
-    } else {
-      image = booking?.images?.first ?? "";
-    }
+    // if (booking?.image?.isEmpty ?? true) {
+    //   image = "https://kaki-server.onrender.com/uploads/tour/image1.jpg";
+    // } else {
+    //   image = booking?.image ?? "";
+    // }
 
     return SafeArea(
       bottom: true,
@@ -66,7 +66,7 @@ class BookingDetailsScreen extends StatelessWidget {
                         extra: controller.selectedTourId.value);
                   },
                   child: CacheImage(
-                    image: image,
+                    image: booking?.image ?? "",
                     width: w * 0.7,
                     height: h * 0.28,
                     fit: BoxFit.cover,
@@ -120,7 +120,7 @@ class BookingDetailsScreen extends StatelessWidget {
                         vertical: h * 0.015,
                       ),
                       decoration: BoxDecoration(
-                        color: booking.cancelledOn!.isEmpty
+                        color: booking.cancelledOn?.isEmpty ?? true
                             ? AppColors.bookedContainer
                             : AppColors.containerLightOrange,
                         borderRadius: BorderRadius.only(
@@ -132,17 +132,17 @@ class BookingDetailsScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           AppTextPoppins(
-                            text: booking.cancelledOn!.isEmpty
+                            text: booking.cancelledOn?.isEmpty ?? true
                                 ? "Booked On"
                                 : "Cancelled On",
                             fontSize: w * 0.04,
                             fontWeight: FontWeight.w500,
-                            color: booking.cancelledOn!.isEmpty
+                            color: booking.cancelledOn?.isEmpty ?? true
                                 ? AppColors.primary
                                 : AppColors.redColor,
                           ),
                           AppTextPoppins(
-                            text: booking.cancelledOn!.isEmpty
+                            text: booking.cancelledOn?.isEmpty ?? true
                                 ? booking.bookedOn ?? ''
                                 : booking.cancelledOn ?? '',
                             fontSize: w * 0.035,
