@@ -33,38 +33,32 @@ class BottomNavBar extends StatelessWidget {
         ),
         bottomNavigationBar: SafeArea(
           child: Container(
-            padding: EdgeInsets.symmetric(vertical: height * 0.01),
-            height: height * 0.085,
-            alignment: Alignment.center,
+            margin: EdgeInsets.fromLTRB(
+              AppSizer.md,
+              0,
+              AppSizer.md,
+              AppSizer.sm,
+            ),
+            height: height * 0.08,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(30),
-                topRight: Radius.circular(30),
-              ),
+              borderRadius: BorderRadius.circular(35),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 20,
-                  offset: const Offset(0, -2),
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 15,
+                  offset: const Offset(0, 5),
                 ),
               ],
             ),
-            child: BottomAppBar(
-              color: Colors.transparent,
-              elevation: 1,
-              shape: const CircularNotchedRectangle(),
-              notchMargin: 4,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: const [
-                  BottomNavBarItem(index: 0),
-                  BottomNavBarItem(index: 1),
-                  BottomNavBarItem(index: 2),
-                  BottomNavBarItem(index: 3),
-                ],
-              ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: const [
+                BottomNavBarItem(index: 0),
+                BottomNavBarItem(index: 1),
+                BottomNavBarItem(index: 2),
+                BottomNavBarItem(index: 3),
+              ],
             ),
           ),
         ),
