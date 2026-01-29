@@ -159,8 +159,11 @@ class SignUpScreen extends StatelessWidget {
                             SizedBox(height: height * 0.02),
                             Platform.isAndroid
                                 ? SizedBox.shrink()
-                                : _buildSocialButton(() {}, AppSvgs.icApple,
-                                    "Sign up with Apple", width),
+                                : _buildSocialButton(() {
+                                    socialController.signInWithApple(context);
+                                  }, AppSvgs.icApple, "Sign up with Apple",
+                                    width),
+
                             CustomeButton(
                               buttonWidth: width * 0.85,
                               text: "Continue as guest",
