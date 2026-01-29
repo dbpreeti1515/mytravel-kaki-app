@@ -31,8 +31,8 @@ android {
         applicationId "com.travel.my_travel_kaki_app"
         minSdk flutter.minSdkVersion
         targetSdk flutter.targetSdkVersion
-        versionCode flutter.versionCode
-        versionName flutter.versionName
+        versionCode 1
+        versionName "1.0.0"
     }
 
     // 🔐 RELEASE SIGNING CONFIG
