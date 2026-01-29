@@ -102,58 +102,75 @@ class ProfileScreen extends StatelessWidget {
                     'This action is irreversible and will permanently remove all your data from our platform.');
           }),
     ];
-    final bool isGuest = GuestHelper.isGuest();
 
-    if (isGuest) {
+    // if (isGuest) {
+    //   return Scaffold(
+    //     backgroundColor: Colors.white,
+    //     appBar: AppBar(
+    //       elevation: 3,
+    //       centerTitle: true,
+    //       shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+    //       title: AppTextPoppins(
+    //         text: 'Profile',
+    //         fontSize: AppSizer.fontSize18,
+    //         fontWeight: FontWeight.w600,
+    //         color: AppColors.black,
+    //       ),
+    //     ),
+    //     body: const GuestProfileView(),
+    //   );
+    // }
+
+    return Obx(() {
+      final bool isGuest = GuestHelper.isGuest();
       return Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          elevation: 3,
-          centerTitle: true,
-          shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
-          title: AppTextPoppins(
-            text: 'Profile',
-            fontSize: AppSizer.fontSize18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.black,
-          ),
-        ),
-        body: const GuestProfileView(),
+        appBar: isGuest
+            ? AppBar(
+                elevation: 3,
+                centerTitle: true,
+                shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+                title: AppTextPoppins(
+                  text: 'Profile',
+                  fontSize: AppSizer.fontSize18,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.black,
+                ),
+              )
+            : AppBar(
+                shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+                elevation: 3,
+                centerTitle: true,
+                toolbarHeight: height * 0.25,
+                title: ProfileHeader(),
+              ),
+        body: isGuest
+            ? const GuestProfileView()
+            : SafeArea(
+                child: ListView.separated(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  itemCount: items.length,
+                  separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
+                  itemBuilder: (_, index) {
+                    final item = items[index];
+                    return Column(
+                      children: [
+                        SizedBox(height: height * 0.015),
+                        MenuTile(item: item),
+                      ],
+                    );
+                  },
+                ),
+              ),
       );
-    }
-
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
-        elevation: 3,
-        centerTitle: true,
-        toolbarHeight: height * 0.25,
-        title: ProfileHeader(),
-      ),
-      body: SafeArea(
-        child: ListView.separated(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-          itemCount: items.length,
-          separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
-          itemBuilder: (_, index) {
-            final item = items[index];
-            return Column(
-              children: [
-                SizedBox(height: height * 0.015),
-                MenuTile(item: item),
-              ],
-            );
-          },
-        ),
-      ),
-    );
+    });
   }
 }
 
 class MenuTile extends StatelessWidget {
   final ProfileItemModel item;
-  const MenuTile({super.key, required this.item});
+  final double? height;
+  const MenuTile({super.key, required this.item, this.height});
 
   @override
   Widget build(BuildContext context) {
@@ -168,6 +185,7 @@ class MenuTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ListTile(
+          minTileHeight: height,
           leading: SvgPicture.asset(
             item.icon,
           ),
