@@ -22,6 +22,7 @@ class BookingHistoryController extends GetxController {
   final historyTabs = ['Booked', 'Completed', 'Canceled'];
   final selectedTab = 0.obs;
   var rating = 0.0.obs;
+  RxBool isLoading = false.obs;
 
   // ✅ Use dynamic so we can store Strings, doubles, ints, etc.
   final bookedList = <Map<String, dynamic>>[].obs;
@@ -94,8 +95,7 @@ class BookingHistoryController extends GetxController {
   // ------------------- API: Active Orders --------------------
   Future<void> fetchActiveOrders(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
-
+      isLoading.value = true;
       final response = await bookingRepo.getActiveOrders();
       final userData = ActiveOrderModel.fromJson(response);
 
@@ -137,14 +137,14 @@ class BookingHistoryController extends GetxController {
         textColor: Colors.white,
       );
     } finally {
-      context.loaderOverlay.hide();
+      isLoading.value = false;
     }
   }
 
   // ------------------- API: Cancelled Orders --------------------
   Future<void> fetchCancelledOrders(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      isLoading.value = true;
       final response = await bookingRepo.getCancelOrders();
       final cancelOrderModel = CancelOrderModel.fromJson(response);
 
@@ -188,14 +188,15 @@ class BookingHistoryController extends GetxController {
         textColor: Colors.white,
       );
     } finally {
-      context.loaderOverlay.hide();
+      // context.loaderOverlay.hide();
+      isLoading.value = false;
     }
   }
 
   // ------------------- API: Completed Orders --------------------
   Future<void> fetchCompletedOrders(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      isLoading.value = true;
       final response = await bookingRepo.getCompletedOrders();
       final completedOrderModel = CompletedOrderModel.fromJson(response);
 
@@ -237,7 +238,8 @@ class BookingHistoryController extends GetxController {
         textColor: Colors.white,
       );
     } finally {
-      context.loaderOverlay.hide();
+      // context.loaderOverlay.hide();
+      isLoading.value = false;
     }
   }
 
