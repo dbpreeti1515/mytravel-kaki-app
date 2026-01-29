@@ -16,8 +16,8 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
     final controller = Get.put(NavigationMenuController());
+    final h = MediaQuery.sizeOf(context).height;
 
     return PopScope(
       canPop: false,
@@ -32,25 +32,12 @@ class BottomNavBar extends StatelessWidget {
           children: controller.pages,
         ),
         bottomNavigationBar: SafeArea(
-          child: Container(
-            margin: EdgeInsets.fromLTRB(
-              AppSizer.md,
-              0,
-              AppSizer.md,
-              AppSizer.sm,
-            ),
-            height: height * 0.08,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(35),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 15,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
+          child: BottomAppBar(
+            height: h * 0.085,
+            color: Colors.transparent,
+            elevation: 1,
+            shape: const CircularNotchedRectangle(),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: const [
@@ -107,13 +94,17 @@ class BottomNavBarItem extends StatelessWidget {
             splashColor: Colors.transparent,
             onTap: () => controller.onItemTapped(index),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 SvgPicture.asset(
                   isSelected
                       ? controller.bottomBarItems[index].selectedIcon
                       : controller.bottomBarItems[index].unselectedIcon,
+                ),
+                SizedBox(
+                  height: 5,
                 ),
                 AppTextInter(
                   text: controller.bottomBarItems[index].title,
