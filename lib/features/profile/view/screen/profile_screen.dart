@@ -6,14 +6,17 @@ import 'package:my_travel_kaki_app/features/notification/controllers/notificatio
 import 'package:my_travel_kaki_app/features/profile/controller/cms_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
+import 'package:my_travel_kaki_app/features/profile/view/screen/guest_profile.dart';
 import 'package:my_travel_kaki_app/features/profile/view/widgets/profile_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/image/app_cache_image.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
+import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../utils/constants/app_svgs.dart';
+import '../../../../utils/helper/guest_helper.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
@@ -22,9 +25,6 @@ class ProfileScreen extends StatelessWidget {
   final NotificationScreenController notificationScreenController =
       Get.put(NotificationScreenController());
   final CmsController cmsController = Get.put(CmsController());
-
-  // final PreferenceScreenController preferenceScreenController =
-  //     Get.put(PreferenceScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -41,14 +41,12 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.filterIcon,
           label: "Travel Preferences",
           onTap: () {
-            // preferenceScreenController.getPreferences(context);
             context.pushNamed(RouteConstants.editPreference);
           }),
       ProfileItemModel(
           icon: AppSvgs.notificationOutlineIcon,
           label: "Notifications",
           onTap: () {
-            // notificationScreenController.fetchNotifications();
             context.pushNamed(RouteConstants.notification);
           }),
       ProfileItemModel(
@@ -61,21 +59,18 @@ class ProfileScreen extends StatelessWidget {
           icon: AppSvgs.refundPolicy,
           label: "Refund Policy",
           onTap: () {
-            // cmsController.refundPolicy();
             context.pushNamed(RouteConstants.refundPolicy);
           }),
       ProfileItemModel(
           icon: AppSvgs.bookIcon,
           label: "Terms and Conditions",
           onTap: () {
-            // cmsController.termAndCondition();
             context.pushNamed(RouteConstants.termsNConditon);
           }),
       ProfileItemModel(
           icon: AppSvgs.lockIcon,
           label: "Privacy Policy",
           onTap: () {
-            // cmsController.privacyPolicy();
             context.pushNamed(RouteConstants.privacyPolicy);
           }),
       ProfileItemModel(
@@ -107,38 +102,75 @@ class ProfileScreen extends StatelessWidget {
                     'This action is irreversible and will permanently remove all your data from our platform.');
           }),
     ];
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
-        elevation: 3,
-        centerTitle: true,
-        toolbarHeight: height * 0.25,
-        title: ProfileHeader(),
-      ),
-      body: SafeArea(
-        child: ListView.separated(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-          itemCount: items.length,
-          separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
-          itemBuilder: (_, index) {
-            final item = items[index];
-            return Column(
-              children: [
-                SizedBox(height: height * 0.015),
-                MenuTile(item: item),
-              ],
-            );
-          },
-        ),
-      ),
-    );
+
+    // if (isGuest) {
+    //   return Scaffold(
+    //     backgroundColor: Colors.white,
+    //     appBar: AppBar(
+    //       elevation: 3,
+    //       centerTitle: true,
+    //       shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+    //       title: AppTextPoppins(
+    //         text: 'Profile',
+    //         fontSize: AppSizer.fontSize18,
+    //         fontWeight: FontWeight.w600,
+    //         color: AppColors.black,
+    //       ),
+    //     ),
+    //     body: const GuestProfileView(),
+    //   );
+    // }
+
+    return Obx(() {
+      final bool isGuest = GuestHelper.isGuest();
+      return Scaffold(
+        backgroundColor: Colors.white,
+        appBar: isGuest
+            ? AppBar(
+                elevation: 3,
+                centerTitle: true,
+                shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+                title: AppTextPoppins(
+                  text: 'Profile',
+                  fontSize: AppSizer.fontSize18,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.black,
+                ),
+              )
+            : AppBar(
+                shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
+                elevation: 3,
+                centerTitle: true,
+                toolbarHeight: height * 0.25,
+                title: ProfileHeader(),
+              ),
+        body: isGuest
+            ? const GuestProfileView()
+            : SafeArea(
+                child: ListView.separated(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                  itemCount: items.length,
+                  separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
+                  itemBuilder: (_, index) {
+                    final item = items[index];
+                    return Column(
+                      children: [
+                        SizedBox(height: height * 0.015),
+                        MenuTile(item: item),
+                      ],
+                    );
+                  },
+                ),
+              ),
+      );
+    });
   }
 }
 
 class MenuTile extends StatelessWidget {
   final ProfileItemModel item;
-  const MenuTile({super.key, required this.item});
+  final double? height;
+  const MenuTile({super.key, required this.item, this.height});
 
   @override
   Widget build(BuildContext context) {
@@ -153,9 +185,9 @@ class MenuTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ListTile(
+          minTileHeight: height,
           leading: SvgPicture.asset(
             item.icon,
-            height: width * 0.06,
           ),
           title: AppTextPoppins(
             text: item.label,
@@ -181,11 +213,12 @@ class ProfileItemModel {
   final bool? isLogoutDelete;
   final GestureTapCallback? onTap;
 
-  ProfileItemModel(
-      {required this.icon,
-      required this.onTap,
-      this.isLogoutDelete = false,
-      required this.label});
+  ProfileItemModel({
+    required this.icon,
+    required this.onTap,
+    this.isLogoutDelete = false,
+    required this.label,
+  });
 }
 
 class ProfileHeader extends StatelessWidget {

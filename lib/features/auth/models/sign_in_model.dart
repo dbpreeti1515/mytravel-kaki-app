@@ -28,13 +28,15 @@ class SignInData {
   bool? isVerified;
   bool? isFormComplete;
   bool? ispushNamedNotificationEnabled;
+  String? token;
 
   SignInData(
       {this.sId,
       this.email,
       this.isVerified,
       this.isFormComplete,
-      this.ispushNamedNotificationEnabled});
+      this.ispushNamedNotificationEnabled,
+      this.token});
 
   SignInData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -42,6 +44,7 @@ class SignInData {
     isVerified = json['isVerified'];
     isFormComplete = json['isFormComplete'];
     ispushNamedNotificationEnabled = json['ispushNamedNotificationEnabled'];
+    token = json['token'];
   }
 
   Map<String, dynamic> toJson() {
@@ -51,6 +54,7 @@ class SignInData {
     data['isVerified'] = isVerified;
     data['isFormComplete'] = isFormComplete;
     data['ispushNamedNotificationEnabled'] = ispushNamedNotificationEnabled;
+    data['token'] = token;
     return data;
   }
 

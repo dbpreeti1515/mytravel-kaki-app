@@ -12,7 +12,6 @@ import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   BookingDetailsScreen({
@@ -44,7 +43,7 @@ class BookingDetailsScreen extends StatelessWidget {
           centerTitle: true,
           backgroundColor: AppColors.white,
           title: AppTextPoppins(
-            text: AppText.bookingDetails,
+            text: 'Booking Details',
             fontSize: 18,
             fontWeight: FontWeight.w600,
             color: AppColors.black,

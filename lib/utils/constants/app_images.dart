@@ -10,17 +10,9 @@ class AppImages {
 
   // -- Home Screen Dummy
   static const dummyPlaceOne = 'assets/images/dummy_place_one.png';
-  static const dummyPlaceTwo = 'assets/images/dummy_place_two.png';
-  static const dummyPlaceThree = 'assets/images/dummy_place_three.png';
-  static const dummyPlaceFour = 'assets/images/dummy_place_four.png';
-  static const dummyRafting = 'assets/images/dummy_rafting.png';
-  static const filterIcon = 'assets/images/filter_icon.png';
-  static const mapIcon = 'assets/images/map_icon.png';
 
   //-----dummy booking history
-  static const dummyBookingHistory = 'assets/images/dummy_booking_history.png';
   static const topPickError = 'assets/images/top_pick_error.jpg';
 
-// -- Profile Screen
-  static const dummyProfile = '$baseUrl/dummy_profile_image.jpg';
 }
+ 

@@ -70,7 +70,7 @@ class SearchScreen extends StatelessWidget {
                       onTap: () {
                         context.pushNamed(RouteConstants.filterTripScreen);
                       },
-                      child: Image.asset(AppImages.filterIcon,
+                      child: SvgPicture.asset(AppSvgs.filterIcon,
                           height: height * 0.045)),
                   SizedBox(width: width * 0.03),
                 ],
@@ -194,8 +194,12 @@ class SearchScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Image.asset(AppImages.mapIcon,
-                                    height: height * 0.051),
+                                SvgPicture.asset(
+                                  AppSvgs.mapIcon,
+                                ),
+                                SizedBox(
+                                  width: width * .025,
+                                ),
                                 AppTextPoppins(
                                   text: 'Top Picks for 2025!',
                                   fontSize: AppSizer.fontSize16,

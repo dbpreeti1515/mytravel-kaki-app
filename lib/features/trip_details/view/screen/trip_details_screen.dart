@@ -4,18 +4,21 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_travel_kaki_app/features/profile/controller/edit_profile_controller.dart';
 import 'package:my_travel_kaki_app/features/trip_details/model/tour_detail_model.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/about_view.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/custom_tab_bar.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/itinerary_day_card.dart';
 import 'package:my_travel_kaki_app/features/trip_details/view/widgets/reviews_tab_view.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/custom_button.dart';
+import 'package:my_travel_kaki_app/utils/components/dialogues/messege_dialog.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_svgs.dart';
 import 'package:shimmer/shimmer.dart';
+import '../../../../utils/helper/guest_helper.dart';
 import '../../../../utils/components/image/app_cache_image.dart';
 import '../../../../utils/components/shimmer/app_text_shimmer.dart';
 import '../../controller/trip_controller.dart';
@@ -452,6 +455,22 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                   );
                                   return;
                                 }
+                              }
+
+                              if (GuestHelper.isGuest()) {
+                                MessegeDialog.showCustomAlertPopup(
+                                  onTap: () {
+                                    EditProfileController()
+                                        .logOutAccount(context, isGuest: true);
+                                  },
+                                  title: "You’re just one step away!",
+                                  description:
+                                      "Create an account to complete your booking and manage your travel plans with ease!",
+                                  onTapText: "Sign Up",
+                                  context: context,
+                                );
+
+                                return;
                               }
 
                               log("🚀 Starting booking process for trip ID: ${tripController.selectedSlotId.value}");

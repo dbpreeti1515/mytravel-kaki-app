@@ -7,8 +7,8 @@ import '../text/app_text.dart';
 class CustomeButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
-  final double horizontalPadding;
-  final double verticalPadding;
+  final double? horizontalPadding;
+  final double? verticalPadding;
   final Color colour;
   final Color textColour;
   final Color? borderColor;
@@ -24,8 +24,8 @@ class CustomeButton extends StatelessWidget {
     super.key,
     required this.text,
     required this.onPressed,
-    this.horizontalPadding = 70.0, // Default horizontal padding
-    this.verticalPadding = 12.0, // Default vertical padding
+    this.horizontalPadding, // Default horizontal padding
+    this.verticalPadding, // Default vertical padding
     Color? colour,
     Color? textColour,
     this.borderColor,
@@ -62,8 +62,8 @@ class CustomeButton extends StatelessWidget {
           ),
         ),
         padding: EdgeInsets.symmetric(
-          horizontal: horizontalPadding,
-          vertical: verticalPadding,
+          horizontal: horizontalPadding ?? 0,
+          vertical: verticalPadding ?? 0,
         ),
         minimumSize: Size(buttonWidth ?? double.infinity,
             buttonHeight ?? 50), // Default size if not provided

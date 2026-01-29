@@ -8,7 +8,6 @@ import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
-import 'package:my_travel_kaki_app/utils/constants/app_text.dart';
 
 class BookingHistoryScreen extends StatelessWidget {
   BookingHistoryScreen({super.key});
@@ -30,7 +29,7 @@ class BookingHistoryScreen extends StatelessWidget {
         centerTitle: true,
         shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
         title: AppTextPoppins(
-          text: AppText.bookingHistory,
+          text: 'Booking History',
           fontSize: AppSizer.fontSize18,
           fontWeight: FontWeight.w600,
           color: AppColors.black,

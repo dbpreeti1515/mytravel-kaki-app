@@ -29,6 +29,7 @@ class ProfileController extends GetxController {
   // Fetch User Profile
   Future<void> fetchUserProfile() async {
     try {
+      isLoading.value = true;
       final response = await profileRepo.getUserProfile();
       final profile = UserProfileModel.fromJson(response);
       if (profile.status == true && profile.data != null) {
@@ -36,6 +37,8 @@ class ProfileController extends GetxController {
       }
     } catch (e) {
       log("Error fetching profile: $e");
+    } finally {
+      isLoading.value = false;
     }
   }
 

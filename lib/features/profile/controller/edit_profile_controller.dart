@@ -238,21 +238,25 @@ class EditProfileController extends GetxController {
   }
 
 // for Log out
-  Future<void> logOutAccount(BuildContext context) async {
+  Future<void> logOutAccount(
+    BuildContext context, {
+    bool isGuest = false,
+  }) async {
     context.loaderOverlay.show();
-
     bool logoutSuccessToastShown = false;
 
     try {
       final response = await authRepo.logOut();
 
-      if (response['status'] == true) {
-        Fluttertoast.showToast(
-          msg: response['message'] ?? 'Logout successfully!',
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
-        logoutSuccessToastShown = true;
+      if (!isGuest) {
+        if (response['status'] == true) {
+          Fluttertoast.showToast(
+            msg: response['message'] ?? 'Logout successfully!',
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+          );
+          logoutSuccessToastShown = true;
+        }
       }
     } catch (e) {
       Fluttertoast.showToast(
@@ -263,14 +267,16 @@ class EditProfileController extends GetxController {
       logoutSuccessToastShown = true;
     }
 
-    if (!logoutSuccessToastShown) {
-      Fluttertoast.showToast(
-        msg: "Logout successfully!",
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+    if (!isGuest) {
+      if (!logoutSuccessToastShown) {
+        Fluttertoast.showToast(
+          msg: "Logout successfully!",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+      }
     }
-
+    // Clear local data
     await prefs.clearAll();
     prefs.removeIsLoggedIn();
     prefs.removeToken();
@@ -279,7 +285,12 @@ class EditProfileController extends GetxController {
 
     Get.deleteAll();
 
-    context.goNamed(RouteConstants.signInScreen);
+    // 🔀 Conditional navigation
+    if (isGuest) {
+      context.goNamed(RouteConstants.signUpScreen);
+    } else {
+      context.goNamed(RouteConstants.signInScreen);
+    }
 
     context.loaderOverlay.hide();
   }
