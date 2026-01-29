@@ -16,8 +16,8 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
     final controller = Get.put(NavigationMenuController());
+    final h = MediaQuery.sizeOf(context).height;
 
     return PopScope(
       canPop: false,
@@ -32,39 +32,20 @@ class BottomNavBar extends StatelessWidget {
           children: controller.pages,
         ),
         bottomNavigationBar: SafeArea(
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: height * 0.01),
-            height: height * 0.085,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(30),
-                topRight: Radius.circular(30),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 20,
-                  offset: const Offset(0, -2),
-                ),
+          child: BottomAppBar(
+            height: h * 0.085,
+            color: Colors.transparent,
+            elevation: 1,
+            shape: const CircularNotchedRectangle(),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: const [
+                BottomNavBarItem(index: 0),
+                BottomNavBarItem(index: 1),
+                BottomNavBarItem(index: 2),
+                BottomNavBarItem(index: 3),
               ],
-            ),
-            child: BottomAppBar(
-              color: Colors.transparent,
-              elevation: 1,
-              shape: const CircularNotchedRectangle(),
-              notchMargin: 4,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: const [
-                  BottomNavBarItem(index: 0),
-                  BottomNavBarItem(index: 1),
-                  BottomNavBarItem(index: 2),
-                  BottomNavBarItem(index: 3),
-                ],
-              ),
             ),
           ),
         ),
@@ -113,13 +94,17 @@ class BottomNavBarItem extends StatelessWidget {
             splashColor: Colors.transparent,
             onTap: () => controller.onItemTapped(index),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 SvgPicture.asset(
                   isSelected
                       ? controller.bottomBarItems[index].selectedIcon
                       : controller.bottomBarItems[index].unselectedIcon,
+                ),
+                SizedBox(
+                  height: 5,
                 ),
                 AppTextInter(
                   text: controller.bottomBarItems[index].title,
