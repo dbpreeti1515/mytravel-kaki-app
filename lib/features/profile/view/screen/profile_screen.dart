@@ -103,24 +103,6 @@ class ProfileScreen extends StatelessWidget {
           }),
     ];
 
-    // if (isGuest) {
-    //   return Scaffold(
-    //     backgroundColor: Colors.white,
-    //     appBar: AppBar(
-    //       elevation: 3,
-    //       centerTitle: true,
-    //       shadowColor: AppColors.grey.withAlpha((0.3 * 255).round()),
-    //       title: AppTextPoppins(
-    //         text: 'Profile',
-    //         fontSize: AppSizer.fontSize18,
-    //         fontWeight: FontWeight.w600,
-    //         color: AppColors.black,
-    //       ),
-    //     ),
-    //     body: const GuestProfileView(),
-    //   );
-    // }
-
     return Obx(() {
       final bool isGuest = GuestHelper.isGuest();
       return Scaffold(
@@ -177,6 +159,8 @@ class MenuTile extends StatelessWidget {
     // final double height = MediaQuery.of(context).size.height;
     final double width = MediaQuery.of(context).size.width;
     return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
       onTap: item.onTap,
       child: Container(
         decoration: BoxDecoration(
@@ -200,7 +184,6 @@ class MenuTile extends StatelessWidget {
           trailing: item.isLogoutDelete != null && item.isLogoutDelete == false
               ? const Icon(Icons.arrow_forward_ios_rounded, size: 14)
               : SizedBox(),
-          onTap: item.onTap,
         ),
       ),
     );

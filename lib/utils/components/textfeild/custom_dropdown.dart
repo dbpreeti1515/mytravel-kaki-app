@@ -53,6 +53,9 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
               ),
             const SizedBox(height: 6),
             Obx(() => InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
                   onTap: widget.controller.toggleDropdown,
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 250),
