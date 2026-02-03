@@ -198,6 +198,8 @@ class SignInScreenController extends GetxController {
     } catch (e, stackTrace) {
       log("❌ Exception during Google Sign In",
           error: e, stackTrace: stackTrace);
+      print("-------------------------error: $e");
+      print("-------------------------stackTrace: $stackTrace");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error During Communication", '').trim(),
         toastLength: Toast.LENGTH_LONG,

@@ -22,6 +22,30 @@
           }
         },
         {
+          "client_id": "230466815245-k33f41aasjcihj93ti5ml0kqo59g8ph6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.travel.my_travel_kaki_app",
+            "certificate_hash": "57907929577076f21ca8c0678ec0a2bf4f315275"
+          }
+        },
+        {
+          "client_id": "230466815245-ncqriokeb3754l4sd9cimi1ghc9ol1ia.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.travel.my_travel_kaki_app",
+            "certificate_hash": "001151a4eaeb7e8607049c7fab89f629e2cf40f1"
+          }
+        },
+        {
+          "client_id": "230466815245-t32qmv2c1o2bjo03r3dcnklg3ec3gpp2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.travel.my_travel_kaki_app",
+            "certificate_hash": "2b3d31f47f5f642ba4189cc807a01da1f7d02517"
+          }
+        },
+        {
           "client_id": "230466815245-5hshiimcaepe7d2r5a4e11i510lsv2g3.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -37,6 +61,13 @@
             {
               "client_id": "230466815245-5hshiimcaepe7d2r5a4e11i510lsv2g3.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "230466815245-fj8dt79eh9i93qgf96ajc8ksqio3j6fj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.travel.myTravelKakiMalaysia"
+              }
             }
           ]
         }
