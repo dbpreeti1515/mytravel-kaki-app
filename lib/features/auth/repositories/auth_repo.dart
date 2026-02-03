@@ -43,6 +43,7 @@ class AuthRepo {
           body: body,
           useToken: false);
     } catch (e) {
+      print("-------------------------error: $e");
       rethrow;
     }
   }
