@@ -20,7 +20,8 @@ Widget buildCategoryShimmer(double width, HomeController controller) {
       padding: EdgeInsets.symmetric(horizontal: width * 0.02),
       scrollDirection: Axis.horizontal,
       itemCount: 6, // number of shimmer items
-      separatorBuilder: (_, __) => SizedBox(width: width * 0.015),
+      physics: const BouncingScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(width: width * 0.025),
       itemBuilder: (_, index) {
         return Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
@@ -30,8 +31,8 @@ Widget buildCategoryShimmer(double width, HomeController controller) {
             children: [
               // Circular shimmer for category icon
               Container(
-                height: 55,
-                width: 55,
+                height: 60,
+                width: 60,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.white,
