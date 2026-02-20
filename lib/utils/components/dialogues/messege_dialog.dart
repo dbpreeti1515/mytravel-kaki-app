@@ -25,7 +25,7 @@ class MessegeDialog {
           canPop: false,
           onPopInvokedWithResult: (didPop, result) {
             Fluttertoast.showToast(
-                msg: 'Your booking is completed 🎉 Tap to return to Home');
+                msg: 'Your booking is complete 🎉 Tap to return Home');
           },
           child: AlertDialog(
             backgroundColor: AppColors.bookedContainer,
