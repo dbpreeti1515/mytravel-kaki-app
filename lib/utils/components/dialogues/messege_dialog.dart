@@ -24,8 +24,11 @@ class MessegeDialog {
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, result) {
-            Fluttertoast.showToast(
-                msg: 'Your booking is complete 🎉 Tap to return Home');
+            if (!didPop) {
+              Fluttertoast.showToast(
+                msg: 'Your booking is complete 🎉 Tap to return Home',
+              );
+            }
           },
           child: AlertDialog(
             backgroundColor: AppColors.bookedContainer,

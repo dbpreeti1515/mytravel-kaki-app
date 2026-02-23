@@ -178,8 +178,10 @@ class BookingScreenBottomsheet {
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, result) {
-            Fluttertoast.showToast(
-                msg: 'Your review is submitted click OK to continue');
+            if (!didPop) {
+              Fluttertoast.showToast(
+                  msg: 'Your review is submitted click OK to continue');
+            }
           },
           child: SafeArea(
             child: Container(
