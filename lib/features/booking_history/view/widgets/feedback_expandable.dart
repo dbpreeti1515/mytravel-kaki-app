@@ -3,7 +3,6 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:my_travel_kaki_app/features/booking_history/controller/booking_history_controller.dart';
-import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
@@ -20,7 +19,7 @@ class FeedbackExpandableSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
-    final formKey = GlobalKey<FormState>();
+
     // Listen to the reactive variables
     final existingRating = controller.existingRating?.value;
     final existingReview = controller.existingReview?.value;
@@ -97,111 +96,112 @@ class FeedbackExpandableSection extends StatelessWidget {
 
     // If feedback not submitted, show interactive section
     return Obx(
-      () => GestureDetector(
-        onTap: controller.toggleExpanded,
-        child: Container(
-          width: double.infinity,
-          padding:
-              EdgeInsets.symmetric(horizontal: w * 0.04, vertical: h * 0.02),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 6,
-                offset: const Offset(0, 3),
+      () => Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: w * 0.04, vertical: h * 0.02),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 6,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            GestureDetector(
+              onTap: controller.toggleExpanded,
+              behavior: HitTestBehavior.opaque,
+              child: Column(
+                children: [
+                  AppTextPoppins(
+                    text: "Your feedback matters!",
+                    fontSize: w * 0.045,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.greenColor,
+                  ),
+                  SizedBox(height: h * 0.01),
+                  AppTextInter(
+                    text:
+                        "Share your experience and help us improve – rate your service now!",
+                    fontSize: w * 0.035,
+                    color: AppColors.textGrey,
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: h * 0.02),
+                  RatingBar.builder(
+                    initialRating: controller.rating.value,
+                    minRating: 1,
+                    itemPadding: EdgeInsets.all(w * .01),
+                    direction: Axis.horizontal,
+                    allowHalfRating: false,
+                    itemCount: 5,
+                    unratedColor: AppColors.grey.withAlpha((.3 * 255).round()),
+                    itemBuilder: (context, _) => SvgPicture.asset(
+                      AppSvgs.ratingIconStar,
+                      colorFilter: ColorFilter.mode(
+                          AppColors.ratingIcon, BlendMode.srcIn),
+                      height: w * .093,
+                    ),
+                    onRatingUpdate: (value) {
+                      controller.rating.value = value;
+                      controller.isExpanded.value = true;
+                    },
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: Column(
-            children: [
-              AppTextPoppins(
-                text: "Your feedback matters!",
-                fontSize: w * 0.045,
-                fontWeight: FontWeight.w600,
-                color: AppColors.greenColor,
+            ),
+            if (controller.isExpanded.value) ...[
+              SizedBox(height: h * 0.02),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: AppTextPoppins(
+                  text: "Share your thoughts about the service",
+                  fontSize: w * 0.04,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.black,
+                ),
               ),
               SizedBox(height: h * 0.01),
-              AppTextInter(
-                text:
-                    "Share your experience and help us improve – rate your service now!",
-                fontSize: w * 0.035,
-                color: AppColors.textGrey,
-                textAlign: TextAlign.center,
+              Form(
+                key: controller.feedbackFormKey,
+                child: CustomTextField(
+                  controller: controller.feedbackController,
+                  maxLines: 4,
+                  keyboardType: TextInputType.multiline,
+                  validator: Validator.feedbackValidator,
+                ),
               ),
               SizedBox(height: h * 0.02),
-              RatingBar.builder(
-                initialRating: controller.rating.value,
-                minRating: 1,
-                itemPadding: EdgeInsets.all(w * .01),
-                direction: Axis.horizontal,
-                allowHalfRating: false,
-                itemCount: 5,
-                unratedColor: AppColors.grey.withAlpha((.3 * 255).round()),
-                itemBuilder: (context, _) => SvgPicture.asset(
-                  AppSvgs.ratingIconStar,
-                  colorFilter:
-                      ColorFilter.mode(AppColors.ratingIcon, BlendMode.srcIn),
-                  height: w * .093,
-                ),
-                onRatingUpdate: (value) {
-                  controller.rating.value = value;
-                  controller.isExpanded.value = true;
-                },
-              ),
-              if (controller.isExpanded.value) ...[
-                SizedBox(height: h * 0.02),
-                Align(
-                  alignment: Alignment.centerLeft,
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    padding: EdgeInsets.symmetric(vertical: h * 0.015),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  onPressed: () {
+                    if (controller.feedbackFormKey.currentState!.validate()) {
+                      controller.postRatingAndReview(
+                          context, tourId, controller.selectedId.value);
+                    }
+                  },
                   child: AppTextPoppins(
-                    text: "Share your thoughts about the service",
+                    text: "Submit Your Review",
                     fontSize: w * 0.04,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.black,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: h * 0.01),
-                Form(
-                  key: formKey,
-                  child: CustomTextField(
-                    controller: controller.feedbackController,
-                    maxLines: 4,
-                    keyboardType: TextInputType.multiline,
-                    validator: Validator.feedbackValidator,
-                  ),
-                ),
-                SizedBox(height: h * 0.02),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      padding: EdgeInsets.symmetric(vertical: h * 0.015),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                        BookingScreenBottomsheet.submitReviewAndRating(context,
-                            onTap: () async {
-                          controller.postRatingAndReview(
-                              context, tourId, controller.selectedId.value);
-                        });
-                      }
-                    },
-                    child: AppTextPoppins(
-                      text: "Submit Your Review",
-                      fontSize: w * 0.04,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );
