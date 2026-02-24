@@ -1,7 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'dart:developer';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -131,7 +130,7 @@ class SignInScreenController extends GetxController {
       await prefs.setUserId(userData.sId!); //  Store User ID
       // await prefs.setIsLoggedIn(true);
       await prefs.setIsFirstTimeFalse();
-      log('-----------------------------------------${userData.sId}');
+      log('----------------------------${userData.sId}');
       log(userData.token.toString());
 
       Fluttertoast.showToast(
@@ -145,7 +144,7 @@ class SignInScreenController extends GetxController {
         await prefs.setIsLoggedIn(true);
         context.goNamed(RouteConstants.bottomNavBar);
       } else {
-        context.pushNamed(RouteConstants.basicInfoScreen);
+        context.pushNamed(RouteConstants.basicInfoScreen, extra: userData.name);
       }
 
       clearControllers();
@@ -155,53 +154,53 @@ class SignInScreenController extends GetxController {
   }
 
   // google sign in
-
   Future<void> userSignInWithGoogle(BuildContext context) async {
-    final String token = await FirebaseMessaging.instance.getToken() ?? '';
+    final String deviceToken =
+        await FirebaseMessaging.instance.getToken() ?? '';
 
     try {
       context.loaderOverlay.show();
-      await FirebaseAuth.instance.signOut();
-      await GoogleSignIn().signOut();
+
+      final GoogleSignIn googleSignIn = GoogleSignIn(
+        scopes: ['email', 'profile'],
+      );
+
+      await googleSignIn.signOut(); // ensure fresh login
 
       // Step 1: Google Sign In
-      final googleUser = await GoogleSignIn().signIn();
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+
       if (googleUser == null) {
         context.loaderOverlay.hide();
         return; // User cancelled
       }
 
-      final googleAuth = await googleUser.authentication;
+      // Step 2: Get Auth Tokens
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
 
-      // Step 2: Get Firebase Credential
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-
-      // Step 3: Firebase Sign In
-      final userCredential =
-          await FirebaseAuth.instance.signInWithCredential(credential);
-      final user = userCredential.user;
-
-      if (user == null) {
-        throw Exception("Firebase authentication failed.");
+      if (googleAuth.idToken == null) {
+        throw Exception("Google ID Token is null");
       }
 
-      // call social login api
-      await socialLogin(context,
-          socialId: user.uid,
-          socialType: "google",
-          email: user.email ?? "",
-          name: user.displayName ?? "",
-          deviceToken: token);
+      // Step 3: Call your backend social login API
+      await socialLogin(
+        context,
+        socialId: googleUser.id, // Google unique user ID
+        socialType: "google",
+        email: googleUser.email,
+        name: googleUser.displayName ?? "",
+        deviceToken: deviceToken,
+      );
     } catch (e, stackTrace) {
-      log("❌ Exception during Google Sign In",
-          error: e, stackTrace: stackTrace);
-      print("-------------------------error: $e");
-      print("-------------------------stackTrace: $stackTrace");
+      log(
+        "❌ Exception during Google Sign In",
+        error: e,
+        stackTrace: stackTrace,
+      );
+
       Fluttertoast.showToast(
-        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        msg: e.toString(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: AppColors.redColor,

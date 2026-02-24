@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/booking_detail_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/view/widgets/expandable_guestcard.dart';
+import 'package:flutter/services.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/validators/validators.dart';
 
@@ -105,7 +106,11 @@ class _GuestFormState extends State<GuestForm> {
               context,
               "Age",
               ageController,
-              keyboardType: TextInputType.number,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              textInputAction: TextInputAction.done,
+              showDoneSuffix: true,
               onChanged: (value) {
                 widget.onUpdate(
                   nameController.text,

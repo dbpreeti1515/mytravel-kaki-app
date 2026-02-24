@@ -69,16 +69,55 @@ class CreateProfileController extends GetxController {
     final hasPassport = passportController.text.trim().isNotEmpty;
     final dobForBackend = convertDOBToBackendFormat(dobController.text.trim());
 
+    String name = nameController.text.capitalize.toString();
+    if (name.isEmpty) {
+      name = "update";
+    }
+
+    String dob = dobForBackend ?? "";
+    if (dob.isEmpty) {
+      dob = "1990-01-01";
+    }
+
+    String gender = genderController.valueSelected.value;
+    if (gender.isEmpty) {
+      gender = "Male";
+    }
+
+    String nationality = nationalityController.valueSelected.value;
+    if (nationality.isEmpty) {
+      nationality = "update";
+    }
+
+    String address = addressController.text.trim();
+    if (address.isEmpty) {
+      address = "update";
+    }
+
+    String passportNumber = hasPassport ? passportController.text.trim() : "";
+    if (passportNumber.isEmpty) {
+      passportNumber = "update";
+    }
+
+    String icNumber = hasIC ? icPassController.text.trim() : "";
+    if (icNumber.isEmpty) {
+      icNumber = "update";
+    }
+    List<String> travelExperienceCategories =
+        preferenceScreenController.selectedPreferences;
+    if (travelExperienceCategories.isEmpty) {
+      travelExperienceCategories = [];
+    }
+
     final body = {
-      "name": nameController.text.capitalize.toString(),
-      "dateOfBirth": dobForBackend,
-      "gender": genderController.valueSelected.value,
-      "nationality": nationalityController.valueSelected.value,
-      "address": addressController.text.trim(),
-      "passportNumber": hasPassport ? passportController.text.trim() : "",
-      "icNumber": hasIC ? icPassController.text.trim() : "",
-      "travelExperienceCategories":
-          preferenceScreenController.selectedPreferences,
+      "name": name,
+      "dateOfBirth": dob,
+      "gender": gender,
+      "nationality": nationality,
+      "address": address,
+      "passportNumber": passportNumber,
+      "icNumber": icNumber,
+      "travelExperienceCategories": travelExperienceCategories,
     };
 
     try {

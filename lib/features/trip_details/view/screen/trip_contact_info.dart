@@ -186,7 +186,7 @@ class _TripContactInfoScreenState extends State<TripContactInfoScreen> {
                                     onRemove: () => controller.removeGuest(i),
                                     onUpdate: (name, passport, age) {
                                       controller.updateGuest(
-                                          i, name, passport, age!);
+                                          i, name, passport, age ?? 0);
                                     },
                                   ),
                               ],

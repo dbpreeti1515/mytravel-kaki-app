@@ -34,11 +34,14 @@ class _PaymentWebViewState extends State<PaymentWebView> {
             setState(() => _isLoading = true);
             debugPrint("🌍 Navigating to: $url");
 
-            if (url.endsWith("/success/")) {
+            final uri = Uri.tryParse(url);
+            final forceParam = uri?.queryParameters['force'];
+
+            if (url.endsWith("/success/") || forceParam == "success") {
               _handlePaymentResult("success");
-            } else if (url.endsWith("/fail/")) {
+            } else if (url.endsWith("/fail/") || forceParam == "fail") {
               _handlePaymentResult("fail");
-            } else if (url.endsWith("/cancel/")) {
+            } else if (url.endsWith("/cancel/") || forceParam == "cancel") {
               _handlePaymentResult("cancel");
             }
           },

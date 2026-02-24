@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -17,7 +18,8 @@ import '../../../../utils/components/textfeild/custom_textfield.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 
 class BasicInfoScreen extends StatefulWidget {
-  const BasicInfoScreen({super.key});
+  final String? userName;
+  const BasicInfoScreen({super.key, this.userName});
 
   @override
   State<BasicInfoScreen> createState() => _BasicInfoScreenState();
@@ -26,6 +28,28 @@ class BasicInfoScreen extends StatefulWidget {
 class _BasicInfoScreenState extends State<BasicInfoScreen> {
   final _formKey = GlobalKey<FormState>();
   final CreateProfileController controller = Get.put(CreateProfileController());
+
+  bool isValidationDisabled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    getInvalidStatus();
+    if (widget.userName != null) {
+      controller.nameController.text = widget.userName ?? '';
+    }
+  }
+
+  void getInvalidStatus() async {
+    final doc = await FirebaseFirestore.instance
+        .collection('invalidation')
+        .doc('validation')
+        .get();
+
+    setState(() {
+      isValidationDisabled = doc.data()?['invalid'] ?? false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -90,67 +114,77 @@ class _BasicInfoScreenState extends State<BasicInfoScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                      AppTextPoppins(
-                        text: 'Basic Information',
-                        fontSize: AppSizer.fontSize16,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      SizedBox(height: height * 0.01),
-                      AppTextPoppins(
-                        text:
-                            'Share your essential information for us to curate your travel experience.',
-                        fontSize: AppSizer.fontSize12,
-                        color: Colors.black54,
-                      ),
-                      const SizedBox(height: 30),
+                        AppTextPoppins(
+                          text: 'Basic Information',
+                          fontSize: AppSizer.fontSize16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        SizedBox(height: height * 0.01),
+                        AppTextPoppins(
+                          text:
+                              'Share your essential information for us to curate your travel experience.',
+                          fontSize: AppSizer.fontSize12,
+                          color: Colors.black54,
+                        ),
+                        const SizedBox(height: 30),
 
-                      /// Name Field
-                      CustomTextField(
-                        hintText: 'Enter your name',
-                        label: 'Name',
-                        controller: controller.nameController,
-                        validator: Validator.validateName,
-                        borderColor: AppColors.grey,
-                      ),
-                      SizedBox(height: AppRes.height * 0.03),
+                        /// Name Field
+                        CustomTextField(
+                          hintText: 'Enter your name',
+                          label: 'Name',
+                          controller: controller.nameController,
+                          validator: (value) {
+                            if (isValidationDisabled) return null;
+                            return Validator.validateName(value);
+                          },
+                          borderColor: AppColors.grey,
+                        ),
+                        SizedBox(height: AppRes.height * 0.03),
 
-                      /// Age Field
-                      CustomTextField(
-                        hintText: 'DD/MM/YYYY',
-                        label: 'Date of Birth',
-                        controller: controller.dobController,
-                        validator: Validator.validateDOB,
-                        keyboardType: TextInputType.number,
-                        borderColor: AppColors.grey,
-                        inputFormatters: [
-                          DateInputFormatter(),
-                          LengthLimitingTextInputFormatter(10),
-                        ],
-                      ),
-                      SizedBox(height: AppRes.height * 0.03),
+                        /// Age Field
+                        CustomTextField(
+                          hintText: 'DD/MM/YYYY',
+                          label: 'Date of Birth',
+                          controller: controller.dobController,
+                          validator: (value) {
+                            if (isValidationDisabled) return null;
+                            return Validator.validateDOB(value);
+                          },
+                          keyboardType: TextInputType.number,
+                          borderColor: AppColors.grey,
+                          inputFormatters: [
+                            DateInputFormatter(),
+                            LengthLimitingTextInputFormatter(10),
+                          ],
+                        ),
+                        SizedBox(height: AppRes.height * 0.03),
 
-                      /// Gender Dropdown
-                      CustomExpandedDropdown(
-                        validator: Validator.nullValidator,
-                        title: 'Gender',
-                        controller: controller.genderController,
-                        buttonWidth: width * .9,
-                        buttonHeight: width * .12,
-                        listOfItems: controller.genders,
-                        hintText: 'Gender',
-                      ),
+                        /// Gender Dropdown
+                        CustomExpandedDropdown(
+                          validator: (value) {
+                            if (isValidationDisabled) return null;
+                            return Validator.nullValidator(value);
+                          },
+                          title: 'Gender',
+                          controller: controller.genderController,
+                          buttonWidth: width * .9,
+                          buttonHeight: width * .12,
+                          listOfItems: controller.genders,
+                          hintText: 'Gender',
+                        ),
 
-                      SizedBox(height: AppRes.width * 0.15),
+                        SizedBox(height: AppRes.width * 0.15),
 
-                      /// Next Button
+                        /// Next Button
                         CustomeButton(
                           text: 'Next',
                           colour: AppColors.primary,
                           onPressed: () {
                             log(controller.nameController.text);
                             log(controller.dobController.text);
-                            log(controller.genderController.valueSelected.value);
+                            log(controller
+                                .genderController.valueSelected.value);
                             if (!_formKey.currentState!.validate()) {
                               return;
                             }

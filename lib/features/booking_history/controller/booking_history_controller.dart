@@ -12,6 +12,7 @@ import 'package:my_travel_kaki_app/features/booking_history/models/booking_detai
 import 'package:my_travel_kaki_app/features/booking_history/models/cancel_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/models/completed_order_model.dart';
 import 'package:my_travel_kaki_app/features/booking_history/repository/booking_repo.dart';
+import 'package:my_travel_kaki_app/features/booking_history/view/widgets/booking_screen_bottomsheet.dart';
 import 'package:my_travel_kaki_app/utils/components/routes/routes_const.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_images.dart';
@@ -38,6 +39,7 @@ class BookingHistoryController extends GetxController {
   // ------------------- Feedback ---------------------
   RxBool isExpanded = false.obs;
   RxInt selectedRating = 0.obs;
+  final feedbackFormKey = GlobalKey<FormState>();
   TextEditingController feedbackController = TextEditingController();
   TextEditingController cancelOrderController = TextEditingController();
 
@@ -317,12 +319,12 @@ class BookingHistoryController extends GetxController {
         rating.value = 0;
         isExpanded.value = false;
 
-        // Optionally refresh booking detail if needed
         if (context.mounted) {
-          fetchBookingDetails(context, orderId, tourId, '');
-        }
-        if (context.mounted) {
-          context.goNamed(RouteConstants.bottomNavBar);
+          context.loaderOverlay.hide();
+          BookingScreenBottomsheet.submitReviewAndRating(context, onTap: () {
+            context.pop();
+            context.goNamed(RouteConstants.bottomNavBar);
+          });
         }
       } else {
         Fluttertoast.showToast(

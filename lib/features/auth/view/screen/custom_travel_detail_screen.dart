@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -26,6 +27,24 @@ class CustomTravelDetailScreen extends StatefulWidget {
 class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
   final CreateProfileController controller = Get.put(CreateProfileController());
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  bool isValidationDisabled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    getInvalidStatus();
+  }
+
+  void getInvalidStatus() async {
+    final doc = await FirebaseFirestore.instance
+        .collection('invalidation')
+        .doc('validation')
+        .get();
+
+    setState(() {
+      isValidationDisabled = doc.data()?['invalid'] ?? false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -96,66 +115,77 @@ class _CustomTravelDetailScreenState extends State<CustomTravelDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                      const SizedBox(height: 10),
-                      AppTextPoppins(
-                        text: 'Enter Your Travel Information',
-                        fontSize: AppSizer.fontSize16,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      AppTextPoppins(
-                        text:
-                            'Enter your nationality, passport information, and other essential details to get started.',
-                        fontSize: AppSizer.fontSize14,
-                        color: Colors.black45,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      const SizedBox(height: 30),
-                      CustomExpandedDropdown(
-                        validator: Validator.nullValidator,
-                        title: 'Nationality',
-                        controller: controller.nationalityController,
-                        buttonWidth: width * .9,
-                        hintText: 'Select Country',
-                        buttonHeight: width * .12,
-                        listOfItems: AppLists.nationality,
-                        onChanged: (value) {
-                          controller.selectedNationality(value);
-                          controller.passportController.clear();
-                          controller.icPassController.clear();
-                        },
-                      ),
-                      SizedBox(height: AppRes.height * 0.031),
-                      Obx(() {
-                        final isMalaysia =
-                            controller.selectedNationality.value == 'Malaysia';
-                        return CustomTextField(
-                          validator: isMalaysia
-                              ? Validator.validateICNumber
-                              : Validator.validatePassportNumber,
-                          hintText: isMalaysia
-                              ? 'Enter your IC number'
-                              : 'Enter your passport number',
-                          label: isMalaysia ? 'IC Number' : 'Passport Number',
-                          controller: isMalaysia
-                              ? controller.icPassController
-                              : controller.passportController,
-                        );
-                      }),
-                      SizedBox(height: AppRes.height * 0.04),
-                      CustomTextField(
-                        // validator: Validator.validateAddress,
-                        hintText: 'Enter your full address',
-                        label: 'Address (Optional)',
-                        controller: controller.addressController,
-                        maxLines: 2,
-                      ),
-                      SizedBox(height: width * .1),
+                        const SizedBox(height: 10),
+                        AppTextPoppins(
+                          text: 'Enter Your Travel Information',
+                          fontSize: AppSizer.fontSize16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        AppTextPoppins(
+                          text:
+                              'Enter your nationality, passport information, and other essential details to get started.',
+                          fontSize: AppSizer.fontSize14,
+                          color: Colors.black45,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        const SizedBox(height: 30),
+                        CustomExpandedDropdown(
+                          validator: (value) {
+                            if (isValidationDisabled) return null;
+                            return Validator.nullValidator(value);
+                          },
+                          title: 'Nationality',
+                          controller: controller.nationalityController,
+                          buttonWidth: width * .9,
+                          hintText: 'Select Country',
+                          buttonHeight: width * .12,
+                          listOfItems: AppLists.nationality,
+                          onChanged: (value) {
+                            controller.selectedNationality(value);
+                            controller.passportController.clear();
+                            controller.icPassController.clear();
+                          },
+                        ),
+                        SizedBox(height: AppRes.height * 0.031),
+                        Obx(() {
+                          final isMalaysia =
+                              controller.selectedNationality.value ==
+                                  'Malaysia';
+                          return CustomTextField(
+                            validator: (value) {
+                              if (isValidationDisabled) return null;
+                              return isMalaysia
+                                  ? Validator.validateICNumber(value)
+                                  : Validator.validatePassportNumber(value);
+                            },
+                            hintText: isMalaysia
+                                ? 'Enter your IC number'
+                                : 'Enter your passport number',
+                            label: isMalaysia ? 'IC Number' : 'Passport Number',
+                            controller: isMalaysia
+                                ? controller.icPassController
+                                : controller.passportController,
+                          );
+                        }),
+                        SizedBox(height: AppRes.height * 0.04),
+                        CustomTextField(
+                          validator: (value) {
+                            if (isValidationDisabled) return null;
+                            return Validator.validateAddress(value);
+                          },
+                          hintText: 'Enter your full address',
+                          label: 'Address (Optional)',
+                          controller: controller.addressController,
+                          maxLines: 2,
+                        ),
+                        SizedBox(height: width * .1),
                         CustomeButton(
                           text: 'Next',
                           colour: AppColors.primary,
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
+    
                               context.pushNamed(RouteConstants.preferenceScreen);
                             }
                           },

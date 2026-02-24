@@ -55,7 +55,7 @@ class EditProfileScreen extends StatelessWidget {
                         controller: controller.emailController,
                         keyboardType: TextInputType.emailAddress,
                         validator: Validator.validateEmail,
-                        readOnly: true,
+                        //  readOnly: false,
                         suffixIcon: Icon(
                           Icons.lock_outline,
                           color: AppColors.black.withAlpha((255 * 0.8).round()),

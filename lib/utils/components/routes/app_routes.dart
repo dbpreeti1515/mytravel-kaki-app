@@ -61,8 +61,11 @@ class AppRouter {
     GoRoute(
       name: RouteConstants.basicInfoScreen,
       path: AppRoutes.basicInfoScreen,
-      pageBuilder: (context, state) =>
-          _buildTransitionPage(context, state, BasicInfoScreen()),
+      pageBuilder: (context, state) {
+        final userName = state.extra as String? ?? '';
+        return _buildTransitionPage(
+            context, state, BasicInfoScreen(userName: userName));
+      },
     ),
     GoRoute(
       name: RouteConstants.customTravelDetailScreen,

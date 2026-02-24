@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_travel_kaki_app/utils/components/buttons/app_button.dart';
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
@@ -20,62 +21,72 @@ class MessegeDialog {
       context: context,
       builder: (BuildContext context) {
         var mq = MediaQuery.of(context).size;
-        return AlertDialog(
-          backgroundColor: AppColors.bookedContainer,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(mq.width * .035),
-          ),
-          // title:
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: mq.width * .15,
-                alignment: Alignment.center,
-                height: mq.width * .15,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(mq.width * .1)),
-                child: SvgPicture.asset(
-                  imageIcon,
-                  fit: BoxFit.cover,
-                  height: mq.width * .15,
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) {
+            if (!didPop) {
+              Fluttertoast.showToast(
+                msg: 'Your booking is complete 🎉 Tap to return Home',
+              );
+            }
+          },
+          child: AlertDialog(
+            backgroundColor: AppColors.bookedContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(mq.width * .035),
+            ),
+            // title:
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
                   width: mq.width * .15,
+                  alignment: Alignment.center,
+                  height: mq.width * .15,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(mq.width * .1)),
+                  child: SvgPicture.asset(
+                    imageIcon,
+                    fit: BoxFit.cover,
+                    height: mq.width * .15,
+                    width: mq.width * .15,
+                  ),
                 ),
-              ),
-              SizedBox(height: mq.height * .02),
-              AppTextPoppins(
-                text: title,
-                color: AppColors.black,
-                fontSize: AppSizer.fontSize24,
-                maxLines: 1,
-                fontWeight: FontWeight.w600,
-              ),
-              SizedBox(height: mq.height * .01),
-              AppTextPoppins(
-                text: message ??
-                    "Your booking has been confirmed successfully. Please check the Schedule section and your email for confirmation.",
-                maxLines: 6,
-                // color: AppColors.white,
-                color: AppColors.black,
-                fontWeight: FontWeight.w500,
-                textAlign: TextAlign.center,
+                SizedBox(height: mq.height * .02),
+                AppTextPoppins(
+                  text: title,
+                  color: AppColors.black,
+                  fontSize: AppSizer.fontSize24,
+                  maxLines: 1,
+                  fontWeight: FontWeight.w600,
+                ),
+                SizedBox(height: mq.height * .01),
+                AppTextPoppins(
+                  text: message ??
+                      "Your booking has been confirmed successfully. Please check the Schedule section and your email for confirmation.",
+                  maxLines: 6,
+                  // color: AppColors.white,
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w500,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            actions: [
+              AppButton(
+                text: buttonText ?? 'Welcome',
+                onTap: onTap,
+                buttonColor: AppColors.white,
+                fontColor: AppColors.ornageColor,
+                width: mq.width * .5,
+                fontSize: AppSizer.fontSize14,
+                borderColor: AppColors.ornageColor,
+                borderRadiuss: mq.width * .03,
               ),
             ],
           ),
-          actionsAlignment: MainAxisAlignment.center,
-          actions: [
-            AppButton(
-              text: buttonText ?? 'Welcome',
-              onTap: onTap,
-              buttonColor: AppColors.white,
-              fontColor: AppColors.ornageColor,
-              width: mq.width * .5,
-              fontSize: AppSizer.fontSize14,
-              borderColor: AppColors.ornageColor,
-              borderRadiuss: mq.width * .03,
-            ),
-          ],
         );
       },
     );

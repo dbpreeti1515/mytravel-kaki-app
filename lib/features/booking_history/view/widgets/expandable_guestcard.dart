@@ -6,6 +6,7 @@ import 'package:my_travel_kaki_app/features/booking_history/models/booking_detai
 import 'package:my_travel_kaki_app/utils/components/text/app_text.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_colors.dart';
 import 'package:my_travel_kaki_app/utils/constants/app_sizes.dart';
+import 'package:flutter/services.dart';
 
 // ExpandableGuestCard widget
 class ExpandableGuestCard extends StatelessWidget {
@@ -112,7 +113,12 @@ class ExpandableGuestCard extends StatelessWidget {
                   SizedBox(height: h * 0.015),
                   buildInputField(context, "Age",
                       TextEditingController(text: guest.age?.toString() ?? ''),
-                      keyboardType: TextInputType.number, isReadOnly: true),
+                      keyboardType:
+                          const TextInputType.numberWithOptions(decimal: true),
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      textInputAction: TextInputAction.done,
+                      showDoneSuffix: true,
+                      isReadOnly: true),
                   SizedBox(height: h * 0.015),
                 ],
               );
@@ -132,6 +138,9 @@ Widget buildInputField(
   String? filledvalue,
   bool isReadOnly = false,
   Function(String)? onChanged,
+  TextInputAction? textInputAction,
+  List<TextInputFormatter>? inputFormatters,
+  bool showDoneSuffix = false,
   String? Function(String?)? validator,
 }) {
   final w = MediaQuery.of(context).size.width;
@@ -162,11 +171,21 @@ Widget buildInputField(
         readOnly: isReadOnly,
         controller: controller,
         onChanged: onChanged,
+        onTapOutside: (event) => FocusScope.of(context).unfocus(),
         keyboardType: keyboardType,
+        textInputAction: textInputAction,
+        inputFormatters: inputFormatters,
         validator: validator,
         decoration: InputDecoration(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          suffixIcon: showDoneSuffix
+              ? IconButton(
+                  icon: const Icon(Icons.check_circle_outline,
+                      color: AppColors.primary),
+                  onPressed: () => FocusScope.of(context).unfocus(),
+                )
+              : null,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
         ),
       ),
