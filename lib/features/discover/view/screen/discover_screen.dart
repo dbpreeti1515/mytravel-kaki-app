@@ -36,7 +36,22 @@ class DiscoverScreen extends StatelessWidget {
         }
 
         if (controller.discoverTour.isEmpty) {
-          return buildEmptyTour(height, width);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: height * 0.02),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                child: AppTextPoppins(
+                  text: 'New Experiences',
+                  fontSize: AppSizer.fontSize16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              SizedBox(height: height * 0.01),
+              buildEmptyTour(height, width),
+            ],
+          );
         }
 
         return CustomScrollView(
@@ -63,13 +78,15 @@ class DiscoverScreen extends StatelessWidget {
 
             /// GRID
             SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+              padding: EdgeInsets.symmetric(horizontal: width * 0.04),
               sliver: SliverGrid(
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
                     if (index >= controller.discoverTour.length) {
-                      return const Center(
-                        child: CircularProgressIndicator(),
+                      return Center(
+                        child: buildCardShimmer(
+                          width,
+                        ),
                       );
                     }
 
@@ -96,9 +113,9 @@ class DiscoverScreen extends StatelessWidget {
                 ),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  crossAxisSpacing: width * 0.04,
+                  crossAxisSpacing: width * 0.02,
                   mainAxisSpacing: width * 0.02,
-                  childAspectRatio: 0.58,
+                  childAspectRatio: 0.56,
                 ),
               ),
             ),

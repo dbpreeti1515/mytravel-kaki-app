@@ -31,6 +31,8 @@ class SearchScreen extends StatelessWidget {
           controller.clearSearch();
           filterController.clearFilters();
           controller.selectedDate.value = null;
+          controller.showTopPicks.value = true;
+          controller.hideIntroAndTopPicks.value = false;
         }
       },
       child: Scaffold(
@@ -98,6 +100,7 @@ class SearchScreen extends StatelessWidget {
                   ],
                 ),
                 child: SingleChildScrollView(
+                  controller: filterController.scrollController,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -201,7 +204,7 @@ class SearchScreen extends StatelessWidget {
                                   width: width * .025,
                                 ),
                                 AppTextPoppins(
-                                  text: 'Top Picks for 2025!',
+                                  text: 'Top Picks in Last 6 Months!',
                                   fontSize: AppSizer.fontSize16,
                                   color: Colors.black,
                                   fontWeight: FontWeight.w600,
@@ -251,34 +254,74 @@ class SearchScreen extends StatelessWidget {
                               final items =
                                   controller.topPicks.take(6).toList();
 
+                              String? getImage(int index) =>
+                                  index < items.length
+                                      ? items[index].image
+                                      : null;
+                              String? getName(int index) =>
+                                  index < items.length ? items[index].name : "";
+
+                              void handlePlaceTap(int index) {
+                                final name = getName(index);
+                                if (name != null && name.isNotEmpty) {
+                                  controller.searchController.text = name;
+                                  controller.hideIntroAndTopPicks.value = true;
+                                  filterController.getFilteredTours({});
+                                }
+                              }
+
                               return Column(
                                 children: [
                                   Row(
                                     children: [
-                                      _placeCard(items[0].image, items[0].name,
-                                          height, width,
+                                      _placeCard(
+                                          getImage(0),
+                                          getName(0),
+                                          onTap: () => handlePlaceTap(0),
+                                          height,
+                                          width,
                                           topLeft: true),
                                       SizedBox(width: AppRes.height * 0.005),
-                                      _placeCard(items[1].image, items[1].name,
-                                          height, width),
+                                      _placeCard(
+                                          getImage(1),
+                                          getName(1),
+                                          onTap: () => handlePlaceTap(1),
+                                          height,
+                                          width),
                                       SizedBox(width: AppRes.height * 0.005),
-                                      _placeCard(items[2].image, items[2].name,
-                                          height, width,
+                                      _placeCard(
+                                          getImage(2),
+                                          getName(2),
+                                          onTap: () => handlePlaceTap(2),
+                                          height,
+                                          width,
                                           topRight: true),
                                     ],
                                   ),
                                   SizedBox(height: AppRes.height * 0.005),
                                   Row(
                                     children: [
-                                      _placeCard(items[3].image, items[3].name,
-                                          height, width,
+                                      _placeCard(
+                                          getImage(3),
+                                          getName(3),
+                                          onTap: () => handlePlaceTap(3),
+                                          height,
+                                          width,
                                           bottomLeft: true),
                                       SizedBox(width: AppRes.height * 0.005),
-                                      _placeCard(items[4].image, items[4].name,
-                                          height, width),
+                                      _placeCard(
+                                          getImage(4),
+                                          getName(4),
+                                          onTap: () => handlePlaceTap(4),
+                                          height,
+                                          width),
                                       SizedBox(width: AppRes.height * 0.005),
-                                      _placeCard(items[5].image, items[5].name,
-                                          height, width,
+                                      _placeCard(
+                                          getImage(5),
+                                          getName(5),
+                                          onTap: () => handlePlaceTap(5),
+                                          height,
+                                          width,
                                           bottomRight: true),
                                     ],
                                   ),
@@ -365,6 +408,9 @@ class SearchScreen extends StatelessWidget {
                               onTap: () {
                                 controller.clearSearch();
                                 controller.selectedDate.value = null;
+                                controller.hideIntroAndTopPicks.value = false;
+                                controller.showTopPicks.value = true;
+                                filterController.clearFilters();
                               },
                               child: AppTextPoppins(
                                   text: 'Clear All',
@@ -449,6 +495,17 @@ class SearchScreen extends StatelessWidget {
                                 );
                               },
                             ),
+                            Obx(() {
+                              if (filterController.isLoadMore.value) {
+                                return const Padding(
+                                  padding: EdgeInsets.only(top: 10, bottom: 20),
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                );
+                              }
+                              return const SizedBox.shrink();
+                            }),
                           ],
                         );
                       }),
@@ -468,7 +525,8 @@ Widget _placeCard(String? imageUrl, String? name, double height, double width,
     {bool topLeft = false,
     bool topRight = false,
     bool bottomLeft = false,
-    bool bottomRight = false}) {
+    bool bottomRight = false,
+    Function()? onTap}) {
   return Expanded(
     child: ClipRRect(
       borderRadius: BorderRadius.only(
@@ -477,35 +535,40 @@ Widget _placeCard(String? imageUrl, String? name, double height, double width,
         bottomLeft: bottomLeft ? Radius.circular(width * .05) : Radius.zero,
         bottomRight: bottomRight ? Radius.circular(width * .05) : Radius.zero,
       ),
-      child: Stack(
-        children: [
-          imageUrl != null && imageUrl.isNotEmpty
-              ? CacheImage(
-                  image: imageUrl,
-                  isNetworkImage: true,
-                  height: height * 0.106,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorWidget: Image.asset(
-                    AppImages.topPickError,
+      child: InkWell(
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: onTap,
+        child: Stack(
+          children: [
+            imageUrl != null && imageUrl.isNotEmpty
+                ? CacheImage(
+                    image: imageUrl,
+                    isNetworkImage: true,
+                    height: height * 0.106,
+                    width: double.infinity,
                     fit: BoxFit.cover,
+                    errorWidget: Image.asset(
+                      AppImages.topPickError,
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                : Container(
+                    height: height * 0.106,
+                    color: Colors.grey.shade300,
                   ),
-                )
-              : Container(
-                  height: height * 0.106,
-                  color: Colors.grey.shade300,
-                ),
-          Positioned(
-            bottom: 2,
-            left: width * 0.02,
-            child: AppTextPoppins(
-              text: name ?? "",
-              fontSize: AppSizer.fontSize12,
-              color: Colors.white,
-              fontWeight: FontWeight.w500,
+            Positioned(
+              bottom: 2,
+              left: width * 0.02,
+              child: AppTextPoppins(
+                text: name ?? "",
+                fontSize: AppSizer.fontSize12,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );
