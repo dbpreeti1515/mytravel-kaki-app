@@ -50,7 +50,7 @@ class AvailableExperienceCard extends StatelessWidget {
       },
       child: Container(
         margin: EdgeInsets.only(bottom: mq.width * .03),
-        height: mq.height * .14,
+        // height: mq.height * .14,
         padding: EdgeInsets.all(mq.width * .025),
         decoration: BoxDecoration(
           color: AppColors.white,
@@ -131,7 +131,8 @@ class AvailableExperienceCard extends StatelessWidget {
                   ),
 
                   // Price Row
-                  Row(
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       AppTextInter(
                         text: "From ",
@@ -152,7 +153,7 @@ class AvailableExperienceCard extends StatelessWidget {
                         color: Colors.grey.shade700,
                       ),
                     ],
-                  ),
+                  )
                 ],
               ),
             ),

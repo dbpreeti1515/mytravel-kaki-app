@@ -55,6 +55,10 @@ class FilterTripController extends GetxController {
     selectedRatePref.clear();
     selectedPricesPref.clear();
     filteredTours.clear();
+    // reset pagination
+    currentPage.value = 1;
+    hasMoreData.value = true;
+    isLoadMore.value = false;
   }
 
 // ----------------------------Variables-------------------------------
@@ -62,6 +66,14 @@ class FilterTripController extends GetxController {
   RxBool isLoading = false.obs;
   final double minRate = 0;
   final double maxRate = 8500;
+
+  // Pagination vars
+  RxInt currentPage = 1.obs;
+  final int limit = 10;
+  RxBool isLoadMore = false.obs;
+  RxBool hasMoreData = true.obs;
+
+  ScrollController scrollController = ScrollController();
 
   // --------------------------TextFields -----------------------------
   final SearchScreenController searchController =
@@ -72,9 +84,24 @@ class FilterTripController extends GetxController {
 
   final Rx<RangeValues> rangeValues = RangeValues(0, 8500).obs;
 
-  Future<void> getFilteredTours(Map<String, String> queryParams) async {
+  Future<void> loadMoreFilteredTours(Map<String, String> queryParams) async {
+    if (isLoading.value || isLoadMore.value || !hasMoreData.value) return;
+    isLoadMore.value = true;
+    currentPage.value++;
+    await getFilteredTours(queryParams, isRefresh: false);
+  }
+
+  Future<void> getFilteredTours(Map<String, String> queryParams,
+      {bool isRefresh = true}) async {
     try {
-      isLoading.value = true;
+      if (isRefresh) {
+        isLoading.value = true;
+        currentPage.value = 1;
+        hasMoreData.value = true;
+        filteredTours.clear();
+      } else {
+        isLoadMore.value = true;
+      }
 
       log("******************** Query Parameters: $queryParams");
 
@@ -109,7 +136,6 @@ class FilterTripController extends GetxController {
       }
 
       // Add sorting option
-      // Add sorting option
       if (selectedPricesPref.isNotEmpty) {
         final selected = selectedPricesPref.first;
         String sortKey = '';
@@ -125,23 +151,41 @@ class FilterTripController extends GetxController {
         queryParams['sortBy'] = sortKey;
       }
 
+      // Pagination
+      queryParams['page'] = currentPage.value.toString();
+      queryParams['limit'] = limit.toString();
+
       // Call repo
       final MapSD response = await repo.allFilterToure(queryParams);
       log("*************************** Final Params: $queryParams");
 
       if (response['status'] == true && response['data'] != null) {
-        filteredTours.value = response['data']
+        final newTours = response['data']
             .map<FilterTourModelDetails>(
                 (e) => FilterTourModelDetails.fromJson(e))
             .toList();
+
+        if (newTours.isEmpty) {
+          hasMoreData.value = false;
+        } else {
+          filteredTours.addAll(newTours);
+          if (newTours.length < limit) {
+            hasMoreData.value = false;
+          }
+        }
       } else {
-        filteredTours.clear();
+        if (isRefresh) {
+          filteredTours.clear();
+        }
+        hasMoreData.value = false;
       }
     } catch (e) {
       log("Error fetching tours: $e");
-      filteredTours.clear();
+      if (isRefresh) filteredTours.clear();
+      hasMoreData.value = false;
     } finally {
       isLoading.value = false;
+      isLoadMore.value = false;
     }
   }
 
@@ -187,6 +231,21 @@ class FilterTripController extends GetxController {
     super.onInit();
     minController.text = minRate.toString();
     maxController.text = maxRate.toString();
+    scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (scrollController.position.pixels >=
+        scrollController.position.maxScrollExtent - 200) {
+      loadMoreFilteredTours({});
+    }
+  }
+
+  @override
+  void onClose() {
+    scrollController.removeListener(_onScroll);
+    scrollController.dispose();
+    super.onClose();
   }
 
 // Additional functions like OTP generation can go here.

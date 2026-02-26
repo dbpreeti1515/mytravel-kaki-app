@@ -50,12 +50,14 @@ class PopularExperience extends StatelessWidget {
                             buildPopularTourList(width, height, controller,
                                 isHorizontalScroll: false),
                             if (controller.isMorePopularTourLoading.value)
-                              const Padding(
+                              Padding(
                                 padding: EdgeInsets.symmetric(vertical: 20),
                                 child: Center(
-                                    child: CircularProgressIndicator(
-                                  color: Color(0xFFFF9900),
-                                )),
+                                  child: buildDiscoverTourShimmer(
+                                    width,
+                                    controller,
+                                  ),
+                                ),
                               ),
                           ],
                         )),

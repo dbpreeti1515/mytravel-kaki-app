@@ -15,7 +15,6 @@ class TravelExperienceCard extends StatelessWidget {
   final String title;
   final String location;
   final String duration;
-  final String? pickup;
   final double price;
   final String? id;
 
@@ -29,7 +28,6 @@ class TravelExperienceCard extends StatelessWidget {
     required this.location,
     required this.duration,
     this.id,
-    this.pickup,
     required this.price,
   });
 
@@ -37,7 +35,6 @@ class TravelExperienceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
     final cardWidth = mq.size.width * 0.45;
-    final imageHeight = cardWidth * 0.6; // image takes 60% of card width
     final radius = 16.0;
 
     return GestureDetector(
@@ -63,37 +60,42 @@ class TravelExperienceCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Image
-            ClipRRect(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(radius)),
-              child: imagePath.endsWith(".svg")
-                  ? SvgPicture.asset(
-                      imagePath,
-                      width: cardWidth,
-                      height: imageHeight,
-                      fit: BoxFit.cover,
-                    )
-                  : CacheImage(
-                      image: imagePath,
-                      isNetworkImage: true,
-                      width: cardWidth,
-                      height: imageHeight,
-                      fit: BoxFit.cover,
-                      errorWidget: Center(
-                        child: SvgPicture.asset(
-                          AppSvgs.logoIcon,
-                          width: mq.size.width * 0.25,
-                          height: mq.size.width * 0.15,
-                          fit: BoxFit.contain,
-                        ),
-                      )),
+            SizedBox(
+              height: mq.size.width * 0.4,
+              child: ClipRRect(
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(radius)),
+                child: imagePath.endsWith(".svg")
+                    ? SvgPicture.asset(
+                        imagePath,
+                        width: cardWidth,
+                        fit: BoxFit.cover,
+                      )
+                    : CacheImage(
+                        image: imagePath,
+                        isNetworkImage: true,
+                        width: cardWidth,
+                        fit: BoxFit.cover,
+                        errorWidget: Center(
+                          child: SvgPicture.asset(
+                            AppSvgs.logoIcon,
+                            width: mq.size.width * 0.25,
+                            height: mq.size.width * 0.15,
+                            fit: BoxFit.contain,
+                          ),
+                        )),
+              ),
             ),
 
             Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: mq.size.width * 0.03,
-                  vertical: mq.size.height * 0.015),
+              padding: EdgeInsets.only(
+                left: mq.size.width * 0.015,
+                right: mq.size.width * 0.015,
+                top: mq.size.height * 0.015,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -128,18 +130,15 @@ class TravelExperienceCard extends StatelessWidget {
                     ],
                   ),
 
-                  SizedBox(height: mq.size.height * 0.008),
-
                   // Title
                   SizedBox(
                     child: AppTextPoppins(
                       text: title,
                       fontSize: mq.size.width * 0.035,
                       fontWeight: FontWeight.w600,
-                      maxLines: 1,
+                      maxLines: 2,
                     ),
                   ),
-                  SizedBox(height: mq.size.height * 0.008),
 
                   // Location + Duration
                   if (location.isNotEmpty || duration.isNotEmpty) ...[
@@ -151,17 +150,6 @@ class TravelExperienceCard extends StatelessWidget {
                       maxLines: 1,
                     ),
                   ],
-                  if (pickup != null) ...[
-                    SizedBox(height: mq.size.height * 0.004),
-                    AppTextPoppins(
-                      text: pickup!,
-                      fontSize: mq.size.width * 0.03,
-                      color: Colors.grey.shade700,
-                    ),
-                  ],
-
-                  SizedBox(height: mq.size.height * 0.004),
-
                   // Price
                   Row(
                     children: [
@@ -171,16 +159,20 @@ class TravelExperienceCard extends StatelessWidget {
                         fontWeight: FontWeight.w400,
                         color: Colors.grey.shade700,
                       ),
-                      AppTextInter(
-                        text: "RM ${price.toStringAsFixed(2)} ",
-                        fontSize: mq.size.width * 0.032,
-                        fontWeight: FontWeight.w600,
+                      SizedBox(
+                        width: mq.size.width * 0.28,
+                        child: AppTextInter(
+                          text: "RM ${price.toStringAsFixed(2)} ",
+                          fontSize: mq.size.width * 0.032,
+                          fontWeight: FontWeight.w600,
+                          maxLines: 1,
+                        ),
                       ),
                     ],
                   ),
                   AppTextInter(
                     text: "per person",
-                    fontSize: mq.size.width * 0.03,
+                    fontSize: mq.size.width * 0.025,
                     fontWeight: FontWeight.w400,
                     color: Colors.grey.shade700,
                     maxLines: 1,
