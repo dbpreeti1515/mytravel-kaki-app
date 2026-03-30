@@ -20,7 +20,8 @@ Widget buildCategoryShimmer(double width, HomeController controller) {
       padding: EdgeInsets.symmetric(horizontal: width * 0.02),
       scrollDirection: Axis.horizontal,
       itemCount: 6, // number of shimmer items
-      separatorBuilder: (_, __) => SizedBox(width: width * 0.015),
+      physics: const BouncingScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(width: width * 0.025),
       itemBuilder: (_, index) {
         return Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
@@ -30,8 +31,8 @@ Widget buildCategoryShimmer(double width, HomeController controller) {
             children: [
               // Circular shimmer for category icon
               Container(
-                height: 55,
-                width: 55,
+                height: 60,
+                width: 60,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.white,
@@ -63,6 +64,12 @@ Widget buildCategoryList(double width, HomeController controller) {
     height: 85,
     child: Obx(() {
       final categories = controller.categoryModel.value;
+      final preferences = preferenceScreenController.preferences;
+
+      // 🔥 Prevent building until preferences loaded
+      if (preferences.isEmpty) {
+        return const SizedBox(height: 85);
+      }
 
       return ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: width * 0.02),
@@ -73,20 +80,24 @@ Widget buildCategoryList(double width, HomeController controller) {
         itemBuilder: (_, index) {
           final item = categories[index];
 
-          // Find matching preference by id
+          // Safely find matching preference
           Map<String, String>? matchedPreference;
+
           if (index != 0) {
-            matchedPreference =
-                preferenceScreenController.preferences.firstWhere(
-              (pref) => pref['id'] == item.id,
-              orElse: () => {},
-            );
+            try {
+              matchedPreference = preferences.firstWhere(
+                (pref) => pref['id'] == item.id,
+              );
+            } catch (e) {
+              matchedPreference = null;
+            }
           }
+
+          final iconUrl = matchedPreference?['icon'];
 
           return GestureDetector(
             onTap: () {
               if (item.name == "All") {
-                // Selecting All
                 if (!(categories[0].activate ?? false)) {
                   for (int i = 1; i < categories.length; i++) {
                     categories[i].activate = false;
@@ -94,18 +105,14 @@ Widget buildCategoryList(double width, HomeController controller) {
                   categories[0].activate = true;
                 }
               } else {
-                // Toggle current category
                 item.activate = !(item.activate ?? false);
-
-                // Always unselect "All" when selecting other categories
                 categories[0].activate = false;
 
-                // ✅ If no category is selected → auto-select "All"
                 bool anySelected =
                     categories.skip(1).any((c) => c.activate == true);
 
                 if (!anySelected) {
-                  categories[0].activate = true; // Auto switch to ALL
+                  categories[0].activate = true;
                 }
               }
 
@@ -125,18 +132,19 @@ Widget buildCategoryList(double width, HomeController controller) {
                             ? AppColors.ornageColor
                             : AppColors.containerFill
                         : Colors.white,
-                    boxShadow: [
+                    boxShadow: const [
                       BoxShadow(
                         color: Colors.black12,
                         blurRadius: 3,
-                        offset: const Offset(0, 2),
+                        offset: Offset(0, 2),
                       ),
                     ],
                     border: Border.all(
-                        width: 2,
-                        color: item.activate ?? false
-                            ? AppColors.ornageColor
-                            : Colors.white),
+                      width: 2,
+                      color: item.activate ?? false
+                          ? AppColors.ornageColor
+                          : Colors.white,
+                    ),
                   ),
                   child: ClipOval(
                     child: index == 0
@@ -152,15 +160,28 @@ Widget buildCategoryList(double width, HomeController controller) {
                           )
                         : Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: Image.network(
-                              matchedPreference?['icon'] ?? "",
-                              fit: BoxFit.contain,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  SvgPicture.asset(
-                                AppSvgs.nature,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
+                            child: iconUrl != null && iconUrl.isNotEmpty
+                                ? Image.network(
+                                    iconUrl,
+                                    fit: BoxFit.contain,
+                                    loadingBuilder:
+                                        (context, child, loadingProgress) {
+                                      if (loadingProgress == null) {
+                                        return child;
+                                      }
+                                      return const SizedBox();
+                                    },
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            SvgPicture.asset(
+                                      AppSvgs.nature,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  )
+                                : SvgPicture.asset(
+                                    AppSvgs.nature,
+                                    fit: BoxFit.cover,
+                                  ),
                           ),
                   ),
                 ),
@@ -192,7 +213,7 @@ Widget buildPopularTourShimmer(
     {bool isHorizontalScroll = true}) {
   return isHorizontalScroll
       ? SizedBox(
-          height: width * 0.68,
+          height: width * 0.8,
           child: ListView.builder(
             padding: EdgeInsets.symmetric(horizontal: width * 0.05),
             scrollDirection: Axis.horizontal,
@@ -250,7 +271,7 @@ Widget buildPopularTourList(
   return controller.popularTours.isNotEmpty
       ? isHorizontalScroll
           ? SizedBox(
-              height: width * 0.74,
+              height: width * 0.8,
               child: ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 scrollDirection: Axis.horizontal,
@@ -283,13 +304,13 @@ Widget buildPopularTourList(
               ),
             )
           : Padding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+              padding: EdgeInsets.symmetric(horizontal: width * 0.01),
               child: GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: width * 0.02,
                   mainAxisSpacing: width * 0.02,
-                  childAspectRatio: 0.59,
+                  childAspectRatio: 0.57,
                 ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -313,8 +334,7 @@ Widget buildPopularTourList(
                     id: discoverTour.id,
                   );
                 },
-              ),
-            )
+              ))
       : SizedBox();
 }
 
@@ -349,20 +369,39 @@ Widget buildDiscoverTourShimmer(double width, HomeController controller) {
   );
 }
 
+Widget buildCardShimmer(double width) {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+    child: Shimmer.fromColors(
+      baseColor: Colors.grey[300]!,
+      highlightColor: Colors.grey[100]!,
+      child: Container(
+        height: 250,
+        width: width,
+        margin: const EdgeInsets.only(bottom: 1),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    ),
+  );
+}
+
 Widget buildDiscoverTourList(double width, HomeController controller) {
   final items = controller.discoverTour.take(4).toList();
 
   return Padding(
-    padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+    padding: EdgeInsets.symmetric(horizontal: width * 0.04),
     child: GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: min(3, items.length),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: width * 0.04,
+        crossAxisSpacing: width * 0.02,
         mainAxisSpacing: width * 0.02,
-        childAspectRatio: 0.58,
+        childAspectRatio: 0.56,
       ),
       itemBuilder: (context, index) {
         final discoverTour = items[index];

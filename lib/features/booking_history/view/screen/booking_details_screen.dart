@@ -62,7 +62,7 @@ class BookingDetailsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(height: h * 0.02),
-
+  
                 // Image
                 ClipRRect(
                   borderRadius: BorderRadius.circular(16),
