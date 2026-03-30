@@ -4,7 +4,9 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mime/mime.dart';
 import '../../../utils/constants/enums.dart';
 import '../local/user_prefrence.dart';
 import '../../exceptions/app_exception.dart';
@@ -115,13 +117,22 @@ class NetworkApiServices {
       {bool showToastOnError = true}) {
     try {
       final statusCode = response.statusCode;
-      final responseJson = statusCode != 500 ? jsonDecode(response.body) : null;
+      dynamic responseJson;
+
+      try {
+        responseJson = (statusCode != 500 && response.body.isNotEmpty)
+            ? jsonDecode(response.body)
+            : null;
+      } catch (e) {
+        log("JSON Parsing Error: $e. Body: ${response.body}");
+        responseJson = null;
+      }
 
       log("responseBody--------------------: ${response.body}");
 
       if (statusCode >= 200 && statusCode < 300) {
         log("responseBody--------------------: $statusCode");
-        return responseJson;
+        return responseJson ?? {};
       } else if (statusCode >= 400 && statusCode < 500) {
         if (responseJson != null && responseJson.containsKey('message')) {
           final dynamic message = responseJson['message'];
@@ -132,15 +143,14 @@ class NetworkApiServices {
             errorMessage = message;
           }
 
-          // 🔥 Show error message
-          // Fluttertoast.showToast(msg: errorMessage);
-          // 🔥 Conditionally show toast
           if (showToastOnError) {
-            Fluttertoast.showToast(msg: errorMessage);
+            log("errorMessage: $errorMessage");
+            // Fluttertoast.showToast(msg: errorMessage);
           }
           throw ApiException(errorMessage);
         } else {
-          throw ApiException("An error occurred. Status code: $statusCode");
+          throw ApiException(
+              "An error occurred. Status code: $statusCode. Body: ${response.body}");
         }
       } else if (statusCode == 500) {
         throw InternalSeverException(
@@ -149,6 +159,7 @@ class NetworkApiServices {
         throw Exception("Unexpected error. Status code: $statusCode");
       }
     } catch (e) {
+      if (e is ApiException || e is InternalSeverException) rethrow;
       throw FetchDataException("Failed to process response: ${e.toString()}");
     }
   }
@@ -172,27 +183,25 @@ class NetworkApiServices {
     // Add files to the request
     for (var entry in files.entries) {
       final file = entry.value;
-      final fileStream = http.ByteStream(file.openRead());
-      final fileLength = await file.length();
-      final multipartFile = http.MultipartFile(
+      final mimeType = lookupMimeType(file.path);
+      request.files.add(await http.MultipartFile.fromPath(
         entry.key,
-        fileStream,
-        fileLength,
-        filename: file.path.split('/').last,
-      );
-      request.files.add(multipartFile);
+        file.path,
+        contentType: mimeType != null ? MediaType.parse(mimeType) : null,
+      ));
     }
 
     // Add headers
     if (includeHeaders) {
       final headers = await UserPreferences().getHeader();
+      headers.remove('Content-Type'); // ❌ MUST remove for multipart
       request.headers.addAll(headers);
     } else {
       request.headers.addAll({'Accept': 'application/json'});
     }
 
     final response = await _sendAndHandleRequest(request);
-    return handleApiResponse(response);
+    return handleApiResponse(response, showToastOnError: showToastOnError);
   }
 
   // Private helper to create a request for regular HTTP methods
@@ -365,8 +374,10 @@ class NetworkApiServices {
               "GET method is not supported for multipart requests.");
         }
 
-        final multipartRequest = http.MultipartRequest(method.name, uri)
-          ..headers.addAll(requestHeaders);
+        final multipartRequest = http.MultipartRequest(method.name, uri);
+
+        requestHeaders.remove('Content-Type'); // ❌ MUST remove for multipart
+        multipartRequest.headers.addAll(requestHeaders);
 
         // Add body
         body?.forEach((key, value) {
@@ -379,8 +390,12 @@ class NetworkApiServices {
             final key = entry.key;
             final path = entry.value;
             log("🖼️ Adding file to multipart - key: $key, path: $path");
-            multipartRequest.files
-                .add(await http.MultipartFile.fromPath(key, path));
+            final mimeType = lookupMimeType(path);
+            multipartRequest.files.add(await http.MultipartFile.fromPath(
+              key,
+              path,
+              contentType: mimeType != null ? MediaType.parse(mimeType) : null,
+            ));
           }
         }
 
