@@ -39,17 +39,10 @@ class DiscoverScreen extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.02),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                child: AppTextPoppins(
-                  text: 'New Experiences',
-                  fontSize: AppSizer.fontSize16,
-                  fontWeight: FontWeight.w600,
-                ),
+                padding: EdgeInsets.symmetric(vertical: height * 0.04),
+                child: buildEmptyTour(height, width),
               ),
-              SizedBox(height: height * 0.01),
-              buildEmptyTour(height, width),
             ],
           );
         }
@@ -65,7 +58,7 @@ class DiscoverScreen extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                 child: AppTextPoppins(
-                  text: 'New Experiences',
+                  text: 'All Experiences',
                   fontSize: AppSizer.fontSize16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -73,7 +66,7 @@ class DiscoverScreen extends StatelessWidget {
             ),
 
             SliverToBoxAdapter(
-              child: SizedBox(height: height * 0.04),
+              child: SizedBox(height: height * 0.02),
             ),
 
             /// GRID

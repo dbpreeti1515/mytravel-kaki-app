@@ -60,7 +60,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
         title: "Congratulations!",
         buttonText: "Return to Home",
         message:
-            "Your booking has been submitted successfully. The agent will review it and either confirm or cancel the booking. You will receive an email notification once the status is updated.",
+            "Congratulations! Your Booking has been submitted successfully. You will receive an email notification once the status is updated.",
         onTap: () {
           if (mounted) {
             context.goNamed(RouteConstants.bottomNavBar);
