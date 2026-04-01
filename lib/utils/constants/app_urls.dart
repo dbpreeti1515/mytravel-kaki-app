@@ -1,6 +1,6 @@
 class AppUrls {
   static final String _baseUrl = "https://api.mytravelkaki.com";
-  // static final String _baseUrl = "https://kaki-server.onrender.com";
+  // static final String _baseUrl = "https://kaki-app-backend-api.onrender.com";
   // static final String _baseUrl = "http://47.250.92.242:3000";
   static final String deepLinkVideo = "";
 

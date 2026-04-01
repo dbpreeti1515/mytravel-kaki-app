@@ -1,6 +1,6 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -119,38 +119,93 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                     color: AppColors.black,
                     textAlign: TextAlign.start,
                   ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: CustomTextField(
-                          controller: controller.promoCodeController,
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: CustomTextField(
+                              controller: controller.promoCodeController,
+                              inputFormatters: [
+                                TextInputFormatter.withFunction(
+                                    (oldValue, newValue) {
+                                  final upperText = newValue.text.toUpperCase();
+                                  return newValue.copyWith(
+                                    text: upperText,
+                                    selection: TextSelection.collapsed(
+                                        offset: upperText.length),
+                                  );
+                                }),
+                              ],
+                              readOnly: (cart.couponCode != null &&
+                                  cart.couponCode!.isNotEmpty),
+                              // suffixIcon: (cart.couponCode != null &&
+                              //         cart.couponCode!.isNotEmpty)
+                              //     ? GestureDetector(
+                              //         onTap: () {
+                              //           controller.removePromoCode(
+                              //               context, cart.sId.toString());
+                              //           controller.promoCodeController.clear();
+                              //         },
+                              //         child: const Icon(Icons.clear),
+                              //       )
+                              //     : null,
+                            ),
+                          ),
+                          SizedBox(width: width * 0.01),
+                          SizedBox(
+                            width: width * 0.25,
+                            height: height * 0.053,
+                            child: AppButton(
+                              text: (cart.couponCode != null &&
+                                      cart.couponCode!.isNotEmpty)
+                                  ? 'Remove'
+                                  : 'Apply',
+                              onTap: () {
+                                if (cart.couponCode != null &&
+                                    cart.couponCode!.isNotEmpty) {
+                                  controller.removePromoCode(
+                                      context, cart.sId.toString());
+                                  controller.promoCodeController.clear();
+                                } else if (controller
+                                    .promoCodeController.text.isNotEmpty) {
+                                  controller.applyPromoCode(
+                                      context, cart.sId.toString());
+                                } else {
+                                  Fluttertoast.showToast(
+                                    msg: "Please enter a promo code",
+                                    toastLength: Toast.LENGTH_SHORT,
+                                  );
+                                }
+                              },
+                              borderRadiuss: width * 0.025,
+                              buttonColor: AppColors.primary,
+                              fontColor: AppColors.white,
+                            ),
+                          )
+                        ],
                       ),
-                      SizedBox(width: width * 0.01),
-                      SizedBox(
-                        width: width * 0.25,
-                        height: height * 0.053,
-                        child: AppButton(
-                          text: 'Apply',
-                          onTap: () {
-                            if (controller
-                                .promoCodeController.text.isNotEmpty) {
-                              controller.applyPromoCode(
-                                  context, cart.sId.toString());
-                            } else {
-                              Fluttertoast.showToast(
-                                msg: "Please enter a promo code",
-                                toastLength: Toast.LENGTH_SHORT,
-                              );
-                            }
-                          },
-                          borderRadiuss: width * 0.025,
-                          buttonColor: AppColors.primary,
-                          fontColor: AppColors.white,
+                      if (cart.couponCode != null &&
+                          cart.couponCode!.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4.0),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.check_circle,
+                                  color: Colors.green, size: 16),
+                              const SizedBox(width: 4),
+                              AppTextPoppins(
+                                text: "Promo code applied",
+                                color: Colors.green,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ],
+                          ),
                         ),
-                      )
                     ],
                   )
                 ],

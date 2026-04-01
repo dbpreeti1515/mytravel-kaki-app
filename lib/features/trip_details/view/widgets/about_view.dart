@@ -314,11 +314,13 @@ class _AboutTabViewState extends State<AboutTabView> {
                                               color: Colors.black54,
                                             ),
                                             const SizedBox(height: 8),
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              children: [
-                                                if (discountedPrice > 0)
+                                            if (discountedPrice > 0 &&
+                                                discountedPrice !=
+                                                    originalPrice)
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                children: [
                                                   AppTextPoppins(
                                                     text: "From ",
                                                     fontSize:
@@ -326,7 +328,6 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                     fontWeight: FontWeight.w400,
                                                     color: AppColors.textGrey,
                                                   ),
-                                                if (discountedPrice > 0)
                                                   AppTextPoppins(
                                                     text:
                                                         "RM ${originalPrice.toStringAsFixed(2)}",
@@ -338,8 +339,8 @@ class _AboutTabViewState extends State<AboutTabView> {
                                                         TextDecoration
                                                             .lineThrough,
                                                   ),
-                                              ],
-                                            ),
+                                                ],
+                                              ),
                                             Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment.start,
