@@ -215,6 +215,11 @@ class TripContactController extends GetxController {
       }
     } catch (e) {
       log("applyPromoCode error: $e");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", '').trim(),
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();

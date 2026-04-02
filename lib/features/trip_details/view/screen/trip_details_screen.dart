@@ -378,7 +378,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              if (priceToShow > 0 && discountShow > 0)
+                              if (priceToShow > 0 &&
+                                  discountShow > 0 &&
+                                  discountShow != priceToShow)
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
