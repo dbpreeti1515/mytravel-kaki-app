@@ -86,7 +86,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
       appBar: AppBar(title: const Text("Complete Payment")),
       body: Stack(
         children: [
-          WebViewWidget(controller: _controller),
+          SafeArea(child: WebViewWidget(controller: _controller)),
           if (_isLoading)
             const Center(
               child: CircularProgressIndicator(),
