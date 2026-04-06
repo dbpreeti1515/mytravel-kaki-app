@@ -63,8 +63,8 @@ class PopularTourModel {
   String? state;
   double? averageRating;
   int? numberOfUsersRated;
-  int? price;
-  int? discountedPrice;
+  double? price;
+  double? discountedPrice;
   String? travelCategory;
 
   PopularTourModel({
@@ -90,10 +90,16 @@ class PopularTourModel {
     totalDurationNights = json['totalDurationNights'];
     city = json['city'];
     state = json['state'];
-    averageRating = json['averageRating'].toDouble();
+
+    // ✅ Safe double conversion
+    averageRating = (json['averageRating'] as num?)?.toDouble();
+
     numberOfUsersRated = json['numberOfUsersRated'];
-    price = json['price'];
-    discountedPrice = json['discountedPrice'];
+
+    // ✅ FIXED (important)
+    price = (json['price'] as num?)?.toDouble();
+    discountedPrice = (json['discountedPrice'] as num?)?.toDouble();
+
     travelCategory = json['travelCategory'];
   }
 

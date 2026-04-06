@@ -34,11 +34,11 @@ class _PaymentWebViewState extends State<PaymentWebView> {
             setState(() => _isLoading = true);
             debugPrint("🌍 Navigating to: $url");
 
-            if (url.contains("/success/")) {
+            if (url.endsWith("/success/")) {
               _handlePaymentResult("success");
-            } else if (url.contains("/fail/")) {
+            } else if (url.endsWith("/fail/")) {
               _handlePaymentResult("fail");
-            } else if (url.contains("/cancel/")) {
+            } else if (url.endsWith("/cancel/")) {
               _handlePaymentResult("cancel");
             }
           },
@@ -60,7 +60,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
         title: "Congratulations!",
         buttonText: "Return to Home",
         message:
-            "Your booking has been submitted successfully. The agent will review it and either confirm or cancel the booking. You will receive an email notification once the status is updated.",
+            "Congratulations! Your Booking has been submitted successfully. You will receive an email notification once the status is updated.",
         onTap: () {
           if (mounted) {
             context.goNamed(RouteConstants.bottomNavBar);
@@ -86,7 +86,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
       appBar: AppBar(title: const Text("Complete Payment")),
       body: Stack(
         children: [
-          WebViewWidget(controller: _controller),
+          SafeArea(child: WebViewWidget(controller: _controller)),
           if (_isLoading)
             const Center(
               child: CircularProgressIndicator(),

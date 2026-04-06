@@ -236,11 +236,19 @@ class Validator {
 
       final dob = DateTime(year, month, day);
 
+      // Check for invalid dates like 31/02/2020
       if (dob.day != day || dob.month != month || dob.year != year) {
         return "Invalid date";
       }
 
       final today = DateTime.now();
+
+      // ✅ FUTURE DATE CHECK (added)
+      if (dob.isAfter(today)) {
+        return "Date of birth cannot be in the future";
+      }
+
+      // Calculate age
       int age = today.year - dob.year;
 
       if (today.month < dob.month ||

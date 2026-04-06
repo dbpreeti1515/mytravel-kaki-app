@@ -10,6 +10,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:my_travel_kaki_app/data/datasources/local/user_prefrence.dart';
 import 'package:my_travel_kaki_app/features/auth/repositories/auth_repo.dart';
 import 'package:my_travel_kaki_app/features/home/controller/home_controller.dart';
+import 'package:my_travel_kaki_app/features/navigation/controller/bottom_nav_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/controller/profile_controller.dart';
 import 'package:my_travel_kaki_app/features/profile/models/delete_profile_model.dart';
 import 'package:my_travel_kaki_app/features/profile/models/update_profile_model.dart';
@@ -311,9 +312,8 @@ class EditProfileController extends GetxController {
         ProfileBottomSheets.helpAndSupportDialog(
           context,
           onTap: () {
-            context.goNamed(
-              RouteConstants.bottomNavBar,
-            );
+            Get.find<NavigationMenuController>().onItemTapped(0);
+            context.goNamed(RouteConstants.bottomNavBar);
           },
         );
         messegeController.clear();
